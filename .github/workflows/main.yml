@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -13,7 +16,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  # Las revisiones de Pull Request no cancelan ni bloquean la publicación de main
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'github-pages' }}
   cancel-in-progress: true
 
 jobs:
@@ -36,14 +40,17 @@ jobs:
         run: npm run build
 
       - name: Configurar GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Preparar archivos publicados
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

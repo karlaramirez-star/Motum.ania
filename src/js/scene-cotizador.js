@@ -1,226 +1,394 @@
-import * as THREE from 'three';
+/**
+ * Configurador Interactivo 3D MOTUM — controlador de la interfaz.
+ *
+ * La escena 3D (Three.js) se carga de forma diferida cuando el escenario se acerca a la
+ * pantalla, para no bloquear el resto de la página. La selección de soluciones se conserva
+ * en la URL (?productos=) y en sessionStorage, y viaja a la solicitud de cotización.
+ */
+import { PRODUCTOS, DISPOSITIVOS, MODOS, productoPorId } from './configurador/catalogo.js';
 
-let cfgScene, cfgCamera, cfgRenderer, cfgTruckGroup;
-let cfgLayers = {};
+const CLAVE_SESION = 'motum-configuracion-3d';
+const $ = (sel) => document.querySelector(sel);
 
-function createConfiguratorTruck() {
-  const group = new THREE.Group();
-  const blueMat = new THREE.MeshStandardMaterial({ color: 0x005BBB, roughness: 0.35, metalness: 0.1 });
-  const darkBlueMat = new THREE.MeshStandardMaterial({ color: 0x002F5F, roughness: 0.4 });
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.25 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.1 });
-  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.8 });
+let visor = null;
+let cargando = false;
+let modo = 'exterior';
+let fichaActual = null; // { producto, dispositivo }
 
-  const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.2, 2.6), darkBlueMat);
-  chassis.position.y = 0.32;
-  group.add(chassis);
+/* ------------------------------------------------------------------ */
+/* Selección                                                          */
+/* ------------------------------------------------------------------ */
 
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.05, 0.9), blueMat);
-  cab.position.set(0, 0.92, 0.85);
-  group.add(cab);
+const tarjetas = () => [...document.querySelectorAll('.product-toggle-card')];
+const seleccion = () => tarjetas().filter((c) => c.classList.contains('selected')).map((c) => c.dataset.prod);
 
-  const hood = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.65, 0.55), blueMat);
-  hood.position.set(0, 0.72, 1.48);
-  group.add(hood);
-
-  const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.42, 0.08), glassMat);
-  windshield.position.set(0, 1.12, 1.31);
-  group.add(windshield);
-
-  const trailer = new THREE.Mesh(new THREE.BoxGeometry(1.04, 1.32, 2.35), whiteMat);
-  trailer.position.set(0, 1.08, -0.78);
-  group.add(trailer);
-
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.16, 2.36), blueMat);
-  stripe.position.set(0, 1.45, -0.78);
-  group.add(stripe);
-
-  const wheelGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.18, 16);
-  wheelGeo.rotateZ(Math.PI / 2);
-  [1.45, 0.55, -0.45, -1.35, -1.75].forEach(z => {
-    const wL = new THREE.Mesh(wheelGeo, wheelMat);
-    wL.position.set(-0.5, 0.24, z);
-    const wR = new THREE.Mesh(wheelGeo, wheelMat);
-    wR.position.set(0.5, 0.24, z);
-    group.add(wL, wR);
-  });
-
-  return group;
+function marcarTarjeta(card, activo) {
+  card.classList.toggle('selected', activo);
+  card.setAttribute('aria-checked', String(activo));
+  const input = card.querySelector('input[type="checkbox"]');
+  if (input) input.checked = activo;
 }
 
-function initConfigurator3D() {
-  const container = document.getElementById('configurator-3d-viewport');
-  if (!container || cfgRenderer) return;
-
-  cfgScene = new THREE.Scene();
-  cfgScene.background = new THREE.Color(0xF1F6FC);
-
-  cfgCamera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 50);
-  cfgCamera.position.set(3.4, 2.3, 3.6);
-  cfgCamera.lookAt(0, 0.8, 0);
-
-  cfgRenderer = new THREE.WebGLRenderer({ antialias: true });
-  cfgRenderer.setSize(container.clientWidth, container.clientHeight);
-  cfgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  container.insertBefore(cfgRenderer.domElement, container.firstChild);
-
-  cfgScene.add(new THREE.HemisphereLight(0xFFFFFF, 0xCBD5E1, 1.0));
-  const dLight = new THREE.DirectionalLight(0xFFFFFF, 0.8);
-  dLight.position.set(5, 8, 5);
-  cfgScene.add(dLight);
-
-  const baseDisc = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.3, 2.3, 0.08, 48),
-    new THREE.MeshStandardMaterial({ color: 0xDCE7F5 })
-  );
-  baseDisc.position.y = -0.04;
-  cfgScene.add(baseDisc);
-
-  cfgTruckGroup = createConfiguratorTruck();
-  cfgTruckGroup.rotation.y = Math.PI / 5;
-  cfgScene.add(cfgTruckGroup);
-
-  const trackBeacon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.14, 16, 16),
-    new THREE.MeshBasicMaterial({ color: 0x005BBB })
-  );
-  trackBeacon.position.set(0, 1.55, 0.85);
-  cfgTruckGroup.add(trackBeacon);
-  cfgLayers.track = trackBeacon;
-
-  const ecmBox = new THREE.Mesh(
-    new THREE.BoxGeometry(0.98, 0.4, 0.6),
-    new THREE.MeshBasicMaterial({ color: 0x9EB28F, wireframe: true })
-  );
-  ecmBox.position.set(0, 0.72, 1.48);
-  ecmBox.visible = false;
-  cfgTruckGroup.add(ecmBox);
-  cfgLayers.telematics = ecmBox;
-
-  const satGroup = new THREE.Group();
-  const satDome = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.22, 0.25, 0.14, 20),
-    new THREE.MeshStandardMaterial({ color: 0x002F5F })
-  );
-  satDome.position.set(0, 1.85, -0.2);
-  const satWave = new THREE.Mesh(
-    new THREE.RingGeometry(0.28, 0.36, 32),
-    new THREE.MeshBasicMaterial({ color: 0x2252E8, side: THREE.DoubleSide })
-  );
-  satWave.rotation.x = -Math.PI / 2;
-  satWave.position.set(0, 1.92, -0.2);
-  satGroup.add(satDome, satWave);
-  satGroup.visible = false;
-  cfgTruckGroup.add(satGroup);
-  cfgLayers.hibrido = satGroup;
-
-  const camCone = new THREE.Mesh(
-    new THREE.ConeGeometry(0.65, 1.6, 20, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0x2252E8, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
-  );
-  camCone.rotation.x = Math.PI / 2;
-  camCone.position.set(0, 1.1, 2.15);
-  camCone.visible = false;
-  cfgTruckGroup.add(camCone);
-  cfgLayers.maxcam = camCone;
-
-  const backupGroup = new THREE.Group();
-  const rearSensor = new THREE.Mesh(
-    new THREE.BoxGeometry(0.9, 1.1, 0.15),
-    new THREE.MeshBasicMaterial({ color: 0xF5A524, wireframe: true })
-  );
-  rearSensor.position.set(0, 1.08, -1.96);
-  backupGroup.add(rearSensor);
-  backupGroup.visible = false;
-  cfgTruckGroup.add(backupGroup);
-  cfgLayers.backup = backupGroup;
-
-  window.addEventListener('resize', () => {
-    if (!container || !cfgRenderer || container.clientWidth === 0) return;
-    cfgCamera.aspect = container.clientWidth / container.clientHeight;
-    cfgCamera.updateProjectionMatrix();
-    cfgRenderer.setSize(container.clientWidth, container.clientHeight);
-  });
-
-  animateCfg();
+function aplicarSeleccion(ids) {
+  const set = new Set(ids);
+  tarjetas().forEach((c) => marcarTarjeta(c, set.has(c.dataset.prod)));
 }
 
-const cfgClock = new THREE.Clock();
-function animateCfg() {
-  requestAnimationFrame(animateCfg);
-  if (!cfgRenderer || !cfgScene || !cfgTruckGroup) return;
-  const t = cfgClock.getElapsedTime();
-  cfgTruckGroup.rotation.y += 0.008;
-  if (cfgLayers.hibrido) {
-    cfgLayers.hibrido.children[1].scale.setScalar(1 + Math.sin(t * 4) * 0.15);
-  }
-  cfgRenderer.render(cfgScene, cfgCamera);
+function seleccionInicial() {
+  const params = new URLSearchParams(window.location.search);
+  const desdeUrl = params.get('productos');
+  if (desdeUrl !== null) return desdeUrl.split(',').filter((id) => productoPorId(id));
+  try {
+    const guardado = JSON.parse(sessionStorage.getItem(CLAVE_SESION) || 'null');
+    if (Array.isArray(guardado)) return guardado.filter((id) => productoPorId(id));
+  } catch { /* almacenamiento no disponible */ }
+  return null; // conservar la selección por defecto del HTML
 }
 
-window.switchSolutionTab = function (tabName, btn) {
-  document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  const cotEl = document.getElementById('sol-tab-cotizador');
-  const comEl = document.getElementById('sol-tab-comercial');
-  if (cotEl) cotEl.style.display = tabName === 'cotizador' ? 'grid' : 'none';
-  if (comEl) comEl.style.display = tabName === 'comercial' ? 'block' : 'none';
-};
+function guardarSeleccion(ids) {
+  try { sessionStorage.setItem(CLAVE_SESION, JSON.stringify(ids)); } catch { /* sin almacenamiento */ }
+  const url = new URL(window.location.href);
+  url.searchParams.set('productos', ids.join(','));
+  url.searchParams.delete('producto');
+  history.replaceState(null, '', url);
+}
 
 window.toggleProduct = function (card) {
-  card.classList.toggle('selected');
-  card.querySelector('input[type="checkbox"]').checked = card.classList.contains('selected');
-  recalculateSecurityMeters();
+  const activo = !card.classList.contains('selected');
+  marcarTarjeta(card, activo);
+  actualizar(card.dataset.prod);
+  if (activo && escenarioVisible()) abrirFicha(card.dataset.prod);
+  else if (fichaActual?.producto === card.dataset.prod) actualizarBotonFicha();
 };
 
-function recalculateSecurityMeters() {
+function actualizar(cambiado) {
+  const ids = seleccion();
   let sec = 0, road = 0, save = 0;
-  const names = [];
-  const activeKeys = new Set();
-
-  document.querySelectorAll('.product-toggle-card.selected').forEach(card => {
-    sec += parseInt(card.dataset.sec || 0);
-    road += parseInt(card.dataset.road || 0);
-    save += parseInt(card.dataset.save || 0);
-    names.push(card.querySelector('strong').textContent);
-    activeKeys.add(card.dataset.prod);
+  tarjetas().forEach((card) => {
+    if (!card.classList.contains('selected')) return;
+    sec += parseInt(card.dataset.sec || 0, 10);
+    road += parseInt(card.dataset.road || 0, 10);
+    save += parseInt(card.dataset.save || 0, 10);
   });
-
-  Object.keys(cfgLayers).forEach(key => {
-    if (cfgLayers[key]) cfgLayers[key].visible = activeKeys.has(key);
-  });
-
   sec = Math.min(100, sec); road = Math.min(100, road); save = Math.min(100, save);
-  document.getElementById('val-sec').textContent = sec + '%';
-  document.getElementById('bar-sec').style.width = sec + '%';
-  document.getElementById('val-road').textContent = road + '%';
-  document.getElementById('bar-road').style.width = road + '%';
-  document.getElementById('val-save').textContent = save + '%';
-  document.getElementById('bar-save').style.width = save + '%';
+  [['sec', sec], ['road', road], ['save', save]].forEach(([k, v]) => {
+    $(`#val-${k}`).textContent = `${v}%`;
+    $(`#bar-${k}`).style.width = `${v}%`;
+  });
 
-  const summary = names.length ? names.join(' + ') : 'Ninguna capa seleccionada';
-  document.getElementById('truck-3d-layers').innerHTML = `<strong>Equipamiento activo:</strong> ${summary}`;
-  document.getElementById('sales-summary-box').innerHTML = `<strong>Configuración preseleccionada (${sec}% Blindaje):</strong> ${summary}`;
+  const productos = ids.map(productoPorId);
+  const chips = $('#truck-3d-layers');
+  chips.innerHTML = productos.length
+    ? productos.map((p) => `<span class="cfg-chip" style="--c:${p.color}">${p.corto}</span>`).join('')
+    : '<span class="cfg-chip cfg-chip--vacio">Sin soluciones seleccionadas</span>';
+  $('#cfg-count').textContent = `${ids.length} ${ids.length === 1 ? 'seleccionada' : 'seleccionadas'}`;
+
+  const nombres = productos.map((p) => p.nombre);
+  $('#sales-summary-box').innerHTML = productos.length
+    ? `<strong>Configuración preseleccionada (${sec}% blindaje, indicador ilustrativo):</strong><ul>${nombres.map((n) => `<li>${n}</li>`).join('')}</ul>`
+    : '<strong>Configuración preseleccionada:</strong> Ninguna solución seleccionada. Puedes regresar al configurador o describir tu necesidad al equipo Comercial.';
+  $('#cfg-form-config').value = ids.join(',');
+
+  guardarSeleccion(ids);
+  actualizarLeyenda();
+  visor?.setActivos(ids, { cambiado });
 }
+
+/* ------------------------------------------------------------------ */
+/* Pestañas y envío a Comercial                                       */
+/* ------------------------------------------------------------------ */
+
+window.switchSolutionTab = function (tabName, btn) {
+  document.querySelectorAll('.sub-tab').forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+  if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
+  const cotEl = $('#sol-tab-cotizador');
+  const comEl = $('#sol-tab-comercial');
+  if (cotEl) cotEl.style.display = tabName === 'cotizador' ? '' : 'none';
+  if (comEl) comEl.style.display = tabName === 'comercial' ? 'block' : 'none';
+};
 
 window.sendConfigToSales = function () {
   const tabs = document.querySelectorAll('.sub-tab');
   window.switchSolutionTab('comercial', tabs[1] || tabs[0]);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 };
 
-window.addEventListener('DOMContentLoaded', () => {
-  initConfigurator3D();
+/* ------------------------------------------------------------------ */
+/* Ficha de dispositivo                                               */
+/* ------------------------------------------------------------------ */
 
-  const params = new URLSearchParams(window.location.search);
-  const highlightProduct = params.get('producto');
-  if (highlightProduct) {
-    const card = document.querySelector(`.product-toggle-card[data-prod="${highlightProduct}"]`);
-    if (card && !card.classList.contains('selected')) {
-      window.toggleProduct(card);
-    }
-    if (card) {
-      card.style.outline = '2px solid #F5A524';
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+function escenarioVisible() {
+  const r = $('#configurador-3d-viewport').getBoundingClientRect();
+  const visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+  return visible > r.height * 0.5;
+}
+
+const esMovil = () => window.matchMedia('(max-width: 600px)').matches;
+
+function abrirFicha(productoId, dispositivoId) {
+  const p = productoPorId(productoId);
+  if (!p) return;
+  const idDisp = dispositivoId || p.dispositivos.find((d) => DISPOSITIVOS[d]?.principal) || p.dispositivos[0];
+  const d = DISPOSITIVOS[idDisp];
+  fichaActual = { producto: p.id, dispositivo: idDisp };
+  const ficha = $('#cfg-ficha');
+  ficha.style.setProperty('--c', p.color);
+  $('#cfg-ficha-tag').textContent = p.corto;
+  $('#cfg-ficha-titulo').textContent = d.nombre;
+  const otros = p.dispositivos.filter((x) => x !== idDisp).map((x) => DISPOSITIVOS[x].nombre);
+  $('#cfg-ficha-sub').textContent = otros.length ? `Incluye también: ${otros.join(', ')}.` : p.nombre;
+  $('#cfg-ficha-funcion').textContent = p.funcion;
+  $('#cfg-ficha-riesgos').innerHTML = p.riesgos.map((r) => `<li>${r}</li>`).join('');
+  $('#cfg-ficha-ubicacion').textContent = d.ubicacion;
+  actualizarBotonFicha();
+  if ($('#cfg-compare-btn').getAttribute('aria-pressed') === 'true') setComparar(false);
+  ficha.hidden = false;
+  if (!esMovil()) visor?.setDesplazamiento(Math.round(ficha.offsetWidth / 2));
+  document.querySelectorAll('.cfg-hotspot').forEach((h) => h.classList.toggle('is-seleccionado', h.dataset.dispositivo === idDisp));
+}
+
+function actualizarBotonFicha() {
+  if (!fichaActual) return;
+  const activo = seleccion().includes(fichaActual.producto);
+  const btn = $('#cfg-ficha-toggle');
+  btn.textContent = activo ? 'Quitar de mi configuración' : 'Agregar a mi configuración';
+  $('#cfg-ficha-ver').disabled = !activo || !visor?.listo;
+}
+
+function cerrarFicha() {
+  $('#cfg-ficha').hidden = true;
+  visor?.setDesplazamiento(0);
+  fichaActual = null;
+  document.querySelectorAll('.cfg-hotspot').forEach((h) => h.classList.remove('is-seleccionado'));
+}
+
+/* ------------------------------------------------------------------ */
+/* Modos, vistas, leyenda y comparación                               */
+/* ------------------------------------------------------------------ */
+
+function setModo(nuevo, { desdeVisor = false } = {}) {
+  modo = nuevo;
+  document.querySelectorAll('#cfg-modos button').forEach((b) => {
+    const on = b.dataset.modo === nuevo;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-checked', String(on));
+  });
+  const stage = $('#configurador-3d-viewport');
+  stage.dataset.modo = nuevo;
+  stage.classList.remove('is-transicion');
+  void stage.offsetWidth; // reinicia la animación de transición
+  stage.classList.add('is-transicion');
+  $('#cfg-modo-ayuda').textContent = MODOS[nuevo].ayuda;
+  $('#cfg-legend').hidden = nuevo !== 'proteccion';
+  if (nuevo !== 'exterior') setComparar(false);
+  actualizarLeyenda();
+  if (!desdeVisor) visor?.setModo(nuevo);
+}
+
+function actualizarLeyenda() {
+  const lista = $('#cfg-legend-list');
+  const productos = seleccion().map(productoPorId);
+  lista.innerHTML = productos.length
+    ? productos.map((p) => `<li style="--c:${p.color}"><span></span>${p.etiquetaProteccion}</li>`).join('')
+    : '<li class="is-vacio">Selecciona soluciones para ver sus capas.</li>';
+}
+
+function setComparar(activo) {
+  const btn = $('#cfg-compare-btn');
+  btn.setAttribute('aria-pressed', String(activo));
+  btn.classList.toggle('is-active', activo);
+  $('#cfg-compare').hidden = !activo;
+  if (activo && modo !== 'exterior') setModo('exterior');
+  if (activo && !$('#cfg-ficha').hidden) cerrarFicha();
+  visor?.setComparar(activo);
+  if (activo) moverDivision(0.5);
+}
+
+function moverDivision(f) {
+  const v = Math.min(0.95, Math.max(0.05, f));
+  const div = $('#cfg-compare-divider');
+  div.style.left = `${v * 100}%`;
+  div.setAttribute('aria-valuenow', String(Math.round(v * 100)));
+  visor?.setDivision(v);
+}
+
+function prepararComparacion() {
+  const div = $('#cfg-compare-divider');
+  const stage = $('#configurador-3d-viewport');
+  let arrastrando = false;
+  const mover = (e) => {
+    if (!arrastrando) return;
+    const r = stage.getBoundingClientRect();
+    moverDivision((e.clientX - r.left) / r.width);
+    e.preventDefault();
+  };
+  div.addEventListener('pointerdown', (e) => { arrastrando = true; div.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  div.addEventListener('pointermove', mover);
+  div.addEventListener('pointerup', () => { arrastrando = false; });
+  div.addEventListener('keydown', (e) => {
+    const actual = parseInt(div.getAttribute('aria-valuenow'), 10) / 100;
+    if (e.key === 'ArrowLeft') { moverDivision(actual - 0.05); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { moverDivision(actual + 0.05); e.preventDefault(); }
+  });
+  $('#cfg-compare-btn').addEventListener('click', () => setComparar($('#cfg-compare-btn').getAttribute('aria-pressed') !== 'true'));
+}
+
+/* ------------------------------------------------------------------ */
+/* Puntos interactivos                                                */
+/* ------------------------------------------------------------------ */
+
+function crearHotspots() {
+  const capa = $('#cfg-hotspots');
+  const mapa = new Map();
+  Object.entries(DISPOSITIVOS).forEach(([id, d]) => {
+    const p = productoPorId(d.producto);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cfg-hotspot';
+    b.dataset.dispositivo = id;
+    b.style.setProperty('--c', p.color);
+    b.setAttribute('aria-label', `${d.nombre} (${p.corto})${d.interior ? ', interior' : ''}`);
+    b.innerHTML = `<span class="cfg-hotspot-dot"></span><span class="cfg-hotspot-label">${d.nombre}${d.interior ? ' <em>interior</em>' : ''}</span>`;
+    b.hidden = true;
+    b.addEventListener('click', (e) => { e.stopPropagation(); abrirFicha(d.producto, id); });
+    capa.appendChild(b);
+    mapa.set(id, b);
+  });
+  return mapa;
+}
+
+/* ------------------------------------------------------------------ */
+/* Carga diferida del visor                                           */
+/* ------------------------------------------------------------------ */
+
+async function iniciarVisor(hotspots) {
+  if (visor || cargando) return;
+  cargando = true;
+  const stage = $('#configurador-3d-viewport');
+  const loader = $('#cfg-loader');
+  const error = $('#cfg-error');
+  loader.hidden = false;
+  error.hidden = true;
+  stage.classList.add('is-cargando');
+  const progreso = (f) => {
+    const pct = Math.round(Math.max(0, Math.min(1, f)) * 100);
+    $('#cfg-loader-pct').textContent = `${pct}%`;
+    $('#cfg-loader-bar').style.width = `${pct}%`;
+  };
+  try {
+    const { Visor3D } = await import('./configurador/visor-3d.js');
+    progreso(0.05);
+    const instancia = new Visor3D(stage, {
+      urlManifiesto: new URL('modelos/modelo.json', document.baseURI).href,
+      onProgreso: (f) => progreso(0.05 + f * 0.9),
+      onListo: ({ provisional }) => {
+        $('#cfg-badge-provisional').hidden = !provisional;
+      },
+      onVista: (nombre) => {
+        document.querySelectorAll('.cfg-views button[data-vista]').forEach((b) => b.classList.toggle('is-active', b.dataset.vista === nombre || (nombre === 'inicio' && b.dataset.vista === 'tres-cuartos')));
+      },
+      onSugerirModo: (m) => setModo(m),
+      onModoForzado: (m) => setModo(m, { desdeVisor: true }),
+    });
+    visor = instancia;
+    if (new URLSearchParams(window.location.search).has('debug3d')) window.__visorMotum = instancia;
+    await instancia.iniciar();
+    instancia.setElementosHotspot(hotspots);
+    instancia.setActivos(seleccion());
+    if (modo !== 'exterior') instancia.setModo(modo);
+    progreso(1);
+    if (!$('#cfg-ficha').hidden && !esMovil()) instancia.setDesplazamiento(Math.round($('#cfg-ficha').offsetWidth / 2));
+    loader.hidden = true;
+    stage.classList.remove('is-cargando');
+    stage.classList.add('is-listo');
+    actualizarBotonFicha();
+  } catch (err) {
+    console.error('[Configurador 3D]', err);
+    visor?.destruir();
+    visor = null;
+    loader.hidden = true;
+    stage.classList.remove('is-cargando');
+    const msg = err?.tipo === 'webgl'
+      ? 'Tu navegador o dispositivo no tiene WebGL disponible. Puedes continuar con la selección de soluciones y la solicitud de cotización.'
+      : 'Revisa tu conexión e inténtalo de nuevo. Puedes continuar con la selección de soluciones y la solicitud de cotización.';
+    $('#cfg-error-msg').textContent = msg;
+    $('#cfg-error-retry').hidden = err?.tipo === 'webgl';
+    error.hidden = false;
+  } finally {
+    cargando = false;
   }
-});
+}
+
+/* ------------------------------------------------------------------ */
+/* Arranque                                                           */
+/* ------------------------------------------------------------------ */
+
+function iniciar() {
+  const inicial = seleccionInicial();
+  if (inicial) aplicarSeleccion(inicial);
+
+  // Compatibilidad con enlaces existentes: cotizador.html?producto=telematics
+  const params = new URLSearchParams(window.location.search);
+  const destacado = params.get('producto');
+  const tarjetaDestacada = destacado && document.querySelector(`.product-toggle-card[data-prod="${destacado}"]`);
+  if (tarjetaDestacada) {
+    marcarTarjeta(tarjetaDestacada, true);
+    tarjetaDestacada.classList.add('is-destacada');
+  }
+  actualizar();
+  if (tarjetaDestacada) abrirFicha(destacado);
+
+  tarjetas().forEach((card) => {
+    card.addEventListener('keydown', (e) => {
+      if (e.target !== card) return;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); window.toggleProduct(card); }
+    });
+  });
+  document.querySelectorAll('.cfg-more').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!escenarioVisible()) {
+      const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('#configurador-3d-viewport').scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'center' });
+    }
+    abrirFicha(b.dataset.ficha);
+  }));
+
+  document.querySelectorAll('#cfg-modos button').forEach((b) => b.addEventListener('click', () => setModo(b.dataset.modo)));
+  document.querySelectorAll('.cfg-views button[data-vista]').forEach((b) => b.addEventListener('click', () => visor?.setVista(b.dataset.vista)));
+  $('#cfg-ficha-close').addEventListener('click', cerrarFicha);
+  $('#cfg-ficha-ver').addEventListener('click', () => fichaActual && visor?.enfocar(fichaActual.dispositivo));
+  $('#cfg-ficha-toggle').addEventListener('click', () => {
+    if (!fichaActual) return;
+    const card = document.querySelector(`.product-toggle-card[data-prod="${fichaActual.producto}"]`);
+    if (card) window.toggleProduct(card);
+    actualizarBotonFicha();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#cfg-ficha').hidden) cerrarFicha(); });
+  prepararComparacion();
+
+  const stage = $('#configurador-3d-viewport');
+  stage.addEventListener('pointerdown', () => stage.classList.add('is-explorado'), { once: true });
+
+  $('#cfg-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Solicitud enviada al equipo Comercial de Motum.');
+  });
+
+  const hotspots = crearHotspots();
+  $('#cfg-error-retry').addEventListener('click', () => iniciarVisor(hotspots));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entradas) => {
+      if (entradas.some((e) => e.isIntersecting)) { io.disconnect(); iniciarVisor(hotspots); }
+    }, { rootMargin: '300px 0px' });
+    io.observe(stage);
+  } else {
+    iniciarVisor(hotspots);
+  }
+
+  window.addEventListener('pagehide', () => { visor?.destruir(); visor = null; });
+  window.addEventListener('pageshow', (e) => { if (e.persisted && !visor) iniciarVisor(hotspots); });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+else iniciar();
