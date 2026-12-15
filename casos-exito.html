@@ -1,43 +1,115 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sin-js">
 <head>
   <meta charset="UTF-8" />
+    <script>document.documentElement.classList.remove('sin-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MOTUM | Casos de éxito</title>
+  <meta name="description" content="Casos de flotas que protegen su operación con Motum y Ania: el reto, la solución implementada y el resultado medido." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <link rel="stylesheet" href="/src/styles/sistema.css">
+  <link rel="stylesheet" href="/src/styles/paginas.css">
 </head>
-<body>
+<body class="pg-casos">
   <load src="src/partials/header.html" />
 
-  <main class="section-container">
-    <div class="eyebrow-pill">Resultados Comprobados en Carretera</div>
-    <h2 style="margin-bottom:0.5rem;">Casos de Éxito</h2>
-    <p style="color:var(--text-body); max-width:820px; margin-bottom:2rem;">
-      Entrevistas y testimonios reales de clientes que blindaron su operación y elevaron su rentabilidad con tecnología Motum.
-    </p>
-    <div class="grid-3">
-      <div class="card-light">
-        <div class="media-slot"><i data-lucide="play-circle" style="width:38px; height:38px;"></i><span>[ VIDEO ENTREVISTA CLIENTE 01 ]</span></div>
-        <h3>Reducción del 92% en intentos de robo</h3>
-        <p style="font-size:0.88rem; color:var(--text-body); margin:0.5rem 0 1.1rem;">Implementación de Motum Híbrido + BackUp en corredores de alto riesgo con recuperación inmediata.</p>
-        <button class="btn-secondary" onclick="goWithReturn('soluciones.html?producto=hibrido', 'Casos de éxito')">Ver solución utilizada</button>
+  <main id="contenido">
+    <section class="s-portada-pagina" aria-labelledby="casos-t">
+      <span class="s-arco" aria-hidden="true"></span>
+      <div class="s-wrap s-portada-pagina__grid">
+        <div>
+          <p class="s-eyebrow" data-revelar>Casos de éxito</p>
+          <h1 id="casos-t" class="s-h1" data-revelar style="--i:1">Resultados que se construyen en carretera.</h1>
+          <p class="s-lead" data-revelar style="--i:2">Cada caso se documenta con la flota: el reto que enfrentaba, la solución que implementó y el resultado que midió. Estamos integrando la evidencia de cada uno.</p>
+        </div>
       </div>
-      <div class="card-light">
-        <div class="media-slot"><i data-lucide="play-circle" style="width:38px; height:38px;"></i><span>[ VIDEO ENTREVISTA CLIENTE 02 ]</span></div>
-        <h3>Ahorro del 14% en consumo de diésel</h3>
-        <p style="font-size:0.88rem; color:var(--text-body); margin:0.5rem 0 1.1rem;">Diagnóstico de ralentí excesivo y hábitos de conducción mediante Motum Telematics conectado a ECU.</p>
-        <button class="btn-secondary" onclick="goWithReturn('soluciones.html?producto=telematics', 'Casos de éxito')">Ver solución utilizada</button>
+    </section>
+
+    <section class="s-seccion" aria-label="Casos">
+      <div class="s-wrap">
+        <ol class="caso-lista" data-escalonar>
+          <li class="caso" data-revelar>
+            <header class="caso__cabeza">
+              <span class="caso__num">Caso 01</span>
+              <p class="caso__area"><i data-lucide="shield-check" aria-hidden="true"></i>Seguridad patrimonial</p>
+              <span class="s-badge caso__estado">En documentación</span>
+            </header>
+            <div class="caso__cuerpo">
+              <div class="caso__bloque"><span>Reto</span><p>Intentos de robo en corredores de alto riesgo.</p></div>
+              <div class="caso__bloque"><span>Solución</span><p>Motum Híbrido + BackUp con recuperación inmediata.</p></div>
+              <div class="caso__bloque caso__bloque--resultado"><span>Resultado</span><p>Reducción en intentos de robo.</p><p class="caso__cifra">Cifra reportada: 92% <em class="s-por-validar">Por validar</em></p></div>
+            </div>
+            <footer class="caso__pie">
+              <div class="caso__video" aria-label="Entrevista en video, próximamente"><i data-lucide="play" aria-hidden="true"></i><span>Entrevista en video · próximamente</span></div>
+              <a class="s-enlace" href="cotizador.html?producto=hibrido">Ver la solución en 3D <span aria-hidden="true">→</span></a>
+            </footer>
+          </li>
+          <li class="caso" data-revelar>
+            <header class="caso__cabeza">
+              <span class="caso__num">Caso 02</span>
+              <p class="caso__area"><i data-lucide="fuel" aria-hidden="true"></i>Eficiencia y combustible</p>
+              <span class="s-badge caso__estado">En documentación</span>
+            </header>
+            <div class="caso__cuerpo">
+              <div class="caso__bloque"><span>Reto</span><p>Ralentí excesivo y hábitos de conducción que elevaban el consumo.</p></div>
+              <div class="caso__bloque"><span>Solución</span><p>Motum Telematics conectado a la computadora del motor.</p></div>
+              <div class="caso__bloque caso__bloque--resultado"><span>Resultado</span><p>Ahorro en consumo de diésel.</p><p class="caso__cifra">Cifra reportada: 14% <em class="s-por-validar">Por validar</em></p></div>
+            </div>
+            <footer class="caso__pie">
+              <div class="caso__video" aria-label="Entrevista en video, próximamente"><i data-lucide="play" aria-hidden="true"></i><span>Entrevista en video · próximamente</span></div>
+              <a class="s-enlace" href="cotizador.html?producto=telematics">Ver la solución en 3D <span aria-hidden="true">→</span></a>
+            </footer>
+          </li>
+          <li class="caso" data-revelar>
+            <header class="caso__cabeza">
+              <span class="caso__num">Caso 03</span>
+              <p class="caso__area"><i data-lucide="eye" aria-hidden="true"></i>Seguridad vial</p>
+              <span class="s-badge caso__estado">En documentación</span>
+            </header>
+            <div class="caso__cuerpo">
+              <div class="caso__bloque"><span>Reto</span><p>Riesgo de siniestros por fatiga del operador.</p></div>
+              <div class="caso__bloque"><span>Solución</span><p>Alertas preventivas en cabina con MaxCam Plus IA y acompañamiento de Ania.</p></div>
+              <div class="caso__bloque caso__bloque--resultado"><span>Resultado</span><p>Siniestros graves por fatiga.</p><p class="caso__cifra">Resultado reportado: cero <em class="s-por-validar">Por validar</em></p></div>
+            </div>
+            <footer class="caso__pie">
+              <div class="caso__video" aria-label="Entrevista en video, próximamente"><i data-lucide="play" aria-hidden="true"></i><span>Entrevista en video · próximamente</span></div>
+              <a class="s-enlace" href="cotizador.html?producto=maxcam">Ver la solución en 3D <span aria-hidden="true">→</span></a>
+            </footer>
+          </li>
+        </ol>
       </div>
-      <div class="card-light">
-        <div class="media-slot"><i data-lucide="play-circle" style="width:38px; height:38px;"></i><span>[ VIDEO ENTREVISTA CLIENTE 03 ]</span></div>
-        <h3>Cero siniestros graves por fatiga</h3>
-        <p style="font-size:0.88rem; color:var(--text-body); margin:0.5rem 0 1.1rem;">Alertas preventivas en cabina con MaxCam Plus IA y acompañamiento continuo de ANIA.</p>
-        <button class="btn-secondary" onclick="goWithReturn('soluciones.html?producto=maxcam', 'Casos de éxito')">Ver solución utilizada</button>
+    </section>
+
+    <section class="s-seccion s-seccion--suave" aria-labelledby="casos-metodo-t">
+      <div class="s-wrap casos-metodo">
+        <header>
+          <p class="s-eyebrow" data-revelar>Cómo documentamos</p>
+          <h2 id="casos-metodo-t" class="s-h2" data-revelar style="--i:1">Cada cifra, con su evidencia.</h2>
+        </header>
+        <ol class="casos-metodo__pasos" data-escalonar>
+          <li data-revelar><strong>Línea base</strong><span>Medimos la operación antes de instalar: eventos, consumo o siniestralidad.</span></li>
+          <li data-revelar><strong>Implementación</strong><span>Instalación certificada y configuración de alertas y protocolos.</span></li>
+          <li data-revelar><strong>Medición</strong><span>Comparamos periodos equivalentes con los datos de la plataforma.</span></li>
+          <li data-revelar><strong>Validación</strong><span>El cliente revisa y aprueba la publicación de su caso.</span></li>
+        </ol>
       </div>
-    </div>
+    </section>
+
+    <section class="in-cierre superficie-oscura" data-marca="ania" aria-labelledby="casos-cierre-t">
+      <div class="s-wrap in-cierre__grid">
+        <ania-presencia tamano="160" estado="reposo"></ania-presencia>
+        <div>
+          <h2 id="casos-cierre-t" class="s-h1" data-revelar>Que tu operación sea<br />el siguiente caso.</h2>
+          <div class="s-acciones" data-revelar style="--i:1">
+            <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar">Solicita una demostración <span class="flecha" aria-hidden="true">→</span></a>
+            <a class="s-btn s-btn--fantasma" href="ania.html">Conoce a Ania</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <load src="src/partials/footer.html" />

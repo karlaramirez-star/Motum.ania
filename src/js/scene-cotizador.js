@@ -371,8 +371,25 @@ function iniciar() {
 
   $('#cfg-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    alert('Solicitud enviada al equipo Comercial de Motum.');
+    // PENDIENTE: conectar el formulario al CRM. Hasta entonces se conserva el comportamiento previo
+    // (confirmación en pantalla), ahora con la presencia de Ania en estado de confirmación.
+    const form = e.currentTarget;
+    const conf = $('#cfg-form-confirmacion');
+    if (conf) {
+      form.hidden = true;
+      conf.hidden = false;
+      conf.querySelector('ania-presencia')?.setAttribute('estado', 'exito');
+      conf.focus();
+    } else {
+      alert('Solicitud enviada al equipo Comercial de Motum.');
+    }
   });
+
+  // Acceso directo a la solicitud comercial: cotizador.html#solicitar
+  if (window.location.hash === '#solicitar') {
+    const tabs = document.querySelectorAll('.sub-tab');
+    window.switchSolutionTab('comercial', tabs[1] || tabs[0]);
+  }
 
   const hotspots = crearHotspots();
   $('#cfg-error-retry').addEventListener('click', () => iniciarVisor(hotspots));

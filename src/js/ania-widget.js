@@ -209,7 +209,7 @@ var css =
   '!important;cursor:pointer!important}.ania-widget .ania-send:hover{background:' +
   P.medianoche +
   '!important}' +
-  '@media(max-width:480px){.ania-widget{right:20px;bottom:20px}}' +
+  '@media(max-width:480px){.ania-widget{right:12px;bottom:12px}.ania-widget .ania-fab{transform:scale(.72)!important;transform-origin:100% 100%!important}}' +
   '@media(prefers-reduced-motion:reduce){.ania-fab,.ania-panel,.ania-panel.open,.ania-bubble{transition:none}.ania-fab:hover{transform:none}}';
 function injectStyles() {
   if (document.getElementById('ania-widget-styles')) return;

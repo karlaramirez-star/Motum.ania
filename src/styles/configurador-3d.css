@@ -515,3 +515,10 @@
   .cfg-legend { animation: none; }
   .meter-fill, .cfg-loader-bar span { transition: none; }
 }
+
+/* Confirmación de solicitud con la presencia de Ania */
+.cfg-confirmacion { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--ania-medianoche); color: #FFFFFF; margin-bottom: 1rem; outline: none; }
+.cfg-confirmacion[hidden] { display: none; }
+.cfg-confirmacion strong { display: block; font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 0.2rem; }
+.cfg-confirmacion span { font-size: 0.9rem; color: rgba(225, 232, 255, 0.8); }
+.cfg-loader ania-presencia { background: radial-gradient(circle, rgba(11, 26, 74, 1) 0 58%, rgba(11, 26, 74, 0) 60%); border-radius: 50%; }

@@ -98,7 +98,7 @@ export const ANIA_ESCENARIOS = [
       'Show incidents near Monterrey.'
     ],
     responder: () =>
-      `ANIA bilingual response (demo preview):\n` +
+      `Ania bilingual response (demo preview):\n` +
       `• Checked fleet telemetry and regional incident alerts.\n` +
       `• You can ask in English or Spanish for unit location, offline/no-position units, traffic/incidents, or recovery commands.`
   }
