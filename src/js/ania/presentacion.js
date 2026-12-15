@@ -50,6 +50,7 @@ export async function cargarPresentacion() {
     subtitulos: typeof cfg.subtitulos === 'string' && cfg.subtitulos.trim() ? resolver(cfg.subtitulos.trim()) : '',
     transcripcion: typeof cfg.transcripcion === 'string' ? cfg.transcripcion.trim() : '',
     titulo: typeof cfg.titulo === 'string' && cfg.titulo.trim() ? cfg.titulo.trim() : 'Ania se presenta',
+    duracion: Number(cfg.duracion) > 0 ? Number(cfg.duracion) : 0,
   };
 }
 
@@ -199,6 +200,177 @@ export function montarReproductor(raiz, cfg, { onNivel, onBandas, onEstado } = {
     pausar() { if (medio && !medio.paused) medio.pause(); },
     destruir() {
       detenerMedicion();
+      if (medio) { medio.pause(); medio.removeAttribute('src'); medio.load(); }
+      ctx?.close().catch(() => {});
+      raiz.innerHTML = '';
+    },
+  };
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Voz de bienvenida: control con la identidad de Ania (solo audio)     */
+/* ------------------------------------------------------------------ */
+const ICONO_VOZ = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg>',
+  pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg>',
+  otraVez: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7"/></svg>',
+};
+
+/**
+ * Control de la presentación de bienvenida. El botón es el punto de Ania; el anillo que lo rodea
+ * marca el avance (lenguaje del estado de éxito) y siete barras repiten las barras de voz.
+ * Reproduce la grabación original tal cual: sin recortes ni procesamiento (el análisis es en paralelo).
+ * @returns {{ pausar():void, destruir():void, elemento:HTMLElement }}
+ */
+export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEstado, onAnalisis } = {}) {
+  raiz.innerHTML = `
+    <div class="bv-voz" data-estado="listo">
+      <button type="button" class="bv-voz__boton">
+        <svg class="bv-voz__anillo" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="bv-voz__pista" cx="32" cy="32" r="29" />
+          <circle class="bv-voz__avance" cx="32" cy="32" r="29" pathLength="100" />
+        </svg>
+        <span class="bv-voz__punto" aria-hidden="true"></span>
+        <span class="bv-voz__icono"></span>
+      </button>
+      <span class="bv-voz__texto" aria-hidden="true">
+        <strong data-voz-titulo></strong>
+        <small data-voz-sub></small>
+      </span>
+      <span class="bv-voz__barras" aria-hidden="true">${'<i></i>'.repeat(7)}</span>
+      <button type="button" class="bv-voz__sonido" aria-pressed="false" aria-label="Silenciar">${ICONO.sonido}</button>
+      <p class="visually-hidden" role="status" data-voz-anuncio></p>
+    </div>`;
+  const caja = raiz.querySelector('.bv-voz');
+  const boton = caja.querySelector('.bv-voz__boton');
+  const icono = caja.querySelector('.bv-voz__icono');
+  const avance = caja.querySelector('.bv-voz__avance');
+  const titulo = caja.querySelector('[data-voz-titulo]');
+  const sub = caja.querySelector('[data-voz-sub]');
+  const barras = [...caja.querySelectorAll('.bv-voz__barras i')];
+  const btnSonido = caja.querySelector('.bv-voz__sonido');
+  const anuncio = caja.querySelector('[data-voz-anuncio]');
+
+  let medio = null, ctx = null, analizador = null, raf = 0, preparado = false, estadoActual = 'listo';
+  const datosT = new Uint8Array(1024), datosF = new Uint8Array(512);
+  const duracion = () => (medio && Number.isFinite(medio.duration) ? medio.duration : cfg.duracion);
+
+  const TEXTOS = {
+    listo: ['Escucha a Ania', () => `Su presentación · ${mmss(cfg.duracion)}`, ICONO_VOZ.play, 'Escuchar la presentación de Ania'],
+    cargando: ['Ania va a hablar', () => 'Un momento…', ICONO_VOZ.pausa, 'Pausar la presentación de Ania'],
+    reproduciendo: ['Ania te está hablando', () => `${mmss(medio?.currentTime || 0)} / ${mmss(duracion())}`, ICONO_VOZ.pausa, 'Pausar la presentación de Ania'],
+    pausa: ['En pausa', () => 'Continuar escuchando', ICONO_VOZ.play, 'Continuar la presentación de Ania'],
+    fin: ['¿Quieres oírla otra vez?', () => 'Volver a escuchar', ICONO_VOZ.otraVez, 'Volver a escuchar la presentación de Ania'],
+    error: ['Presentación no disponible', () => 'Puedes continuar con tu bienvenida', ICONO_VOZ.play, 'Presentación no disponible'],
+  };
+  function pintar(e) {
+    const [t, s, ic, etiqueta] = TEXTOS[e];
+    caja.dataset.estado = e;
+    titulo.textContent = t;
+    sub.textContent = s();
+    if (icono.dataset.ic !== e) { icono.innerHTML = ic; icono.dataset.ic = e; }
+    boton.setAttribute('aria-label', etiqueta);
+  }
+  function estado(e) {
+    if (e === estadoActual) return;
+    estadoActual = e;
+    pintar(e);
+    if (e === 'reproduciendo') anuncio.textContent = 'Reproduciendo la presentación de Ania.';
+    if (e === 'fin') anuncio.textContent = 'La presentación terminó.';
+    onEstado?.(e);
+  }
+  pintar('listo');
+
+  function preparar() {
+    if (preparado) return;
+    preparado = true;
+    medio = new Audio();
+    medio.preload = 'none';
+    medio.src = cfg.src; // grabación original; la descarga empieza con la acción del visitante
+    medio.addEventListener('timeupdate', () => {
+      const d = duracion();
+      if (d) avance.style.strokeDasharray = `${Math.min(100, (medio.currentTime / d) * 100)} 100`;
+      if (estadoActual === 'reproduciendo') sub.textContent = TEXTOS.reproduciendo[1]();
+    });
+    medio.addEventListener('playing', () => { estado('reproduciendo'); medir(); });
+    medio.addEventListener('waiting', () => estado('cargando'));
+    medio.addEventListener('pause', () => { if (!medio.ended) estado('pausa'); detener(); });
+    medio.addEventListener('ended', () => { avance.style.strokeDasharray = '100 100'; detener(); estado('fin'); });
+    medio.addEventListener('error', () => { detener(); estado('error'); boton.disabled = true; });
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error('Sin Web Audio');
+      ctx = new AC();
+      const fuente = ctx.createMediaElementSource(medio);
+      analizador = ctx.createAnalyser();
+      analizador.fftSize = 2048;
+      analizador.smoothingTimeConstant = 0.6;
+      // El analizador solo observa: la señal llega al altavoz sin procesar
+      fuente.connect(ctx.destination);
+      fuente.connect(analizador);
+    } catch {
+      analizador = null; // se reproduce igual; la presencia usa su animación alternativa
+    }
+    caja.dataset.analisis = analizador ? 'si' : 'no';
+    onAnalisis?.(Boolean(analizador));
+  }
+
+  function medir() {
+    cancelAnimationFrame(raf);
+    if (!analizador) { onNivel?.(0); return; }
+    const corte = (hz) => Math.round(hz / (ctx.sampleRate / 2) * datosF.length);
+    const bandas = [90, 180, 320, 560, 950, 1600, 2700, 4800].map(corte);
+    const paso = () => {
+      analizador.getByteTimeDomainData(datosT);
+      let suma = 0;
+      for (const v of datosT) suma += ((v - 128) / 128) ** 2;
+      const nivel = Math.min(1, Math.sqrt(suma / datosT.length) * 4);
+      onNivel?.(nivel);
+      caja.style.setProperty('--nivel', nivel.toFixed(3));
+      analizador.getByteFrequencyData(datosF);
+      const b = [];
+      for (let i = 0; i < 7; i++) {
+        let s = 0;
+        for (let j = bandas[i]; j < bandas[i + 1]; j++) s += datosF[j];
+        b.push(Math.min(1, s / Math.max(1, bandas[i + 1] - bandas[i]) / 190));
+      }
+      onBandas?.(b);
+      barras.forEach((el, i) => el.style.setProperty('--h', (0.18 + b[i] * 0.82).toFixed(3)));
+      raf = requestAnimationFrame(paso);
+    };
+    paso();
+  }
+  function detener() {
+    cancelAnimationFrame(raf);
+    onNivel?.(0);
+    onBandas?.(new Array(7).fill(0));
+    barras.forEach((el) => el.style.removeProperty('--h'));
+    caja.style.removeProperty('--nivel');
+  }
+
+  boton.addEventListener('click', async () => {
+    preparar();
+    if (ctx?.state === 'suspended') await ctx.resume().catch(() => {});
+    if (medio.paused || medio.ended) {
+      if (medio.ended) medio.currentTime = 0;
+      estado('cargando');
+      medio.play().catch((e) => { if (e?.name !== 'AbortError') { detener(); estado('error'); } });
+    } else medio.pause();
+  });
+  btnSonido.addEventListener('click', () => {
+    preparar();
+    medio.muted = !medio.muted;
+    btnSonido.innerHTML = medio.muted ? ICONO.silencio : ICONO.sonido;
+    btnSonido.setAttribute('aria-pressed', String(medio.muted));
+    btnSonido.setAttribute('aria-label', medio.muted ? 'Activar sonido' : 'Silenciar');
+  });
+
+  return {
+    elemento: caja,
+    pausar() { if (medio && !medio.paused) medio.pause(); },
+    destruir() {
+      detener();
       if (medio) { medio.pause(); medio.removeAttribute('src'); medio.load(); }
       ctx?.close().catch(() => {});
       raiz.innerHTML = '';

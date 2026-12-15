@@ -42,7 +42,24 @@ Navegador ── POST {texto} ──▶ Proxy de voz (secreto: ELEVENLABS_API_KE
 
 La bienvenida del inicio tiene un reproductor preparado para la presentación oficial de Ania. Es independiente del proxy de ElevenLabs: aquí solo se reproduce un archivo ya producido y no se usan credenciales.
 
-**Estado: preparado, sin archivo.** Mientras `public/ania/presentacion.json` no declare un archivo, el reproductor no aparece. Tampoco aparece si el archivo declarado no responde. Nunca se simula una voz.
+**Estado: activa con la grabación oficial.** `public/audio/ania-bienvenida.mp3` es la grabación original entregada por Motum (27.7 s, MP3 128 kbps, 433 KB). Se publica sin modificaciones (SHA-256 `d1e513a0…42930a1`). No se recorta, no se recodifica ni se procesa: el análisis de Web Audio solo observa la señal.
+
+Si `presentacion.json` no declara un archivo, o el archivo declarado no responde, el control no aparece. Nunca se simula una voz.
+
+**Control de voz (solo audio).** El control vive junto a la presencia y aparece desde la introducción:
+- El botón es el punto de Ania y su brillo sigue la voz.
+- El anillo marca el avance.
+- Siete barras repiten las barras de voz.
+- Opciones: reproducir, pausar, volver a escuchar y silenciar.
+
+**Sincronización con la presencia:**
+- Al pulsar, pasa a "Hablando".
+- El núcleo late y los halos se expanden con la intensidad real (`nivel`, vía AnalyserNode).
+- En pausa queda en "Atención".
+- Al terminar regresa poco a poco a "Reposo".
+- Si el navegador no permite Web Audio, el audio suena igual y la presencia usa una animación alternativa.
+
+Esta grabación es independiente de la voz dinámica (`src/js/ania/voz.js` + proxy de ElevenLabs), que se conserva para funciones futuras.
 
 ## Cómo integrarlo
 
