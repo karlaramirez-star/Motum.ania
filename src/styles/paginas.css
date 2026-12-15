@@ -1,0 +1,82 @@
+/* =====================================================================
+   Páginas interiores: casos de éxito, soporte y complementos de catálogo
+   ===================================================================== */
+
+/* ---------- Casos de éxito ---------- */
+.caso-lista { list-style: none; display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+.caso { border: 1px solid var(--linea); border-radius: var(--r-xl); background: #FFFFFF; overflow: hidden; transition: box-shadow var(--dur-ui) var(--ease-calma), border-color var(--dur-ui) var(--ease-calma); }
+.caso:hover { box-shadow: var(--sombra-2); border-color: color-mix(in srgb, var(--acento) 30%, var(--linea)); }
+.caso__cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 1.25rem clamp(1.25rem, 2.5vw, 2rem); border-bottom: 1px solid var(--linea); }
+.caso__num { font: 500 0.8rem/1 'Poppins', sans-serif; color: var(--texto-2); }
+.caso__area { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 1.05rem/1 'Poppins', sans-serif; color: var(--titulo); }
+.caso__area svg { width: 20px; height: 20px; color: var(--acento); }
+.caso__estado { margin-left: auto; }
+.caso__cuerpo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.caso__bloque { padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; align-content: start; gap: 0.5rem; }
+.caso__bloque + .caso__bloque { border-left: 1px solid var(--linea); }
+.caso__bloque > span { font: 600 0.72rem/1 'Poppins', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: var(--acento); }
+.caso__bloque > p { font: 500 1.08rem/1.45 'Poppins', sans-serif; color: var(--titulo); }
+.caso__bloque--resultado { background: var(--fondo-suave); }
+.caso__cifra { font: 400 0.92rem/1.4 'Inter', sans-serif !important; color: var(--texto-2) !important; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.caso__cifra em { font-style: normal; }
+.caso__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.25rem, 2.5vw, 2rem); border-top: 1px solid var(--linea); }
+.caso__video { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--texto-2); }
+.caso__video svg { width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: var(--fondo-suave); color: var(--texto-2); }
+.casos-metodo { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); }
+.casos-metodo__pasos { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.casos-metodo__pasos li { counter-increment: paso; padding: 1.4rem; border-radius: var(--r-l); background: #FFFFFF; border: 1px solid var(--linea); display: grid; gap: 0.4rem; }
+.casos-metodo__pasos li::before { content: counter(paso, decimal-leading-zero); font: 500 0.8rem/1 'Poppins', sans-serif; color: var(--acento); }
+.casos-metodo__pasos strong { font: 600 1.05rem/1.2 'Poppins', sans-serif; color: var(--titulo); }
+.casos-metodo__pasos span { color: var(--texto-2); font-size: 0.93rem; }
+
+/* ---------- Soporte ---------- */
+.sop-ania { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem 1.25rem 1.25rem; border-radius: var(--r-xl); background: var(--ania-medianoche); color: #FFFFFF; max-width: 460px; }
+.sop-ania strong { display: block; font: 600 1.05rem/1.2 'Poppins', sans-serif; margin-bottom: 0.25rem; }
+.sop-ania span { display: block; font-size: 0.9rem; color: rgba(225, 232, 255, 0.78); margin-bottom: 0.85rem; }
+.sop-ania .s-btn { --b-fondo: #FFFFFF; --b-texto: var(--ania-medianoche); }
+.sop-rutas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.s-panel.sop-ruta { display: grid; align-content: start; gap: 0.6rem; text-align: left; font: inherit; color: var(--texto); cursor: pointer; text-decoration: none; }
+.sop-ruta svg { width: 28px; height: 28px; color: var(--acento); stroke-width: 1.5; margin-bottom: 0.4rem; }
+.sop-ruta strong { font: 600 1.05rem/1.25 'Poppins', sans-serif; color: var(--titulo); }
+.sop-ruta span { font-size: 0.92rem; color: var(--texto-2); line-height: 1.55; }
+.sop-ruta em { font-style: normal; font: 600 0.88rem/1 'Poppins', sans-serif; color: var(--acento); margin-top: 0.5rem; }
+.sop-ruta:hover { border-color: color-mix(in srgb, var(--acento) 40%, var(--linea)); transform: translateY(-3px); box-shadow: var(--sombra-2); }
+.sop-ruta:focus-visible { outline: 3px solid color-mix(in srgb, var(--acento) 45%, transparent); outline-offset: 3px; }
+.sop-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.sop-area { padding: clamp(1.5rem, 2.5vw, 2rem); border-radius: var(--r-xl); background: #FFFFFF; border: 1px solid var(--linea); display: grid; gap: 0.75rem; align-content: start; }
+.sop-area__icono { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--fondo-suave); color: var(--acento); }
+.sop-area__icono svg { width: 26px; height: 26px; stroke-width: 1.5; }
+.sop-faq { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.sop-faq__lista { border-top: 1px solid var(--linea); }
+.sop-faq__item { border-bottom: 1px solid var(--linea); }
+.sop-faq__item summary {
+  list-style: none; cursor: pointer; padding: 1.25rem 2.5rem 1.25rem 0; position: relative;
+  font: 500 1.05rem/1.35 'Poppins', sans-serif; color: var(--titulo);
+}
+.sop-faq__item summary::-webkit-details-marker { display: none; }
+.sop-faq__item summary::after { content: ''; position: absolute; right: 0.5rem; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--acento); border-bottom: 2px solid var(--acento); transform: translateY(-70%) rotate(45deg); transition: transform var(--dur-ui) var(--ease-calma); }
+.sop-faq__item[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.sop-faq__item summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--acento) 45%, transparent); outline-offset: 2px; border-radius: 6px; }
+.sop-faq__item p { padding: 0 0 1.25rem; color: var(--texto-2); line-height: 1.65; max-width: 62ch; }
+.sop-faq__item a { color: var(--acento); font-weight: 600; }
+
+/* ---------- Recorrido dentro de catálogos ---------- */
+.pg-recorrido { padding-block: var(--seccion-y); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .sop-rutas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sop-areas { grid-template-columns: 1fr; }
+  .casos-metodo, .sop-faq { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .caso__cuerpo { grid-template-columns: 1fr; }
+  .caso__bloque + .caso__bloque { border-left: 0; border-top: 1px solid var(--linea); }
+  .caso__estado { margin-left: 0; }
+  .casos-metodo__pasos { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .sop-rutas { grid-template-columns: 1fr; }
+  .sop-ania { flex-direction: column; align-items: flex-start; }
+  .sop-ania ania-presencia { --presencia-tam: 88px; }
+}

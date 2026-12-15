@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sin-js">
 <head>
   <meta charset="UTF-8" />
+    <script>document.documentElement.classList.remove('sin-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MOTUM | Configurador 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <link rel="stylesheet" href="/src/styles/sistema.css">
   <link rel="stylesheet" href="/src/styles/configurador-3d.css">
 </head>
 <body class="cfg-body">
@@ -87,7 +89,7 @@
         </aside>
 
         <div class="cfg-loader" id="cfg-loader" role="status">
-          <div class="cfg-loader-ring" aria-hidden="true"></div>
+          <ania-presencia tamano="96" estado="pensando" aria-hidden="true"></ania-presencia>
           <p><strong>Preparando la unidad en 3D</strong><span id="cfg-loader-pct">0%</span></p>
           <div class="cfg-loader-bar"><span id="cfg-loader-bar"></span></div>
         </div>
@@ -208,6 +210,10 @@
           <button type="submit" class="btn-primary">Solicitar cotización formal</button>
           <button type="button" class="btn-secondary" onclick="switchSolutionTab('cotizador', document.querySelector('.sub-tab'))">Volver a la configuración 3D</button>
         </form>
+        <div id="cfg-form-confirmacion" class="cfg-confirmacion" hidden tabindex="-1" role="status" data-marca="ania">
+          <ania-presencia tamano="96" estado="reposo" aria-hidden="true"></ania-presencia>
+          <div><strong>Solicitud enviada al equipo Comercial de Motum.</strong><span>Tu configuración quedó incluida en la solicitud.</span></div>
+        </div>
         <p class="cfg-disclaimer">La propuesta final se define con base en la unidad, su operación y la validación técnica de instalación.</p>
       </div>
     </section>

@@ -38,6 +38,9 @@ jobs:
 
       - name: Compilar sitio con Vite
         run: npm run build
+        env:
+          # URL pública del proxy de voz (no es una credencial). Ver servicios/ania-voz/README.md
+          VITE_ANIA_VOZ_URL: ${{ vars.VITE_ANIA_VOZ_URL }}
 
       - name: Configurar GitHub Pages
         if: github.event_name != 'pull_request'

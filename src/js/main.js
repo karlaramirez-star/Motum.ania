@@ -5,6 +5,9 @@ import { initCart } from './cart.js';
 import { initParallax } from './parallax.js';
 import { initBienvenida } from './bienvenida.js';
 import { initRiesgos } from './riesgos.js';
+import './ania/presencia.js';
+import { initMovimiento } from './sistema/movimiento.js';
+import { initRecorridos } from './sistema/recorrido.js';
 
 export function refreshIcons() {
   createIcons({ icons });
@@ -204,5 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     onSendMessage: (text, api) => resolverRespuestaAnia(text, api)
   });
 
+  initRecorridos();
   refreshIcons();
+  initMovimiento();
 });

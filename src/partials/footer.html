@@ -2,7 +2,7 @@
   <!-- Banda de llamado a la acción -->
   <section class="footer-cta" aria-labelledby="footer-cta-title">
     <div class="footer-cta__text">
-      <p class="footer-cta__eyebrow">Arma tu solución</p>
+      <p class="footer-cta__eyebrow"><span class="footer-cta__punto" aria-hidden="true"></span>Arma tu solución</p>
       <h2 id="footer-cta-title" class="footer-cta__title">Cotiza los equipos para cada unidad de tu flota.</h2>
     </div>
     <div class="footer-cta__actions">
@@ -13,10 +13,17 @@
 
   <div class="motum-footer__inner">
     <div class="motum-footer__brand">
-      <a href="index.html" class="footer-logo" aria-label="MOTUM, ir al inicio">
-        <img src="imagenes/Logo-motum.svg" alt="MOTUM" width="120" height="53" loading="lazy"
-             onerror="this.onerror=null; this.src='imagenes/Logo-motum.png';" />
-      </a>
+      <!-- Aplicación institucional (Manual Ania, p. 24): Motum | Ania con línea vertical y resguardo de 0.5x -->
+      <div class="footer-bloque-marca">
+        <a href="index.html" class="footer-logo" aria-label="MOTUM, ir al inicio">
+          <img src="imagenes/Logo-motum.svg" alt="MOTUM" width="120" height="53" loading="lazy"
+               onerror="this.onerror=null; this.src='imagenes/Logo-motum.png';" />
+        </a>
+        <span class="footer-bloque-marca__linea" aria-hidden="true"></span>
+        <a href="ania.html" class="footer-ania" aria-label="Ania, conoce a la inteligencia artificial de Motum">
+          <img src="marca/ania-logo-negativo.svg" alt="Ania" width="92" height="36" loading="lazy" />
+        </a>
+      </div>
       <p class="motum-footer__tagline">
         Telemática, videotelemática e inteligencia artificial para flotas de autotransporte en México.
       </p>

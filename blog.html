@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sin-js">
 <head>
   <meta charset="UTF-8" />
+    <script>document.documentElement.classList.remove('sin-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog y Perspectivas | MOTUM Telemetría</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles/motum-theme.css" />
+    <link rel="stylesheet" href="/src/styles/sistema.css" />
   <style>
     .blog-hero-header {
       display: flex;
@@ -182,17 +184,12 @@
 <body>
   <load src="src/partials/header.html" />
 
-  <main>
+  <main id="contenido">
     <section class="section-container">
-      <div class="blog-hero-header">
-        <span class="eyebrow-pill" style="margin-bottom: 0;">
-          <i data-lucide="book-open" style="width:14px; height:14px;"></i>
-          Bitácora de Inteligencia Logística
-        </span>
-        <h2>Perspectivas en Telemetría, IA y Gestión de Flotas</h2>
-        <p style="color: var(--text-body); max-width: 720px; font-size: 0.95rem;">
-          Análisis técnicos, mejores prácticas de seguridad vial y estrategias para convertir los datos de tu flota en decisiones rentables.
-        </p>
+      <div class="blog-hero-header blog-portada">
+        <p class="s-eyebrow" data-revelar>Bitácora de inteligencia logística</p>
+        <h1 class="s-h1" data-revelar style="--i:1">Perspectivas en telemetría, IA y gestión de flotas.</h1>
+        <p class="s-lead" data-revelar style="--i:2">Análisis técnicos, mejores prácticas de seguridad vial y estrategias para convertir los datos de tu flota en decisiones rentables.</p>
       </div>
 
       <div id="featured-post-container"></div>

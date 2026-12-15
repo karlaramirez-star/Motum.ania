@@ -1,302 +1,230 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sin-js">
 <head>
   <meta charset="UTF-8" />
+    <script>document.documentElement.classList.remove('sin-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MOTUM | Ania by Motum</title>
+  <title>Ania by Motum | Agente Neuronal de Inteligencia Artificial</title>
+  <meta name="description" content="Ania (Agente Neuronal de Inteligencia Artificial) es la IA de Motum: ve venir el riesgo y actúa antes. Conoce su presencia, sus estados, cómo habla y cómo participa en la operación de tu flota." />
+  <meta property="og:title" content="Ania by Motum" />
+  <meta property="og:description" content="Ania ve venir el riesgo y actúa antes." />
+  <meta name="theme-color" content="#0B1A4A" />
+  <link rel="icon" type="image/svg+xml" href="./marca/ania-icono-pequeno.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
-  <style>
-    .ania-showcase {
-      background: linear-gradient(160deg, #BDBAF0 0%, #9A9FE6 34%, #6170D0 68%, #2D3A9E 100%);
-      color: #FFFFFF;
-      border-radius: 26px;
-      padding: clamp(1.35rem, 3vw, 2.75rem);
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 2rem;
-      align-items: center;
-      box-shadow: 0 22px 50px rgba(45, 58, 158, 0.24);
-      position: relative;
-      overflow: hidden;
-    }
-    @media (max-width: 900px) { .ania-showcase { grid-template-columns: 1fr; border-radius: 20px; } }
-
-    .ania-brand-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-      flex-wrap: wrap;
-    }
-    .ania-signature { display: inline-flex; align-items: baseline; gap: 0.65rem; }
-    .ania-by-motum { font-size: 0.78rem; font-weight: 600; color: #FFFFFF; letter-spacing: 0.04em; }
-    .ania-by-motum strong { letter-spacing: 0.22em; font-weight: 700; margin-left: 0.2rem; }
-
-    .ania-orb-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(1.5rem, 3vw, 2.35rem) 1.25rem 1.75rem;
-      background: #0B1A4A;
-      border-radius: 20px;
-      border: 1px solid rgba(189, 186, 240, 0.28);
-      box-shadow: 0 18px 40px rgba(11, 26, 74, 0.35);
-    }
-    .ania-presence-stage { width: 176px; height: 176px; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 0.9rem; }
-
-    .ania-orb {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      position: relative;
-      background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #DCE6FF 36%, #8AA4FF 74%, #2252E8 100%);
-      box-shadow: 0 0 0 20px rgba(34, 82, 232, 0.42), 0 0 0 40px rgba(45, 58, 158, 0.28);
-      transition: background 0.3s ease;
-    }
-    .ania-orb.state-reposo { animation: aniaBreatheConcentric 4.2s infinite ease-in-out; }
-    @keyframes aniaBreatheConcentric {
-      0%, 100% { transform: scale(0.97); box-shadow: 0 0 0 18px rgba(34, 82, 232, 0.40), 0 0 0 36px rgba(45, 58, 158, 0.26); }
-      50% { transform: scale(1.03); box-shadow: 0 0 0 22px rgba(34, 82, 232, 0.52), 0 0 0 44px rgba(45, 58, 158, 0.34); }
-    }
-
-    .ania-listening-wrap { display: none; width: 176px; height: 176px; position: relative; align-items: center; justify-content: center; }
-    .ania-listening-wrap.visible { display: flex; }
-    .ania-listening-core { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #CBE6FF 36%, #74B9FF 72%, #4A9BFF 100%); box-shadow: 0 0 18px rgba(116, 185, 255, 0.55); z-index: 2; animation: aniaListenCore 1.8s ease-in-out infinite alternate; }
-    .ania-listen-ring { position: absolute; border-radius: 50%; border-style: solid; pointer-events: none; }
-    .ania-listen-ring.r1 { width: 104px; height: 104px; border-width: 2.2px; border-color: rgba(164, 188, 255, 0.85); animation: aniaRingWave 2.1s ease-out infinite; }
-    .ania-listen-ring.r2 { width: 136px; height: 136px; border-width: 1.8px; border-color: rgba(140, 168, 245, 0.50); animation: aniaRingWave 2.1s ease-out 0.35s infinite; }
-    .ania-listen-ring.r3 { width: 168px; height: 168px; border-width: 1.5px; border-color: rgba(120, 150, 235, 0.26); animation: aniaRingWave 2.1s ease-out 0.7s infinite; }
-    @keyframes aniaListenCore { from { transform: scale(0.96); } to { transform: scale(1.04); } }
-    @keyframes aniaRingWave { 0% { transform: scale(0.95); opacity: 0.55; } 50% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.55; } }
-
-    .ania-thinking-wrap { display: none; width: 176px; height: 176px; position: relative; align-items: center; justify-content: center; }
-    .ania-thinking-wrap.visible { display: flex; }
-    .ania-thinking-core { width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #D9D6FF 38%, #9892F0 74%, #756EE0 100%); box-shadow: 0 0 22px rgba(152, 146, 240, 0.42); z-index: 2; animation: aniaThinkCoreBreathe 3.2s ease-in-out infinite alternate; }
-    @keyframes aniaThinkCoreBreathe { from { transform: scale(0.97); } to { transform: scale(1.03); } }
-    .ania-orbit-track { position: absolute; width: 136px; height: 136px; border-radius: 50%; border: 1.5px dashed rgba(154, 159, 230, 0.42); animation: aniaFluidOrbit 5.2s linear infinite; }
-    @keyframes aniaFluidOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .ania-orbit-node { position: absolute; border-radius: 50%; }
-    .ania-orbit-node.n1 { width: 16px; height: 16px; background: #FFFFFF; box-shadow: 0 0 12px rgba(255, 255, 255, 0.75); top: -8px; left: 50%; transform: translateX(-50%); }
-    .ania-orbit-node.n2 { width: 12px; height: 12px; background: #C5CEFA; bottom: 14px; right: 12px; }
-    .ania-orbit-node.n3 { width: 9px; height: 9px; background: #7289F5; bottom: 16px; left: 14px; }
-
-    .ania-voice-bars { display: none; align-items: center; justify-content: center; gap: 6px; height: 100px; padding: 0 1rem; }
-    .ania-voice-bars.visible { display: flex; }
-    .ania-voice-bars span { width: 7px; border-radius: 999px; background: #FFFFFF; animation: aniaVoiceWave 0.55s ease-in-out infinite alternate; }
-    .ania-voice-bars span:nth-child(1), .ania-voice-bars span:nth-child(7) { height: 22px; background: #6170D0; animation-delay: 0.05s; }
-    .ania-voice-bars span:nth-child(2), .ania-voice-bars span:nth-child(6) { height: 42px; background: #BDBAF0; animation-delay: 0.18s; }
-    .ania-voice-bars span:nth-child(3), .ania-voice-bars span:nth-child(5) { height: 64px; background: #E6ECFF; animation-delay: 0.30s; }
-    .ania-voice-bars span:nth-child(4) { height: 84px; background: #FFFFFF; animation-delay: 0.12s; }
-    @keyframes aniaVoiceWave { from { transform: scaleY(0.45); } to { transform: scaleY(1.12); } }
-
-    .ania-alert-wrap { display: none; width: 176px; height: 176px; position: relative; align-items: center; justify-content: center; }
-    .ania-alert-wrap.visible { display: flex; }
-    .ania-alert-core { width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #FFFBEB 0%, #FDE68A 34%, #F5A524 74%, #D97706 100%); box-shadow: 0 0 20px rgba(245, 165, 36, 0.55); z-index: 2; animation: aniaAlertCorePulse 1.6s ease-in-out infinite alternate; }
-    @keyframes aniaAlertCorePulse { from { transform: scale(0.96); } to { transform: scale(1.03); } }
-    .ania-alert-line { position: absolute; width: 76px; height: 76px; border-radius: 50%; background: transparent; border: 2.6px solid #F5A524; box-sizing: border-box; pointer-events: none; animation: aniaAlertLineExpand 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; }
-    .ania-alert-line.l2 { border-width: 2px; animation-delay: 1.2s; }
-    @keyframes aniaAlertLineExpand { 0% { transform: scale(1.02); opacity: 0.95; } 55% { opacity: 0.65; } 100% { transform: scale(2.15); opacity: 0; } }
-
-    .state-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; justify-content: center; }
-    .state-pill { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(189, 186, 240, 0.26); color: #FFFFFF; font-size: 0.76rem; font-weight: 500; padding: 0.42rem 0.85rem; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.35rem; }
-    .state-pill i { width: 13px; height: 13px; }
-    .state-pill:hover { background: rgba(189, 186, 240, 0.20); }
-    .state-pill.active { background: var(--ania-azul); border-color: var(--ania-lavanda); color: #FFFFFF; font-weight: 600; box-shadow: 0 6px 18px rgba(34, 82, 232, 0.45); }
-
-    .chat-box-light { background: #FFFFFF; color: var(--ania-pizarra); border-radius: 18px; padding: clamp(1rem, 2.5vw, 1.5rem); box-shadow: 0 14px 34px rgba(11, 26, 74, 0.18); }
-    .chat-messages { min-height: 165px; max-height: 245px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.1rem; }
-    .msg-ania { background: var(--ania-niebla); border-left: 3px solid var(--ania-azul); padding: 0.8rem 1.05rem; border-radius: 0 12px 12px 12px; font-size: 0.88rem; color: var(--ania-medianoche); display: flex; align-items: flex-start; gap: 0.55rem; }
-    .msg-ania i { width: 16px; height: 16px; color: var(--ania-azul); flex-shrink: 0; margin-top: 3px; }
-    .msg-user { background: var(--ania-profundo); color: #FFFFFF; align-self: flex-end; padding: 0.65rem 1.05rem; border-radius: 12px 12px 0 12px; font-size: 0.86rem; }
-
-    .sim-btn { font-size: 0.78rem; padding: 0.52rem 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem; }
-    .sim-btn i { width: 14px; height: 14px; color: var(--ania-azul); }
-    @media (max-width: 540px) { .sim-btn { width: 100%; justify-content: center; } }
-
-    .ania-pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-top: 2.25rem; }
-    @media (max-width: 960px) { .ania-pillars-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .ania-pillars-grid { grid-template-columns: 1fr; } }
-
-    .pillar-icon-badge { width: 42px; height: 42px; border-radius: 12px; background: rgba(189, 186, 240, 0.30); color: var(--ania-profundo); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
-    .pillar-icon-badge i { width: 20px; height: 20px; }
-  </style>
+  <link rel="stylesheet" href="/src/styles/sistema.css">
+  <link rel="stylesheet" href="/src/styles/inicio.css">
+  <link rel="stylesheet" href="/src/styles/ania.css">
 </head>
-<body>
+<body class="pg-ania">
   <load src="src/partials/header.html" />
 
-  <main class="section-container">
-    <div class="eyebrow-pill" style="color:var(--ania-profundo); background:rgba(189, 186, 240, 0.32); display:inline-flex; align-items:center; gap:0.4rem;">
-      <i data-lucide="sparkles" style="width:14px; height:14px;"></i>
-      <span>Ania (Agente Neuronal de Inteligencia Artificial) • by Motum</span>
-    </div>
-    <h2 style="color:var(--ania-medianoche); margin-bottom:0.5rem;">Ania ve venir el riesgo y actúa antes</h2>
-    <p style="color:var(--ania-pizarra); max-width:820px; margin-bottom:2rem;">
-      Ania es el Agente Neuronal de Inteligencia Artificial de Motum. Vive dentro del ecosistema de soluciones que brinda Motum, analiza millones de eventos en tiempo real y transforma datos en decisiones accionables para las flotas de transporte.
-    </p>
-
-    <div class="ania-showcase">
-      <div class="ania-orb-stage">
-        <div class="ania-presence-stage">
-          <div class="ania-orb state-reposo" id="ania-orb"></div>
-          <div class="ania-listening-wrap" id="ania-listening-wrap"><div class="ania-listen-ring r3"></div><div class="ania-listen-ring r2"></div><div class="ania-listen-ring r1"></div><div class="ania-listening-core"></div></div>
-          <div class="ania-thinking-wrap" id="ania-thinking-wrap"><div class="ania-orbit-track"><span class="ania-orbit-node n1"></span><span class="ania-orbit-node n2"></span><span class="ania-orbit-node n3"></span></div><div class="ania-thinking-core"></div></div>
-          <div class="ania-voice-bars" id="ania-voice-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="ania-alert-wrap" id="ania-alert-wrap"><div class="ania-alert-line l1"></div><div class="ania-alert-line l2"></div><div class="ania-alert-core"></div></div>
+  <main id="contenido" data-marca="ania">
+    <!-- 1 · El punto de la "i" cobra vida -->
+    <section class="an-origen" aria-labelledby="an-titulo">
+      <div class="an-origen__escena">
+        <div class="an-origen__fondo" aria-hidden="true"></div>
+        <div class="an-origen__fondo an-origen__fondo--noche" aria-hidden="true"></div>
+        <div class="an-origen__logo">
+          <!-- Logotipo oficial Ania (versión sobre degradado): copia del archivo de marca, nunca tecleado -->
+          <svg class="an-logo" viewBox="-4 -50 392 154" role="img" aria-labelledby="an-logo-t">
+            <title id="an-logo-t">Ania</title>
+            <g class="an-logo__letras" fill="none" stroke="#FFFFFF" stroke-width="18"><circle cx="50" cy="50" r="41"/><path d="M91 50 V100"/><path d="M131 0 V100 M131 50 A41 41 0 0 1 213 50 V100"/><path d="M253 0 V100"/><circle cx="334" cy="50" r="41"/><path d="M375 50 V100"/></g>
+            <circle class="an-logo__punto" cx="253" cy="-30" r="14" fill="#FFFFFF"/>
+          </svg>
+          <p class="an-origen__by">by <strong>MOTUM</strong></p>
         </div>
-
-        <strong id="ania-state-title" style="font-size:1.1rem;">Reposo</strong>
-        <small id="ania-state-desc" style="color:#BDBAF0; margin-bottom:1.25rem; text-align:center;">Atenta, sin interrumpir • Respira lento</small>
-
-        <div class="state-pills">
-          <button class="state-pill active" onclick="setAniaState('reposo', 'Reposo', 'Atenta, sin interrumpir • Respira lento', this)"><i data-lucide="moon"></i> Reposo</button>
-          <button class="state-pill" onclick="setAniaState('escuchando', 'Escuchando', 'Capta la voz del operador • Ondas que se abren', this)"><i data-lucide="mic"></i> Escuchando</button>
-          <button class="state-pill" onclick="setAniaState('pensando', 'Pensando', 'Procesa el contexto • Puntos en órbita', this)"><i data-lucide="cpu"></i> Pensando</button>
-          <button class="state-pill" onclick="setAniaState('hablando', 'Hablando', 'Responde y recomienda • Barras de voz', this)"><i data-lucide="audio-waveform"></i> Hablando</button>
-          <button class="state-pill" onclick="setAniaState('alerta', 'Alerta', 'Riesgo que pide acción • Ámbar que late', this)"><i data-lucide="alert-triangle"></i> Alerta</button>
+        <ania-presencia class="an-origen__presencia" tamano="360" estado="reposo" aria-hidden="true"></ania-presencia>
+        <div class="an-origen__texto">
+          <h1 id="an-titulo" class="s-h1">El punto de la “i” es la presencia de Ania.</h1>
+          <p class="s-lead">Ania (Agente Neuronal de Inteligencia Artificial) vive dentro del ecosistema de Motum, analiza millones de eventos en tiempo real y transforma datos en decisiones accionables para las flotas de transporte.</p>
         </div>
+        <p class="an-origen__guia" aria-hidden="true">Desliza</p>
       </div>
+    </section>
 
-      <div>
-        <div class="ania-brand-header">
-          <div class="ania-signature">
-            <svg width="96" height="36" viewBox="0 0 192 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ania">
-              <path d="M32 32C22.0589 32 14 40.0589 14 50C14 59.9411 22.0589 68 32 68C37.5 68 42.4 65.5 45.7 61.6V67H53.5V50C53.5 40.0589 45.4411 32 32 32ZM33.5 60.5C27.7 60.5 23 55.8 23 50C23 44.2 27.7 39.5 33.5 39.5C39.3 39.5 44 44.2 44 50C44 55.8 39.3 60.5 33.5 60.5Z" fill="#FFFFFF"/>
-              <path d="M66 33H74.5V38.2C77.3 34.6 81.6 32.3 86.8 32.3C96.2 32.3 102.5 38.8 102.5 48.6V67H93.8V49.8C93.8 43.8 90.2 40.1 84.8 40.1C79.1 40.1 74.8 44.1 74.8 50.4V67H66V33Z" fill="#FFFFFF"/>
-              <rect x="115" y="33" width="8.8" height="34" fill="#FFFFFF"/>
-              <circle cx="119.4" cy="16" r="6.8" fill="#FFFFFF"/>
-              <path d="M155 32C145.059 32 137 40.0589 137 50C137 59.9411 145.059 68 155 68C160.5 68 165.4 65.5 168.7 61.6V67H176.5V50C176.5 40.0589 168.441 32 155 32ZM156.5 60.5C150.7 60.5 146 55.8 146 50C146 44.2 150.7 39.5 156.5 39.5C162.3 39.5 167 44.2 167 50C167 55.8 162.3 60.5 156.5 60.5Z" fill="#FFFFFF"/>
-            </svg>
-            <span class="ania-by-motum">by <strong>MOTUM</strong></span>
-          </div>
-          <span style="font-size:0.78rem; color:rgba(255,255,255,0.92);">Activación por voz: <strong>“Oye, Ania”</strong></span>
+    <!-- 2 · Esencia -->
+    <section class="s-seccion an-esencia" aria-labelledby="an-esencia-t">
+      <div class="s-wrap an-esencia__grid">
+        <div>
+          <p class="s-eyebrow" data-revelar>Esencia</p>
+          <h2 id="an-esencia-t" class="s-display an-esencia__frase" data-revelar style="--i:1"><strong>Ania</strong> ve venir el riesgo y actúa antes.</h2>
         </div>
+        <ul class="an-atributos" data-escalonar>
+          <li data-revelar><span>01</span><strong>Atenta</strong><p>Siempre presente, nunca estorba.</p></li>
+          <li data-revelar><span>02</span><strong>Precisa</strong><p>Dice qué pasa y qué hacer.</p></li>
+          <li data-revelar><span>03</span><strong>Cercana</strong><p>Habla como un buen copiloto.</p></li>
+          <li data-revelar><span>04</span><strong>Anticipa</strong><p>Actúa antes de la pérdida.</p></li>
+        </ul>
+      </div>
+    </section>
 
-        <h3 style="margin-bottom:0.75rem; font-weight:600; font-size:1.05rem; display:flex; align-items:center; gap:0.45rem;">
-          <i data-lucide="message-square-sparkles" style="width:18px; height:18px;"></i>
-          <span>Así habla Ania: breve, clara, tranquila y cercana</span>
-        </h3>
-        <div class="chat-box-light">
-          <div class="chat-messages" id="ania-chat-log">
-            <div class="msg-ania">
-              <i data-lucide="bot"></i>
-              <span>Hola, soy Ania. Analizo la telemetría de tu flota y te digo qué pasa y qué hacer, a tiempo. ¿Qué escenario quieres probar?</span>
+    <!-- 3 · Estados de la presencia -->
+    <section class="s-seccion an-estados superficie-oscura" data-marca="ania" aria-labelledby="an-estados-t">
+      <div class="s-wrap">
+        <header class="s-encabezado">
+          <p class="s-eyebrow" data-revelar><span class="punto"></span>Presencia</p>
+          <h2 id="an-estados-t" class="s-h2" data-revelar style="--i:1">Cinco estados. Una sola forma de estar presente.</h2>
+          <p class="s-lead" data-revelar style="--i:2">La presencia comunica qué está haciendo Ania sin necesidad de leer: respira cuando está atenta, se abre al escuchar, orbita al pensar, vibra al hablar y late en ámbar cuando un riesgo pide acción.</p>
+        </header>
+        <div class="an-estados__ui" data-estados>
+          <div class="an-estados__escena">
+            <ania-presencia tamano="340" estado="reposo" data-estados-presencia></ania-presencia>
+          </div>
+          <div class="an-estados__panel">
+            <div class="an-estados__tabs" role="tablist" aria-label="Estados de la presencia de Ania">
+              <button role="tab" id="tab-reposo" aria-controls="panel-estado" aria-selected="true" data-estado="reposo">Reposo</button>
+              <button role="tab" id="tab-escuchando" aria-controls="panel-estado" aria-selected="false" tabindex="-1" data-estado="escuchando">Escuchando</button>
+              <button role="tab" id="tab-pensando" aria-controls="panel-estado" aria-selected="false" tabindex="-1" data-estado="pensando">Pensando</button>
+              <button role="tab" id="tab-hablando" aria-controls="panel-estado" aria-selected="false" tabindex="-1" data-estado="hablando">Hablando</button>
+              <button role="tab" id="tab-alerta" aria-controls="panel-estado" aria-selected="false" tabindex="-1" data-estado="alerta">Alerta</button>
+            </div>
+            <div id="panel-estado" class="an-estados__detalle" role="tabpanel" aria-live="polite" aria-labelledby="tab-reposo">
+              <p class="an-estados__que" data-campo="que">Atenta, sin interrumpir</p>
+              <p class="an-estados__como" data-campo="como">Respira lento</p>
+              <blockquote class="in-burbuja an-estados__frase" data-campo="frase"><span>Ania</span>Estoy atenta a tu operación.</blockquote>
+            </div>
+            <div class="an-estados__progreso" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+        <p class="an-estados__nota">En la interfaz, la presencia también muestra <strong>atención</strong> cuando detecta una interacción y <strong>confirmación</strong> cuando una acción quedó hecha, con los mismos colores de la marca.</p>
+      </div>
+    </section>
+
+    <!-- 4 · Conversación -->
+    <section class="s-seccion in-experiencia superficie-oscura an-conversa" id="experiencia" data-marca="ania" aria-labelledby="an-conv-t">
+      <div class="s-wrap">
+        <header class="s-encabezado s-encabezado--centro">
+          <p class="s-eyebrow" data-revelar>Pruébala</p>
+          <h2 id="an-conv-t" class="s-h2" data-revelar style="--i:1">Primero qué pasa. Luego qué hacer.</h2>
+          <p class="s-lead" data-revelar style="--i:2">Escucha, piensa y responde. Elige una situación o usa tu micrófono.</p>
+        </header>
+        <div class="demo" data-ania-demo>
+          <div class="demo__escena">
+            <ania-presencia tamano="300" estado="reposo"></ania-presencia>
+            <p class="demo__estado" data-demo-estado aria-live="polite">Ania está atenta. Elige una situación para empezar.</p>
+            <div class="demo__estados" aria-hidden="true">
+              <span data-e="escuchando">Escuchando</span><span data-e="pensando">Pensando</span><span data-e="hablando">Hablando</span><span data-e="alerta">Alerta</span><span data-e="exito">Confirmado</span>
             </div>
           </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button class="btn-secondary sim-btn" onclick="askAnia('¿Cómo actúas ante un intento de robo o jammer?')"><i data-lucide="shield-alert"></i> Simular robo / jammer</button>
-            <button class="btn-secondary sim-btn" onclick="askAnia('¿Cómo alertas al operador en carretera?')"><i data-lucide="eye"></i> Simular riesgo vial</button>
-            <button class="btn-secondary sim-btn" onclick="askAnia('¿Cómo optimizas el combustible?')"><i data-lucide="fuel"></i> Simular ahorro diésel</button>
+          <div class="demo__panel s-vidrio">
+            <div class="demo__escenarios" role="group" aria-label="Situaciones de ejemplo">
+              <button type="button" class="demo__chip" data-escenario="trafico" aria-pressed="false"><i data-lucide="route" aria-hidden="true"></i>Tráfico adelante</button>
+              <button type="button" class="demo__chip" data-escenario="colision" aria-pressed="false"><i data-lucide="triangle-alert" aria-hidden="true"></i>Riesgo de colisión</button>
+              <button type="button" class="demo__chip" data-escenario="pregunta" aria-pressed="false"><i data-lucide="message-circle" aria-hidden="true"></i>Pregunta del operador</button>
+            </div>
+            <ol class="demo__dialogo" data-demo-dialogo aria-live="polite" aria-label="Conversación con Ania">
+              <li class="demo__vacio">“Oye, Ania” · La conversación aparecerá aquí.</li>
+            </ol>
+            <div class="demo__pie">
+              <button type="button" class="s-btn s-btn--blanco s-btn--chico demo__mic" data-demo-mic aria-pressed="false"><i data-lucide="mic" aria-hidden="true"></i><span>Hablar con mi voz</span></button>
+              <span class="demo__voz" data-demo-voz></span>
+            </div>
+          </div>
+        </div>
+        <p class="demo__nota"><span class="s-demo-tag">Demostración con datos ficticios</span> ¿Quieres hacerle otras preguntas? Abre el asistente de Ania en la esquina de la pantalla.</p>
+      </div>
+    </section>
+
+    <!-- 5 · Cómo habla -->
+    <section class="s-seccion s-seccion--suave an-voz" aria-labelledby="an-voz-t">
+      <div class="s-wrap">
+        <header class="s-encabezado">
+          <p class="s-eyebrow" data-revelar>Identidad de voz</p>
+          <h2 id="an-voz-t" class="s-h2" data-revelar style="--i:1">Habla como un buen copiloto.</h2>
+          <p class="s-lead" data-revelar style="--i:2">El operador va manejando. Por eso Ania es breve, clara, tranquila y cercana. Compara cómo responde en cada situación.</p>
+        </header>
+        <div class="an-voz__grid">
+          <ul class="an-principios" data-escalonar>
+            <li data-revelar><strong>Breve</strong><span>Frases cortas, una idea a la vez.</span></li>
+            <li data-revelar><strong>Clara</strong><span>Primero qué pasa, luego qué hacer.</span></li>
+            <li data-revelar><strong>Tranquila</strong><span>Firme en una alerta, nunca alarmista.</span></li>
+            <li data-revelar><strong>Cercana</strong><span>Habla de tú y sin tecnicismos.</span></li>
+          </ul>
+          <div class="an-comparador s-panel" data-comparador data-revelar>
+            <div class="an-comparador__tabs" role="tablist" aria-label="Situaciones">
+              <button role="tab" aria-selected="true" data-sit="0">Recomendar</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-sit="1">Alertar</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-sit="2">No saber algo</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-sit="3">Confirmar</button>
+            </div>
+            <div class="an-comparador__cuerpo" role="tabpanel" aria-live="polite">
+              <div class="an-comparador__si"><span>Así sí</span><p data-si>“Hay tráfico denso adelante. Te propongo una ruta alterna.”</p></div>
+              <div class="an-comparador__no"><span>Así no</span><p data-no>“Se ha identificado una condición de congestión vehicular en el trayecto programado.”</p></div>
+            </div>
+            <p class="an-comparador__activacion">Frase de activación: <strong>“Oye, Ania”</strong></p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="ania-pillars-grid">
-      <div class="card-light">
-        <div class="pillar-icon-badge"><i data-lucide="radar"></i></div>
-        <h3 style="font-size:1.05rem; color:var(--ania-medianoche); margin-bottom:0.35rem;">Atenta</h3>
-        <p style="font-size:0.85rem; color:var(--ania-pizarra);">Siempre presente, nunca estorba. Supervisa millones de eventos en silencio hasta que se requiere acción.</p>
+    <!-- 6 · Cómo participa en la operación -->
+    <section class="s-seccion an-integra" aria-labelledby="an-int-t">
+      <div class="s-wrap">
+        <header class="s-encabezado">
+          <p class="s-eyebrow" data-revelar>En la operación</p>
+          <h2 id="an-int-t" class="s-h2" data-revelar style="--i:1">De la señal a la acción, sin perder tiempo.</h2>
+          <p class="s-lead" data-revelar style="--i:2">Ania no reemplaza a tu equipo: le da contexto. Toma los eventos que generan los equipos Motum, los prioriza y los entrega a la persona correcta en el canal correcto.</p>
+        </header>
+        <div class="an-ruta" data-ruta>
+          <svg class="an-ruta__trazo" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M60 60 C 260 60, 300 60, 420 60 S 700 60, 780 60 S 1060 60, 1140 60" pathLength="1" /></svg>
+          <ol class="an-ruta__nodos" data-escalonar>
+            <li data-revelar><i data-lucide="cpu" aria-hidden="true"></i><strong>Equipos Motum</strong><span>Telemática, video con IA, comunicación satelital y respaldo generan eventos.</span></li>
+            <li data-revelar><i data-lucide="layers" aria-hidden="true"></i><strong>Plataforma Motum</strong><span>Concentra los datos de cada unidad en tiempo real.</span></li>
+            <li data-revelar class="an-ruta__ania"><ania-presencia tamano="72" estado="pensando"></ania-presencia><strong>Ania</strong><span>Interpreta el contexto y decide qué es urgente.</span></li>
+            <li data-revelar><i data-lucide="users" aria-hidden="true"></i><strong>Personas</strong><span>Operador en cabina, centro de monitoreo y oficina reciben lo que necesitan.</span></li>
+            <li data-revelar><i data-lucide="circle-check" aria-hidden="true"></i><strong>Acción confirmada</strong><span>“Listo, ruta actualizada.” Cada acción se confirma en una línea.</span></li>
+          </ol>
+        </div>
       </div>
-      <div class="card-light">
-        <div class="pillar-icon-badge"><i data-lucide="check-circle-2"></i></div>
-        <h3 style="font-size:1.05rem; color:var(--ania-medianoche); margin-bottom:0.35rem;">Precisa</h3>
-        <p style="font-size:0.85rem; color:var(--ania-pizarra);">Dice qué pasa y qué hacer en frases cortas, eliminando el 99% de alertas irrelevantes.</p>
+    </section>
+
+    <!-- 7 · Aplicaciones -->
+    <section class="s-seccion s-seccion--suave an-apps" aria-labelledby="an-apps-t">
+      <div class="s-wrap an-apps__grid">
+        <header>
+          <p class="s-eyebrow" data-revelar>Aplicaciones</p>
+          <h2 id="an-apps-t" class="s-h2" data-revelar style="--i:1">En cabina, en el chat y en cada notificación.</h2>
+          <p class="s-lead" data-revelar style="--i:2">Burbujas breves cuando conversa. Notificaciones con una línea: qué pasó y qué se hizo.</p>
+        </header>
+        <div class="an-apps__piezas" data-escalonar>
+          <div class="an-chat" data-revelar>
+            <ania-presencia tamano="96" estado="hablando"></ania-presencia>
+            <p class="an-chat__ania">Hay tráfico adelante. ¿Cambio la ruta?</p>
+            <p class="an-chat__op">Sí, cámbiala.</p>
+          </div>
+          <div class="an-noti" data-revelar>
+            <img src="./marca/ania-icono.svg" alt="" width="44" height="44" />
+            <div><strong>Ania · Riesgo detectado</strong><span>Unidad [ID]: se envió una acción preventiva al operador.</span></div>
+          </div>
+          <div class="an-noti an-noti--ok" data-revelar>
+            <img src="./marca/ania-icono.svg" alt="" width="44" height="44" />
+            <div><strong>Ania · Ruta actualizada</strong><span>Unidad [ID]: el operador aceptó la ruta alterna.</span></div>
+          </div>
+        </div>
       </div>
-      <div class="card-light">
-        <div class="pillar-icon-badge"><i data-lucide="headphones"></i></div>
-        <h3 style="font-size:1.05rem; color:var(--ania-medianoche); margin-bottom:0.35rem;">Cercana</h3>
-        <p style="font-size:0.85rem; color:var(--ania-pizarra);">Habla como un buen copiloto: de tú, con calma, sin tecnicismos y firme en momentos críticos.</p>
+    </section>
+
+    <!-- 8 · Cierre -->
+    <section class="in-cierre superficie-oscura" data-marca="ania" aria-labelledby="an-cierre-t">
+      <div class="s-wrap in-cierre__grid">
+        <ania-presencia tamano="180" estado="reposo"></ania-presencia>
+        <div>
+          <h2 id="an-cierre-t" class="s-h1" data-revelar>Lleva a Ania<br />a tu operación.</h2>
+          <p class="s-lead" data-revelar style="--i:1">Ania trabaja con los equipos y plataformas de Motum. Diseñemos juntos la protección de tu flota.</p>
+          <div class="s-acciones" data-revelar style="--i:2">
+            <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar">Solicita una demostración <span class="flecha" aria-hidden="true">→</span></a>
+            <a class="s-btn s-btn--fantasma" href="cotizador.html">Configura tu unidad en 3D</a>
+          </div>
+        </div>
       </div>
-      <div class="card-light">
-        <div class="pillar-icon-badge"><i data-lucide="shield-check"></i></div>
-        <h3 style="font-size:1.05rem; color:var(--ania-medianoche); margin-bottom:0.35rem;">Anticipa</h3>
-        <p style="font-size:0.85rem; color:var(--ania-pizarra);">Actúa antes de la pérdida activando respaldo satelital, paro de motor seguro o alerta en cabina.</p>
-      </div>
-    </div>
+    </section>
   </main>
 
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
-  <script>
-    function setAniaState(stateKey, title, desc, btn) {
-      const orb = document.getElementById('ania-orb');
-      const listenWrap = document.getElementById('ania-listening-wrap');
-      const thinkWrap = document.getElementById('ania-thinking-wrap');
-      const bars = document.getElementById('ania-voice-bars');
-      const alertWrap = document.getElementById('ania-alert-wrap');
-
-      orb.style.display = 'none';
-      listenWrap.classList.remove('visible');
-      thinkWrap.classList.remove('visible');
-      bars.classList.remove('visible');
-      alertWrap.classList.remove('visible');
-
-      if (stateKey === 'escuchando') listenWrap.classList.add('visible');
-      else if (stateKey === 'pensando') thinkWrap.classList.add('visible');
-      else if (stateKey === 'hablando') bars.classList.add('visible');
-      else if (stateKey === 'alerta') alertWrap.classList.add('visible');
-      else {
-        orb.style.display = 'block';
-        orb.className = 'ania-orb state-' + stateKey;
-      }
-
-      document.getElementById('ania-state-title').textContent = title;
-      document.getElementById('ania-state-desc').textContent = desc;
-
-      if (btn) {
-        document.querySelectorAll('.state-pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-      }
-    }
-
-    function askAnia(question) {
-      const log = document.getElementById('ania-chat-log');
-      const userMsg = document.createElement('div');
-      userMsg.className = 'msg-user';
-      userMsg.textContent = question;
-      log.appendChild(userMsg);
-
-      setAniaState('pensando', 'Pensando', 'Procesa el contexto • Puntos en órbita', null);
-
-      setTimeout(() => {
-        let reply = '';
-        let targetState = 'hablando';
-        let stateTitle = 'Hablando';
-        let stateDesc = 'Responde y recomienda • Barras de voz';
-        let iconName = 'bot';
-
-        if (question.includes('robo')) {
-          reply = 'Detecté bloqueo de señal en el tramo. Activé respaldo satelital Motum Híbrido y envié protocolo de paro seguro. Detén la unidad en cuanto sea seguro.';
-          targetState = 'alerta';
-          stateTitle = 'Alerta';
-          stateDesc = 'Riesgo que pide acción • Ámbar que late';
-          iconName = 'shield-alert';
-        } else if (question.includes('carretera')) {
-          reply = 'Riesgo de colisión adelante y signos de fatiga en cabina. Reduce la velocidad y toma el próximo parador seguro.';
-          iconName = 'eye';
-        } else {
-          reply = 'Detecté 42 minutos de ralentí en patio y variación de 18 litros en carga. Te propongo ajustar la geocerca de despacho.';
-          iconName = 'fuel';
-        }
-
-        setAniaState(targetState, stateTitle, stateDesc, null);
-
-        const aniaMsg = document.createElement('div');
-        aniaMsg.className = 'msg-ania';
-        aniaMsg.innerHTML = `<i data-lucide="${iconName}"></i><span>${reply}</span>`;
-        log.appendChild(aniaMsg);
-        log.scrollTop = log.scrollHeight;
-
-        if (window.refreshIcons) window.refreshIcons();
-      }, 1400);
-    }
-  </script>
+  <script type="module" src="/src/js/ania-pagina.js"></script>
 </body>
 </html>

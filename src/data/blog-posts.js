@@ -1,7 +1,7 @@
 export const BLOG_POSTS = [
   {
     slug: 'videotelematica-ia-ania-reduccion-siniestros',
-    title: 'Cómo la videotelemática con IA y ANIA reduce hasta 68% los siniestros en ruta',
+    title: 'Cómo la videotelemática con IA y Ania reduce hasta 68% los siniestros en ruta',
     category: 'Seguridad Vial & IA',
     date: '04 Dic 2026',
     readTime: '5 min de lectura',
@@ -14,7 +14,7 @@ export const BLOG_POSTS = [
     content: [
       'En el autotransporte federal de carga, más del 80% de los incidentes viales están asociados a factores humanos como microsueños, distracción con dispositivos móviles o pérdida de distancia segura.',
       'A diferencia de las cámaras tradicionales que solo sirven como evidencia forense después del accidente, la videotelemática con inteligencia artificial (ADAS + DMS) procesa cada cuadro en tiempo real dentro de la cabina.',
-      'Con la integración de ANIA, el operador recibe alertas vocales inmediatas y contextuales antes de que ocurra el percance, mientras la torre de control recibe evidencia en la nube únicamente de los eventos críticos para evitar saturar a los monitoristas.',
+      'Con la integración de Ania, el operador recibe alertas vocales inmediatas y contextuales antes de que ocurra el percance, mientras la torre de control recibe evidencia en la nube únicamente de los eventos críticos para evitar saturar a los monitoristas.',
       'Las flotas que combinan coaching preventivo con alertas en cabina logran disminuir drásticamente las primas de seguro, evitar tiempos muertos en taller y proteger la integridad de sus operadores.'
     ]
   },
