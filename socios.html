@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Socios Comerciales y Tecnológicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { overflow-x: clip !important; background-color: var(--bg-page); }
+
+    .partners-hero-panoramic {
+      position: relative;
+      width: 100%;
+      height: clamp(540px, 78vh, 800px);
+      background: radial-gradient(circle at 75% 30%, #005BBB 0%, #002F5F 58%, #001A38 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      user-select: none;
+    }
+
+    .hero-story-backgrounds { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .story-bg-layer { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.75s ease, visibility 0.75s ease; }
+    .story-bg-layer.active { opacity: 1; visibility: visible; }
+    .story-bg-layer img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; transform: scale(1.04); transition: transform 6.5s ease-out; }
+    .story-bg-layer.active img { transform: scale(1); }
+    .story-bg-layer.bg-cloud { background: radial-gradient(circle at 78% 35%, #0066CC 0%, #00338D 52%, #001B3A 100%); }
+    .story-bg-layer.bg-ai { background: radial-gradient(circle at 75% 30%, #005BBB 0%, #002F5F 55%, #0B1A4A 100%); }
+
+    .hero-panoramic-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(0, 18, 40, 0.04) 0%, rgba(0, 18, 40, 0.08) 46%, rgba(0, 22, 48, 0.84) 82%, rgba(0, 16, 36, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    .hero-panoramic-body { position: relative; z-index: 10; padding-bottom: 1.5rem; }
+    .hero-bottom-split { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .hero-main-headline { max-width: 580px; }
+    .hero-main-headline h1 { font-size: clamp(1.75rem, 2.9vw, 2.55rem); line-height: 1.15; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; margin-bottom: 0.45rem; }
+    .hero-main-headline h1 span { color: #38BDF8; }
+    .hero-main-headline p { font-size: clamp(0.88rem, 1.05vw, 0.96rem); color: rgba(255, 255, 255, 0.86); line-height: 1.5; margin: 0; }
+    .hero-actions { flex-shrink: 0; }
+
+    /* Carrusel: puntitos al centro y flechas discretas */
+    .hero-story-footer-bar { position: relative; z-index: 12; width: 100%; padding-block: 0 1.25rem; }
+    .hero-story-footer-inner { display: flex; justify-content: center; }
+    .story-thumbs-row, .story-arrows-group { display: contents; }
+    .hero-story-footer-inner { gap: 0; }
+    .story-thumbs-wrap { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.4rem; border-radius: 999px; background: rgba(0, 16, 36, 0.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .story-thumb-btn { order: 2; position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: width 0.3s ease, background-color 0.2s ease; }
+    .story-thumb-btn:hover { background: rgba(255, 255, 255, 0.7); }
+    .story-thumb-btn.active { width: 26px; background: #FFFFFF; }
+    .story-thumb-icon, .story-thumb-info { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #storyPrevBtn { order: 1; margin-right: 0.1rem; }
+    #storyNextBtn { order: 3; margin-left: 0.1rem; }
+    .story-nav-btn { width: 28px; height: 28px; border-radius: 999px; border: 0; background: transparent; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
+    .story-nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .story-nav-btn svg { width: 16px !important; height: 16px !important; }
+    .story-thumb-btn:focus-visible, .story-nav-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 3px; }
+
+    .logo-ribbon-band { width: 100%; padding-block: 2.5rem; background: #FFFFFF; border-bottom: 1px solid var(--border-light); }
+    .logo-ribbon-label { text-align: center; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.75rem; }
+    .partner-logos-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(1rem, 2vw, 1.75rem); align-items: center; justify-items: center; }
+    .partner-logo-link { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; padding: 0.35rem 0.4rem; text-decoration: none; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; opacity: 0.88; }
+    .partner-logo-link:hover { transform: translateY(-3px) scale(1.05); opacity: 1; }
+    .partner-logo-link img { max-height: 38px; max-width: 125px; width: auto; height: auto; object-fit: contain; display: block; }
+    .partner-logo-link .logo-fallback-text { display: none; font-size: 0.92rem; font-weight: 700; color: var(--deep-blue-motum); white-space: nowrap; }
+
+    .panoramic-partners-section { width: 100%; background: #FFFFFF; border-bottom: 1px solid var(--border-light); }
+    .directory-header-band { width: 100%; padding-block: clamp(3.25rem, 5.5vw, 4.5rem) 2.25rem; background: var(--bg-soft); border-bottom: 1px solid var(--border-light); }
+    .directory-header-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .directory-header-inner h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.2; color: var(--deep-blue-motum); margin-bottom: 0.35rem; }
+    .directory-header-inner p { color: var(--text-body); max-width: 580px; font-size: 0.94rem; }
+    .filter-pills { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-pill { background: #FFFFFF; border: 1px solid var(--border-light); color: var(--text-body); padding: 0.52rem 1.05rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .filter-pill:hover { border-color: var(--azul-motum); color: var(--azul-motum); }
+    .filter-pill.active { background: var(--azul-motum); border-color: var(--azul-motum); color: #FFFFFF; box-shadow: 0 6px 16px rgba(0, 91, 187, 0.22); }
+
+    .panoramic-partner-list { display: flex; flex-direction: column; }
+    .panoramic-partner-band { width: 100%; padding-block: clamp(2.75rem, 4.8vw, 4rem); border-bottom: 1px solid var(--border-light); background: #FFFFFF; position: relative; transition: background-color 0.3s ease; }
+    .panoramic-partner-band:last-child { border-bottom: none; }
+    .panoramic-partner-band:nth-child(even) { background: #F8FAFC; }
+    .panoramic-partner-band.hidden-band { display: none; }
+
+    .panoramic-band-grid { display: grid; grid-template-columns: 0.82fr 1.48fr 0.72fr; gap: clamp(1.75rem, 3.2vw, 3rem); align-items: center; }
+    .partner-identity-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+    .partner-band-logo-wrap { min-height: 54px; display: flex; align-items: center; }
+    .partner-band-logo-wrap img { max-height: 48px; max-width: 185px; width: auto; height: auto; object-fit: contain; display: block; }
+    .partner-band-logo-wrap .band-logo-fallback { display: none; font-size: clamp(1.4rem, 2vw, 1.7rem); font-weight: 800; color: var(--deep-blue-motum); }
+    .partner-meta-badges { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .partner-category-tag { font-size: 0.72rem; font-weight: 600; color: var(--azul-motum); background: rgba(0, 91, 187, 0.09); padding: 0.3rem 0.75rem; border-radius: 999px; }
+    .partner-year-pill { font-size: 0.72rem; font-weight: 600; color: var(--text-body); background: var(--bg-soft); border: 1px solid var(--border-light); padding: 0.28rem 0.7rem; border-radius: 999px; }
+
+    .partner-narrative-col h4 { font-size: clamp(1.08rem, 1.5vw, 1.24rem); font-weight: 600; color: var(--deep-blue-motum); margin-bottom: 0.65rem; line-height: 1.35; }
+    .partner-narrative-col p { font-size: 0.94rem; color: var(--text-body); line-height: 1.65; margin-bottom: 1.1rem; }
+    .panoramic-highlights-row { display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem; }
+    .panoramic-highlight-item { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.83rem; font-weight: 500; color: var(--text-primary); }
+    .panoramic-highlight-item i { color: var(--azul-motum); flex-shrink: 0; }
+
+    .partner-impact-col { background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: 20px; padding: 1.4rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .panoramic-partner-band:nth-child(even) .partner-impact-col { background: #FFFFFF; }
+    .impact-kpi-block span.kpi-eyebrow { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .impact-kpi-block strong.kpi-value { display: block; font-size: clamp(1.55rem, 2.2vw, 1.95rem); font-weight: 800; color: var(--azul-motum); line-height: 1.1; margin-bottom: 0.2rem; }
+    .impact-kpi-block span.kpi-caption { display: block; font-size: 0.8rem; color: var(--text-body); line-height: 1.35; }
+    .partner-detail-btn { background: #FFFFFF; border: 1px solid var(--border-light); color: var(--azul-motum); padding: 0.58rem 1rem; border-radius: 12px; font-size: 0.81rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; transition: all 0.22s ease; }
+    .partner-detail-btn:hover { background: var(--azul-motum); border-color: var(--azul-motum); color: #FFFFFF; }
+
+    .partners-cta-wrapper { padding-block: 4.25rem 4.75rem; }
+    .partners-cta-band { padding: clamp(2.25rem, 4vw, 3.25rem); border-radius: 26px; background: linear-gradient(120deg, var(--deep-blue-motum) 0%, var(--azul-motum) 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .partners-cta-band h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 0.35rem; }
+    .partners-cta-band p { color: rgba(255, 255, 255, 0.88); max-width: 580px; font-size: 0.94rem; }
+
+    .partner-modal-backdrop { position: fixed; inset: 0; background: rgba(0, 31, 64, 0.55); backdrop-filter: blur(6px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1.25rem; }
+    .partner-modal-backdrop.open { display: flex; }
+    .partner-modal-card { background: #FFFFFF; border-radius: 24px; max-width: 560px; width: 100%; padding: 2rem; box-shadow: 0 28px 65px rgba(0, 31, 64, 0.25); border: 1px solid var(--border-light); position: relative; animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes modalPop { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-close-btn { position: absolute; top: 1.25rem; right: 1.25rem; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border-light); background: var(--bg-soft); color: var(--deep-blue-motum); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .modal-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin: 1.25rem 0; }
+    .modal-spec-box { background: var(--bg-soft); padding: 0.85rem 1rem; border-radius: 14px; }
+    .modal-spec-box span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .modal-spec-box strong { display: block; font-size: 0.88rem; color: var(--deep-blue-motum); margin-top: 0.2rem; }
+    .modal-highlights-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; padding-top: 0.95rem; border-top: 1px solid var(--border-light); margin-bottom: 1.35rem; }
+    .modal-highlights-list li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; color: var(--text-primary); }
+    .modal-highlights-list li i { color: var(--azul-motum); flex-shrink: 0; margin-top: 2px; }
+
+    .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1120px) { .partner-logos-strip { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; } }
+    @media (max-width: 1060px) {
+      .panoramic-band-grid { grid-template-columns: 1fr; gap: 1.35rem; }
+      .partner-impact-col { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+      .partner-impact-col .partner-detail-btn { width: auto; }
+    }
+    @media (max-width: 680px) {
+      .partners-hero-panoramic { height: 480px; }
+      .partner-logos-strip { grid-template-columns: repeat(2, 1fr); }
+      .modal-specs-grid { grid-template-columns: 1fr; }
+      .partner-impact-col { flex-direction: column; align-items: stretch; }
+      .partner-impact-col .partner-detail-btn, .partners-cta-band .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main>
+    <section class="partners-hero-panoramic" id="storyStageCard">
+      <div class="hero-story-backgrounds">
+        <div class="story-bg-layer active"><img src="imagenes/nosotros-hero.webp" alt="" onerror="this.style.display='none';"></div>
+        <div class="story-bg-layer bg-cloud"></div>
+        <div class="story-bg-layer"><img src="imagenes/nosotros-equipo.webp" alt="" onerror="this.style.display='none';"></div>
+        <div class="story-bg-layer bg-ai"></div>
+      </div>
+
+      <div class="hero-panoramic-overlay"></div>
+
+      <div class="hero-panoramic-body motum-container">
+        <div class="hero-bottom-split">
+          <div class="hero-main-headline">
+            <h1>Nos asociamos con los <span>líderes globales</span> del autotransporte</h1>
+            <p>Conectividad OEM, telecomunicaciones, nube e inteligencia artificial integradas en un solo ecosistema.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="#directorio-socios" class="btn-primary">
+              <span>Conocer nuestros 8 socios</span>
+              <i data-lucide="arrow-down" style="width:16px; height:16px;"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-story-footer-bar">
+        <div class="motum-container hero-story-footer-inner"><div class="story-thumbs-wrap">
+          <div class="story-thumbs-row">
+            <button type="button" class="story-thumb-btn active" data-goto-story="0">
+              <span class="story-thumb-icon"><i data-lucide="truck" style="width:17px; height:17px;"></i></span>
+              <div class="story-thumb-info"><strong>Freightliner</strong><span>EFL Cascadia®</span></div>
+            </button>
+            <button type="button" class="story-thumb-btn" data-goto-story="1">
+              <span class="story-thumb-icon"><i data-lucide="cloud" style="width:17px; height:17px;"></i></span>
+              <div class="story-thumb-info"><strong>Google Cloud</strong><span>99.99% Uptime</span></div>
+            </button>
+            <button type="button" class="story-thumb-btn" data-goto-story="2">
+              <span class="story-thumb-icon"><i data-lucide="shield-alert" style="width:17px; height:17px;"></i></span>
+              <div class="story-thumb-info"><strong>ANTP-SOS</strong><span>Alianza SSPC</span></div>
+            </button>
+            <button type="button" class="story-thumb-btn" data-goto-story="3">
+              <span class="story-thumb-icon"><i data-lucide="cpu" style="width:17px; height:17px;"></i></span>
+              <div class="story-thumb-info"><strong>IA &amp; Motor</strong><span>Cummins • Lytx</span></div>
+            </button>
+          </div>
+
+          <div class="story-arrows-group">
+            <button type="button" class="story-nav-btn" id="storyPrevBtn" aria-label="Anterior"><i data-lucide="chevron-left" style="width:15px; height:15px;"></i></button>
+            <button type="button" class="story-nav-btn" id="storyNextBtn" aria-label="Siguiente"><i data-lucide="chevron-right" style="width:15px; height:15px;"></i></button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logo-ribbon-band" aria-label="Nuestros 8 socios comerciales">
+      <div class="motum-container">
+        <div class="logo-ribbon-label">Alianzas oficiales que integran nuestro ecosistema</div>
+        <div class="partner-logos-strip">
+          <a href="#socio-freightliner" class="partner-logo-link" title="Freightliner">
+            <img src="imagenes/logo-freightliner.png" alt="Freightliner" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">Freightliner</span>
+          </a>
+          <a href="#socio-cummins" class="partner-logo-link" title="Cummins">
+            <img src="imagenes/logo-cummins.png" alt="Cummins" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">Cummins</span>
+          </a>
+          <a href="#socio-googlecloud" class="partner-logo-link" title="Google Cloud">
+            <img src="imagenes/logo-google-cloud.png" alt="Google Cloud" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">Google Cloud</span>
+          </a>
+          <a href="#socio-antp" class="partner-logo-link" title="ANTP">
+            <img src="imagenes/logo-antp.png" alt="ANTP" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">ANTP</span>
+          </a>
+          <a href="#socio-att" class="partner-logo-link" title="AT&T">
+            <img src="imagenes/logo-att.png" alt="AT&T" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">AT&amp;T</span>
+          </a>
+          <a href="#socio-lytx" class="partner-logo-link" title="Lytx">
+            <img src="imagenes/logo-lytx.png" alt="Lytx" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">Lytx®</span>
+          </a>
+          <a href="#socio-telcel" class="partner-logo-link" title="Telcel">
+            <img src="imagenes/logo-telcel.png" alt="Telcel" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">Telcel</span>
+          </a>
+          <a href="#socio-nemodata" class="partner-logo-link" title="Nemodata">
+            <img src="imagenes/logo-nemodata.png" alt="Nemodata" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="logo-fallback-text">Nemodata</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panoramic-partners-section" id="directorio-socios">
+      <div class="directory-header-band reveal-on-scroll">
+        <div class="motum-container directory-header-inner">
+          <div>
+            <div class="eyebrow-pill">Vista Panorámica de Alianzas</div>
+            <h2>Nuestros Socios Comerciales y Tecnológicos</h2>
+            <p>Explora el alcance de cada alianza estratégica que respalda la operación de miles de unidades en México y Latinoamérica.</p>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Filtrar socios por categoría">
+            <button type="button" class="filter-pill active" data-filter="all">Todos (8)</button>
+            <button type="button" class="filter-pill" data-filter="oem">Armadoras &amp; Motores</button>
+            <button type="button" class="filter-pill" data-filter="conectividad">Conectividad &amp; Nube</button>
+            <button type="button" class="filter-pill" data-filter="ia">Video IA &amp; Analítica</button>
+            <button type="button" class="filter-pill" data-filter="industria">Asociaciones</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panoramic-partner-list">
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-freightliner" data-category="oem">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-freightliner.png" alt="Freightliner" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">Freightliner</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">Armadora OEM</span>
+                <span class="partner-year-pill">Alianza desde 2015</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Conectividad de planta mediante Enlace Freightliner (EFL)</h4>
+              <p>Desde 2015 somos aliado estratégico en el desarrollo de conectividad para todo el portafolio de Daimler Trucks®. Cada tractocamión Cascadia® producido para el mercado mexicano cuenta con tecnología de conectividad TecnoMotum® incluida durante los primeros 3 años.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Integración nativa de fábrica</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Cobertura en todo el portafolio Daimler Trucks®</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Incluido en Cascadia®</span>
+                <strong class="kpi-value">3 años</strong>
+                <span class="kpi-caption">de conectividad TecnoMotum® desde planta</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="freightliner">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-cummins" data-category="oem">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-cummins.png" alt="Cummins" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">Cummins</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">Motores Pesados</span>
+                <span class="partner-year-pill">Alianza desde 2011</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Lectura electrónica profunda y clasificación de códigos de falla</h4>
+              <p>En 2011 iniciamos nuestra relación comercial para ofrecer a las flotas la mayor profundidad de lectura en motores Cummins, así como la clasificación precisa y oportuna de códigos de falla para prevenir paros no programados en ruta.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Diagnóstico avanzado de motor</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Clasificación inteligente de fallas</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Trayectoria Conjunta</span>
+                <strong class="kpi-value">+14 años</strong>
+                <span class="kpi-caption">de telemetría profunda en motores Cummins</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="cummins">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-googlecloud" data-category="conectividad">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-google-cloud.png" alt="Google Cloud" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">Google Cloud</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">Cloud Native</span>
+                <span class="partner-year-pill">Alta Disponibilidad</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Plataforma 100% nativa en la nube de alta disponibilidad</h4>
+              <p>Tenemos una alianza tecnológica con Google, ya que nuestra infraestructura es 100% nativa de la nube. Esto nos permite procesar millones de eventos en tiempo real y lograr un 99.99% de up-time en nuestra plataforma.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Arquitectura 100% Cloud Native</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Escalabilidad y seguridad empresarial</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Continuidad Operativa</span>
+                <strong class="kpi-value">99.99%</strong>
+                <span class="kpi-caption">de up-time en plataforma MOTUM</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="googlecloud">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-antp" data-category="industria">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-antp.png" alt="ANTP" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">ANTP</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">Seguridad Patrimonial</span>
+                <span class="partner-year-pill">ANTP-SOS + SSPC</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Plataforma ANTP-SOS para respuesta inmediata ante robos</h4>
+              <p>Somos socios activos de la ANTP con quienes compartimos objetivos clave dentro de la industria. Junto con ellos y la SSPC lanzamos la Plataforma ANTP-SOS para actuar de manera eficaz y oportuna ante robos en carretera, elevando la recuperación de unidades y mercancía.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Coordinación institucional ANTP y SSPC</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Reacción oportuna ante siniestros</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Protocolo Nacional</span>
+                <strong class="kpi-value">ANTP-SOS</strong>
+                <span class="kpi-caption">respuesta coordinada en carretera</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="antp">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-att" data-category="conectividad">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-att.png" alt="AT&T" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">AT&amp;T</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">Conectividad Móvil</span>
+                <span class="partner-year-pill">Alianza desde 2022</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Red móvil de alta velocidad con alcance en Norteamérica</h4>
+              <p>Aliado estratégico en conectividad desde 2022. Cuenta con la red móvil de alta velocidad más grande de Norteamérica, cubriendo actualmente a más de 400 millones de personas y empresas y abriendo amplias posibilidades de operación continua.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Alta velocidad de transmisión de datos</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Cobertura regional en Norteamérica</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Alcance de Red</span>
+                <strong class="kpi-value">+400M</strong>
+                <span class="kpi-caption">personas y empresas cubiertas en Norteamérica</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="att">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-lytx" data-category="ia">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-lytx.png" alt="Lytx" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">Lytx®</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">Video IA &amp; Seguridad</span>
+                <span class="partner-year-pill">+20 años de experiencia</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Tecnología inteligente de video para prevenir riesgos en ruta</h4>
+              <p>Lytx® cuenta con más de 20 años de trayectoria y miles de millones de kilómetros de video y variables de carretera revisadas profesionalmente para diseñar soluciones inteligentes que resuelven los desafíos diarios de las flotas comerciales.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Prevención activa de accidentes en cabina</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Miles de millones de km analizados</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Experiencia Global</span>
+                <strong class="kpi-value">+20 años</strong>
+                <span class="kpi-caption">liderando videotelemática comercial</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="lytx">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-telcel" data-category="conectividad">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-telcel.png" alt="Telcel" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">Telcel</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">Conectividad Nacional</span>
+                <span class="partner-year-pill">31 años de liderazgo</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Cobertura celular líder en todo el territorio mexicano</h4>
+              <p>Parte de América Móvil (presente en 25 países de América y Europa), Telcel es la empresa líder de telecomunicaciones y servicios de valor agregado en México, cubriendo a más del 95% de la población y a más de 76 millones de usuarios.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Respaldo de América Móvil en 25 países</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Enlace celular en corredores logísticos</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Cobertura en México</span>
+                <strong class="kpi-value">+95%</strong>
+                <span class="kpi-caption">de la población (+76 millones de usuarios)</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="telcel">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panoramic-partner-band reveal-on-scroll" id="socio-nemodata" data-category="ia">
+          <div class="motum-container panoramic-band-grid">
+            <div class="partner-identity-col">
+              <div class="partner-band-logo-wrap">
+                <img src="imagenes/logo-nemodata.png" alt="Nemodata" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="band-logo-fallback">Nemodata</span>
+              </div>
+              <div class="partner-meta-badges">
+                <span class="partner-category-tag">IA &amp; Analítica</span>
+                <span class="partner-year-pill">Salud Predictiva</span>
+              </div>
+            </div>
+            <div class="partner-narrative-col">
+              <h4>Orquestación de datos e IA para maximizar la salud de tu flota</h4>
+              <p>Mediante la agregación de datos, modelos exclusivos de inteligencia artificial y orquestación de conocimientos, Nemodata transforma la toma de decisiones estratégicas permitiendo acciones proactivas para una gestión de flotas eficiente y sostenible.</p>
+              <div class="panoramic-highlights-row">
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Modelos exclusivos de IA operativa</span>
+                <span class="panoramic-highlight-item"><i data-lucide="check-circle-2" style="width:16px; height:16px;"></i> Decisiones proactivas basadas en datos</span>
+              </div>
+            </div>
+            <div class="partner-impact-col">
+              <div class="impact-kpi-block">
+                <span class="kpi-eyebrow">Inteligencia Aplicada</span>
+                <strong class="kpi-value">IA 360°</strong>
+                <span class="kpi-caption">salud predictiva y eficiencia de flota</span>
+              </div>
+              <button type="button" class="partner-detail-btn" data-partner="nemodata">
+                <span>Ficha de alianza</span>
+                <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="motum-container partners-cta-wrapper">
+      <section class="partners-cta-band reveal-on-scroll">
+        <div>
+          <h2>Respaldo tecnológico de clase mundial en cada kilómetro</h2>
+          <p>Conoce cómo integramos estas alianzas en nuestras soluciones de telemetría, videovigilancia y analítica para el autotransporte.</p>
+        </div>
+        <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+          <a href="soluciones.html" class="btn-secondary" style="border:none;">Explorar soluciones</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="partner-modal-backdrop" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="partner-modal-card">
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Cerrar ficha">
+        <i data-lucide="x" style="width:18px; height:18px;"></i>
+      </button>
+      <div class="eyebrow-pill" id="modalBadge" style="margin-bottom:0.65rem;">Alianza Comercial</div>
+      <h3 id="modalTitle" style="font-size:1.35rem; color:var(--deep-blue-motum); margin-bottom:0.5rem;"></h3>
+      <p id="modalDesc" style="font-size:0.9rem; color:var(--text-body); line-height:1.55;"></p>
+
+      <div class="modal-specs-grid">
+        <div class="modal-spec-box"><span>Enfoque de la Alianza</span><strong id="modalSpec1"></strong></div>
+        <div class="modal-spec-box"><span>Impacto en tu Flota</span><strong id="modalSpec2"></strong></div>
+      </div>
+
+      <ul class="modal-highlights-list" id="modalBullets"></ul>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-secondary" id="modalCloseFooterBtn">Cerrar ficha</button>
+      </div>
+    </div>
+  </div>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('storyStageCard');
+      const bgLayers = Array.from(document.querySelectorAll('.story-bg-layer'));
+      const thumbs = Array.from(document.querySelectorAll('.story-thumb-btn'));
+      const prevBtn = document.getElementById('storyPrevBtn');
+      const nextBtn = document.getElementById('storyNextBtn');
+      if (!stage || bgLayers.length === 0) return;
+
+      let currentIdx = 0;
+      let autoTimer = null;
+
+      function activateStory(index) {
+        currentIdx = (index + bgLayers.length) % bgLayers.length;
+        bgLayers.forEach((layer, i) => layer.classList.toggle('active', i === currentIdx));
+        thumbs.forEach((thumb, i) => thumb.classList.toggle('active', i === currentIdx));
+      }
+
+      function startAutoCycle() {
+        stopAutoCycle();
+        autoTimer = setInterval(() => activateStory(currentIdx + 1), 5500);
+      }
+      function stopAutoCycle() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { activateStory(currentIdx - 1); startAutoCycle(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { activateStory(currentIdx + 1); startAutoCycle(); });
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          activateStory(Number(thumb.getAttribute('data-goto-story')));
+          startAutoCycle();
+        });
+      });
+
+      stage.addEventListener('mouseenter', stopAutoCycle);
+      stage.addEventListener('mouseleave', startAutoCycle);
+      activateStory(0);
+      startAutoCycle();
+    })();
+
+    (function () {
+      const pills = document.querySelectorAll('.filter-pill');
+      const bands = document.querySelectorAll('.panoramic-partner-band');
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          const filter = pill.getAttribute('data-filter');
+          bands.forEach((band) => {
+            const cat = band.getAttribute('data-category');
+            band.classList.toggle('hidden-band', !(filter === 'all' || cat === filter));
+          });
+        });
+      });
+    })();
+
+    (function () {
+      const partnerDetails = {
+        freightliner: {
+          badge: 'Freightliner • Daimler Trucks® (Desde 2015)',
+          title: 'Conectividad Oficial Enlace Freightliner (EFL)',
+          desc: 'Desde 2015 somos aliado estratégico en el desarrollo de conectividad para todo el portafolio de Daimler Trucks®. Cada Cascadia® producido para el mercado mexicano cuenta con tecnología de conectividad TecnoMotum® incluida durante los primeros 3 años.',
+          spec1: 'Conectividad OEM de Fábrica (EFL)',
+          spec2: '3 años incluidos en Cascadia® México',
+          bullets: [
+            'Integración nativa en el portafolio de Daimler Trucks®',
+            'Visibilidad inmediata desde la entrega de la unidad nueva',
+            'Telemetría certificada sin intervenciones externas al arnés'
+          ]
+        },
+        cummins: {
+          badge: 'Cummins (Alianza desde 2011)',
+          title: 'Lectura Profunda y Diagnóstico en Motores Cummins',
+          desc: 'Iniciamos nuestra relación comercial en 2011 con el objetivo de brindar a nuestros clientes la mayor profundidad de lectura en motores Cummins, así como una clasificación precisa de códigos de falla.',
+          spec1: 'Telemetría Electrónica de Motor',
+          spec2: 'Mantenimiento Preventivo y Ahorro',
+          bullets: [
+            'Extracción detallada de variables operativas del motor Cummins',
+            'Clasificación por severidad de códigos de falla para evitar paros',
+            'Más de una década de experiencia conjunta en transporte pesado'
+          ]
+        },
+        googlecloud: {
+          badge: 'Google Cloud',
+          title: 'Infraestructura 100% Nativa en la Nube',
+          desc: 'Nuestra plataforma opera sobre infraestructura 100% nativa de Google Cloud, lo que nos permite alcanzar un 99.99% de up-time y procesar millones de eventos de flotas en tiempo real.',
+          spec1: 'Arquitectura 100% Cloud Native',
+          spec2: '99.99% de Up-time Operativo',
+          bullets: [
+            'Alta disponibilidad continua para centros de monitoreo 24/7',
+            'Procesamiento veloz de telemetría, alertas y analítica',
+            'Estándares globales de seguridad y respaldo de información'
+          ]
+        },
+        antp: {
+          badge: 'ANTP • Plataforma ANTP-SOS',
+          title: 'Alianza con ANTP y SSPC contra el Robo en Carretera',
+          desc: 'Como socios activos de la Asociación Nacional de Transporte Privado, lanzamos en conjunto la Plataforma ANTP-SOS que conecta con la SSPC para ofrecer una respuesta inmediata y contundente ante robos en carretera.',
+          spec1: 'Protocolo ANTP-SOS + SSPC',
+          spec2: 'Recuperación de Unidades y Carga',
+          bullets: [
+            'Activación oportuna de protocolos ante incidentes en ruta',
+            'Colaboración institucional entre industria y autoridades',
+            'Incremento en la probabilidad de recuperación patrimonial'
+          ]
+        },
+        att: {
+          badge: 'AT&T (Aliado desde 2022)',
+          title: 'Conectividad Móvil de Alta Velocidad en Norteamérica',
+          desc: 'Uno de nuestros aliados clave en conectividad desde 2022. Su red móvil de alta velocidad, la más grande de Norteamérica, cubre a más de 400 millones de personas y empresas.',
+          spec1: 'Red Móvil Norteamérica',
+          spec2: '+400M Personas y Empresas Cubiertas',
+          bullets: [
+            'Conectividad robusta para operaciones nacionales y transfronterizas',
+            'Transmisión estable de telemetría y alertas en ruta',
+            'Respaldo de una de las redes móviles más amplias de la región'
+          ]
+        },
+        lytx: {
+          badge: 'Lytx® • Videotelemática Inteligente',
+          title: 'Tecnología Inteligente de Video y Prevención Vial',
+          desc: 'Lytx® aporta más de 20 años de experiencia y miles de millones de kilómetros de video y variables de carretera revisadas profesionalmente para resolver los desafíos de seguridad en flotas comerciales.',
+          spec1: 'Video IA & Variables de Carretera',
+          spec2: '+20 Años de Experiencia Global',
+          bullets: [
+            'Prevención activa de accidentes mediante visión artificial',
+            'Respaldo de miles de millones de kilómetros analizados',
+            'Evidencia clara para coaching de operadores y seguridad vial'
+          ]
+        },
+        telcel: {
+          badge: 'Telcel • América Móvil',
+          title: 'Liderazgo en Telecomunicaciones en México',
+          desc: 'Parte de América Móvil (presente en 25 países de América y Europa), Telcel cuenta con 31 años de experiencia y cubre a más del 95% de la población en México, representando más de 76 millones de usuarios.',
+          spec1: 'Cobertura Celular Nacional',
+          spec2: '+95% de la Población en México',
+          bullets: [
+            'Alcance celular en los principales corredores carreteros del país',
+            'Respaldo de infraestructura líder en telecomunicaciones',
+            'Comunicación constante con tus unidades en tránsito'
+          ]
+        },
+        nemodata: {
+          badge: 'Nemodata • Inteligencia Artificial',
+          title: 'Orquestación de Datos e IA para Salud de Flotas',
+          desc: 'Mediante agregación de datos, modelos exclusivos de IA y orquestación de conocimientos, Nemodata impulsa decisiones proactivas basadas en datos para maximizar la salud operativa y sostenibilidad de las flotas.',
+          spec1: 'Modelos Exclusivos de IA',
+          spec2: 'Gestión Proactiva y Sostenible',
+          bullets: [
+            'Transformación de datos complejos en decisiones estratégicas',
+            'Monitoreo inteligente de la salud mecánica y operativa de la flota',
+            'Impacto significativo en eficiencia y continuidad de ruta'
+          ]
+        }
+      };
+
+      const modal = document.getElementById('partnerModal');
+      const closeBtn = document.getElementById('closeModalBtn');
+      const closeFooterBtn = document.getElementById('modalCloseFooterBtn');
+
+      document.querySelectorAll('.partner-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const data = partnerDetails[btn.getAttribute('data-partner')];
+          if (!data) return;
+          document.getElementById('modalBadge').textContent = data.badge;
+          document.getElementById('modalTitle').textContent = data.title;
+          document.getElementById('modalDesc').textContent = data.desc;
+          document.getElementById('modalSpec1').textContent = data.spec1;
+          document.getElementById('modalSpec2').textContent = data.spec2;
+          document.getElementById('modalBullets').innerHTML = data.bullets
+            .map((b) => `<li><i data-lucide="check-circle-2" style="width:15px; height:15px;"></i> ${b}</li>`)
+            .join('');
+          if (window.refreshIcons) window.refreshIcons();
+          modal.classList.add('open');
+        });
+      });
+
+      function closeModal() { modal.classList.remove('open'); }
+      closeBtn.addEventListener('click', closeModal);
+      if (closeFooterBtn) closeFooterBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+    })();
+
+    (function () {
+      const targets = document.querySelectorAll('.reveal-on-scroll');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      targets.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

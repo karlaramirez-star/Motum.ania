@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Nosotros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { overflow-x: clip !important; }
+
+    .about-hero-wrapper { position: relative; height: 118vh; background: #FFFFFF; }
+    .about-hero {
+      position: sticky;
+      top: 68px;
+      width: 100%;
+      height: calc(100vh - 68px);
+      min-height: 580px;
+      background: radial-gradient(circle at 55% 42%, #FFFFFF 0%, #F6F9FD 72%, #EDF2F9 100%);
+      display: flex;
+      align-items: flex-end;
+      padding-block: 3.25rem;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .motum-stage-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      pointer-events: none;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .motum-stage-svg { width: 100%; height: 100%; max-width: 1440px; overflow: visible; }
+
+    .morph-stage {
+      position: absolute;
+      top: 43%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      width: min(860px, 84vw);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: clamp(1rem, 2.8vw, 2.6rem);
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .morph-stage.active { opacity: 1; }
+
+    .morph-item {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(22px) scale(0.88);
+      filter: drop-shadow(0 10px 18px rgba(0, 91, 187, 0.14));
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.7s ease;
+      will-change: transform, opacity;
+    }
+    .morph-item img { width: 100%; max-width: 165px; height: auto; display: block; }
+
+    .morph-stage.active .morph-item-1 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.05s; }
+    .morph-stage.active .morph-item-2 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.17s; }
+    .morph-stage.active .morph-item-3 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.29s; }
+    .morph-stage.active .morph-item-4 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.41s; }
+
+    .morph-stage.fused .morph-item-1 { transform: translate(162%, 22%) scale(1.24); opacity: 0; transition: transform 1.05s cubic-bezier(0.32, 0, 0.2, 1), opacity 0.55s ease 0.48s; }
+    .morph-stage.fused .morph-item-2 { transform: translate(54%, -18%) scale(1.15); opacity: 0; transition: transform 0.95s cubic-bezier(0.32, 0, 0.2, 1), opacity 0.5s ease 0.35s; }
+    .morph-stage.fused .morph-item-3 { transform: translate(-54%, -34%) scale(1.72, 1.25); opacity: 0; transition: transform 1.05s cubic-bezier(0.32, 0, 0.2, 1), opacity 0.55s ease 0.48s; }
+    .morph-stage.fused .morph-item-4 { transform: translate(-162%, -20%) scale(1.15); opacity: 0; transition: transform 0.95s cubic-bezier(0.32, 0, 0.2, 1), opacity 0.5s ease 0.35s; }
+
+    .official-logo-stage {
+      position: absolute;
+      top: 43%;
+      left: 52%;
+      transform: translate(-50%, -50%) scale(0.90);
+      width: min(560px, 66vw);
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .official-logo-stage.active { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .official-logo-stage img { width: 100%; height: auto; display: block; animation: logoBreath 4.5s ease-in-out infinite; }
+    @keyframes logoBreath { 0%, 100% { filter: drop-shadow(0 14px 28px rgba(0, 91, 187, 0.10)); } 50% { filter: drop-shadow(0 20px 38px rgba(0, 91, 187, 0.20)); } }
+
+    .about-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(246, 249, 253, 0.65) 22%, rgba(255, 255, 255, 0) 45%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .about-hero-footer {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .about-hero-content { max-width: 470px; will-change: transform, opacity; }
+    .about-hero .eyebrow-pill { background: rgba(0, 91, 187, 0.12); color: var(--azul-motum); margin-bottom: 0.75rem; }
+    .about-hero h1 { font-size: clamp(1.45rem, 2.5vw, 2.2rem); line-height: 1.2; font-weight: 700; color: var(--deep-blue-motum); margin-bottom: 0.65rem; }
+    .about-hero p { font-size: 0.9rem; line-height: 1.5; color: var(--text-body); font-weight: 400; }
+
+    .hero-right-controls { display: flex; align-items: center; gap: 1.25rem; }
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 91, 187, 0.22);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--deep-blue-motum);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .replay-btn:hover { background: var(--azul-motum); color: #FFFFFF; border-color: var(--azul-motum); }
+    .hero-scroll-cue { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--azul-motum); letter-spacing: 0.04em; text-transform: uppercase; animation: floatCue 2.2s ease-in-out infinite; }
+    @keyframes floatCue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    .scene-layer { opacity: 0; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .scene-layer.active { opacity: 1; }
+    .scene-timeline { opacity: 0; transition: opacity 0.75s ease; }
+    .scene-timeline.active { opacity: 1; }
+    .scene-timeline.exit-out { opacity: 0; transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
+    .timeline-track-a { transform: translateX(1550px); }
+    .scene-timeline.step-2004 .timeline-track-a { transform: translateX(-760px); transition: transform 2.75s cubic-bezier(0.16, 1, 0.3, 1); }
+    .scene-timeline.step-2011 .timeline-track-a { transform: translateX(-2860px); transition: transform 4.5s cubic-bezier(0.42, 0, 0.22, 1); }
+    .other-year-node { transition: opacity 0.55s ease; }
+    .scene-timeline.focus-2004 .other-year-node, .scene-timeline.focus-2011 .other-year-node { opacity: 0.36; }
+    .node-2004-core { transform-origin: center; transform-box: fill-box; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .scene-timeline.focus-2004 .node-2004-core { transform: scale(1.32); }
+    .shockwave-2004 { opacity: 0; transform-origin: center; transform-box: fill-box; transform: scale(0.3); }
+    .scene-timeline.focus-2004 .shockwave-2004 { animation: shockwaveBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; }
+    @keyframes shockwaveBurst { 0% { transform: scale(0.35); opacity: 0.95; stroke-width: 4.5; } 100% { transform: scale(3.9); opacity: 0; stroke-width: 0.6; } }
+    .pill-2004 { opacity: 0; transform-origin: 0px 26px; transform: scale(3.2) translateY(-18px); }
+    .scene-timeline.focus-2004 .pill-2004 { animation: pill2004DramaticDrop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .scene-timeline.step-2011 .pill-2004 { opacity: 1; transform: scale(1) translateY(0); }
+    .caption-2004 { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.35s ease; }
+    .scene-timeline.focus-2004 .caption-2004 { opacity: 1; transform: translateY(0); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s; }
+    @keyframes pill2004DramaticDrop {
+      0% { opacity: 0; transform: scale(3.25) translateY(-20px); filter: drop-shadow(0 30px 55px rgba(0, 102, 204, 0.48)); }
+      18% { opacity: 1; transform: scale(2.85) translateY(-12px); }
+      62% { opacity: 1; transform: scale(0.92) translateY(2px); filter: drop-shadow(0 10px 22px rgba(0, 102, 204, 0.28)); }
+      82% { opacity: 1; transform: scale(1.05) translateY(-1px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: drop-shadow(0 12px 24px rgba(0, 102, 204, 0.24)); }
+    }
+    .radar-core-glow { opacity: 0; transform-origin: center; transform-box: fill-box; transition: opacity 0.6s ease; }
+    .scene-timeline.focus-2004 .radar-core-glow { opacity: 1; animation: radarCorePulse 2.7s ease-in-out infinite; }
+    @keyframes radarCorePulse { 0%, 100% { transform: scale(0.98); opacity: 0.48; } 50% { transform: scale(1.16); opacity: 0.78; } }
+    .radar-ring { opacity: 0; transform-origin: center; transform-box: fill-box; }
+    .scene-timeline.focus-2004 .radar-ring.r1 { animation: radarPing 2.7s linear 0.1s infinite; }
+    .scene-timeline.focus-2004 .radar-ring.r2 { animation: radarPing 2.7s linear 1.0s infinite; }
+    .scene-timeline.focus-2004 .radar-ring.r3 { animation: radarPing 2.7s linear 1.9s infinite; }
+    @keyframes radarPing { 0% { transform: scale(0.35); opacity: 0; } 12% { opacity: 0.78; } 50% { transform: scale(1.95); opacity: 0.42; } 85% { transform: scale(3.1); opacity: 0.08; } 100% { transform: scale(3.5); opacity: 0; } }
+
+    .fleet-units-overlay { opacity: 0; transition: opacity 0.4s ease; }
+    .scene-timeline.fleet-active .fleet-units-overlay { opacity: 1; }
+    .fleet-unit-node { opacity: 0; transition: opacity 0.45s ease; }
+    .scene-timeline.fleet-step-1 .fleet-unit-1,
+    .scene-timeline.fleet-step-2 .fleet-unit-2,
+    .scene-timeline.fleet-step-3 .fleet-unit-3,
+    .scene-timeline.fleet-step-4 .fleet-unit-4 { opacity: 1; }
+    .fleet-bounce-1 { animation: unitSuspension 0.75s ease-in-out infinite; }
+    .fleet-bounce-2 { animation: unitSuspension 0.85s ease-in-out 0.18s infinite; }
+    .fleet-bounce-3 { animation: unitSuspension 0.80s ease-in-out 0.34s infinite; }
+    .fleet-bounce-4 { animation: unitSuspension 0.70s ease-in-out 0.10s infinite; }
+    @keyframes unitSuspension { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+
+    .pill-2011 { opacity: 0; transform: translateY(12px) scale(0.9); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .scene-timeline.focus-2011 .pill-2011 { opacity: 1; transform: translateY(0) scale(1); }
+    .caption-2011 { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.35s ease; }
+    .scene-timeline.focus-2011 .caption-2011 { opacity: 1; transform: translateY(0); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
+    .expand-2011 { transform-origin: center; transform-box: fill-box; transform: scale(0); opacity: 0.25; transition: transform 1.25s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, opacity 0.6s ease 0.3s; }
+    .scene-timeline.focus-2011 .expand-2011 { transform: scale(18); opacity: 0.14; }
+
+    .trio-word { opacity: 0; transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .scene-3a.active .trio-center { opacity: 1; transform: translateY(0); }
+    .scene-3a:not(.active) .trio-center { transform: translateY(16px); }
+    .scene-3a.active .trio-left { opacity: 1; transform: translateX(0); transition-delay: 0.3s; }
+    .scene-3a:not(.active) .trio-left { transform: translateX(40px); }
+    .scene-3a.active .trio-right { opacity: 1; transform: translateX(0); transition-delay: 0.5s; }
+    .scene-3a:not(.active) .trio-right { transform: translateX(-40px); }
+
+    .curtain-sheet { position: relative; z-index: 10; margin-top: -18vh; background: var(--bg-page); border-top: 1px solid var(--border-light); box-shadow: 0 -20px 50px rgba(0, 47, 95, 0.12); }
+    .manifesto-band { padding-block: 5rem 5.25rem; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 3.5rem; align-items: center; }
+    .manifesto-band h2 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); margin-bottom: 1rem; }
+
+    .dna-micro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border-light); }
+    .dna-item { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .dna-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(0, 91, 187, 0.08); color: var(--azul-motum); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dna-item strong { display: block; font-size: 0.9rem; color: var(--deep-blue-motum); line-height: 1.25; margin-bottom: 0.2rem; }
+    .dna-item span { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; }
+
+    .manifesto-quote { background: var(--bg-soft); border-left: 4px solid var(--azul-motum); padding: 2.35rem; border-radius: 0 20px 20px 0; box-shadow: var(--shadow-card); }
+    .manifesto-quote blockquote { font-size: clamp(1.08rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--deep-blue-motum); line-height: 1.45; margin-bottom: 0.75rem; }
+
+    .panoramic-showcase-band { padding-top: 0; padding-bottom: 5rem; background: var(--bg-soft); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+    .full-bleed-banner { position: relative; width: 100%; height: clamp(460px, 78vh, 860px); background: var(--deep-blue-motum); overflow: hidden; display: flex; align-items: flex-end; padding-block: 3rem; color: #FFFFFF; }
+    .full-bleed-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; z-index: 1; transform: scale(1.08); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .full-bleed-banner.is-visible img { transform: scale(1); }
+    .full-bleed-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 31, 64, 0.85) 0%, rgba(0, 47, 95, 0.42) 32%, transparent 62%); z-index: 2; pointer-events: none; }
+    .full-bleed-content { position: relative; z-index: 3; max-width: 560px; opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; }
+    .full-bleed-banner.is-visible .full-bleed-content { opacity: 1; transform: translateY(0); }
+    .full-bleed-content .eyebrow-pill { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; backdrop-filter: blur(6px); margin-bottom: 0.75rem; }
+    .full-bleed-content h2 { font-size: clamp(1.55rem, 2.5vw, 2.2rem); line-height: 1.2; font-weight: 700; margin-bottom: 0.65rem; color: #FFFFFF; }
+    .full-bleed-content p { font-size: 0.92rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92); font-weight: 300; }
+
+    .pillars-strip { padding-top: 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .pillar-item span.step-num { font-size: 0.78rem; font-weight: 700; color: var(--azul-motum); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 0.35rem; }
+    .pillar-item h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+    .pillar-item p { font-size: 0.92rem; color: var(--text-body); }
+
+    .editorial-rows { padding-block: 5.5rem; display: flex; flex-direction: column; gap: 5.5rem; }
+    .editorial-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .editorial-row.reverse .editorial-media { order: 2; }
+    .editorial-media { width: 100%; height: 410px; border-radius: 24px; background: var(--bg-soft); overflow: hidden; box-shadow: var(--shadow-card); }
+    .editorial-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .editorial-row:hover .editorial-media img { transform: scale(1.03); }
+    .editorial-copy h2 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.25; margin-bottom: 1rem; }
+    .editorial-copy p { color: var(--text-body); font-size: 0.98rem; margin-bottom: 1.25rem; }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .check-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; font-weight: 500; color: var(--text-primary); }
+    .check-list i { color: var(--azul-motum); flex-shrink: 0; margin-top: 2px; }
+
+    .about-cta-wrapper { padding-bottom: 5rem; }
+    .about-cta-band { padding: 3.5rem; border-radius: 28px; background: linear-gradient(120deg, var(--deep-blue-motum) 0%, var(--azul-motum) 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .about-cta-band h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 0.4rem; }
+    .about-cta-band p { color: rgba(255, 255, 255, 0.85); max-width: 580px; }
+
+    .reveal-on-scroll { opacity: 0; transform: translateY(32px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+
+    @media (max-width: 960px) {
+      .about-hero-wrapper { height: auto; }
+      .about-hero { position: relative; top: 0; height: auto; min-height: 82vh; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding-block: 2rem 2.25rem; gap: 1.15rem; }
+      .motum-stage-container { position: relative; inset: auto; width: 100%; height: 44vh; min-height: 280px; max-height: 380px; margin-bottom: 0.25rem; }
+      .motum-stage-svg { transform: scale(1.22); transform-origin: center center; }
+      .morph-stage { top: 24%; left: 50%; width: 86vw; }
+      .official-logo-stage { top: 24%; left: 50%; width: min(360px, 74vw); }
+      .about-hero-content { max-width: 100%; }
+      .curtain-sheet { margin-top: 0; }
+      .hero-scroll-cue { display: none; }
+      .full-bleed-banner { height: 480px; padding-block: 2rem; }
+      .manifesto-band { padding-block: 3.5rem; grid-template-columns: 1fr; gap: 2rem; }
+      .editorial-rows { padding-block: 3.75rem; gap: 3.5rem; }
+      .editorial-row, .pillars-strip, .dna-micro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .editorial-row.reverse .editorial-media { order: 0; }
+      .editorial-media { height: 290px; }
+      .about-cta-band { padding: 2.25rem 1.75rem; border-radius: 22px; }
+      .about-cta-wrapper { padding-bottom: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main>
+    <div class="about-hero-wrapper" id="heroWrapper">
+      <section class="about-hero" id="aboutHero">
+        <div class="motum-stage-container" id="motumStage">
+          <svg class="motum-stage-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid meet" aria-label="Evolución histórica de MOTUM">
+            <defs>
+              <radialGradient id="radarGlowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0066CC" stop-opacity="0.28"/>
+                <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.10"/>
+                <stop offset="100%" stop-color="#0066CC" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <g class="scene-layer scene-timeline" id="sceneTimeline" transform="translate(0, -35)">
+              <g class="fleet-units-overlay">
+                <g class="fleet-unit-node fleet-unit-1" transform="translate(335, 198)">
+                  <g transform="translate(-52, -32)">
+                    <g class="fleet-bounce-1">
+                      <rect x="2" y="34" width="28" height="5" rx="2" fill="#002F5F"/>
+                      <path d="M 6 34 L 10 29 L 22 29 L 24 34 Z" fill="#38BDF8"/>
+                      <rect x="27" y="4" width="3.5" height="28" rx="1.5" fill="#94A3B8"/>
+                      <path d="M 27 4 Q 27 0 31 0" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M 30 34 L 30 9 C 30 5 33 3 38 3 L 58 3 L 67 16 L 94 20 C 99 21 102 24 102 29 L 102 34 Z" fill="#0066CC"/>
+                      <path d="M 38 3 L 58 3 L 55 -2 C 46 -2 40 0 38 3 Z" fill="#38BDF8"/>
+                      <path d="M 66 17 L 88 20 C 92 21 94 23 95 26 L 66 26 Z" fill="#FFFFFF"/>
+                      <rect x="47" y="10" width="14" height="12" rx="2.5" fill="#FFFFFF" opacity="0.92"/>
+                      <line x1="101" y1="23" x2="101" y2="32" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+                      <rect x="46" y="31" width="24" height="8" rx="4" fill="#38BDF8"/>
+                      <circle cx="12" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
+                      <circle cx="12" cy="40" r="2.6" fill="#0066CC"/>
+                      <circle cx="30" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
+                      <circle cx="30" cy="40" r="2.6" fill="#0066CC"/>
+                      <circle cx="86" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
+                      <circle cx="86" cy="40" r="2.6" fill="#0066CC"/>
+                    </g>
+                  </g>
+                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Tractocamión</text>
+                </g>
+
+                <g class="fleet-unit-node fleet-unit-2" transform="translate(575, 198)">
+                  <g transform="translate(-74, -32)">
+                    <g class="fleet-bounce-2">
+                      <rect x="2" y="8" width="94" height="25" rx="12.5" fill="rgba(0, 102, 204, 0.10)" stroke="#0066CC" stroke-width="2.8"/>
+                      <line x1="28" y1="8" x2="28" y2="33" stroke="#38BDF8" stroke-width="2"/>
+                      <line x1="54" y1="8" x2="54" y2="33" stroke="#38BDF8" stroke-width="2"/>
+                      <line x1="78" y1="8" x2="78" y2="33" stroke="#38BDF8" stroke-width="2"/>
+                      <rect x="22" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
+                      <rect x="48" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
+                      <rect x="72" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
+                      <rect x="6" y="34" width="96" height="4.5" rx="2" fill="#002F5F"/>
+                      <path d="M 100 12 L 124 12 C 129 12 133 15 135 20 L 143 29 C 145 31 146 34 146 37 L 100 37 Z" fill="#0066CC"/>
+                      <path d="M 117 17 L 125 17 C 128 17 130 19 131 21 L 136 27 L 117 27 Z" fill="#FFFFFF"/>
+                      <circle cx="18" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
+                      <circle cx="18" cy="40" r="2.4" fill="#0066CC"/>
+                      <circle cx="35" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
+                      <circle cx="35" cy="40" r="2.4" fill="#0066CC"/>
+                      <circle cx="130" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
+                      <circle cx="130" cy="40" r="2.4" fill="#0066CC"/>
+                    </g>
+                  </g>
+                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Pipa / Autotanque</text>
+                </g>
+
+                <g class="fleet-unit-node fleet-unit-3" transform="translate(865, 198)">
+                  <g transform="translate(-98, -32)">
+                    <g class="fleet-bounce-3">
+                      <rect x="0" y="6" width="64" height="29" rx="3.5" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.6"/>
+                      <line x1="12" y1="16" x2="52" y2="16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                      <line x1="12" y1="24" x2="38" y2="24" stroke="#0066CC" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+                      <line x1="64" y1="33" x2="78" y2="33" stroke="#002F5F" stroke-width="3"/>
+                      <rect x="78" y="6" width="66" height="29" rx="3.5" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.6"/>
+                      <line x1="90" y1="16" x2="132" y2="16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                      <line x1="90" y1="24" x2="118" y2="24" stroke="#0066CC" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+                      <path d="M 148 12 L 170 12 C 175 12 179 15 181 20 L 189 29 C 191 31 192 34 192 37 L 148 37 Z" fill="#0066CC"/>
+                      <path d="M 164 17 L 172 17 C 175 17 177 19 178 21 L 183 27 L 164 27 Z" fill="#FFFFFF"/>
+                      <circle cx="14" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
+                      <circle cx="14" cy="40" r="2.2" fill="#0066CC"/>
+                      <circle cx="50" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
+                      <circle cx="50" cy="40" r="2.2" fill="#0066CC"/>
+                      <circle cx="71" cy="40" r="6.5" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.6"/>
+                      <circle cx="71" cy="40" r="2.2" fill="#38BDF8"/>
+                      <circle cx="92" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
+                      <circle cx="92" cy="40" r="2.2" fill="#0066CC"/>
+                      <circle cx="132" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
+                      <circle cx="132" cy="40" r="2.2" fill="#0066CC"/>
+                      <circle cx="176" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
+                      <circle cx="176" cy="40" r="2.2" fill="#0066CC"/>
+                    </g>
+                  </g>
+                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Full Doble Remolque</text>
+                </g>
+
+                <g class="fleet-unit-node fleet-unit-4" transform="translate(1135, 198)">
+                  <g transform="translate(-52, -32)">
+                    <g class="fleet-bounce-4">
+                      <rect x="4" y="6" width="60" height="30" rx="4" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.8"/>
+                      <line x1="14" y1="16" x2="54" y2="16" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+                      <line x1="14" y1="24" x2="40" y2="24" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+                      <path d="M 64 7 L 80 14 L 64 14 Z" fill="#38BDF8"/>
+                      <path d="M 64 14 L 87 14 C 92 14 96 17 98 22 L 101 30 L 101 36 L 64 36 Z" fill="#0066CC"/>
+                      <path d="M 78 18 L 87 18 C 90 18 92 20 93 22 L 96 27 L 78 27 Z" fill="#FFFFFF"/>
+                      <circle cx="22" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
+                      <circle cx="22" cy="40" r="2.4" fill="#0066CC"/>
+                      <circle cx="85" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
+                      <circle cx="85" cy="40" r="2.4" fill="#0066CC"/>
+                    </g>
+                  </g>
+                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Unidad de Reparto</text>
+                </g>
+
+                <text x="720" y="450" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
+                  Tecnología para el <tspan font-weight="700" fill="#0066CC">transporte de carga</tspan> en México
+                </text>
+              </g>
+
+              <g class="timeline-track-a" id="timelineTrackA">
+                <line x1="-600" y1="360" x2="4800" y2="360" stroke="#0066CC" stroke-width="3.5"/>
+
+                <g class="other-year-node" transform="translate(200, 360)">
+                  <circle cx="0" cy="0" r="22" fill="rgba(0, 102, 204, 0.16)"/>
+                  <circle cx="0" cy="0" r="11" fill="#0066CC"/>
+                  <text x="0" y="-36" text-anchor="middle" font-family="Poppins, sans-serif" font-size="28" font-weight="700" fill="#475569">2000</text>
+                </g>
+                <g class="other-year-node" transform="translate(520, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-32" text-anchor="middle" font-family="Poppins, sans-serif" font-size="23" font-weight="600" fill="#475569">2001</text>
+                </g>
+                <g class="other-year-node" transform="translate(840, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-32" text-anchor="middle" font-family="Poppins, sans-serif" font-size="23" font-weight="600" fill="#475569">2002</text>
+                </g>
+                <g class="other-year-node" transform="translate(1160, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-32" text-anchor="middle" font-family="Poppins, sans-serif" font-size="23" font-weight="600" fill="#475569">2003</text>
+                </g>
+
+                <g transform="translate(1480, 360)">
+                  <circle class="radar-core-glow" cx="0" cy="0" r="125" fill="url(#radarGlowGrad)"/>
+                  <circle class="shockwave-2004" cx="0" cy="0" r="72" fill="none" stroke="#0066CC" stroke-width="4.5"/>
+                  <circle class="radar-ring r1" cx="0" cy="0" r="72" fill="none" stroke="#0066CC" stroke-width="2.2"/>
+                  <circle class="radar-ring r2" cx="0" cy="0" r="72" fill="none" stroke="#0066CC" stroke-width="2.0"/>
+                  <circle class="radar-ring r3" cx="0" cy="0" r="72" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+                  <g class="node-2004-core">
+                    <circle cx="0" cy="0" r="24" fill="rgba(0, 102, 204, 0.22)"/>
+                    <circle cx="0" cy="0" r="12" fill="#0066CC"/>
+                  </g>
+                  <g transform="translate(0, -68)">
+                    <g class="pill-2004">
+                      <rect x="-68" y="-30" width="136" height="52" rx="26" fill="#0066CC"/>
+                      <polygon points="-11,21 11,21 0,34" fill="#0066CC"/>
+                      <text x="0" y="6" text-anchor="middle" font-family="Poppins, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">2004</text>
+                    </g>
+                  </g>
+                  <text class="caption-2004" x="0" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
+                    Una <tspan font-weight="700" fill="#0066CC">necesidad real</tspan> en carretera
+                  </text>
+                </g>
+
+                <g class="other-year-node" transform="translate(1780, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2005</text>
+                </g>
+                <g class="other-year-node" transform="translate(2080, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2006</text>
+                </g>
+                <g class="other-year-node" transform="translate(2380, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2007</text>
+                </g>
+                <g class="other-year-node" transform="translate(2680, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2008</text>
+                </g>
+                <g class="other-year-node" transform="translate(2980, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2009</text>
+                </g>
+                <g class="other-year-node" transform="translate(3280, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2010</text>
+                </g>
+
+                <g transform="translate(3580, 360)">
+                  <circle class="expand-2011" cx="0" cy="0" r="45" fill="#0066CC"/>
+                  <circle cx="0" cy="0" r="22" fill="rgba(0, 102, 204, 0.22)"/>
+                  <circle cx="0" cy="0" r="11" fill="#0066CC"/>
+                  <g class="pill-2011" transform="translate(0, -64)">
+                    <rect x="-62" y="-28" width="124" height="48" rx="24" fill="#0066CC"/>
+                    <polygon points="-10,19 10,19 0,31" fill="#0066CC"/>
+                    <text x="0" y="6" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">2011</text>
+                  </g>
+                  <text class="caption-2011" x="0" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
+                    Nace <tspan font-weight="700" fill="#0066CC">Motum</tspan>
+                  </text>
+                </g>
+
+                <g class="other-year-node" transform="translate(3880, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2012</text>
+                </g>
+                <g class="other-year-node" transform="translate(4180, 360)">
+                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2013</text>
+                </g>
+              </g>
+            </g>
+
+            <g class="scene-layer scene-3a" id="scene3a" transform="translate(30, -45)">
+              <text class="trio-word trio-left" x="425" y="345" text-anchor="middle" font-family="Poppins, sans-serif" font-size="24" font-weight="300" fill="#475569">Crecimos</text>
+              <line x1="530" y1="322" x2="530" y2="352" stroke="#CBD5E1" stroke-width="1.5"/>
+              <text class="trio-word trio-center" x="720" y="348" text-anchor="middle" font-family="Poppins, sans-serif" font-size="40" font-weight="600" fill="#475569">Evolucionamos</text>
+              <line x1="910" y1="322" x2="910" y2="352" stroke="#CBD5E1" stroke-width="1.5"/>
+              <text class="trio-word trio-right" x="1035" y="345" text-anchor="middle" font-family="Poppins, sans-serif" font-size="24" font-weight="300" fill="#475569">Transformamos</text>
+              <text x="720" y="405" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
+                <tspan font-weight="700" fill="#0066CC">Nuestra manera</tspan> de hacer las cosas.
+              </text>
+            </g>
+
+            <g class="scene-layer scene-3b" id="scene3b" transform="translate(30, -45)">
+              <text x="415" y="295" text-anchor="start" font-family="Poppins, sans-serif" font-size="40" font-weight="700" fill="#0066CC">Misión</text>
+              <text id="missionLine1" x="415" y="352" text-anchor="start" font-family="Poppins, sans-serif" font-size="31" font-weight="400" fill="#475569"></text>
+              <text id="missionLine2" x="415" y="396" text-anchor="start" font-family="Poppins, sans-serif" font-size="31" font-weight="700" fill="#0066CC"></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="morph-stage" id="scene4" aria-hidden="true">
+          <div class="morph-item morph-item-1">
+            <img src="imagenes/brand-piece-1.svg" alt="" onerror="this.onerror=null; this.src='imagenes/Diseño sin título (1).svg';">
+          </div>
+          <div class="morph-item morph-item-2">
+            <img src="imagenes/brand-piece-2.svg" alt="" onerror="this.onerror=null; this.src='imagenes/Diseño sin título (2).svg';">
+          </div>
+          <div class="morph-item morph-item-3">
+            <img src="imagenes/brand-piece-3.svg" alt="" onerror="this.onerror=null; this.src='imagenes/Diseño sin título (3).svg';">
+          </div>
+          <div class="morph-item morph-item-4">
+            <img src="imagenes/brand-piece-4.svg" alt="" onerror="this.onerror=null; this.src='imagenes/Diseño sin título (4).svg';">
+          </div>
+        </div>
+
+        <div class="official-logo-stage" id="officialLogoStage">
+          <img src="imagenes/Logo-motum.svg" alt="MOTUM">
+        </div>
+
+        <div class="about-hero-overlay"></div>
+
+        <div class="motum-container about-hero-footer">
+          <div class="about-hero-content" id="heroContent">
+            <div class="eyebrow-pill">Inteligencia Aplicada al Autotransporte</div>
+            <h1>Transformamos cada kilómetro en decisiones rentables y seguras</h1>
+            <p>
+              Conectamos telemetría avanzada, videovigilancia y analítica en tiempo real para proteger a tus operadores, optimizar el consumo de combustible y maximizar la rentabilidad de tu flota.
+            </p>
+          </div>
+
+          <div class="hero-right-controls" id="heroCue">
+            <button type="button" class="replay-btn" id="replayStoryBtn" title="Volver a ver la animación desde 2000">
+              <i data-lucide="rotate-ccw" style="width:14px; height:14px;"></i>
+              <span>Repetir historia</span>
+            </button>
+            <div class="hero-scroll-cue">
+              <span>Conoce nuestra historia</span>
+              <i data-lucide="arrow-down" style="width:16px; height:16px;"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="curtain-sheet">
+      <section class="motum-container manifesto-band">
+        <div class="reveal-on-scroll">
+          <div class="eyebrow-pill">Nuestro Propósito</div>
+          <h2>De resolver retos propios en carretera a impulsar flotas en Latinoamérica</h2>
+          <p style="color:var(--text-body); margin-bottom:1rem;">
+            No desarrollamos tecnología desde un escritorio aislado. Entendemos la presión de mantener unidades en ruta, controlar el consumo de combustible, prevenir siniestros y tomar decisiones en tiempo real cuando cada minuto cuenta.
+          </p>
+          <p style="color:var(--text-body);">
+            Por eso diseñamos soluciones integrales que conectan directamente con el corazón electrónico del vehículo y el factor humano al volante.
+          </p>
+
+          <div class="dna-micro-grid">
+            <div class="dna-item">
+              <div class="dna-icon"><i data-lucide="truck" style="width:19px; height:19px;"></i></div>
+              <div>
+                <strong>Origen Transportista</strong>
+                <span>Soluciones probadas en ruta real</span>
+              </div>
+            </div>
+            <div class="dna-item">
+              <div class="dna-icon"><i data-lucide="cpu" style="width:19px; height:19px;"></i></div>
+              <div>
+                <strong>Ingeniería Propia</strong>
+                <span>Hardware y analítica especializada</span>
+              </div>
+            </div>
+            <div class="dna-item">
+              <div class="dna-icon"><i data-lucide="globe" style="width:19px; height:19px;"></i></div>
+              <div>
+                <strong>Alcance LATAM</strong>
+                <span>Soporte técnico en México y región</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="manifesto-quote reveal-on-scroll reveal-delay-1">
+          <blockquote>
+            “Creemos que si la tecnología no sirve para ganar más dinero y proteger vidas, no sirve.”
+          </blockquote>
+          <span style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">— Filosofía de Innovación Continua Motum</span>
+        </div>
+      </section>
+
+      <section class="panoramic-showcase-band">
+        <div class="full-bleed-banner" id="panoramicBanner">
+          <img src="imagenes/nosotros-hero.webp" alt="Equipo e instalaciones completas de Motum">
+          <div class="full-bleed-overlay"></div>
+
+          <div class="motum-container">
+            <div class="full-bleed-content">
+              <div class="eyebrow-pill">Centro de Inteligencia Motum</div>
+              <h2>Así transformamos datos en decisiones rentables</h2>
+              <p>
+                Conoce nuestro ecosistema de ingeniería, monitoreo e inteligencia aplicada al transporte pesado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="motum-container pillars-strip">
+          <div class="pillar-item reveal-on-scroll">
+            <span class="step-num">01 • Mide</span>
+            <h3>Telemetría de Precisión</h3>
+            <p>Lectura directa de computadora de motor, sensores, video embarcado y ubicación en tiempo real.</p>
+          </div>
+          <div class="pillar-item reveal-on-scroll reveal-delay-1">
+            <span class="step-num">02 • Diagnostica</span>
+            <h3>Inteligencia Operativa</h3>
+            <p>Detectamos hábitos de conducción, fallas mecánicas tempranas y riesgos en ruta antes de que escalen.</p>
+          </div>
+          <div class="pillar-item reveal-on-scroll reveal-delay-2">
+            <span class="step-num">03 • Decide</span>
+            <h3>Acciones que Impactan</h3>
+            <p>Tableros claros y alertas accionables para reducir costos operativos y elevar la seguridad vial.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="motum-container editorial-rows">
+        <div class="editorial-row reveal-on-scroll">
+          <div class="editorial-media">
+            <img src="imagenes/nosotros-equipo.webp" alt="Ingenieros e instaladores Motum">
+          </div>
+          <div class="editorial-copy">
+            <div class="eyebrow-pill">El Lado Humano de Motum</div>
+            <h2>Especialistas comprometidos con cada kilómetro y cada operador</h2>
+            <p>
+              Detrás de cada dispositivo instalado hay un equipo multidisciplinario de ingenieros de desarrollo, especialistas en telemetría y técnicos certificados en campo que acompañan tu operación de principio a fin.
+            </p>
+            <ul class="check-list">
+              <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Instalación profesional y soporte técnico especializado</li>
+              <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Ingeniería propia adaptada a flotas de México y Latinoamérica</li>
+              <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Acompañamiento cercano en implementación y adopción</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="editorial-row reverse reveal-on-scroll">
+          <div class="editorial-media">
+            <img src="imagenes/nosotros-cultura.webp" alt="Cultura y capacitación Motum">
+          </div>
+          <div class="editorial-copy">
+            <div class="eyebrow-pill">Cultura y Mejora Continua</div>
+            <h2>Evolucionamos al ritmo de los desafíos del autotransporte</h2>
+            <p>
+              Capacitamos constantemente a nuestro talento y a los equipos de nuestros clientes para asegurar que cada herramienta se traduzca en resultados medibles en patio y carretera.
+            </p>
+            <ul class="check-list">
+              <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Certificación continua en protocolos de diagnóstico pesado</li>
+              <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Desarrollo ágil basado en retroalimentación real de flotas</li>
+              <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Enfoque total en seguridad patrimonial y prevención de accidentes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="motum-container about-cta-wrapper">
+        <section class="about-cta-band reveal-on-scroll">
+          <div>
+            <h2>¿Listo para llevar tu flota al siguiente nivel?</h2>
+            <p>Conversemos sobre los retos actuales de tu operación y cómo nuestra tecnología puede ayudarte a resolverlos.</p>
+          </div>
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap; width:auto;">
+            <a href="cotizador.html" class="btn-secondary" style="border:none;">Configurar mi flota en 3D</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+  <script>
+    (function () {
+      const timeline = document.getElementById('sceneTimeline');
+      const trackA = document.getElementById('timelineTrackA');
+      const s3a = document.getElementById('scene3a');
+      const s3b = document.getElementById('scene3b');
+      const s4 = document.getElementById('scene4');
+      const officialLogo = document.getElementById('officialLogoStage');
+      const line1El = document.getElementById('missionLine1');
+      const line2El = document.getElementById('missionLine2');
+      const replayBtn = document.getElementById('replayStoryBtn');
+
+      let timers = [];
+      let typeInterval = null;
+
+      function clearAll() {
+        timers.forEach(id => clearTimeout(id));
+        timers = [];
+        if (typeInterval) {
+          clearInterval(typeInterval);
+          typeInterval = null;
+        }
+      }
+
+      function resetAllToStart() {
+        timeline.style.transition = 'none';
+        trackA.style.transition = 'none';
+        timeline.classList.remove(
+          'active', 'step-2004', 'focus-2004', 'step-2011',
+          'fleet-active', 'fleet-step-1', 'fleet-step-2', 'fleet-step-3', 'fleet-step-4',
+          'focus-2011', 'exit-out'
+        );
+        trackA.style.transform = '';
+
+        [s3a, s3b, s4].forEach(el => el.classList.remove('active'));
+        s4.classList.remove('fused');
+        officialLogo.classList.remove('active');
+        line1El.textContent = '';
+        line2El.textContent = '';
+
+        void timeline.offsetHeight;
+        timeline.style.transition = '';
+        trackA.style.transition = '';
+      }
+
+      function typeMissionText() {
+        const text1 = 'Simplificar las decisiones de quienes';
+        const text2 = 'mueven al mundo.';
+        let idx = 0;
+        const total = text1.length + text2.length;
+
+        typeInterval = setInterval(() => {
+          idx++;
+          if (idx <= text1.length) {
+            line1El.textContent = text1.slice(0, idx) + '_';
+          } else {
+            line1El.textContent = text1;
+            const subIdx = idx - text1.length;
+            line2El.textContent = text2.slice(0, subIdx) + (subIdx < text2.length ? '_' : '');
+          }
+          if (idx >= total) {
+            clearInterval(typeInterval);
+            typeInterval = null;
+          }
+        }, 42);
+      }
+
+      function runAnimation() {
+        clearAll();
+        resetAllToStart();
+
+        timers.push(setTimeout(() => timeline.classList.add('active', 'step-2004'), 150));
+        timers.push(setTimeout(() => timeline.classList.add('focus-2004'), 3100));
+
+        timers.push(setTimeout(() => {
+          timeline.classList.remove('focus-2004');
+          timeline.classList.add('step-2011');
+          timers.push(setTimeout(() => timeline.classList.add('fleet-active', 'fleet-step-1'), 220));
+          timers.push(setTimeout(() => timeline.classList.add('fleet-step-2'), 920));
+          timers.push(setTimeout(() => timeline.classList.add('fleet-step-3'), 1620));
+          timers.push(setTimeout(() => timeline.classList.add('fleet-step-4'), 2320));
+        }, 6400));
+
+        timers.push(setTimeout(() => {
+          timeline.classList.remove('fleet-active', 'fleet-step-1', 'fleet-step-2', 'fleet-step-3', 'fleet-step-4');
+        }, 10400));
+
+        timers.push(setTimeout(() => timeline.classList.add('focus-2011'), 11000));
+        timers.push(setTimeout(() => {
+          timeline.classList.remove('active', 'focus-2011');
+          timeline.classList.add('exit-out');
+        }, 14200));
+
+        timers.push(setTimeout(() => s3a.classList.add('active'), 14600));
+        timers.push(setTimeout(() => {
+          s3a.classList.remove('active');
+          s3b.classList.add('active');
+          typeMissionText();
+        }, 17400));
+
+        timers.push(setTimeout(() => s3b.classList.remove('active'), 21000));
+        timers.push(setTimeout(() => {
+          s4.classList.add('active');
+          timers.push(setTimeout(() => s4.classList.add('fused'), 1350));
+        }, 21400));
+
+        timers.push(setTimeout(() => {
+          s4.classList.remove('active');
+          officialLogo.classList.add('active');
+        }, 23600));
+
+        timers.push(setTimeout(() => runAnimation(), 28100));
+      }
+
+      if (replayBtn) replayBtn.addEventListener('click', runAnimation);
+      runAnimation();
+    })();
+
+    (function () {
+      const heroWrapper = document.getElementById('heroWrapper');
+      const motumStage = document.getElementById('motumStage');
+      const morphStage = document.getElementById('scene4');
+      const officialLogo = document.getElementById('officialLogoStage');
+      const heroContent = document.getElementById('heroContent');
+      const heroCue = document.getElementById('heroCue');
+
+      function updateHeroParallax() {
+        if (!heroWrapper) return;
+        if (window.innerWidth <= 960) {
+          motumStage.style.transform = '';
+          motumStage.style.opacity = '';
+          morphStage.style.transform = '';
+          officialLogo.style.transform = '';
+          heroContent.style.transform = '';
+          heroContent.style.opacity = '';
+          if (heroCue) heroCue.style.opacity = '';
+          return;
+        }
+
+        const rect = heroWrapper.getBoundingClientRect();
+        const totalScroll = heroWrapper.offsetHeight - window.innerHeight;
+        if (totalScroll <= 0) return;
+
+        const scrolled = Math.min(Math.max(-rect.top, 0), totalScroll);
+        const progress = scrolled / totalScroll;
+
+        motumStage.style.transform = `translateY(${-progress * 55}px) scale(${1 + progress * 0.04})`;
+        motumStage.style.opacity = `${1 - progress * 0.65}`;
+
+        if (morphStage.classList.contains('active')) {
+          morphStage.style.transform = `translate(-50%, calc(-50% - ${progress * 55}px)) scale(${1 + progress * 0.04})`;
+        }
+
+        if (officialLogo.classList.contains('active')) {
+          officialLogo.style.transform = `translate(-50%, calc(-50% - ${progress * 55}px)) scale(${1 + progress * 0.04})`;
+        }
+
+        heroContent.style.transform = `translateY(${-progress * 75}px)`;
+        heroContent.style.opacity = `${Math.max(1 - progress * 1.5, 0)}`;
+        if (heroCue) heroCue.style.opacity = `${Math.max(1 - progress * 2.5, 0)}`;
+      }
+
+      window.addEventListener('scroll', updateHeroParallax, { passive: true });
+      window.addEventListener('resize', updateHeroParallax, { passive: true });
+      updateHeroParallax();
+    })();
+
+    (function () {
+      const targets = document.querySelectorAll('.reveal-on-scroll, #panoramicBanner');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+      targets.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

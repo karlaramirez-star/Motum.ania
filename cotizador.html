@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Cotizador 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <style>
+    .sub-tabs { display: flex; gap: 0.55rem; margin: 1.5rem 0 2rem; flex-wrap: wrap; }
+    .sub-tab { background: var(--bg-soft); border: 1px solid var(--border-light); color: var(--text-body); padding: 0.6rem 1.25rem; border-radius: 999px; cursor: pointer; font-weight: 500; font-size: 0.86rem; }
+    .sub-tab.active { background: var(--deep-blue-motum); color: #FFFFFF; border-color: var(--deep-blue-motum); }
+    .configurator-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: start; }
+    .visor-sticky-card { position: sticky; top: 86px; height: fit-content; }
+
+    @media (max-width: 960px) {
+      .configurator-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .visor-sticky-card { order: -1; position: relative; top: 0; }
+    }
+
+    .product-toggle-card { background: #FFFFFF; border: 1.5px solid var(--border-light); border-radius: 16px; padding: 1.15rem; margin-bottom: 0.85rem; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; transition: all 0.2s; }
+    .product-toggle-card:hover { border-color: var(--azul-motum); }
+    .product-toggle-card.selected { background: #F0F7FF; border-color: var(--azul-motum); }
+    #configurator-3d-viewport { width: 100%; height: 250px; border-radius: 16px; background: linear-gradient(180deg, #F8FAFC 0%, #E6EFFA 100%); border: 1px solid var(--border-light); overflow: hidden; position: relative; margin-bottom: 1.15rem; }
+    .visor-badge-overlay { position: absolute; bottom: 10px; left: 12px; right: 12px; background: rgba(255, 255, 255, 0.94); padding: 0.5rem 0.8rem; border-radius: 10px; font-size: 0.76rem; color: var(--deep-blue-motum); border: 1px solid var(--border-light); }
+    .meter-group { margin: 0.9rem 0; }
+    .meter-label { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.83rem; margin-bottom: 0.35rem; color: var(--text-body); }
+    .meter-bar { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--azul-motum), #2252E8); border-radius: 999px; transition: width 0.4s ease; }
+  </style>
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main class="section-container">
+    <div class="eyebrow-pill">Configurador Interactivo 3D</div>
+    <h2 style="margin-bottom:0.5rem;">Cotizador de Unidad</h2>
+    <p style="color:var(--text-body); max-width:820px;">
+      Selecciona las soluciones principales de Motum para blindar tu unidad y observa cómo se equipan los sensores en 3D y crece tu nivel de seguridad y ahorro.
+    </p>
+
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="switchSolutionTab('cotizador', this)">1. Cotizador de Unidad 3D</button>
+      <button class="sub-tab" onclick="switchSolutionTab('comercial', this)">2. Comercial / Solicitar Propuesta</button>
+    </div>
+
+    <div id="sol-tab-cotizador" class="configurator-grid">
+      <div>
+        <div class="product-toggle-card selected" data-prod="track" data-sec="25" data-road="15" data-save="15" onclick="toggleProduct(this)">
+          <div>
+            <strong>Motum Track / Fast Installation</strong>
+            <p style="font-size:0.84rem; color:var(--text-body); margin-top:0.25rem;">Rastreo en tiempo real, geocercas, botón de pánico, antitamper y paro de motor remoto (incluye opción autoinstalable Plug & Play).</p>
+          </div>
+          <input type="checkbox" checked style="width:20px; height:20px; accent-color:#005BBB; flex-shrink:0;">
+        </div>
+
+        <div class="product-toggle-card" data-prod="telematics" data-sec="15" data-road="20" data-save="40" onclick="toggleProduct(this)">
+          <div>
+            <strong>Motum Telematics (Lectura de Motor ECM)</strong>
+            <p style="font-size:0.84rem; color:var(--text-body); margin-top:0.25rem;">Extracción directa de computadora de motor: consumo real de combustible, ralentí, RPM, odómetro y códigos de falla + detección de jammer.</p>
+          </div>
+          <input type="checkbox" style="width:20px; height:20px; accent-color:#005BBB; flex-shrink:0;">
+        </div>
+
+        <div class="product-toggle-card" data-prod="hibrido" data-sec="25" data-road="5" data-save="10" onclick="toggleProduct(this)">
+          <div>
+            <strong>Motum Híbrido (Celular + Satelital Iridium)</strong>
+            <p style="font-size:0.84rem; color:var(--text-body); margin-top:0.25rem;">Cobertura total en zonas sin señal celular o bajo ataque de inhibidores. Envío de botón de pánico y paro de motor vía satélite.</p>
+          </div>
+          <input type="checkbox" style="width:20px; height:20px; accent-color:#005BBB; flex-shrink:0;">
+        </div>
+
+        <div class="product-toggle-card" data-prod="maxcam" data-sec="15" data-road="50" data-save="20" onclick="toggleProduct(this)">
+          <div>
+            <strong>Motum Cam / MaxCam Plus (Videotelemática IA)</strong>
+            <p style="font-size:0.84rem; color:var(--text-body); margin-top:0.25rem;">Cámara dual Full HD (carretera + cabina) con alertas de fatiga, distracción y colisión frontal, más opción de cámaras auxiliares de carga.</p>
+          </div>
+          <input type="checkbox" style="width:20px; height:20px; accent-color:#005BBB; flex-shrink:0;">
+        </div>
+
+        <div class="product-toggle-card" data-prod="backup" data-sec="20" data-road="10" data-save="15" onclick="toggleProduct(this)">
+          <div>
+            <strong>Motum BackUp + Remolque / Spot Track</strong>
+            <p style="font-size:0.84rem; color:var(--text-body); margin-top:0.25rem;">Segunda línea de defensa oculta con paro de motor independiente, rastreo autónomo de remolques y sensores de puertas/quinta rueda.</p>
+          </div>
+          <input type="checkbox" style="width:20px; height:20px; accent-color:#005BBB; flex-shrink:0;">
+        </div>
+      </div>
+
+      <div class="card-light visor-sticky-card">
+        <div id="configurator-3d-viewport">
+          <div class="visor-badge-overlay" id="truck-3d-layers"><strong>Equipamiento activo:</strong> Motum Track Base</div>
+        </div>
+
+        <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Impacto en Seguridad y Eficiencia</h3>
+        <div class="meter-group">
+          <div class="meter-label"><span>Blindaje Patrimonial (Anti-Robo / Jammer)</span><strong id="val-sec" style="color:var(--azul-motum);">25%</strong></div>
+          <div class="meter-bar"><div class="meter-fill" id="bar-sec" style="width:25%;"></div></div>
+        </div>
+        <div class="meter-group">
+          <div class="meter-label"><span>Prevención de Accidentes Viales</span><strong id="val-road" style="color:var(--azul-motum);">15%</strong></div>
+          <div class="meter-bar"><div class="meter-fill" id="bar-road" style="width:15%;"></div></div>
+        </div>
+        <div class="meter-group">
+          <div class="meter-label"><span>Optimización de Combustible y Mantenimiento</span><strong id="val-save" style="color:var(--azul-motum);">15%</strong></div>
+          <div class="meter-bar"><div class="meter-fill" id="bar-save" style="width:15%;"></div></div>
+        </div>
+
+        <div style="margin-top:1.35rem; display:flex; flex-direction:column; gap:0.6rem;">
+          <button class="btn-primary" style="justify-content:center;" onclick="sendConfigToSales()">Cotizar esta configuración con Comercial</button>
+          <button class="btn-secondary" style="justify-content:center;" onclick="goWithReturn('soluciones.html', 'Cotizador 3D')">Ver catálogo completo de Soluciones</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sol-tab-comercial" style="display:none;">
+      <div class="card-light" style="max-width:760px;">
+        <h3>Asesoría Comercial Personalizada</h3>
+        <p style="font-size:0.9rem; color:var(--text-body); margin:0.5rem 0 1.25rem;">Diseñamos esquemas de compra de contado o licenciamiento a 24 y 36 meses adaptados al tamaño y operación de tu flota.</p>
+        <div id="sales-summary-box" style="background:#F0F7FF; border:1px solid var(--azul-motum); padding:1rem; border-radius:12px; margin-bottom:1.25rem; font-size:0.88rem;">
+          <strong>Configuración preseleccionada:</strong> Motum Track Base
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Solicitud enviada al equipo Comercial de Motum.');" style="display:grid; gap:0.85rem;">
+          <input type="text" placeholder="Nombre y Empresa" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
+          <input type="email" placeholder="Correo corporativo" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
+          <input type="number" placeholder="Cantidad aproximada de unidades" min="1" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
+          <button type="submit" class="btn-primary" style="justify-content:center;">Solicitar Cotización Formal</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/scene-cotizador.js"></script>
+</body>
+</html>

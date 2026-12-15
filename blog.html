@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog y Perspectivas | MOTUM Telemetría</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/motum-theme.css" />
+  <style>
+    .blog-hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .blog-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .blog-filters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-body);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--azul-motum);
+      color: var(--azul-motum);
+    }
+
+    .filter-chip.active {
+      background: var(--azul-motum);
+      border-color: var(--azul-motum);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .blog-search-box {
+      position: relative;
+      min-width: min(100%, 290px);
+    }
+
+    .blog-search-box i,
+    .blog-search-box svg {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .blog-search-box input {
+      width: 100%;
+      padding: 0.55rem 1rem 0.55rem 2.45rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .blog-search-box input:focus {
+      border-color: var(--azul-motum);
+    }
+
+    .featured-post-card {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .featured-visual {
+      height: 250px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--deep-blue-motum) 0%, var(--azul-motum) 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .post-cat-tag {
+      background: rgba(0, 91, 187, 0.1);
+      color: var(--azul-motum);
+      font-weight: 600;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .blog-card h3 {
+      font-size: 1.08rem;
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+      color: var(--deep-blue-motum);
+    }
+
+    .blog-card p {
+      font-size: 0.85rem;
+      color: var(--text-body);
+      margin-bottom: 1.25rem;
+    }
+
+    .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--azul-motum);
+      text-decoration: none;
+      margin-top: auto;
+    }
+
+    .read-more-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .featured-post-card {
+        grid-template-columns: 1fr;
+      }
+      .featured-visual {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main>
+    <section class="section-container">
+      <div class="blog-hero-header">
+        <span class="eyebrow-pill" style="margin-bottom: 0;">
+          <i data-lucide="book-open" style="width:14px; height:14px;"></i>
+          Bitácora de Inteligencia Logística
+        </span>
+        <h2>Perspectivas en Telemetría, IA y Gestión de Flotas</h2>
+        <p style="color: var(--text-body); max-width: 720px; font-size: 0.95rem;">
+          Análisis técnicos, mejores prácticas de seguridad vial y estrategias para convertir los datos de tu flota en decisiones rentables.
+        </p>
+      </div>
+
+      <div id="featured-post-container"></div>
+
+      <div class="blog-controls">
+        <div class="blog-filters" id="blog-filters">
+          <button type="button" class="filter-chip active" data-category="Todos">Todos</button>
+          <button type="button" class="filter-chip" data-category="Seguridad Vial & IA">Seguridad Vial &amp; IA</button>
+          <button type="button" class="filter-chip" data-category="Eficiencia y Combustible">Eficiencia y Combustible</button>
+          <button type="button" class="filter-chip" data-category="Seguridad Patrimonial">Seguridad Patrimonial</button>
+          <button type="button" class="filter-chip" data-category="Gestión de Flotas">Gestión de Flotas</button>
+        </div>
+
+        <div class="blog-search-box">
+          <i data-lucide="search"></i>
+          <input type="search" id="blog-search-input" placeholder="Buscar artículo o tema..." />
+        </div>
+      </div>
+
+      <div class="grid-3" id="blog-grid"></div>
+    </section>
+  </main>
+
+  <load src="src/partials/footer.html" />
+
+  <script type="module" src="/src/js/blog.js"></script>
+</body>
+</html>

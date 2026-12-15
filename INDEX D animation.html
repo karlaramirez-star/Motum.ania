@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Telemetría, Seguridad y Videovigilancia IA para Flotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <link rel="stylesheet" href="/src/styles/home.css">
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main>
+    <section class="home-3d-stage">
+      <div id="threejs-canvas-container" aria-label="Escenario 2D interactivo de operaciones MOTUM">
+        <canvas id="motum-linear-canvas"></canvas>
+      </div>
+
+      <div id="truck-hotspots-layer" aria-label="Puntos interactivos de telemetría en la unidad">
+        <div id="hotspot-buttons-mount"></div>
+      </div>
+
+      <div class="home-hero-overlay"></div>
+
+      <div class="motum-container home-hero-grid">
+        <div class="home-editorial-card">
+          <div class="hero-stat-big" id="hero-stat-big">
+            <span class="hero-stat-big__number" id="hero-stat-number"><span>+</span>30,000</span>
+            <span class="hero-stat-big__label" id="hero-stat-label">dispositivos conectados en México</span>
+          </div>
+          <h1 id="hero-title">Tu flota más segura y controlada</h1>
+          <p id="hero-desc">Monitoreo de almacén a patio.</p>
+          <div class="hero-cta-row">
+            <a href="cotizador.html" class="btn-primary" id="hero-primary-btn">Configurar mi flota</a>
+            <a href="soluciones.html" class="btn-secondary" id="hero-secondary-btn">Ver soluciones</a>
+          </div>
+        </div>
+
+        <aside class="right-info-slot" aria-live="polite">
+          <div class="hotspot-detail-card" id="hotspot-popover" role="dialog" aria-labelledby="popover-title">
+            <div class="popover-top">
+              <span class="popover-eyebrow" id="popover-eyebrow">TELEMETRÍA EN VIVO</span>
+              <button type="button" class="popover-close" onclick="closeHotspotPopover()" aria-label="Cerrar tarjeta">×</button>
+            </div>
+            <h4 id="popover-title">Título del módulo</h4>
+            <p id="popover-desc">Descripción operativa del módulo seleccionado.</p>
+            <div class="popover-metric">
+              <span class="popover-metric-label" id="popover-metric-label">Indicador clave</span>
+              <span class="popover-metric-value" id="popover-metric-value">100%</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="scene-dock-bar" aria-label="Recorrido interactivo de soluciones">
+      <button type="button" class="dock-arrow" onclick="prevScene()" aria-label="Escena anterior">
+        <i data-lucide="chevron-left" style="width:16px; height:16px;"></i>
+      </button>
+      <button type="button" class="dock-btn active" onclick="selectScene(0)">1. Almacén</button>
+      <button type="button" class="dock-btn" onclick="selectScene(1)">2. Anti-Robo</button>
+      <button type="button" class="dock-btn" onclick="selectScene(2)">3. Seguridad Vial IA</button>
+      <button type="button" class="dock-btn" onclick="selectScene(3)">4. Combustible</button>
+      <button type="button" class="dock-btn" onclick="selectScene(4)">5. Torre ANIA</button>
+      <button type="button" class="dock-arrow" onclick="nextScene()" aria-label="Siguiente escena">
+        <i data-lucide="chevron-right" style="width:16px; height:16px;"></i>
+      </button>
+    </nav>
+  </main>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/scene-inicio.js"></script>
+</body>
+</html>

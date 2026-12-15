@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOTUM | Telemática, videotelemática con IA y GPS para flotas en México</title>
+    <meta name="description" content="Plataforma de telemática, video con inteligencia artificial y GPS para flotas de autotransporte en México. Reduce robos, siniestros y consumo de combustible." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/motum-theme.css" />
+    <link rel="stylesheet" href="/src/styles/home.css" />
+    <link rel="stylesheet" href="/src/styles/home-pro.css" />
+  </head>
+  <body class="home-pro">
+    <load src="/src/partials/header.html" />
+
+    <!-- ============ HERO ============ -->
+    <section class="hp-hero" aria-labelledby="hp-hero-title">
+      <img
+        class="hp-hero__media"
+        data-parallax="0.35" data-parallax-max="80" data-parallax-scale="1.14"
+        src="/imagenes/home/hero-poster.webp"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+      />
+      <div class="hp-hero__scrim"></div>
+      <div class="hp-hero__content" data-parallax="-0.12" data-parallax-max="30">
+        <p class="hp-eyebrow hp-eyebrow--light">Mide · Diagnostica · Decide</p>
+        <h1 id="hp-hero-title" class="hp-hero__title">
+          Telemática, video con IA y GPS para flotas de autotransporte
+        </h1>
+        <p class="hp-hero__lead">
+          Una sola plataforma para reducir robos, siniestros y consumo de combustible
+          en cada unidad de tu flota, desde el tractocamión hasta el utilitario.
+        </p>
+        <div class="hp-hero__actions">
+          <a href="cotizador.html" class="hp-btn hp-btn--primary">
+            Cotizar mi flota <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="productos.html" class="hp-btn hp-btn--glass">Explorar productos</a>
+        </div>
+      </div>
+
+      <!-- PENDIENTE: confirmar que estas cifras son reales -->
+      <div class="hp-hero__metrics fleet-metrics-row" role="list">
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="+2,000">+2,000</span>
+          <span class="hp-metric__label">Flotas conectadas</span>
+        </div>
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="+70,000">+70,000</span>
+          <span class="hp-metric__label">Equipos en operación</span>
+        </div>
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="99.8%">99.8%</span>
+          <span class="hp-metric__label">Disponibilidad de plataforma</span>
+        </div>
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="12+">12+</span>
+          <span class="hp-metric__label">Giros y sectores atendidos</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="hp-main">
+      <!-- ============ SOCIOS ============ -->
+      <!-- PENDIENTE: reemplazar nombres por logos oficiales (SVG/PNG) -->
+      <section class="hp-partners" aria-labelledby="hp-partners-title">
+        <p id="hp-partners-title" class="hp-partners__label">Tecnología integrada con líderes de la industria</p>
+        <ul class="hp-partners__list">
+          <li>Freightliner</li>
+          <li>Cummins</li>
+          <li>Lytx</li>
+          <li>Google Cloud</li>
+          <li>AT&amp;T</li>
+          <li>Telcel</li>
+          <li>ANTP</li>
+          <li>Nemodata</li>
+        </ul>
+        <a href="socios.html" class="hp-link">Conoce a nuestros socios <i data-lucide="arrow-right"></i></a>
+      </section>
+
+      <!-- ============ PLATAFORMA: MIDE · DIAGNOSTICA · DECIDE ============ -->
+      <section class="hp-section" aria-labelledby="hp-platform-title">
+        <div class="hp-section__head">
+          <p class="hp-eyebrow">Cómo funciona</p>
+          <h2 id="hp-platform-title" class="hp-h2">Del dato en carretera a la decisión en tu oficina</h2>
+          <p class="hp-lead">
+            Motum conecta el equipo instalado en tus unidades con una plataforma que analiza
+            la información y la lleva a cada persona de tu operación.
+          </p>
+        </div>
+        <ol class="hp-steps">
+          <li class="hp-step">
+            <span class="hp-step__num">01</span>
+            <span class="hp-step__icon"><i data-lucide="cpu"></i></span>
+            <h3 class="hp-h3">Mide</h3>
+            <p>GPS, cámaras MaxCam y lectura de la computadora del motor capturan ubicación, video, combustible y forma de manejo de cada unidad.</p>
+            <a href="productos.html" class="hp-link">Ver equipos <i data-lucide="arrow-right"></i></a>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step__num">02</span>
+            <span class="hp-step__icon"><i data-lucide="sparkles"></i></span>
+            <h3 class="hp-h3">Diagnostica</h3>
+            <p>La plataforma y Ania, nuestra inteligencia artificial, analizan los datos y priorizan los eventos que sí requieren atención.</p>
+            <a href="ania.html" class="hp-link">Conocer Ania <i data-lucide="arrow-right"></i></a>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step__num">03</span>
+            <span class="hp-step__icon"><i data-lucide="layout-dashboard"></i></span>
+            <h3 class="hp-h3">Decide</h3>
+            <p>Motum Manager, Monitor y Driver llevan la información a dirección, monitoristas y operadores, o directo a tu ERP o TMS.</p>
+            <a href="soluciones.html" class="hp-link">Ver soluciones <i data-lucide="arrow-right"></i></a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ RETOS ============ -->
+      <section class="hp-section hp-section--soft" aria-labelledby="hp-challenges-title">
+        <div class="hp-section__head">
+          <p class="hp-eyebrow">Lo que resolvemos</p>
+          <h2 id="hp-challenges-title" class="hp-h2">Un equipo para cada riesgo de tu operación</h2>
+        </div>
+        <div class="hp-risks" data-risks>
+          <div class="hp-risks__list" role="tablist" aria-orientation="vertical" aria-label="Riesgos de la operación">
+            <button type="button" class="hp-risk is-active" role="tab" id="riesgo-tab-robo" aria-selected="true" aria-controls="riesgo-panel-robo" tabindex="0" data-risk="0">
+              <span class="hp-risk__icon"><i data-lucide="shield-alert"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Seguridad patrimonial</span>
+                <span class="hp-risk__title">Robo de unidad y carga</span>
+                <span class="hp-risk__desc">Comunicación celular + satélite que sigue reportando aun con inhibidores de señal, paro de motor remoto y equipo de respaldo oculto.</span>
+              </span>
+            </button>
+            <button type="button" class="hp-risk" role="tab" id="riesgo-tab-vial" aria-selected="false" aria-controls="riesgo-panel-vial" tabindex="-1" data-risk="1">
+              <span class="hp-risk__icon"><i data-lucide="video"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Seguridad vial</span>
+                <span class="hp-risk__title">Accidentes y fatiga</span>
+                <span class="hp-risk__desc">Cámara dual de carretera y cabina que detecta fatiga, distracción y riesgo de colisión, y alerta al operador en el momento.</span>
+              </span>
+            </button>
+            <button type="button" class="hp-risk" role="tab" id="riesgo-tab-combustible" aria-selected="false" aria-controls="riesgo-panel-combustible" tabindex="-1" data-risk="2">
+              <span class="hp-risk__icon"><i data-lucide="fuel"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Eficiencia</span>
+                <span class="hp-risk__title">Combustible y ralentí</span>
+                <span class="hp-risk__desc">Lectura directa de la computadora del motor (J1939 / OBD-II) para medir consumo real, horas en ralentí y hábitos de manejo.</span>
+              </span>
+            </button>
+            <button type="button" class="hp-risk" role="tab" id="riesgo-tab-remolques" aria-selected="false" aria-controls="riesgo-panel-remolques" tabindex="-1" data-risk="3">
+              <span class="hp-risk__icon"><i data-lucide="thermometer-snowflake"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Carga y arrastre</span>
+                <span class="hp-risk__title">Remolques y cadena de frío</span>
+                <span class="hp-risk__desc">Rastreo con batería propia para cajas secas y refrigeradas, incluso desenganchadas, con alertas de temperatura.</span>
+              </span>
+            </button>
+          </div>
+          <div class="hp-risks__media">
+            <div class="hp-risks__panel is-active" role="tabpanel" id="riesgo-panel-robo" aria-labelledby="riesgo-tab-robo">
+              <img src="/imagenes/home/reto-robo-foto.webp" alt="Tractocamión en carretera con su ubicación en tiempo real" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>Motum Híbrido</li><li>Motum BackUp</li><li>Motum Tag</li></ul>
+                <a href="productos.html#card-hibrido" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="hp-risks__panel" role="tabpanel" id="riesgo-panel-vial" aria-labelledby="riesgo-tab-vial" hidden>
+              <img src="/imagenes/home/reto-seguridad-foto.webp" alt="Operador en cabina con alertas de cámara, fatiga y colisión" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>MaxCam Plus</li><li>MotumCam</li></ul>
+                <a href="productos.html#card-maxcam" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="hp-risks__panel" role="tabpanel" id="riesgo-panel-combustible" aria-labelledby="riesgo-tab-combustible" hidden>
+              <img src="/imagenes/home/reto-combustible-foto.webp" alt="Tractocamión cargando combustible con medición de consumo" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>Motum Telematics</li></ul>
+                <a href="productos.html#card-core" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
+            </div>
+            <div class="hp-risks__panel" role="tabpanel" id="riesgo-panel-remolques" aria-labelledby="riesgo-tab-remolques" hidden>
+              <img src="/imagenes/home/reto-remolques-foto.webp" alt="Caja refrigerada a -18 °C con carga paletizada" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>Motum Remolque</li><li>Sensores</li></ul>
+                <a href="productos.html#card-remolque" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ANIA (paleta Ania) ============ -->
+      <section class="hp-ania" aria-labelledby="hp-ania-title" data-parallax="0.18" data-parallax-max="60" data-parallax-var data-parallax-ref=".hp-ania">
+        <div class="hp-ania__copy">
+          <p class="hp-eyebrow hp-eyebrow--lavanda">Ania by Motum</p>
+          <h2 id="hp-ania-title" class="hp-h2 hp-h2--light">Ve venir el riesgo y actúa antes.</h2>
+          <p class="hp-lead hp-lead--light">
+            Ania (Agente Neuronal de Inteligencia Artificial) es la IA de Motum. No es un chat más:
+            acompaña al operador en cabina, ayuda al centro de monitoreo a priorizar y responde a tu equipo
+            en la oficina.
+          </p>
+          <div class="hp-hero__actions">
+            <button type="button" class="hp-btn hp-btn--light" data-open-ania>
+              Probar Ania <i data-lucide="message-circle"></i>
+            </button>
+            <a href="ania.html" class="hp-btn hp-btn--glass">Conocer más</a>
+          </div>
+        </div>
+        <ol class="hp-ania__places">
+          <li class="hp-place">
+            <span class="hp-place__icon"><i data-lucide="truck"></i></span>
+            <div>
+              <h3>En cabina</h3>
+              <p>Copiloto de voz. Avisa al operador antes de que pase algo.</p>
+              <q class="hp-place__voice hp-place__voice--alerta">Riesgo de colisión adelante. Reduce la velocidad.</q>
+            </div>
+          </li>
+          <li class="hp-place">
+            <span class="hp-place__icon"><i data-lucide="monitor"></i></span>
+            <div>
+              <h3>Centro de monitoreo</h3>
+              <p>Ordena las alertas para que tu equipo atienda primero lo urgente.</p>
+              <q class="hp-place__voice">Listo, ya avisé a tráfico.</q>
+            </div>
+          </li>
+          <li class="hp-place">
+            <span class="hp-place__icon"><i data-lucide="building-2"></i></span>
+            <div>
+              <h3>Oficina</h3>
+              <p>Pregúntale por tu flota como a alguien de tu equipo.</p>
+              <q class="hp-place__voice">Hay tráfico adelante. ¿Cambio la ruta?</q>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ APPS E INTEGRACIONES ============ -->
+      <section class="hp-section" aria-labelledby="hp-apps-title">
+        <div class="hp-section__head">
+          <p class="hp-eyebrow">Plataforma</p>
+          <h2 id="hp-apps-title" class="hp-h2">La información correcta para cada persona de tu operación</h2>
+        </div>
+        <div class="hp-apps">
+          <a class="hp-app" href="soluciones.html#card-app-manager">
+            <span class="hp-app__icon"><i data-lucide="layout-dashboard"></i></span>
+            <h3 class="hp-h3">Motum Manager</h3>
+            <p class="hp-app__who">Dirección y gerencia</p>
+            <p>Indicadores de disponibilidad, consumo de combustible y alertas prioritarias desde el celular.</p>
+          </a>
+          <a class="hp-app" href="soluciones.html#card-app-monitor">
+            <span class="hp-app__icon"><i data-lucide="monitor-dot"></i></span>
+            <h3 class="hp-h3">Motum Monitor</h3>
+            <p class="hp-app__who">Monitoristas y tráfico</p>
+            <p>Rastreo en mapa, atención de eventos de seguridad y control de rutas en tiempo real.</p>
+          </a>
+          <a class="hp-app" href="soluciones.html#card-app-driver">
+            <span class="hp-app__icon"><i data-lucide="smartphone"></i></span>
+            <h3 class="hp-h3">Motum Driver</h3>
+            <p class="hp-app__who">Operadores en ruta</p>
+            <p>Registro de jornada, rutas autorizadas y hábitos de conducción segura.</p>
+          </a>
+          <a class="hp-app hp-app--dark" href="soluciones.html#web-services">
+            <span class="hp-app__icon"><i data-lucide="code"></i></span>
+            <h3 class="hp-h3">API e integraciones</h3>
+            <p class="hp-app__who">Sistemas y TI</p>
+            <p>Web Services REST/JSON, conexión con SAP, Oracle, TMS y torres de control, e integración de fábrica Freightliner.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ INSTALACIÓN Y RESPALDO ============ -->
+      <section class="hp-section hp-section--soft" aria-labelledby="hp-support-title">
+        <div class="hp-split">
+          <div class="hp-split__media">
+            <img data-parallax="0.14" data-parallax-max="44" data-parallax-scale="1.16" src="/imagenes/home/instalacion.webp" alt="Técnico de Motum instalando un equipo en la cabina de un tractocamión" loading="lazy" />
+          </div>
+          <div class="hp-split__copy">
+            <p class="hp-eyebrow">Respaldo completo</p>
+            <h2 id="hp-support-title" class="hp-h2">No solo vendemos equipo: te acompañamos en cada kilómetro</h2>
+            <ul class="hp-checks">
+              <li>
+                <i data-lucide="wrench"></i>
+                <div><strong>Instalación certificada en tu patio</strong><span>Ingeniería de campo con cobertura nacional para equipar tu flota sin detener tu operación.</span></div>
+              </li>
+              <li>
+                <i data-lucide="shield-check"></i>
+                <div><strong>Centro de reacción y monitoreo</strong><span>Protocolos de paro de motor seguro y acompañamiento ante intentos de robo.</span></div>
+              </li>
+              <li>
+                <i data-lucide="credit-card"></i>
+                <div><strong>Esquemas a 24 y 36 meses</strong><span>Equipo de contado o con licenciamiento mensual adaptado a tu flujo.</span></div>
+              </li>
+              <li>
+                <i data-lucide="graduation-cap"></i>
+                <div><strong>Motum Academy</strong><span>Capacitación y certificación para que tu equipo aproveche la plataforma.</span></div>
+              </li>
+            </ul>
+            <div class="hp-hero__actions">
+              <a href="cotizador.html" class="hp-btn hp-btn--primary">Configura tu flota <i data-lucide="arrow-right"></i></a>
+              <a href="soporte.html" class="hp-btn hp-btn--outline">Centro de soporte</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CASO DE ÉXITO (EJEMPLO) ============ -->
+      <!-- PENDIENTE: reemplazar por un caso real (cliente, problema y resultado medible) -->
+      <section class="hp-section" aria-labelledby="hp-case-title">
+        <div class="hp-case">
+          <div class="hp-case__copy">
+            <p class="hp-eyebrow">Caso de éxito <span class="hp-sample">Ejemplo</span></p>
+            <h2 id="hp-case-title" class="hp-h2">“Pasamos de reaccionar a los robos a prevenirlos.”</h2>
+            <p class="hp-case__who"><strong>Nombre Apellido</strong> · Director de Operaciones, Transportes Ejemplo</p>
+            <a href="casos-exito.html" class="hp-link">Ver casos de éxito <i data-lucide="arrow-right"></i></a>
+          </div>
+          <dl class="hp-case__stats">
+            <div><dt>00%</dt><dd>menos robos en ruta</dd></div>
+            <div><dt>00%</dt><dd>ahorro en combustible</dd></div>
+            <div><dt>000</dt><dd>unidades conectadas</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <load src="/src/partials/footer.html" />
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script>
+      (() => {
+        const heroVideo = document.getElementById("motumHeroVideo");
+        if (heroVideo) {
+          heroVideo.play().catch(() => {});
+        }
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Botones que abren el chat de Ania
+        document.querySelectorAll("[data-open-ania]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (window.__aniaWidget && typeof window.__aniaWidget.open === "function") {
+              window.__aniaWidget.open();
+            } else {
+              window.location.href = "ania.html";
+            }
+          });
+        });
+
+        // Conteo limpio y sincronizado con entrada suave escalonada (sin rodillos que se encimen)
+        const metricItems = Array.from(document.querySelectorAll(".fleet-metric-item"));
+        const staggerMs = 80;
+        const durationMs = 1100;
+
+        const formatearValor = (plantilla, valorActual, esFinal) => {
+          const matchNum = plantilla.match(/(\d+(?:,\d+)*(?:\.\d+)?)/);
+          if (!matchNum) return plantilla;
+
+          const rawTarget = matchNum[1];
+          const tieneComa = rawTarget.includes(",");
+          const decimales = rawTarget.includes(".") ? rawTarget.split(".")[1].length : 0;
+
+          if (esFinal) return plantilla;
+
+          let strNum;
+          if (decimales > 0) {
+            strNum = valorActual.toFixed(decimales);
+          } else {
+            const entero = Math.round(valorActual);
+            strNum = tieneComa ? entero.toLocaleString("en-US") : String(entero);
+          }
+
+          return plantilla.replace(rawTarget, strNum);
+        };
+
+        const animarTarjeta = (item, index) => {
+          const el = item.querySelector("[data-odometro]");
+          const delay = index * staggerMs;
+
+          if (!el) {
+            setTimeout(() => item.classList.add("is-visible"), delay);
+            return;
+          }
+
+          const plantilla = (el.dataset.odometro || el.textContent || "").trim();
+          el.setAttribute("aria-label", plantilla);
+
+          const matchNum = plantilla.match(/(\d+(?:,\d+)*(?:\.\d+)?)/);
+          const valorFinal = matchNum ? parseFloat(matchNum[1].replace(/,/g, "")) : 0;
+
+          if (prefersReduced) {
+            item.classList.add("is-visible");
+            el.textContent = plantilla;
+            return;
+          }
+
+          el.textContent = formatearValor(plantilla, 0, false);
+
+          setTimeout(() => {
+            item.classList.add("is-visible");
+            const startTime = performance.now();
+            let ultimoTexto = "";
+
+            const paso = (now) => {
+              const rawT = Math.min(1, (now - startTime) / durationMs);
+              const eased = 1 - Math.pow(1 - rawT, 3);
+              const actual = rawT < 1 ? eased * valorFinal : valorFinal;
+              const textoActual = formatearValor(plantilla, actual, rawT >= 1);
+
+              if (textoActual !== ultimoTexto) {
+                ultimoTexto = textoActual;
+                el.textContent = textoActual;
+              }
+
+              if (rawT < 1) {
+                requestAnimationFrame(paso);
+              } else {
+                el.textContent = plantilla;
+              }
+            };
+
+            requestAnimationFrame(paso);
+          }, delay);
+        };
+
+        let animacionIniciada = false;
+        const iniciarMetricas = () => {
+          if (animacionIniciada) return;
+          animacionIniciada = true;
+          metricItems.forEach(animarTarjeta);
+        };
+
+        const metricsRow = document.querySelector(".fleet-metrics-row");
+        if (metricsRow && "IntersectionObserver" in window && !prefersReduced) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  iniciarMetricas();
+                  obs.disconnect();
+                }
+              });
+            },
+            { threshold: 0.35 }
+          );
+          obs.observe(metricsRow);
+        } else {
+          iniciarMetricas();
+        }
+      })();
+    </script>
+  </body>
+</html>

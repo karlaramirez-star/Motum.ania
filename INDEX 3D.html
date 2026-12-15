@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Telemetría, Seguridad y Videovigilancia IA para Flotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <link rel="stylesheet" href="/src/styles/home.css">
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main>
+    <section class="home-3d-stage">
+      <!-- Lienzo 2D interactivo controlado por tramos -->
+      <div id="threejs-canvas-container" aria-label="Escenario 2D interactivo de operaciones MOTUM">
+        <canvas id="motum-linear-canvas"></canvas>
+      </div>
+
+      <!-- Íconos lineales puros (1.5px, sin círculos) flotando por encima de la unidad -->
+      <div id="truck-hotspots-layer" aria-label="Puntos interactivos de telemetría en la unidad">
+        <div id="hotspot-buttons-mount"></div>
+      </div>
+
+      <!-- Degradado editorial izquierdo (>= 50% de aire blanco oficial MOTUM) -->
+      <div class="home-hero-overlay"></div>
+
+      <!-- Bloque editorial izquierdo limpio + Slot derecho para tarjeta al hacer clic en ícono -->
+      <div class="motum-container home-hero-grid">
+        <div class="home-editorial-card">
+          <div class="eyebrow-pill" id="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            +30,000 dispositivos conectados en México
+          </div>
+          <h1 id="hero-title">Tu flota más segura, protegida y controlada</h1>
+          <p id="hero-desc">
+            Motum es el ecosistema más completo para el rastreo satelital y monitoreo de unidades pesadas, vehículos y carga desde que salen de tu almacén y regresan a patio.
+          </p>
+          <div class="hero-cta-row">
+            <a href="cotizador.html" class="btn-primary" id="hero-primary-btn">Configurar mi flota</a>
+            <a href="soluciones.html" class="btn-secondary" id="hero-secondary-btn">Ver soluciones</a>
+          </div>
+        </div>
+
+        <aside class="right-info-slot" aria-live="polite">
+          <div class="hotspot-detail-card" id="hotspot-popover" role="dialog" aria-labelledby="popover-title">
+            <div class="popover-top">
+              <span class="popover-eyebrow" id="popover-eyebrow">TELEMETRÍA EN VIVO</span>
+              <button type="button" class="popover-close" onclick="closeHotspotPopover()" aria-label="Cerrar tarjeta">×</button>
+            </div>
+            <h4 id="popover-title">Título del módulo</h4>
+            <p id="popover-desc">Descripción operativa del módulo seleccionado.</p>
+            <div class="popover-metric">
+              <span class="popover-metric-label" id="popover-metric-label">Indicador clave</span>
+              <span class="popover-metric-value" id="popover-metric-value">100%</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sección informativa Inicio / Almacén (+30,000 y 3 factores) -->
+    <section class="almacen-section" id="inicio-almacen">
+      <div class="almacen-top-grid">
+        <div class="almacen-stat-highlight">
+          <span class="almacen-stat-number"><span>+</span>30,000</span>
+          <span class="almacen-stat-caption">dispositivos conectados en México</span>
+        </div>
+
+        <div class="almacen-copy">
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            Del almacén al patio
+          </span>
+          <h2>Tu flota más segura, protegida y controlada</h2>
+          <p>
+            Motum es el ecosistema más completo para el rastreo satelital y monitoreo de unidades pesadas, vehículos y carga desde que salen de tu almacén y regresan a patio.
+          </p>
+        </div>
+      </div>
+
+      <div class="risk-panel">
+        <div class="risk-panel__header">
+          <span class="risk-panel__three">3</span>
+          <div>
+            <div class="risk-panel__title">Factores</div>
+            <div class="risk-panel__subtitle">Que ponen en riesgo tu operación.</div>
+          </div>
+        </div>
+
+        <div class="risk-grid">
+          <article class="risk-card">
+            <span class="risk-card__number">39</span>
+            <strong class="risk-card__label">Pérdida de comunicación</strong>
+            <p class="risk-card__desc">
+              Tramos sin señal o cobertura intermitente donde la unidad necesita continuidad operativa.
+            </p>
+          </article>
+
+          <article class="risk-card">
+            <span class="risk-card__number">30</span>
+            <strong class="risk-card__label">Jammer</strong>
+            <p class="risk-card__desc">
+              Intentos de inhibición de señal que exigen detección oportuna y respuesta coordinada.
+            </p>
+          </article>
+
+          <article class="risk-card">
+            <span class="risk-card__number">26</span>
+            <strong class="risk-card__label">Reacción tardía</strong>
+            <p class="risk-card__desc">
+              Demoras entre la alerta en ruta y la acción del centro de monitoreo sobre la unidad.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dock inferior flotante de recorrido por escenas -->
+    <nav class="scene-dock-bar" aria-label="Recorrido interactivo de soluciones">
+      <button type="button" class="dock-arrow" onclick="prevScene()" aria-label="Escena anterior">
+        <i data-lucide="chevron-left" style="width:16px; height:16px;"></i>
+      </button>
+      <button type="button" class="dock-btn active" onclick="selectScene(0)">1. Almacén</button>
+      <button type="button" class="dock-btn" onclick="selectScene(1)">2. Anti-Robo</button>
+      <button type="button" class="dock-btn" onclick="selectScene(2)">3. Seguridad Vial IA</button>
+      <button type="button" class="dock-btn" onclick="selectScene(3)">4. Combustible</button>
+      <button type="button" class="dock-btn" onclick="selectScene(4)">5. Torre ANIA</button>
+      <button type="button" class="dock-arrow" onclick="nextScene()" aria-label="Siguiente escena">
+        <i data-lucide="chevron-right" style="width:16px; height:16px;"></i>
+      </button>
+    </nav>
+  </main>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/scene-inicio.js"></script>
+</body>
+</html>
