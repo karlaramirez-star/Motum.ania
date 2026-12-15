@@ -35,3 +35,41 @@ Navegador ── POST {texto} ──▶ Proxy de voz (secreto: ELEVENLABS_API_KE
 
 - Las respuestas son **frases de ejemplo del manual de marca**, elegidas por palabras clave. No hay un modelo conversacional conectado y la demo no promete capacidades que la plataforma no tenga.
 - El reconocimiento de voz usa la Web Speech API del navegador (Chrome y Edge). Si no está disponible, la demo funciona con los escenarios guiados.
+
+---
+
+# Presentación de Ania en la bienvenida (archivo de audio o video)
+
+La bienvenida del inicio tiene un reproductor preparado para la presentación oficial de Ania. Es independiente del proxy de ElevenLabs: aquí solo se reproduce un archivo ya producido y no se usan credenciales.
+
+**Estado: preparado, sin archivo.** Mientras `public/ania/presentacion.json` no declare un archivo, el reproductor no aparece. Tampoco aparece si el archivo declarado no responde. Nunca se simula una voz.
+
+## Cómo integrarlo
+
+1. Copia el archivo en `public/ania/` (por ejemplo `public/ania/presentacion.mp4` o `public/ania/presentacion.mp3`).
+2. Edita `public/ania/presentacion.json`:
+
+   **Si es video (MP4/WebM):**
+   ```json
+   { "titulo": "Ania se presenta", "video": "ania/presentacion.mp4", "poster": "ania/presentacion.jpg", "subtitulos": "ania/presentacion.vtt" }
+   ```
+   **Si es solo voz (MP3/WAV/M4A):**
+   ```json
+   { "titulo": "Ania se presenta", "audio": "ania/presentacion.mp3", "transcripcion": "Hola, soy Ania…" }
+   ```
+   Si hay video y audio a la vez, se usa el video.
+3. Publica. No hace falta cambiar código.
+
+## Cómo se comporta
+
+- **Solo audio:** la presencia 3D pasa a "Hablando". Las barras de voz, el halo y la capa de partículas reaccionan al nivel y a siete bandas de frecuencia del audio real (Web Audio).
+- **Video:** reproductor integrado en el panel de vidrio, con controles propios. La presencia también pasa a "Hablando" y reacciona al sonido del video.
+- **Controles:** reproducir/pausar, posición, silencio y volumen (en móvil, solo silencio).
+- **Carga diferida:** antes de pulsar reproducir solo se hace una consulta de encabezados (HEAD), y el archivo se descarga hasta ese momento. Nunca hay reproducción automática.
+- **Accesibilidad:** botones con nombre accesible. Los subtítulos (`.vtt`) son opcionales para video y la transcripción es opcional para audio; ambos se recomiendan.
+
+## Recomendaciones del archivo
+
+- Duración de 20 a 40 s. La voz debe seguir el manual: breve, clara, tranquila y cercana, hablando de tú.
+- MP3 a 128 kbps o M4A/AAC. Video H.264 + AAC, 1280×720, menos de 8 MB.
+- Que el guion no prometa capacidades que la plataforma todavía no tiene.
