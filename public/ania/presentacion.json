@@ -1,8 +1,9 @@
 {
   "titulo": "Ania se presenta",
+  "audio": "audio/ania-bienvenida.mp3",
+  "duracion": 27.7,
   "video": "",
   "poster": "",
   "subtitulos": "",
-  "audio": "",
   "transcripcion": ""
 }

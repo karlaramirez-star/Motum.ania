@@ -8,7 +8,7 @@
 // ./ania/escena-bienvenida.js) y el formulario aparece por pasos dentro de la escena.
 // Sin WebGL o con movimiento reducido se usa la presencia 2D (<ania-presencia>) con los mismos estados.
 import '../styles/bienvenida.css';
-import { cargarPresentacion, montarReproductor } from './ania/presentacion.js';
+import { cargarPresentacion, montarReproductor, montarVozBienvenida } from './ania/presentacion.js';
 
 const KEY = 'motum-visitante';
 
@@ -75,8 +75,13 @@ async function crearMotor({ escenaEl, ancla, modo, onFase }) {
   if (!reducido() && soportaWebGL()) {
     try {
       const { crearEscenaBienvenida } = await import('./ania/escena-bienvenida.js');
-      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, modo, onFase, urlLogo: 'marca/ania-logo-negativo.svg' });
-      return { ...m, tipo: '3d', set estado(v) { m.estado = v; }, get estado() { return m.estado; }, set nivel(v) { m.nivel = v; }, set bandas(v) { m.bandas = v; } };
+      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, modo, onFase, urlLogo: 'marca/ania-logo-negativo.svg', nucleoVoz: true });
+      return {
+        tipo: '3d', saltar: m.saltar, destruir: m.destruir,
+        set estado(v) { m.estado = v; }, get estado() { return m.estado; },
+        set nivel(v) { m.nivel = v; }, set bandas(v) { m.bandas = v; }, set transicion(v) { m.transicion = v; },
+        get nivelVisible() { return m.nivelVisible; },
+      };
     } catch (e) {
       console.warn('[Ania] Escena 3D no disponible, se usa la presencia 2D.', e);
     }
@@ -85,6 +90,7 @@ async function crearMotor({ escenaEl, ancla, modo, onFase }) {
   const p = document.createElement('ania-presencia');
   p.setAttribute('tamano', '260');
   p.setAttribute('estado', 'reposo');
+  p.setAttribute('nucleo-voz', ''); // al hablar, el núcleo permanece y late con la voz
   ancla.appendChild(p);
   requestAnimationFrame(() => { onFase('presencia'); onFase('lista'); });
   return {
@@ -93,6 +99,8 @@ async function crearMotor({ escenaEl, ancla, modo, onFase }) {
     get estado() { return p.estado; },
     set nivel(v) { p.nivel = v; },
     set bandas(_) {},
+    set transicion(v) { p.transicion = v; },
+    get nivelVisible() { return p._nivelSuave || 0; },
     saltar() {},
     destruir() { p.remove(); },
   };
@@ -122,6 +130,7 @@ function construir() {
       <div class="bv-escenario">
         <div class="bv-ancla" aria-hidden="true"></div>
         <p class="bv-estado" aria-hidden="true"><span class="bv-estado__punto"></span><span data-bv-estado-texto>${TEXTO_ESTADO.reposo}</span></p>
+        <div class="bv-voz-raiz"></div>
       </div>
       <section class="bv-panel" aria-labelledby="welcome-title">
         <header class="bv-cabecera">
@@ -405,13 +414,16 @@ export async function abrirBienvenida() {
   document.body.classList.add('welcome-locked');
   dialog.querySelector('.bv-dialogo').focus({ preventScroll: true });
 
+  // La presentación se consulta en paralelo: el control de voz aparece desde el primer momento
+  const presentacion = cargarPresentacion();
+
   // Presencia (la escena 3D se descarga solo ahora)
   const alFase = (f) => {
     if (!dialog.classList.contains('is-open')) return;
     if (f === 'lista' && dialog.dataset.fase === 'lista') return;
     dialog.dataset.fase = f;
     if (f === 'lista') {
-      fijarEstado('atencion');
+      if (!reproduciendo()) fijarEstado('atencion');
       // El resplandor del fondo acompaña a la presencia hasta su lugar
       const a = dialog.querySelector('.bv-ancla').getBoundingClientRect();
       dialog.style.setProperty('--bv-cx', `${((a.left + a.width / 2) / innerWidth) * 100}%`);
@@ -423,6 +435,7 @@ export async function abrirBienvenida() {
       }
     }
   };
+  presentacion.then((cfg) => montarPresentacion(cfg));
   motor = await crearMotor({
     escenaEl: dialog.querySelector('.bv-escena'),
     ancla: dialog.querySelector('.bv-ancla'),
@@ -431,34 +444,53 @@ export async function abrirBienvenida() {
   });
   if (!dialog.classList.contains('is-open')) { motor.destruir(); motor = null; return; }
   dialog.dataset.motor = motor.tipo;
-  window.__aniaBienvenida = { motor: motor.tipo };
+  // Diagnóstico (pruebas): tipo de motor y nivel de voz que está mostrando la presencia
+  window.__aniaBienvenida = { motor: motor.tipo, nivel: () => motor?.nivelVisible ?? 0, estado: () => motor?.estado };
+  if (reproduciendo()) fijarEstado('hablando'); // el visitante pudo pulsar antes de que la escena terminara de cargar
+}
 
-  // Presentación audiovisual: solo si hay un archivo declarado y disponible
-  cargarPresentacion().then((cfg) => {
-    if (!cfg || !dialog.classList.contains('is-open') || reproductor) return;
-    const raiz = dialog.querySelector('.bv-av-raiz');
-    reproductor = montarReproductor(raiz, cfg, {
-      onNivel: (n) => { if (motor) motor.nivel = n; },
-      onBandas: (b) => { if (motor) motor.bandas = b; },
-      onEstado: (e) => {
-        dialog.dataset.av = e;
-        if (dialog.dataset.fase === 'resultado') return;
-        if (e === 'reproduciendo') fijarEstado('hablando');
-        else if (e === 'cargando') fijarEstado('pensando');
-        else fijarEstado('atencion');
-      },
-    });
+let temporizadorReposo = 0;
+// Presentación oficial: audio → control de voz junto a la presencia; video → reproductor en el panel
+function montarPresentacion(cfg) {
+  if (!cfg || !dialog.classList.contains('is-open') || reproductor) return;
+  const alEstado = (e) => {
+    dialog.dataset.av = e;
+    if (dialog.dataset.fase === 'resultado') return;
+    clearTimeout(temporizadorReposo);
+    if (e === 'reproduciendo' || e === 'cargando') {
+      if (motor) motor.transicion = 7;
+      fijarEstado('hablando');
+    } else if (e === 'fin') {
+      // Al terminar, vuelve a reposo poco a poco
+      if (motor) motor.transicion = 1.6;
+      fijarEstado('reposo');
+      temporizadorReposo = setTimeout(() => { if (motor) motor.transicion = 7; }, 3000);
+    } else fijarEstado('atencion');
+  };
+  const cb = {
+    onNivel: (n) => { if (motor) motor.nivel = n; },
+    onBandas: (b) => { if (motor) motor.bandas = b; },
+    onEstado: alEstado,
+    onAnalisis: (ok) => { dialog.dataset.analisis = ok ? 'si' : 'no'; },
+  };
+  if (cfg.tipo === 'audio') {
+    reproductor = montarVozBienvenida(dialog.querySelector('.bv-voz-raiz'), cfg, cb);
+    dialog.classList.add('tiene-voz');
+  } else {
+    reproductor = montarReproductor(dialog.querySelector('.bv-av-raiz'), cfg, cb);
     dialog.classList.add('tiene-av');
-  });
+  }
 }
 
 function cerrar(despues) {
   if (!dialog) return;
   clearTimeout(temporizador);
   clearTimeout(temporizadorEstado);
+  clearTimeout(temporizadorReposo);
   reproductor?.destruir();
   reproductor = null;
-  dialog.classList.remove('tiene-av');
+  dialog.classList.remove('tiene-av', 'tiene-voz');
+  delete dialog.dataset.av;
   const fin = () => {
     dialog.classList.remove('is-open', 'is-saliendo');
     motor?.destruir();

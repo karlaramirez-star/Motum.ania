@@ -33,6 +33,8 @@ const NUCLEO = {
   exito: ['#FFFFFF', '#B4C5FF', '#2252E8'],
 };
 const NUCLEO_RGB = Object.fromEntries(Object.entries(NUCLEO).map(([k, v]) => [k, v.map(hex)]));
+// Núcleo de voz (bienvenida): al hablar el núcleo se queda, en azules profundos, y las barras viven encima
+const NUCLEO_VOZ = ['#C6D4FF', '#5B85FF', '#2D3A9E'].map(hex);
 const BARRAS_COL = ['#6F8BFF', '#A9BAFF', '#E2E8FF', '#FFFFFF', '#E2E8FF', '#A9BAFF', '#6F8BFF'].map((h) => new THREE.Color(...hex(h)));
 const BARRAS_BASE = [0.36, 0.56, 0.8, 1, 0.8, 0.56, 0.36];
 
@@ -151,7 +153,7 @@ const VS_PLANO = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Positio
 // Capa trasera: halo, ondas, alerta y anillo de éxito. Coordenadas en unidades del radio del núcleo.
 const FS_AURA = /* glsl */ `
 uniform float uEsc, uT, uNivel, uResp, uLatido, uExitoP, uOpac;
-uniform float wR, wA, wE, wP, wH, wAl, wX;
+uniform float wR, wA, wE, wP, wH, wAl, wX, uVoz;
 varying vec2 vUv;
 void sobre(inout vec4 acc, vec3 c, float a){ acc.rgb = c*a + acc.rgb*(1. - a); acc.a = a + acc.a*(1. - a); }
 float anillo(float r, float rad, float w){ return 1. - smoothstep(w*0.5, w*0.5 + 0.03, abs(r - rad)); }
@@ -159,13 +161,13 @@ float disco(float r, float rad){ return 1. - smoothstep(rad - 0.05, rad + 0.05, 
 void main(){
   vec2 p = (vUv - 0.5) * 2. * uEsc; float r = length(p);
   vec4 acc = vec4(0.);
-  float wHalo = wR + wA + wX + wH*0.35;
+  float wHalo = wR + wA + wX + wH*mix(0.35, 1.0, uVoz);
   // Brillo atmosférico (iluminación de la escena)
   sobre(acc, vec3(0.20, 0.36, 0.95), exp(-max(r - 1., 0.)*1.25) * 0.28 * (wHalo + wE*0.6 + wP*0.6) * (1. + uNivel*0.8));
   if (wHalo > 0.01) {
-    float s = 1. + uResp*0.035 + wA*0.05;
+    float s = 1. + uResp*0.035 + wA*0.05 + uNivel*0.22*wH*uVoz;
     sobre(acc, vec3(45., 58., 158.)/255., disco(r, 2.12*s) * 0.28 * wHalo);
-    sobre(acc, vec3(34., 82., 232.)/255., disco(r, 1.6*(1. + uResp*0.025)) * (0.42 + wA*0.12 + uNivel*0.2) * wHalo);
+    sobre(acc, vec3(34., 82., 232.)/255., disco(r, 1.6*(1. + uResp*0.025 + uNivel*0.16*wH*uVoz)) * (0.42 + wA*0.12 + uNivel*0.2) * wHalo);
   }
   if (wE > 0.01) for (int i = 0; i < 3; i++) {
     float f = fract(uT*(0.38 + uNivel*0.5) + float(i)/3.);
@@ -212,7 +214,7 @@ void main(){
 }`;
 
 /* ----------------------------- Escena ----------------------------- */
-export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', onFase = () => {}, urlLogo } = {}) {
+export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', onFase = () => {}, urlLogo, nucleoVoz = false } = {}) {
   const movil = () => contenedor.clientWidth < 760;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -277,7 +279,7 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
   escena.add(presencia);
   const ESC_AURA = 3.3;
   const uniformesPeso = () => Object.fromEntries(['wR', 'wA', 'wE', 'wP', 'wH', 'wAl', 'wX'].map((k) => [k, { value: 0 }]));
-  const uA = { uEsc: { value: ESC_AURA }, uT: { value: 0 }, uNivel: { value: 0 }, uResp: { value: 0 }, uLatido: { value: 0 }, uExitoP: { value: 0 }, uOpac: { value: 0 }, ...uniformesPeso() };
+  const uA = { uVoz: { value: nucleoVoz ? 1 : 0 }, uEsc: { value: ESC_AURA }, uT: { value: 0 }, uNivel: { value: 0 }, uResp: { value: 0 }, uLatido: { value: 0 }, uExitoP: { value: 0 }, uOpac: { value: 0 }, ...uniformesPeso() };
   const plano = new THREE.PlaneGeometry(2 * ESC_AURA, 2 * ESC_AURA);
   const matAura = new THREE.ShaderMaterial({ uniforms: uA, vertexShader: VS_PLANO, fragmentShader: FS_AURA, transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true });
   const aura = new THREE.Mesh(plano, matAura);
@@ -356,7 +358,7 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
 
   // ---- Estado ----
   const pesos = Object.fromEntries(ESTADOS.map((e) => [e, e === 'reposo' ? 1 : 0]));
-  let estado = 'reposo', nivel = 0, nivelSuave = 0, exitoInicio = 0;
+  let estado = 'reposo', nivel = 0, nivelSuave = 0, exitoInicio = 0, velTransicion = 7;
   let bandas = new Array(7).fill(0);
   const puntero = { x: 0, y: 0, tx: 0, ty: 0 };
   const alMover = (e) => { puntero.tx = (e.clientX / innerWidth) * 2 - 1; puntero.ty = (e.clientY / innerHeight) * 2 - 1; };
@@ -396,7 +398,7 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     logo.style.opacity = logoVis.toFixed(3);
 
     // Mezcla de estados (mismas constantes que la presencia 2D)
-    const k = 1 - Math.exp(-dt * 7);
+    const k = 1 - Math.exp(-dt * velTransicion);
     for (const e of ESTADOS) pesos[e] += ((e === estado ? 1 : 0) - pesos[e]) * k;
     nivelSuave += (nivel - nivelSuave) * (1 - Math.exp(-dt * 14));
     puntero.x += (puntero.tx - puntero.x) * (1 - Math.exp(-dt * 3));
@@ -436,17 +438,19 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     for (const e of ESTADOS) {
       if (pesos[e] < 0.001) continue;
       suma += pesos[e];
-      NUCLEO_RGB[e].forEach((rgb, i) => cols[i].add(new THREE.Vector3(...rgb).multiplyScalar(pesos[e])));
+      (nucleoVoz && e === 'hablando' ? NUCLEO_VOZ : NUCLEO_RGB[e]).forEach((rgb, i) => cols[i].add(new THREE.Vector3(...rgb).multiplyScalar(pesos[e])));
     }
     cols.forEach((c) => c.divideScalar(suma || 1));
     uN.uC0.value.copy(cols[0]); uN.uC1.value.copy(cols[1]); uN.uC2.value.copy(cols[2]);
     uN.uT.value = t;
-    uN.uDesplaz.value = 0.025 + nivelSuave * 0.06 + pesos.pensando * 0.02;
+    uN.uDesplaz.value = 0.025 + nivelSuave * (0.06 + pesos.hablando * 0.05) + pesos.pensando * 0.02;
     uN.uLuz.value.set(-0.35 + puntero.x * 0.6, 0.45 - puntero.y * 0.5, 1);
     const presente = clamp01(viaje * 1.4 + (modo === 'breve' ? 1 : 0)) * opacEscena;
     // En el viaje el punto conserva el color del logotipo (#5B85FF) y se ilumina al llegar
     uN.uOpac.value = modo === 'breve' ? opacEscena : clamp01((tl - (T.absorber - 0.1)) / 0.25) * opacEscena;
-    const escalaNucleo = (1 - pesos.hablando * 0.92) * (1 + resp * 0.02 * (pesos.reposo + pesos.atencion)) * (1 + latido * 0.05 * pesos.alerta) * (1 + nivelSuave * 0.06 * pesos.escuchando);
+    // Hablando: en la bienvenida el núcleo late con la intensidad real de la voz (sin análisis: pulso suave)
+    const pulsoVoz = nivelSuave > 0.02 ? nivelSuave : 0.35 + 0.25 * Math.sin(t * 6.1) * Math.sin(t * 2.3 + 1);
+    const escalaNucleo = (nucleoVoz ? 1 - pesos.hablando * (0.28 - pulsoVoz * 0.3) : 1 - pesos.hablando * 0.92) * (1 + resp * 0.02 * (pesos.reposo + pesos.atencion)) * (1 + latido * 0.05 * pesos.alerta) * (1 + nivelSuave * 0.06 * pesos.escuchando);
     nucleo.scale.setScalar(Math.max(0.001, escalaNucleo));
     nucleo.visible = escalaNucleo > 0.02;
 
@@ -461,7 +465,7 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     for (let i = 0; i < 7; i++) {
       const ruido = 0.55 + 0.45 * Math.abs(Math.sin(t * (5.2 + i * 0.9) + i * 1.7) * Math.cos(t * 2.3 + i));
       const amp = nivelSuave > 0.02 ? 0.35 + (bandas[i] ?? nivelSuave) * 1.1 * (0.7 + 0.3 * ruido) : ruido;
-      uF.uAlto.value[i] = 2.0 * BARRAS_BASE[i] * Math.min(1.25, amp);
+      uF.uAlto.value[i] = (nucleoVoz ? 1.5 : 2.0) * BARRAS_BASE[i] * Math.min(1.25, amp);
     }
 
     // Órbita
@@ -487,6 +491,8 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     get nivel() { return nivel; },
     set nivel(v) { nivel = Math.max(0, Math.min(1, Number(v) || 0)); },
     set bandas(v) { bandas = Array.from(v || []); },
+    get nivelVisible() { return nivelSuave; },
+    set transicion(v) { velTransicion = Math.max(0.5, Number(v) || 7); },
     saltar() { if (modo !== 'breve') { tEscena = Math.max(tEscena, T.total); tRel = Math.max(tRel, T.lista); } },
     medir,
     lienzo,

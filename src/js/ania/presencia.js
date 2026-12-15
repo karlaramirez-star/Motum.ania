@@ -40,6 +40,7 @@ const NUCLEO = {
 
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const NUCLEO_RGB = Object.fromEntries(Object.entries(NUCLEO).map(([k, v]) => [k, v.map(hex)]));
+const NUCLEO_VOZ_RGB = ['#C6D4FF', '#5B85FF', '#2D3A9E'].map(hex);
 const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 const TAU = Math.PI * 2;
 
@@ -108,6 +109,8 @@ class AniaPresencia extends HTMLElement {
   set estado(v) { this.setAttribute('estado', v); }
   get nivel() { return this._nivel; }
   set nivel(v) { this._nivel = Math.max(0, Math.min(1, Number(v) || 0)); }
+  /** Velocidad de mezcla entre estados (7 = normal; menor = más gradual). */
+  set transicion(v) { this._vel = Math.max(0.5, Number(v) || 7); }
 
   _fijarEstado(valor, silencioso = false) {
     const e = ESTADOS.includes(valor) ? valor : 'reposo';
@@ -185,7 +188,7 @@ class AniaPresencia extends HTMLElement {
 
     // Pesos de mezcla entre estados (transiciones suaves)
     const objetivo = this._estado === 'reposo' && this._cerca && this.hasAttribute('sigue-puntero') ? 'atencion' : this._estado;
-    const k = reducido ? 1 : 1 - Math.exp(-dt * 7);
+    const k = reducido ? 1 : 1 - Math.exp(-dt * (this._vel || 7));
     for (const e of ESTADOS) this._pesos[e] += ((e === objetivo ? 1 : 0) - this._pesos[e]) * k;
     const w = this._pesos;
     this._nivelSuave += (this._nivel - this._nivelSuave) * (reducido ? 1 : 1 - Math.exp(-dt * 14));
@@ -206,9 +209,11 @@ class AniaPresencia extends HTMLElement {
     })();
 
     // ---- Halo de presencia (reposo, atención, éxito, hablando tenue) ----
-    const wHalo = w.reposo + w.atencion + w.exito + w.hablando * 0.35;
+    // Atributo opcional nucleo-voz (bienvenida): al hablar el núcleo permanece y late con la voz
+    const voz = this.hasAttribute('nucleo-voz');
+    const wHalo = w.reposo + w.atencion + w.exito + w.hablando * (voz ? 1 : 0.35);
     if (wHalo > 0.01) {
-      const s = 1 + resp * 0.035 + w.atencion * 0.05;
+      const s = 1 + resp * 0.035 + w.atencion * 0.05 + (voz ? nivel * 0.2 * w.hablando : 0);
       ctx.fillStyle = `rgba(45,58,158,${0.28 * wHalo})`;
       ctx.beginPath(); ctx.arc(C, C, R * 2.12 * s, 0, TAU); ctx.fill();
       ctx.fillStyle = `rgba(34,82,232,${(0.42 + w.atencion * 0.12) * wHalo})`;
@@ -263,14 +268,16 @@ class AniaPresencia extends HTMLElement {
     }
 
     // ---- Núcleo (degradado radial; mezcla de colores por estado) ----
-    const escalaNucleo = 1 - w.hablando * 0.92;
+    const pulsoVoz = nivel > 0.02 ? nivel : reducido ? 0.4 : 0.35 + 0.25 * Math.sin(t * 6.1) * Math.sin(t * 2.3 + 1);
+    const escalaNucleo = voz ? 1 - w.hablando * (0.28 - pulsoVoz * 0.3) : 1 - w.hablando * 0.92;
     if (escalaNucleo > 0.02) {
       const cols = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
       let suma = 0;
       for (const e of ESTADOS) {
         if (w[e] < 0.001) continue;
         suma += w[e];
-        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cols[i][j] += NUCLEO_RGB[e][i][j] * w[e];
+        const paleta = voz && e === 'hablando' ? NUCLEO_VOZ_RGB : NUCLEO_RGB[e];
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cols[i][j] += paleta[i][j] * w[e];
       }
       if (suma > 0) cols.forEach((c) => c.forEach((_, j) => (c[j] /= suma)));
       const latidoNucleo = 1 + latido * 0.05 * w.alerta;
@@ -288,7 +295,7 @@ class AniaPresencia extends HTMLElement {
     if (w.hablando > 0.01) {
       const patron = [0.36, 0.56, 0.8, 1, 0.8, 0.56, 0.36];
       const colores = ['111,139,255', '169,186,255', '226,232,255', '255,255,255', '226,232,255', '169,186,255', '111,139,255'];
-      const ancho = R * 0.2, sep = R * 0.33, alto = R * 2.0;
+      const ancho = R * 0.2, sep = R * 0.33, alto = R * (voz ? 1.5 : 2.0);
       patron.forEach((base, i) => {
         const ruido = reducido ? 0.8 : 0.55 + 0.45 * Math.abs(Math.sin(t * (5.2 + i * 0.9) + i * 1.7) * Math.cos(t * 2.3 + i));
         const amp = nivel > 0.02 ? 0.35 + nivel * 0.9 * (0.6 + 0.4 * ruido) : ruido;
