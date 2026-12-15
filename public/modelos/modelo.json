@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "archivo": "cascadia-provisional.glb",
+  "bytes": 1620456,
+  "provisional": true,
+  "descripcion": "Modelo provisional del tractocamión (cabina dormitorio + caja seca) construido a partir de las cuatro vistas de la imagen de referencia. Sustituir por el GLB definitivo.",
+  "orientacion": { "frente": "+x", "arriba": "+y" },
+  "escala": 1,
+  "mejorarMateriales": true,
+  "notaAnclas": "Ubicaciones ILUSTRATIVAS. x = metros desde la defensa delantera hacia atrás (ref 'frente') o desde la parte trasera hacia adelante (ref 'trasera'); y = altura sobre el piso; z = lateral (+ derecha del vehículo, − lado del operador).",
+  "anclas": {
+    "track_unidad":        { "ref": "frente",  "x": 2.00, "y": 1.85, "z": -0.45 },
+    "track_panico":        { "ref": "frente",  "x": 2.45, "y": 1.75, "z": -0.86 },
+    "telematics_conector": { "ref": "frente",  "x": 2.10, "y": 1.45, "z": -0.55 },
+    "telematics_ecm":      { "ref": "frente",  "x": 0.95, "y": 1.15, "z": 0.42 },
+    "hibrido_antena":      { "ref": "frente",  "x": 3.40, "y": 5.00, "z": 0.00, "ajustar": { "direccion": "-y", "desplazamiento": -0.005 } },
+    "maxcam_camara":       { "ref": "frente",  "x": 0.50, "y": 2.80, "z": 0.00, "ajustar": { "direccion": "-x", "desplazamiento": 0.07 } },
+    "backup_unidad":       { "ref": "frente",  "x": 4.30, "y": 1.35, "z": 0.55 },
+    "backup_spot":         { "ref": "frente",  "x": 5.36, "y": 3.55, "z": 0.75 },
+    "backup_puertas":      { "ref": "trasera", "x": -0.50, "y": 3.85, "z": 0.00, "ajustar": { "direccion": "+x", "desplazamiento": -0.03 } },
+    "backup_quinta":       { "ref": "frente",  "x": 6.34, "y": 1.05, "z": 0.25 }
+  }
+}
