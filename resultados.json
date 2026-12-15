@@ -1,0 +1,182 @@
+[
+ {
+  "prueba": "index · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "nosotros · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "socios · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "productos · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "soluciones · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "casos-exito · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "blog · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "articulo · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "soporte · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "ania · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "cotizador · 1440px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "index · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "nosotros · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "socios · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "productos · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "soluciones · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "casos-exito · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "blog · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "articulo · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "soporte · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "ania · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "cotizador · 390px: carga, h1 único, sin desborde, imágenes con alt, sin errores",
+  "ok": true,
+  "detalle": "{\"h1\": 1, \"desborde\": 0, \"main\": true, \"header\": true, \"footer\": true, \"imgSinAlt\": 0, \"botonesSinNombre\": 0}"
+ },
+ {
+  "prueba": "Inicio · demo \"Tráfico adelante\": escucha → piensa → habla → confirma",
+  "ok": true,
+  "detalle": "estados=['atencion', 'pensando', 'hablando', 'escuchando', 'pensando', 'exito'] diálogo=['A:Hay tráfico denso adelante. Te propongo una ruta alterna.', 'O:Sí, cámbiala.', 'A:Listo, ruta actualizada.']"
+ },
+ {
+  "prueba": "Inicio · demo \"Riesgo de colisión\" usa el estado de alerta ámbar",
+  "ok": true,
+  "detalle": "estados=['atencion', 'pensando', 'alerta', 'escuchando', 'exito']"
+ },
+ {
+  "prueba": "Inicio · micrófono real (activación voluntaria): escucha y responde",
+  "ok": true,
+  "detalle": "estado al escuchar=pensando estados=['escuchando', 'pensando', 'hablando', 'reposo']"
+ },
+ {
+  "prueba": "Voz de ElevenLabs sin credenciales: se indica pendiente, sin simular audio",
+  "ok": true,
+  "detalle": "Voz: pendiente de conexión"
+ },
+ {
+  "prueba": "Inicio · presencia fija cambia de estado según la escena (monitoreo → alerta)",
+  "ok": true,
+  "detalle": "alerta"
+ },
+ {
+  "prueba": "Ania · el punto de la \"i\" se transforma en la presencia al desplazarse",
+  "ok": true,
+  "detalle": "matrix(0.361811, 0, 0, 0.361811, 636.48, → matrix(1, 0, 0, 1, 540, 134.64)"
+ },
+ {
+  "prueba": "Ania · explorador de estados accesible con teclado (flechas)",
+  "ok": true,
+  "detalle": "estado=alerta foco=tab-alerta"
+ },
+ {
+  "prueba": "Ania · comparador \"Así sí / Así no\" cambia por situación",
+  "ok": true,
+  "detalle": "“Riesgo de colisión adelante. Reduce la velocidad.”"
+ },
+ {
+  "prueba": "Ania · la ruta de la señal a la acción se dibuja al aparecer",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Movimiento reducido: escena de origen estática y contenido visible sin animar",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Soluciones · recorrido del riesgo cambia de problema a resultado",
+  "ok": true,
+  "detalle": "Riesgo de colisión adelante. Reduce la velocidad."
+ },
+ {
+  "prueba": "Soporte · preguntas frecuentes y \"Preguntar a Ania\" funcionan",
+  "ok": true,
+  "detalle": "faq=True widget=True"
+ },
+ {
+  "prueba": "Cotizador · \"Solicita una demostración\" abre la solicitud y confirma con la presencia",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Cotizador · el configurador 3D sigue cargando y funcionando",
+  "ok": true,
+  "detalle": ""
+ }
+]
