@@ -2,7 +2,9 @@
 <html lang="es" class="sin-js">
   <head>
     <meta charset="UTF-8" />
-    <script>document.documentElement.classList.remove('sin-js')</script>
+    <script>document.documentElement.classList.remove('sin-js');try{var p=JSON.parse(localStorage.getItem('motum-visitante')||'null');if(!(p&&(p.tipo==='nuevo'||p.tipo==='cliente')&&p.industria&&p.estado))document.documentElement.classList.add('bv-pendiente')}catch(e){document.documentElement.classList.add('bv-pendiente')}</script>
+    <!-- Primera visita: cubre el inicio con Medianoche mientras carga la bienvenida (se retira sola si algo falla) -->
+    <style>html.bv-pendiente body::after{content:"";position:fixed;inset:0;z-index:3050;background:#0B1A4A;animation:bvCubierta .4s ease 6s forwards}@keyframes bvCubierta{to{opacity:0;visibility:hidden}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Ania by Motum | Ve venir el riesgo y actúa antes</title>
     <meta name="description" content="Ania, el Agente Neuronal de Inteligencia Artificial de Motum, analiza en tiempo real los eventos de tu flota y los convierte en decisiones a tiempo: telemática, video con IA y GPS para autotransporte en México." />
