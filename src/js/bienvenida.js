@@ -9,6 +9,7 @@
 // Sin WebGL o con movimiento reducido se usa la presencia 2D (<ania-presencia>) con los mismos estados.
 import '../styles/bienvenida.css';
 import { cargarPresentacion, montarReproductor, montarVozBienvenida } from './ania/presentacion.js';
+import { LOGO, muestrearLogo, prng } from './ania/logo-geometria.js';
 
 const KEY = 'motum-visitante';
 
@@ -71,15 +72,16 @@ const TEXTO_ESTADO = {
   exito: 'Listo · tu recorrido está preparado',
 };
 
-async function crearMotor({ escenaEl, ancla, modo, onFase }) {
+async function crearMotor({ escenaEl, ancla, marca, modo, onFase }) {
   if (!reducido() && soportaWebGL()) {
     try {
       const { crearEscenaBienvenida } = await import('./ania/escena-bienvenida.js');
-      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, modo, onFase, urlLogo: 'marca/ania-logo-negativo.svg', nucleoVoz: true });
+      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, marca, modo, onFase, urlLogo: 'marca/ania-logo-negativo.svg', nucleoVoz: true });
       return {
         tipo: '3d', saltar: m.saltar, destruir: m.destruir,
         set estado(v) { m.estado = v; }, get estado() { return m.estado; },
         set nivel(v) { m.nivel = v; }, set bandas(v) { m.bandas = v; }, set transicion(v) { m.transicion = v; },
+        set espectro(v) { m.espectro = v; }, set progreso(v) { m.progreso = v; }, pulso: (a) => m.pulso(a),
         get nivelVisible() { return m.nivelVisible; },
       };
     } catch (e) {
@@ -92,6 +94,7 @@ async function crearMotor({ escenaEl, ancla, modo, onFase }) {
   p.setAttribute('estado', 'reposo');
   p.setAttribute('nucleo-voz', ''); // al hablar, el núcleo permanece y late con la voz
   ancla.appendChild(p);
+  const quitarMarca = marcaParticulas2D(ancla, marca);
   requestAnimationFrame(() => { onFase('presencia'); onFase('lista'); });
   return {
     tipo: '2d',
@@ -99,17 +102,58 @@ async function crearMotor({ escenaEl, ancla, modo, onFase }) {
     get estado() { return p.estado; },
     set nivel(v) { p.nivel = v; },
     set bandas(_) {},
+    set espectro(_) {},
+    set progreso(_) {},
+    pulso() {},
     set transicion(v) { p.transicion = v; },
     get nivelVisible() { return p._nivelSuave || 0; },
     saltar() {},
-    destruir() { p.remove(); },
+    destruir() { p.remove(); quitarMarca(); },
   };
+}
+
+// Alternativa 2D: el mismo logotipo de partículas bajo la presencia (estático), inclinado con CSS
+function marcaParticulas2D(ancla, marca) {
+  const escenario = ancla.parentElement;
+  const lienzo = document.createElement('canvas');
+  lienzo.className = 'bv-marca-2d';
+  lienzo.setAttribute('aria-hidden', 'true');
+  escenario.appendChild(lienzo);
+  const pts = muestrearLogo(2400, prng(20261215)).filter((q) => !q[2]); // sin el punto: la presencia es el punto
+  const dibujar = () => {
+    const re = escenario.getBoundingClientRect(), ra = ancla.getBoundingClientRect();
+    const ancho = (marca?.getBoundingClientRect().width || ra.width);
+    const e = ancho / LOGO.ancho, R = Math.min(ra.width, ra.height) * 0.17;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.ceil((LOGO.ancho + 8) * e), h = Math.ceil(104 * e);
+    lienzo.width = w * dpr; lienzo.height = h * dpr;
+    Object.assign(lienzo.style, {
+      width: `${w}px`, height: `${h}px`,
+      left: `${ra.left - re.left + ra.width / 2 - (LOGO.punto.x + 8) * e}px`,
+      top: `${ra.top - re.top + ra.height / 2 + R * 1.6}px`,
+    });
+    const c = lienzo.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    const rnd = prng(3);
+    for (const [x, y] of pts) {
+      c.globalAlpha = 0.45 + rnd() * 0.45;
+      c.fillStyle = rnd() < 0.6 ? '#EEF1FF' : '#BDBAF0';
+      c.beginPath();
+      c.arc((x + 4 + 4) * e, (y + 2) * e, Math.max(0.7, e * 0.9), 0, Math.PI * 2);
+      c.fill();
+    }
+  };
+  const ro = new ResizeObserver(dibujar);
+  ro.observe(escenario);
+  dibujar();
+  return () => { ro.disconnect(); lienzo.remove(); };
 }
 
 /* ------------------------------------------------------------------ */
 /* Diálogo                                                              */
 /* ------------------------------------------------------------------ */
-let dialog, lastFocus, motor = null, reproductor = null, paso = 1, temporizador = 0, ultimoPuntero = 0;
+let dialog, lastFocus, motor = null, reproductor = null, paso = 1, pasoMax = 1, temporizador = 0, ultimoPuntero = 0;
 
 const PREGUNTAS = ['¿En qué podemos ayudarte hoy?', '¿A qué industria pertenece tu operación?', '¿Desde qué estado nos visitas?'];
 const sinAcentos = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -129,10 +173,12 @@ function construir() {
       </div>
       <div class="bv-escenario">
         <div class="bv-ancla" aria-hidden="true"></div>
+        <div class="bv-marca" aria-hidden="true"></div>
         <p class="bv-estado" aria-hidden="true"><span class="bv-estado__punto"></span><span data-bv-estado-texto>${TEXTO_ESTADO.reposo}</span></p>
         <div class="bv-voz-raiz"></div>
       </div>
       <section class="bv-panel" aria-labelledby="welcome-title">
+        <div class="bv-panel__cuerpo">
         <header class="bv-cabecera">
           <p class="bv-firma"><img src="marca/ania-logo-negativo.svg" alt="" width="86" height="34" /><span>by <strong>MOTUM</strong></span></p>
           <h2 id="welcome-title" class="bv-titulo">Hola, soy Ania.</h2>
@@ -140,11 +186,11 @@ function construir() {
         </header>
         <div class="bv-av-raiz"></div>
         <form class="bv-form" novalidate>
-          <div class="bv-progreso" aria-hidden="true">
-            <span class="bv-progreso__txt">Paso <b data-bv-num>1</b> de 3</span>
-            <span class="bv-progreso__pistas"><i></i><i></i><i></i></span>
-          </div>
+          <ol class="bv-ruta" aria-label="Pasos de tu bienvenida">
+            ${['Interés', 'Industria', 'Estado'].map((e, i) => `<li><button type="button" class="bv-ruta__paso" data-ir="${i + 1}"><span class="bv-ruta__num" aria-hidden="true">0${i + 1}</span><span class="bv-ruta__etq">${e}</span><span class="bv-ruta__resp" data-resp="${i + 1}"></span></button></li>`).join('')}
+          </ol>
           <p class="visually-hidden" aria-live="polite" data-bv-anuncio></p>
+          <div class="bv-pasos">
 
           <fieldset class="bv-paso" data-paso="1">
             <legend class="bv-pregunta">${PREGUNTAS[0]}</legend>
@@ -184,17 +230,21 @@ function construir() {
             <p class="bv-vacio" hidden>No encuentro ese estado. Si nos visitas desde otro país, elige “Fuera de México”.</p>
           </fieldset>
 
+          </div>
+          <div class="bv-pie">
           <p class="bv-error" role="alert" hidden></p>
           <div class="bv-acciones">
             <button type="button" class="bv-boton-texto bv-atras" data-bv-atras hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Atrás</button>
             <button type="submit" class="bv-siguiente"><span data-bv-accion>Continuar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
           <!-- PENDIENTE: enlazar el aviso de privacidad -->
+          </div>
           <p class="bv-legal">Usamos estos datos solo para personalizar tu visita.</p>
         </form>
         <div class="bv-resultado" role="status" hidden>
           <p class="bv-resultado__titulo"></p>
           <p class="bv-resultado__texto"></p>
+        </div>
         </div>
       </section>
     </div>`;
@@ -213,7 +263,13 @@ function construir() {
     error.hidden = true;
     if (e.target.type !== 'radio') return;
     reaccionar('escuchando', 900);
+    motor?.pulso?.(0.5); // Ania acusa recibo con una onda
+    const opcion = e.target.closest('label');
+    opcion?.classList.remove('is-ping');
+    void opcion?.offsetWidth;
+    opcion?.classList.add('is-ping');
     actualizarAccion();
+    actualizarRuta();
     // Con el puntero, los pasos 1 y 2 avanzan solos; con teclado se confirma con "Continuar"
     const conPuntero = performance.now() - ultimoPuntero < 600;
     if (conPuntero && (e.target.name === 'tipo' || e.target.name === 'industria')) {
@@ -255,6 +311,10 @@ function construir() {
   });
 
   dialog.querySelector('[data-bv-atras]').addEventListener('click', () => irPaso(paso - 1, { validar: false }));
+  dialog.querySelector('.bv-ruta').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ir]');
+    if (b && !b.disabled) irPaso(Number(b.dataset.ir), { validar: false });
+  });
   dialog.querySelector('[data-bv-saltar]').addEventListener('click', () => motor?.saltar());
   dialog.querySelector('[data-welcome-close]').addEventListener('click', () => { if (leerPerfil()) cerrar(); });
   dialog.addEventListener('keydown', (e) => {
@@ -298,6 +358,27 @@ function actualizarAccion() {
   const tipo = dialog.querySelector('[name="tipo"]:checked')?.value;
   const accion = dialog.querySelector('[data-bv-accion]');
   accion.textContent = paso < 3 ? 'Continuar' : tipo === 'nuevo' ? 'Conocer Motum' : 'Entrar';
+  const nombre = ['tipo', 'industria', 'estado'][paso - 1];
+  dialog.querySelector('.bv-siguiente').classList.toggle('is-inactivo', !dialog.querySelector(`[name="${nombre}"]:checked`));
+}
+
+// Ruta de pasos: paso actual, respuestas ya dadas y regreso a pasos contestados
+const RESPUESTA = {
+  1: () => ({ nuevo: 'Conocer Motum', cliente: 'Cliente Motum' })[dialog.querySelector('[name="tipo"]:checked')?.value] || '',
+  2: () => nombreIndustria(dialog.querySelector('[name="industria"]:checked')?.value || ''),
+  3: () => dialog.querySelector('[name="estado"]:checked')?.value || '',
+};
+function actualizarRuta() {
+  dialog.querySelectorAll('.bv-ruta__paso').forEach((b) => {
+    const n = Number(b.dataset.ir);
+    const resp = RESPUESTA[n]();
+    b.querySelector('.bv-ruta__resp').textContent = n !== paso ? resp : '';
+    b.disabled = n > pasoMax;
+    b.classList.toggle('is-hecho', n !== paso && !!resp);
+    if (n === paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    const etq = b.querySelector('.bv-ruta__etq').textContent;
+    b.setAttribute('aria-label', `Paso ${n}: ${etq}${resp ? ` — ${resp}` : ''}${n === paso ? ' (actual)' : n <= pasoMax ? '. Ir a este paso' : ''}`);
+  });
 }
 
 function irPaso(n, { validar = true, enfocar = true } = {}) {
@@ -319,7 +400,8 @@ function irPaso(n, { validar = true, enfocar = true } = {}) {
     f.classList.toggle('is-entrando-atras', activo && n < anterior);
   });
   dialog.querySelector('.bv-form').dataset.paso = String(n);
-  dialog.querySelector('[data-bv-num]').textContent = String(n);
+  pasoMax = Math.max(pasoMax, n);
+  actualizarRuta();
   dialog.querySelector('[data-bv-atras]').hidden = n === 1;
   dialog.querySelector('[data-bv-anuncio]').textContent = `Paso ${n} de 3. ${PREGUNTAS[n - 1]}`;
   actualizarAccion();
@@ -404,6 +486,7 @@ export async function abrirBienvenida() {
   dialog.dataset.modo = p ? 'breve' : 'completo';
   delete dialog.dataset.av;
   paso = 1;
+  pasoMax = p ? 3 : 1;
   irPaso(1, { validar: false, enfocar: false });
   lastFocus = document.activeElement;
   dialog.classList.add('is-open');
@@ -439,6 +522,7 @@ export async function abrirBienvenida() {
   motor = await crearMotor({
     escenaEl: dialog.querySelector('.bv-escena'),
     ancla: dialog.querySelector('.bv-ancla'),
+    marca: dialog.querySelector('.bv-marca'),
     modo: p ? 'breve' : 'completo',
     onFase: alFase,
   });
@@ -465,11 +549,18 @@ function montarPresentacion(cfg) {
       if (motor) motor.transicion = 1.6;
       fijarEstado('reposo');
       temporizadorReposo = setTimeout(() => { if (motor) motor.transicion = 7; }, 3000);
-    } else fijarEstado('atencion');
+    } else {
+      // Pausa: transición suave a atención
+      if (motor) motor.transicion = 2.4;
+      fijarEstado('atencion');
+      temporizadorReposo = setTimeout(() => { if (motor) motor.transicion = 7; }, 2600);
+    }
   };
   const cb = {
     onNivel: (n) => { if (motor) motor.nivel = n; },
     onBandas: (b) => { if (motor) motor.bandas = b; },
+    onEspectro: (e) => { if (motor) motor.espectro = e; },
+    onProgreso: (v) => { if (motor) motor.progreso = v; },
     onEstado: alEstado,
     onAnalisis: (ok) => { dialog.dataset.analisis = ok ? 'si' : 'no'; },
   };

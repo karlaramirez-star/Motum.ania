@@ -223,7 +223,7 @@ const ICONO_VOZ = {
  * Reproduce la grabación original tal cual: sin recortes ni procesamiento (el análisis es en paralelo).
  * @returns {{ pausar():void, destruir():void, elemento:HTMLElement }}
  */
-export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEstado, onAnalisis } = {}) {
+export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, onProgreso, onEstado, onAnalisis } = {}) {
   raiz.innerHTML = `
     <div class="bv-voz" data-estado="listo">
       <button type="button" class="bv-voz__boton">
@@ -290,13 +290,21 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEstado, on
     medio.src = cfg.src; // grabación original; la descarga empieza con la acción del visitante
     medio.addEventListener('timeupdate', () => {
       const d = duracion();
-      if (d) avance.style.strokeDasharray = `${Math.min(100, (medio.currentTime / d) * 100)} 100`;
+      if (d) {
+        avance.style.strokeDasharray = `${Math.min(100, (medio.currentTime / d) * 100)} 100`;
+        onProgreso?.({ valor: medio.currentTime / d, visible: true });
+      }
       if (estadoActual === 'reproduciendo') sub.textContent = TEXTOS.reproduciendo[1]();
     });
     medio.addEventListener('playing', () => { estado('reproduciendo'); medir(); });
     medio.addEventListener('waiting', () => estado('cargando'));
     medio.addEventListener('pause', () => { if (!medio.ended) estado('pausa'); detener(); });
-    medio.addEventListener('ended', () => { avance.style.strokeDasharray = '100 100'; detener(); estado('fin'); });
+    medio.addEventListener('ended', () => {
+      avance.style.strokeDasharray = '100 100';
+      onProgreso?.({ valor: 1, visible: false }); // el anillo se desvanece con calma
+      detener();
+      estado('fin');
+    });
     medio.addEventListener('error', () => { detener(); estado('error'); boton.disabled = true; });
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -321,6 +329,9 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEstado, on
     if (!analizador) { onNivel?.(0); return; }
     const corte = (hz) => Math.round(hz / (ctx.sampleRate / 2) * datosF.length);
     const bandas = [90, 180, 320, 560, 950, 1600, 2700, 4800].map(corte);
+    // 32 bandas logarítmicas (80 Hz – 8 kHz) para el espectro radial de la presencia
+    const bordes = Array.from({ length: 33 }, (_, i) => Math.max(1, corte(80 * Math.pow(100, i / 32))));
+    const espectro = new Array(32).fill(0);
     const paso = () => {
       analizador.getByteTimeDomainData(datosT);
       let suma = 0;
@@ -336,6 +347,14 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEstado, on
         b.push(Math.min(1, s / Math.max(1, bandas[i + 1] - bandas[i]) / 190));
       }
       onBandas?.(b);
+      if (onEspectro) {
+        for (let i = 0; i < 32; i++) {
+          let s = 0, n = 0;
+          for (let j = bordes[i]; j <= Math.max(bordes[i], bordes[i + 1] - 1); j++) { s += datosF[j]; n++; }
+          espectro[i] = Math.min(1, Math.max(0, (s / n - 40) / 170));
+        }
+        onEspectro(espectro);
+      }
       barras.forEach((el, i) => el.style.setProperty('--h', (0.18 + b[i] * 0.82).toFixed(3)));
       raf = requestAnimationFrame(paso);
     };
@@ -345,6 +364,7 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEstado, on
     cancelAnimationFrame(raf);
     onNivel?.(0);
     onBandas?.(new Array(7).fill(0));
+    onEspectro?.(new Array(32).fill(0));
     barras.forEach((el) => el.style.removeProperty('--h'));
     caja.style.removeProperty('--nivel');
   }
