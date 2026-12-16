@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/src/styles/sistema.css">
   <link rel="stylesheet" href="/src/styles/paginas.css">
   <link rel="stylesheet" href="/src/styles/productos.css">
+  <link rel="stylesheet" href="/src/styles/v4-paginas.css">
 </head>
 <body class="page-productos">
   <load src="src/partials/header.html" />
@@ -40,6 +41,88 @@
             <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" />
           </div>
         </article>
+      </div>
+    </section>
+
+
+    <!-- V4 · Familia de productos: experiencias por producto con anclas estables (#motumtrack, #motumcam…) -->
+    <section class="v4 v4-oscura v4-familia s-wrap" id="familia" aria-labelledby="familia-titulo">
+      <div class="v4-familia__cabeza">
+        <div>
+          <p class="v4-eyebrow">Plataforma Motum</p>
+          <h2 id="familia-titulo" class="v4-h2">Una familia de productos, una misma información.</h2>
+        </div>
+        <div class="v4-tabs" role="tablist" aria-label="Productos" data-v4-pestanas><button type="button" role="tab" id="tab-motumtrack" aria-controls="motumtrack" aria-selected="true" tabindex="0">MotumTrack</button><button type="button" role="tab" id="tab-motumcore" aria-controls="motumcore" aria-selected="false" tabindex="-1">MotumCore</button><button type="button" role="tab" id="tab-motumcam" aria-controls="motumcam" aria-selected="false" tabindex="-1">MotumCam</button><button type="button" role="tab" id="tab-remolques" aria-controls="remolques" aria-selected="false" tabindex="-1">Remolques y frío</button><button type="button" role="tab" id="tab-motumcloud" aria-controls="motumcloud" aria-selected="false" tabindex="-1">MotumCloud</button><button type="button" role="tab" id="tab-enlace-freightliner" aria-controls="enlace-freightliner" aria-selected="false" tabindex="-1">Enlace Freightliner</button><button type="button" role="tab" id="tab-satelital" aria-controls="satelital" aria-selected="false" tabindex="-1">Satelital y respaldo</button></div>
+      </div>
+      <div class="v4-panel" role="tabpanel" id="motumtrack" aria-labelledby="tab-motumtrack" tabindex="0">
+        <div class="v4-panel__visual"><img src="./imagenes/v4/alto-valor.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div>
+          <p class="v4-eyebrow">Localización y telemetría</p>
+          <h3 class="v4-panel__nombre">MotumTrack</h3>
+          <p class="v4-lead">Ubicación en tiempo real, reglas y alertas configurables para cada unidad. Es la base sobre la que se suman sensores, video y protocolos.</p>
+          <ul class="v4-lista"><li><span>Geocercas, puntos de interés y alertas de ruta</span></li><li><span>Botón de pánico y alertas de desconexión</span></li><li><span>Base para paro de motor según la unidad y el protocolo</span></li></ul>
+          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="productos.html?operacion=autotransporte-federal">Saber más</a></div>
+        </div>
+      </div>
+      <div class="v4-panel" role="tabpanel" id="motumcore" aria-labelledby="tab-motumcore" tabindex="0" hidden>
+        <div class="v4-panel__visual"><img src="./imagenes/v4/cabina-corta.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div>
+          <p class="v4-eyebrow">Computadora del motor</p>
+          <h3 class="v4-panel__nombre">MotumCore</h3>
+          <p class="v4-lead">Lee la computadora del motor (ECM) para convertir cada viaje en datos de consumo y mantenimiento.</p>
+          <ul class="v4-lista"><li><span>Combustible por viaje, operador y unidad</span></li><li><span>Ralentí, RPM altas y unidad detenida encendida</span></li><li><span>Códigos de falla clasificados por severidad</span></li></ul>
+          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="cotizador.html?producto=telematics">Saber más</a></div>
+        </div>
+      </div>
+      <div class="v4-panel" role="tabpanel" id="motumcam" aria-labelledby="tab-motumcam" tabindex="0" hidden>
+        <div class="v4-panel__visual"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" rx="14" fill="#0B1628"/><path d="M0 130 H320 V200 H0Z" fill="#141B26"/><path d="M150 130 L50 200 M170 130 L270 200" stroke="#A6DBFF" stroke-width="2" opacity=".7"/><rect x="134" y="104" width="52" height="32" rx="4" fill="#2A3B55"/><rect x="126" y="96" width="68" height="46" rx="3" fill="none" stroke="#F5A524" stroke-width="2"/><g stroke="#A6DBFF" stroke-width="2" fill="none"><path d="M14 34 V14 H34"/><path d="M286 14 H306 V34"/><path d="M14 166 V186 H34"/><path d="M286 186 H306 V166"/></g><circle cx="30" cy="30" r="4" fill="#FF4D4D"/></svg></div>
+        <div>
+          <p class="v4-eyebrow">Video con inteligencia artificial</p>
+          <h3 class="v4-panel__nombre">MotumCam</h3>
+          <p class="v4-lead">Cámaras HD de 140° dentro y fuera de la cabina, con visión nocturna, asistencias de manejo y detección de distracciones.</p>
+          <ul class="v4-lista"><li><span>Celular, cinturón, fumar, comer y distracción</span></li><li><span>Riesgo de colisión, salida de carril, distancia y peatones</span></li><li><span>Almacenamiento local de 128 a 512 GB, 30 días en la nube y video en vivo</span></li></ul>
+          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="soluciones.html#seguridad-vial">Saber más</a></div>
+        </div>
+      </div>
+      <div class="v4-panel" role="tabpanel" id="remolques" aria-labelledby="tab-remolques" tabindex="0" hidden>
+        <div class="v4-panel__visual"><img src="./imagenes/v4/refrigerado.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div>
+          <p class="v4-eyebrow">La caja también conectada</p>
+          <h3 class="v4-panel__nombre">Remolques y frío</h3>
+          <p class="v4-lead">Remolque y Remolque frío localizan la caja y suman sensores de puertas, enganche y temperatura.</p>
+          <ul class="v4-lista"><li><span>Localización del remolque enganchado o no</span></li><li><span>Sensores de puertas y de quinta rueda</span></li><li><span>Temperatura para la cadena de frío</span></li></ul>
+          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="industrias.html#refrigerado">Saber más</a></div>
+        </div>
+      </div>
+      <div class="v4-panel" role="tabpanel" id="motumcloud" aria-labelledby="tab-motumcloud" tabindex="0" hidden>
+        <div class="v4-panel__visual"><svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#A6DBFF" stroke-width="1.5" stroke-dasharray="4 6"><path d="M50 40 C120 40 120 100 160 100"/><path d="M50 100 H160"/><path d="M50 160 C120 160 120 100 160 100"/><path d="M160 100 H270"/></g><g fill="#0A2551" stroke="#A6DBFF" stroke-width="2"><circle cx="50" cy="40" r="15"/><circle cx="50" cy="100" r="15"/><circle cx="50" cy="160" r="15"/></g><circle cx="160" cy="100" r="34" fill="#0056B8"/><text x="160" y="104" text-anchor="middle" font-family="Poppins" font-size="12" fill="#fff">MotumCloud</text><rect x="240" y="78" width="66" height="44" rx="10" fill="#fff"/><text x="273" y="104" text-anchor="middle" font-family="Poppins" font-size="10" fill="#081E43">Tu flota</text></svg></div>
+        <div>
+          <p class="v4-eyebrow">Una sola visibilidad</p>
+          <h3 class="v4-panel__nombre">MotumCloud</h3>
+          <p class="v4-lead">Reúne a tus proveedores de GPS y sus reglas en una sola plataforma, sin instalar equipo adicional. También para permisionarios.</p>
+          <ul class="v4-lista"><li><span>Proveedores y reglas unificados</span></li><li><span>Sin equipo adicional</span></li><li><span>Integración por API con más de 50 variables</span></li></ul>
+          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="industrias.html#flota-mixta">Saber más</a></div>
+        </div>
+      </div>
+      <div class="v4-panel" role="tabpanel" id="enlace-freightliner" aria-labelledby="tab-enlace-freightliner" tabindex="0" hidden>
+        <div class="v4-panel__visual"><img src="./imagenes/v4/tracto-lateral.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div>
+          <p class="v4-eyebrow">Telemática de fábrica para Freightliner</p>
+          <h3 class="v4-panel__nombre">Enlace Freightliner</h3>
+          <p class="v4-lead">Telemática, diagnóstico y rastreo para tractocamiones Freightliner, en alianza con Daimler Truck México. La versión 3.0 suma visión por computadora y mantenimiento predictivo.</p>
+          <ul class="v4-lista"><li><span>Telemática, diagnóstico y rastreo</span></li><li><span>Visión por computadora en la versión 3.0</span></li><li><span>Enlace Freightliner Academy para capacitación</span></li></ul>
+          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="soluciones.html#oem-freightliner">Saber más</a></div>
+        </div>
+      </div>
+      <div class="v4-panel" role="tabpanel" id="satelital" aria-labelledby="tab-satelital" tabindex="0" hidden>
+        <div class="v4-panel__visual"><img src="./imagenes/v4/alto-valor.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div>
+          <p class="v4-eyebrow">Redundancia</p>
+          <h3 class="v4-panel__nombre">Satelital y respaldo</h3>
+          <p class="v4-lead">Equipo satelital para ubicar la unidad sin cobertura celular y Backup, un equipo señuelo como segunda línea de rastreo.</p>
+          <ul class="v4-lista"><li><span>Localización sin señal celular</span></li><li><span>Comandos por satélite cuando la unidad cuenta con ese equipo</span></li><li><span>Equipo señuelo independiente</span></li></ul>
+          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="industrias.html#alto-valor">Saber más</a></div>
+        </div>
       </div>
     </section>
 
@@ -732,6 +815,7 @@
 
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/v4/paginas.js"></script>
   <script>
     const specsData = {
   "telematics": {
@@ -1015,6 +1099,15 @@
     }
     sectorFromHash();
     window.addEventListener('hashchange', sectorFromHash);
+    // V4: sin parámetro ni ancla, la pestaña inicial sigue la operación del perfil (prioridad, no restricción)
+    if (!fromQuery && !location.hash) {
+      try {
+        const perfil = JSON.parse(localStorage.getItem('motum-visitante') || 'null');
+        let ind = perfil && perfil.industria;
+        if (ind === 'largo-recorrido') ind = 'autotransporte-federal';
+        if (ind && tabFor(ind)) selectSector(tabFor(ind));
+      } catch (e) { /* perfil ilegible: se conserva la pestaña por defecto */ }
+    }
   </script>
   <script>
     // Carrusel de "Todos los equipos": flechas y puntitos por página

@@ -22,7 +22,11 @@ export default defineConfig({
         articulo: resolve(__dirname, 'articulo.html'),
         soporte: resolve(__dirname, 'soporte.html'),
         ania: resolve(__dirname, 'ania.html'),
-        cotizador: resolve(__dirname, 'cotizador.html')
+        cotizador: resolve(__dirname, 'cotizador.html'),
+        industrias: resolve(__dirname, 'industrias.html'),
+        tecnologia: resolve(__dirname, 'tecnologia.html'),
+        innovacion: resolve(__dirname, 'innovacion.html'),
+        recursos: resolve(__dirname, 'recursos.html')
       }
     }
   },
