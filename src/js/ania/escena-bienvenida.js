@@ -19,6 +19,7 @@
  *   escena.saltar(); escena.destruir();
  */
 import * as THREE from 'three';
+import { LOGO, muestrearLogo, prng } from './logo-geometria.js';
 
 const ESTADOS = ['reposo', 'atencion', 'escuchando', 'pensando', 'hablando', 'alerta', 'exito'];
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)].map((v) => v / 255);
@@ -38,60 +39,14 @@ const NUCLEO_VOZ = ['#C6D4FF', '#5B85FF', '#2D3A9E'].map(hex);
 const BARRAS_COL = ['#6F8BFF', '#A9BAFF', '#E2E8FF', '#FFFFFF', '#E2E8FF', '#A9BAFF', '#6F8BFF'].map((h) => new THREE.Color(...hex(h)));
 const BARRAS_BASE = [0.36, 0.56, 0.8, 1, 0.8, 0.56, 0.36];
 
-// Geometría del logotipo oficial (public/marca/ania-logo-negativo.svg, viewBox -4 -50 392 154)
-const LOGO = { ancho: 392, cx: 192, cy: 27, trazo: 18, punto: { x: 253, y: -30, r: 14 } };
-const TRAZOS = [
-  { tipo: 'anillo', cx: 50, cy: 50, r: 41 },
-  { tipo: 'linea', x: 91, y0: 50, y1: 100 },
-  { tipo: 'linea', x: 131, y0: 0, y1: 100 },
-  { tipo: 'arco', cx: 172, cy: 50, r: 41 }, // mitad superior de la "n"
-  { tipo: 'linea', x: 213, y0: 50, y1: 100 },
-  { tipo: 'linea', x: 253, y0: 0, y1: 100 },
-  { tipo: 'anillo', cx: 334, cy: 50, r: 41 },
-  { tipo: 'linea', x: 375, y0: 50, y1: 100 },
-];
-const areaTrazo = (t) => (t.tipo === 'anillo' ? 2 * Math.PI * t.r : t.tipo === 'arco' ? Math.PI * t.r : t.y1 - t.y0) * LOGO.trazo;
-
-function muestrearLogo(n, rnd) {
-  const pts = [];
-  const areas = TRAZOS.map(areaTrazo);
-  const areaPunto = Math.PI * LOGO.punto.r ** 2;
-  const total = areas.reduce((a, b) => a + b, 0) + areaPunto;
-  const nPunto = Math.max(40, Math.round((n * areaPunto) / total) * 2); // el punto, más denso: es la presencia
-  for (let i = 0; i < nPunto; i++) {
-    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * LOGO.punto.r;
-    pts.push([LOGO.punto.x + Math.cos(a) * r, LOGO.punto.y + Math.sin(a) * r, 1]);
-  }
-  const resto = n - nPunto;
-  const sumaTrazos = areas.reduce((a, b) => a + b, 0);
-  TRAZOS.forEach((t, k) => {
-    const m = Math.round((resto * areas[k]) / sumaTrazos);
-    for (let i = 0; i < m; i++) {
-      const o = (rnd() - 0.5) * LOGO.trazo;
-      if (t.tipo === 'linea') pts.push([t.x + o, t.y0 + rnd() * (t.y1 - t.y0), 0]);
-      else {
-        const a = t.tipo === 'anillo' ? rnd() * Math.PI * 2 : Math.PI + rnd() * Math.PI; // y hacia abajo: π..2π = mitad superior
-        pts.push([t.cx + Math.cos(a) * (t.r + o), t.cy + Math.sin(a) * (t.r + o), 0]);
-      }
-    }
-  });
-  return pts.slice(0, n);
-}
-
-// Generador pseudoaleatorio estable (la escena se ve igual en cada visita)
-function prng(semilla = 7) {
-  let s = semilla >>> 0;
-  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-}
-
 const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 
 /* ----------------------------- Shaders ----------------------------- */
 const VS_PARTICULAS = /* glsl */ `
-attribute vec3 aDisp; attribute vec3 aLogo; attribute vec3 aDir; attribute vec4 aSemilla; attribute vec3 aColor; attribute float aPunto;
-uniform float uT, uFormar, uAbsorber, uAngulo, uRadio, uNivel, uPx, uOpac, uTamLogo, uTamCapa, uAlerta;
-uniform vec3 uCentro, uAmbar;
+attribute vec3 aDisp; attribute vec2 aLogoU; attribute vec3 aDir; attribute vec4 aSemilla; attribute vec3 aColor; attribute float aPunto; attribute float aRol;
+uniform float uT, uFormar, uAbsorber, uAngulo, uRadio, uNivel, uPx, uOpac, uTamLogo, uTamCapa, uTamSuelo, uAlerta, uLogoEsc, uSueloEsc, uInclina;
+uniform vec3 uCentro, uAmbar, uLogoC, uSueloC;
 varying vec3 vColor; varying float vAlpha;
 vec3 rotY(vec3 v, float a){ float c = cos(a), s = sin(a); return vec3(c*v.x + s*v.z, v.y, -s*v.x + c*v.z); }
 vec3 rotX(vec3 v, float a){ float c = cos(a), s = sin(a); return vec3(v.x, c*v.y - s*v.z, s*v.y + c*v.z); }
@@ -99,18 +54,32 @@ void main(){
   float f1 = clamp((uFormar - aSemilla.x*0.4)/0.6, 0., 1.); f1 = f1*f1*(3. - 2.*f1);
   float f2 = clamp((uAbsorber - aSemilla.y*0.35)/0.65, 0., 1.); f2 = f2*f2*(3. - 2.*f2);
   vec3 deriva = vec3(sin(uT*0.31 + aSemilla.z*6.283), cos(uT*0.23 + aSemilla.w*6.283), sin(uT*0.17 + aSemilla.x*9.0)) * 0.22;
-  vec3 p = mix(aDisp + deriva, aLogo, f1);
+  // 1. Formación: el logotipo oficial, de frente
+  vec3 logo = uLogoC + vec3(aLogoU*uLogoEsc, 0.);
+  vec3 p = mix(aDisp + deriva, logo, f1);
+  // 2a. Capa que orbita la presencia
   vec3 d = rotX(rotY(aDir, uAngulo*(0.35 + aSemilla.z*1.1)), 0.38);
-  float rr = uRadio * (1.9 + aSemilla.w*1.7) * (1. + uNivel*0.38*aSemilla.x);
+  float rr = uRadio * (1.9 + aSemilla.w*1.9) * (1. + uNivel*0.42*aSemilla.x);
   vec3 capa = uCentro + d*rr*vec3(1., 0.8, 1.) + deriva*0.15*uRadio;
-  vec3 objetivo = mix(capa, uCentro + aDir*uRadio*0.45, aPunto);
-  p = mix(p, objetivo, f2) + vec3(0., 0., 1.) * sin(f2*3.14159) * (1.2 + aSemilla.z*2.2) * (1. - aPunto);
+  // 2b. Logotipo inclinado en profundidad bajo la presencia: la presencia es el punto de su "i"
+  vec2 q = aLogoU*uSueloEsc;
+  float ci = cos(uInclina), si = sin(uInclina);
+  vec3 suelo = uSueloC + vec3(q.x, q.y*ci, -q.y*si) + deriva*0.025*uRadio;
+  vec3 objetivo = aPunto > 0.5 ? uCentro + aDir*uRadio*0.45 : (aRol > 0.5 ? capa : suelo);
+  float arco = aPunto > 0.5 ? 0. : (aRol > 0.5 ? 1. : 0.3);
+  p = mix(p, objetivo, f2) + vec3(0., 0., 1.) * sin(f2*3.14159) * (1.2 + aSemilla.z*2.2) * arco;
   vec4 mv = modelViewMatrix * vec4(p, 1.);
   gl_Position = projectionMatrix * mv;
-  float tam = mix(uTamLogo, uTamCapa*(0.55 + aSemilla.y*0.95), f2) * mix(0.7 + aSemilla.z*0.9, 1., f1);
+  float tamFin = aRol > 0.5 ? uTamCapa*(0.55 + aSemilla.y*0.95) : uTamSuelo*(0.85 + aSemilla.z*0.3);
+  float tam = mix(uTamLogo, tamFin, f2) * mix(0.7 + aSemilla.z*0.9, 1., f1);
   gl_PointSize = tam * uPx * (14. / -mv.z);
   float brillo = 0.72 + 0.28*sin(uT*(0.8 + aSemilla.w*1.8) + aSemilla.x*20.);
-  vAlpha = uOpac * mix(0.55, 0.95, f1*(1. - f2)) * mix(1., brillo, 1. - f1*(1. - f2)) * (1. - aPunto*f2) * mix(1., 1.25, f2) * (1. + uNivel*0.6*f2);
+  float vis = uOpac * mix(0.55, 0.95, f1*(1. - f2)) * mix(1., brillo, 1. - f1*(1. - f2)) * (1. - aPunto*f2);
+  // El logotipo resuena: un barrido de luz lento y, cuando Ania habla, ondas que salen de la "i"
+  float barrido = exp(-pow((aLogoU.x + 260. - mod(uT*80., 760.))/46., 2.));
+  float ondaVoz = uNivel * (0.55 + 0.45*sin(abs(aLogoU.x - 61.)*0.055 - uT*7.5));
+  float fin = aRol > 0.5 ? 1.25*(1. + uNivel*0.7) : 1.75 + 0.7*barrido + 1.2*ondaVoz;
+  vAlpha = vis * mix(1., fin, f2);
   vColor = mix(aColor, uAmbar, uAlerta * step(0.72, aSemilla.z));
 }`;
 const FS_PARTICULAS = /* glsl */ `
@@ -141,41 +110,68 @@ void main(){
   // Mismo degradado radial que la presencia 2D (centro → medio → borde), con el centro de luz
   // desplazado hacia la luz: así gana volumen sin dejar de ser la presencia de Ania.
   float t = max(dot(N, normalize(V + L*0.45)), 0.);
-  vec3 c = mix(uC2, uC1, smoothstep(0.38, 0.86, t));
-  c = mix(c, uC0, smoothstep(0.86, 0.985, t));
+  // Radio equivalente al degradado de la presencia 2D: centro → medio (r = 0.5) → borde (r = 1)
+  float r = sqrt(max(0., 1. - t*t));
+  vec3 c = r < 0.5 ? mix(uC0, uC1, smoothstep(0., 0.5, r)) : mix(uC1, uC2, (r - 0.5) / 0.5);
   c += pow(max(dot(N, normalize(L + V)), 0.), 60.) * 0.22;
   float fr = pow(1. - max(dot(N, V), 0.), 2.2);
-  c = mix(c, uC2 * 0.75, fr * 0.35) + uBorde * fr * 0.45;
+  c = mix(c, uC2 * 0.8, fr * 0.3) + uBorde * fr * 0.28;
   gl_FragColor = vec4(c * uOpac, uOpac);
 }`;
 
 const VS_PLANO = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
 // Capa trasera: halo, ondas, alerta y anillo de éxito. Coordenadas en unidades del radio del núcleo.
 const FS_AURA = /* glsl */ `
-uniform float uEsc, uT, uNivel, uResp, uLatido, uExitoP, uOpac;
-uniform float wR, wA, wE, wP, wH, wAl, wX, uVoz;
+uniform float uEsc, uT, uNivel, uResp, uLatido, uExitoP, uOpac, uVoz, uVozVis, uProg, uProgVis;
+uniform float wR, wA, wE, wP, wH, wAl, wX;
+uniform float uEspectro[32];
+uniform vec2 uOndas[5];
 varying vec2 vUv;
 void sobre(inout vec4 acc, vec3 c, float a){ acc.rgb = c*a + acc.rgb*(1. - a); acc.a = a + acc.a*(1. - a); }
 float anillo(float r, float rad, float w){ return 1. - smoothstep(w*0.5, w*0.5 + 0.03, abs(r - rad)); }
-float disco(float r, float rad){ return 1. - smoothstep(rad - 0.05, rad + 0.05, r); }
+// Halo volumétrico: pleno hasta el borde del núcleo y caída gaussiana (sin discos rígidos)
+float halo(float r, float ancho){ return exp(-pow(max(r - 1., 0.)/ancho, 2.)); }
 void main(){
   vec2 p = (vUv - 0.5) * 2. * uEsc; float r = length(p);
+  float aa = fwidth(r) * 1.2;
   vec4 acc = vec4(0.);
   float wHalo = wR + wA + wX + wH*mix(0.35, 1.0, uVoz);
-  // Brillo atmosférico (iluminación de la escena)
-  sobre(acc, vec3(0.20, 0.36, 0.95), exp(-max(r - 1., 0.)*1.25) * 0.28 * (wHalo + wE*0.6 + wP*0.6) * (1. + uNivel*0.8));
+  sobre(acc, vec3(0.20, 0.36, 0.95), exp(-max(r - 1., 0.)*1.05) * 0.3 * (wHalo + wE*0.6 + wP*0.6) * (1. + uNivel*0.9));
   if (wHalo > 0.01) {
-    float s = 1. + uResp*0.035 + wA*0.05 + uNivel*0.22*wH*uVoz;
-    sobre(acc, vec3(45., 58., 158.)/255., disco(r, 2.12*s) * 0.28 * wHalo);
-    sobre(acc, vec3(34., 82., 232.)/255., disco(r, 1.6*(1. + uResp*0.025 + uNivel*0.16*wH*uVoz)) * (0.42 + wA*0.12 + uNivel*0.2) * wHalo);
+    float s = 1. + uResp*0.04 + wA*0.06 + uNivel*0.28*wH*uVoz;
+    sobre(acc, vec3(45., 58., 158.)/255., halo(r, 1.05*s) * 0.42 * wHalo);
+    sobre(acc, vec3(34., 82., 232.)/255., halo(r, 0.5*s) * (0.5 + wA*0.12 + uNivel*0.28) * wHalo);
   }
   if (wE > 0.01) for (int i = 0; i < 3; i++) {
     float f = fract(uT*(0.38 + uNivel*0.5) + float(i)/3.);
-    sobre(acc, vec3(150., 175., 255.)/255., anillo(r, 1.28 + f*1.45 + uNivel*0.25, 0.05) * (1. - f) * 0.75 * wE);
+    sobre(acc, vec3(150., 175., 255.)/255., anillo(r, 1.28 + f*1.45 + uNivel*0.25, 0.03) * pow(1. - f, 1.5) * 0.45 * wE);
+  }
+  // Voz: espectro radial con la señal real (simétrico), solo mientras suena
+  float wV = wH * uVozVis;
+  if (wV > 0.01) {
+    float u = abs(atan(p.x, p.y)) / 3.14159 * 32.;
+    float v = uEspectro[int(clamp(floor(u), 0., 31.))];
+    float lado = abs(fract(u) - 0.5);
+    float r0 = 1.4, largo = 0.05 + v*0.72;
+    float m = (1. - smoothstep(0.15, 0.15 + fwidth(u)*1.5, lado)) * smoothstep(r0 - aa, r0 + aa, r) * (1. - smoothstep(r0 + largo - aa, r0 + largo + aa, r));
+    sobre(acc, mix(vec3(160., 172., 250.)/255., vec3(0.92, 0.94, 1.), smoothstep(0.35, 0.95, v)), m * wV * (0.32 + 0.5*v));
+  }
+  // Ondas que emite cada sílaba
+  for (int i = 0; i < 5; i++) {
+    vec2 o = uOndas[i];
+    if (o.x < 1.) sobre(acc, vec3(189., 186., 240.)/255., anillo(r, 1.45 + o.x*1.75, 0.035 + o.x*0.05) * pow(1. - o.x, 2.) * o.y * 0.9);
+  }
+  // Avance de la presentación: un anillo fino alrededor de la presencia
+  if (uProgVis > 0.01) {
+    float ang = atan(p.x, p.y); if (ang < 0.) ang += 6.28318;
+    float pista = anillo(r, 2.45, 0.02);
+    sobre(acc, vec3(189., 186., 240.)/255., pista * 0.16 * uProgVis);
+    sobre(acc, vec3(222., 228., 255.)/255., pista * step(ang, uProg*6.28318) * 0.85 * uProgVis);
+    vec2 cab = vec2(sin(uProg*6.28318), cos(uProg*6.28318)) * 2.45;
+    sobre(acc, vec3(1.), (1. - smoothstep(0.05, 0.05 + aa, length(p - cab))) * uProgVis);
   }
   if (wAl > 0.01) {
-    sobre(acc, vec3(245., 165., 36.)/255., disco(r, 2.2) * 0.18 * uLatido * wAl);
-    sobre(acc, vec3(120., 96., 70.)/255., anillo(r, 1.95*(1. + uLatido*0.04), 0.045) * 0.8 * wAl);
+    sobre(acc, vec3(245., 165., 36.)/255., halo(r, 1.0) * 0.2 * uLatido * wAl);
     sobre(acc, vec3(245., 165., 36.)/255., anillo(r, 1.42*(1. + uLatido*0.06), 0.08) * wAl);
   }
   if (wX > 0.01) {
@@ -214,7 +210,7 @@ void main(){
 }`;
 
 /* ----------------------------- Escena ----------------------------- */
-export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', onFase = () => {}, urlLogo, nucleoVoz = false } = {}) {
+export function crearEscenaBienvenida({ contenedor, ancla, marca = null, modo = 'completo', onFase = () => {}, urlLogo, nucleoVoz = false } = {}) {
   const movil = () => contenedor.clientWidth < 760;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -240,10 +236,11 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
 
   // ---- Partículas ----
   const nucleosCPU = navigator.hardwareConcurrency || 4;
-  const N = Math.round((movil() ? 1300 : 2600) * (nucleosCPU <= 4 ? 0.75 : 1));
+  // Más densidad que antes: el logotipo debe leerse también cuando queda bajo la presencia
+  const N = Math.round((movil() ? 1700 : 3600) * (nucleosCPU <= 4 ? 0.75 : 1));
   const rnd = prng(20261215);
   const logoPts = muestrearLogo(N, rnd);
-  const aDisp = new Float32Array(N * 3), aLogo = new Float32Array(N * 3), aDir = new Float32Array(N * 3);
+  const aDisp = new Float32Array(N * 3), aLogoU = new Float32Array(N * 2), aDir = new Float32Array(N * 3), aRol = new Float32Array(N);
   const aSemilla = new Float32Array(N * 4), aColor = new Float32Array(N * 3), aPunto = new Float32Array(N);
   const LAV = hex('#BDBAF0'), AZ = hex('#5B85FF'), BL = [0.93, 0.95, 1];
   for (let i = 0; i < N; i++) {
@@ -252,13 +249,18 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     aSemilla.set([rnd(), rnd(), rnd(), rnd()], i * 4);
     const esPunto = logoPts[i][2];
     aPunto[i] = esPunto;
+    // Coordenadas del logotipo centradas (y hacia arriba)
+    aLogoU.set([logoPts[i][0] - LOGO.cx, -(logoPts[i][1] - LOGO.cy)], i * 2);
+    // 1 de cada 4 partículas de las letras se suma a la capa que orbita la presencia
+    aRol[i] = !esPunto && aSemilla[i * 4 + 3] < 0.2 ? 1 : 0;
     const c = esPunto ? AZ : rnd() < 0.55 ? BL : rnd() < 0.6 ? LAV : AZ;
     aColor.set(c, i * 3);
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
   geo.setAttribute('aDisp', new THREE.BufferAttribute(aDisp, 3));
-  geo.setAttribute('aLogo', new THREE.BufferAttribute(aLogo, 3));
+  geo.setAttribute('aLogoU', new THREE.BufferAttribute(aLogoU, 2));
+  geo.setAttribute('aRol', new THREE.BufferAttribute(aRol, 1));
   geo.setAttribute('aDir', new THREE.BufferAttribute(aDir, 3));
   geo.setAttribute('aSemilla', new THREE.BufferAttribute(aSemilla, 4));
   geo.setAttribute('aColor', new THREE.BufferAttribute(aColor, 3));
@@ -266,7 +268,8 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
   const uP = {
     uT: { value: 0 }, uFormar: { value: 0 }, uAbsorber: { value: 0 }, uAngulo: { value: 0 }, uRadio: { value: 1 },
     uNivel: { value: 0 }, uPx: { value: renderer.getPixelRatio() }, uOpac: { value: 0 }, uTamLogo: { value: 2.6 },
-    uTamCapa: { value: 2.8 }, uAlerta: { value: 0 }, uCentro: { value: new THREE.Vector3() }, uAmbar: { value: new THREE.Color('#F5A524') },
+    uTamCapa: { value: 2.8 }, uTamSuelo: { value: 2.1 }, uAlerta: { value: 0 }, uCentro: { value: new THREE.Vector3() }, uAmbar: { value: new THREE.Color('#F5A524') },
+    uLogoC: { value: new THREE.Vector3() }, uLogoEsc: { value: 1 }, uSueloC: { value: new THREE.Vector3() }, uSueloEsc: { value: 1 }, uInclina: { value: 0.5 },
   };
   const matP = new THREE.ShaderMaterial({ uniforms: uP, vertexShader: VS_PARTICULAS, fragmentShader: FS_PARTICULAS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const particulas = new THREE.Points(geo, matP);
@@ -279,7 +282,7 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
   escena.add(presencia);
   const ESC_AURA = 3.3;
   const uniformesPeso = () => Object.fromEntries(['wR', 'wA', 'wE', 'wP', 'wH', 'wAl', 'wX'].map((k) => [k, { value: 0 }]));
-  const uA = { uVoz: { value: nucleoVoz ? 1 : 0 }, uEsc: { value: ESC_AURA }, uT: { value: 0 }, uNivel: { value: 0 }, uResp: { value: 0 }, uLatido: { value: 0 }, uExitoP: { value: 0 }, uOpac: { value: 0 }, ...uniformesPeso() };
+  const uA = { uVozVis: { value: 0 }, uProg: { value: 0 }, uProgVis: { value: 0 }, uEspectro: { value: new Array(32).fill(0) }, uOndas: { value: Array.from({ length: 5 }, () => new THREE.Vector2(1, 0)) }, uVoz: { value: nucleoVoz ? 1 : 0 }, uEsc: { value: ESC_AURA }, uT: { value: 0 }, uNivel: { value: 0 }, uResp: { value: 0 }, uLatido: { value: 0 }, uExitoP: { value: 0 }, uOpac: { value: 0 }, ...uniformesPeso() };
   const plano = new THREE.PlaneGeometry(2 * ESC_AURA, 2 * ESC_AURA);
   const matAura = new THREE.ShaderMaterial({ uniforms: uA, vertexShader: VS_PLANO, fragmentShader: FS_AURA, transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true });
   const aura = new THREE.Mesh(plano, matAura);
@@ -340,19 +343,16 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     m.logoPx = Math.min(m.W * (m.W < 760 ? 0.72 : 0.42), 560);
     m.logoCentro = { x: m.W / 2, y: m.H * 0.44 };
     m.escLogo = (m.logoPx / LOGO.ancho) * m.u;
-    const c0 = aMundo(m.logoCentro.x, m.logoCentro.y);
-    for (let i = 0; i < N; i++) {
-      const [sx, sy] = logoPts[i];
-      aLogo.set([c0.x + (sx - LOGO.cx) * m.escLogo, c0.y - (sy - LOGO.cy) * m.escLogo, 0], i * 3);
-    }
+    uP.uLogoC.value.copy(aMundo(m.logoCentro.x, m.logoCentro.y));
+    uP.uLogoEsc.value = m.escLogo;
     const anchoMundo = m.W * m.u, altoMundo = m.H * m.u;
     const r2 = prng(99);
     for (let i = 0; i < N; i++) aDisp.set([(r2() - 0.5) * anchoMundo * 1.25, (r2() - 0.5) * altoMundo * 1.25, -12 + r2() * 14.5], i * 3);
-    geo.attributes.aLogo.needsUpdate = true;
     geo.attributes.aDisp.needsUpdate = true;
     Object.assign(logo.style, { width: `${m.logoPx}px`, left: `${m.logoCentro.x - m.logoPx / 2}px`, top: `${m.logoCentro.y - (m.logoPx * 154) / 392 / 2}px` });
     uP.uRadio.value = m.R;
     uP.uTamLogo.value = m.W < 760 ? 2.2 : 2.6;
+    uP.uTamSuelo.value = m.W < 760 ? 2.1 : 2.7;
   }
   medir();
 
@@ -360,6 +360,15 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
   const pesos = Object.fromEntries(ESTADOS.map((e) => [e, e === 'reposo' ? 1 : 0]));
   let estado = 'reposo', nivel = 0, nivelSuave = 0, exitoInicio = 0, velTransicion = 7;
   let bandas = new Array(7).fill(0);
+  // Voz: espectro (32 bandas), ondas por sílaba y avance de la presentación
+  let espectro = new Array(32).fill(0);
+  const espectroSuave = new Array(32).fill(0);
+  let nivelLento = 0, ultimaOnda = -1, vozVis = 0, progreso = 0, progresoVisible = 0, progVis = 0;
+  const ondas = Array.from({ length: 5 }, () => ({ edad: 1, amp: 0 }));
+  const emitirOnda = (amp) => {
+    const o = ondas.reduce((a, b) => (b.edad > a.edad ? b : a));
+    o.edad = 0; o.amp = Math.min(1, amp);
+  };
   const puntero = { x: 0, y: 0, tx: 0, ty: 0 };
   const alMover = (e) => { puntero.tx = (e.clientX / innerWidth) * 2 - 1; puntero.ty = (e.clientY / innerHeight) * 2 - 1; };
   addEventListener('pointermove', alMover, { passive: true });
@@ -400,7 +409,9 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     // Mezcla de estados (mismas constantes que la presencia 2D)
     const k = 1 - Math.exp(-dt * velTransicion);
     for (const e of ESTADOS) pesos[e] += ((e === estado ? 1 : 0) - pesos[e]) * k;
-    nivelSuave += (nivel - nivelSuave) * (1 - Math.exp(-dt * 14));
+    // Sube rápido con la voz y baja despacio: pausar o terminar se siente como una exhalación
+    nivelSuave += (nivel - nivelSuave) * (1 - Math.exp(-dt * (nivel > nivelSuave ? 18 : 3)));
+    nivelLento += (nivelSuave - nivelLento) * (1 - Math.exp(-dt * 2.2));
     puntero.x += (puntero.tx - puntero.x) * (1 - Math.exp(-dt * 3));
     puntero.y += (puntero.ty - puntero.y) * (1 - Math.exp(-dt * 3));
     const resp = Math.sin((t / 4.8) * Math.PI * 2);
@@ -420,6 +431,15 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     uP.uCentro.value.copy(presencia.position);
     uP.uRadio.value = R;
 
+    // Logotipo bajo la presencia, inclinado en profundidad: el asta de la "i" queda justo debajo
+    const rm = marca?.getBoundingClientRect();
+    const eS = ((rm && rm.width ? rm.width : ra.width) / LOGO.ancho) * m.u;
+    const inc = 0.5;
+    const asta = { x: LOGO.punto.x - LOGO.cx, y: LOGO.cy }; // tope del asta de la "i" (coordenadas centradas)
+    uP.uSueloEsc.value = eS;
+    uP.uInclina.value = inc;
+    uP.uSueloC.value.set(m.centro.x - asta.x * eS, m.centro.y - m.R * 1.6 - asta.y * eS * Math.cos(inc), asta.y * eS * Math.sin(inc));
+
     // Cámara: leve paralaje con el puntero (profundidad)
     camara.position.x = puntero.x * 0.35;
     camara.position.y = -puntero.y * 0.25;
@@ -429,6 +449,18 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
 
     // Partículas
     angulo += dt * (0.22 + pesos.pensando * 0.55 + nivelSuave * 0.4);
+
+    // Voz: ondas en cada subida de intensidad, espectro suavizado y avance
+    if (pesos.hablando > 0.5 && nivelSuave - nivelLento > 0.09 && t - ultimaOnda > 0.32) { emitirOnda(0.35 + nivelSuave * 0.9); ultimaOnda = t; }
+    ondas.forEach((o, i) => { if (o.edad < 1) o.edad = Math.min(1, o.edad + dt / 1.7); uA.uOndas.value[i].set(o.edad, o.amp); });
+    for (let i = 0; i < 32; i++) {
+      const obj = espectro[i] || 0;
+      espectroSuave[i] += (obj - espectroSuave[i]) * (1 - Math.exp(-dt * (obj > espectroSuave[i] ? 22 : 4)));
+      uA.uEspectro.value[i] = espectroSuave[i];
+    }
+    vozVis += ((nivel > 0.015 ? 1 : 0) - vozVis) * (1 - Math.exp(-dt * (nivel > 0.015 ? 6 : 1.4)));
+    progVis += (progresoVisible - progVis) * (1 - Math.exp(-dt * 3));
+    uA.uVozVis.value = vozVis; uA.uProg.value = progreso; uA.uProgVis.value = progVis;
     uP.uT.value = t; uP.uFormar.value = formar; uP.uAbsorber.value = absorber; uP.uAngulo.value = angulo;
     uP.uNivel.value = nivelSuave; uP.uOpac.value = opacEscena; uP.uAlerta.value = pesos.alerta;
 
@@ -465,7 +497,7 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     for (let i = 0; i < 7; i++) {
       const ruido = 0.55 + 0.45 * Math.abs(Math.sin(t * (5.2 + i * 0.9) + i * 1.7) * Math.cos(t * 2.3 + i));
       const amp = nivelSuave > 0.02 ? 0.35 + (bandas[i] ?? nivelSuave) * 1.1 * (0.7 + 0.3 * ruido) : ruido;
-      uF.uAlto.value[i] = (nucleoVoz ? 1.5 : 2.0) * BARRAS_BASE[i] * Math.min(1.25, amp);
+      uF.uAlto.value[i] = (nucleoVoz ? 1.7 : 2.0) * BARRAS_BASE[i] * Math.min(1.25, amp);
     }
 
     // Órbita
@@ -491,6 +523,13 @@ export function crearEscenaBienvenida({ contenedor, ancla, modo = 'completo', on
     get nivel() { return nivel; },
     set nivel(v) { nivel = Math.max(0, Math.min(1, Number(v) || 0)); },
     set bandas(v) { bandas = Array.from(v || []); },
+    /** 32 bandas (0–1) del audio real: espectro radial alrededor de la presencia. */
+    set espectro(v) { espectro = Array.from(v || []); },
+    /** Avance de la presentación (0–1) y si debe verse. */
+    set progreso(v) { progreso = Math.max(0, Math.min(1, Number(v?.valor ?? v) || 0)); progresoVisible = v?.visible === false ? 0 : 1; },
+    ocultarProgreso() { progresoVisible = 0; },
+    /** Onda breve: la presencia acusa recibo de una interacción. */
+    pulso(amp = 0.55) { emitirOnda(amp); },
     get nivelVisible() { return nivelSuave; },
     set transicion(v) { velTransicion = Math.max(0.5, Number(v) || 7); },
     saltar() { if (modo !== 'breve') { tEscena = Math.max(tEscena, T.total); tRel = Math.max(tRel, T.lista); } },
