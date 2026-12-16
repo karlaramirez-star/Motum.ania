@@ -1,0 +1,7 @@
+3e72b7365090b74f0bb50eb0fe04ee560be4119d06f90cd3e79025759348f1ec  ania.html
+d34f7c8bb4a7406d3a09bf603e1e93357c9bf3d399963e152ff3d4bd947d528e  src/styles/ania.css
+87f7fbf3a590542067148e39ea289b6b244636e1fe0f7e847d2c20b6e9bd673a  src/js/ania-pagina.js
+ce6ad6602780fc1e2c88c67c35ce7889ada43caeea607320ace7dc08d53c3556  src/js/ania/presencia.js
+e1b4fafc3aec898513d170a459dd60e74eb0a6e662d7d59f5e2ff3bac517ee1a  src/js/ania/demo.js
+cc05c6add754a7839da1567935c9c899316f5d7ea5e687d3f1adddece6988b3e  src/js/ania/voz.js
+37ea4f0787418363549c9e08c17adc65ecb545e5870104e636e55e458a4d16b6  src/js/ania/escucha.js

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
   <link rel="stylesheet" href="/src/styles/sistema.css">
   <link rel="stylesheet" href="/src/styles/paginas.css">
+  <link rel="stylesheet" href="/src/styles/v4-paginas.css">
   <style>
     body { background: #F5F5F7; }
 
@@ -171,6 +172,77 @@
       </div>
     </section>
 
+
+    <!-- V4 · Tres resultados, cada uno con su propia experiencia visual -->
+    <section class="v4 v4-oscura v4-resultado v4-resultado--a" id="seguridad-patrimonial" aria-labelledby="res-a">
+      <div class="v4-resultado__grid">
+        <div>
+          <p class="v4-resultado__num">A · Minimiza robos</p>
+          <h2 id="res-a" class="v4-h2">Seguridad patrimonial</h2>
+          <p class="v4-lead">Detectar a tiempo, validar con protocolo y reaccionar con la alternativa adecuada para cada unidad.</p>
+          <div class="v4-columnas">
+            <div><h3>Alertas</h3><ul><li>Botón de pánico</li><li>Fuera de territorio y fuera de ruta</li><li>Sin cobertura por tiempo prolongado</li><li>Tiempo en punto de interés y zona de riesgo</li><li>Enganche, desenganche y desconexión</li></ul></div>
+            <div><h3>Paro de motor</h3><ul><li>Por reglas: puertas, inhibidor, retiro de SIM, molduras y manipulación del equipo</li><li>Por protocolo: desde plataforma (incluso por satélite), desde app o con corte de acelerador</li></ul></div>
+            <div><h3>Sensores y equipo</h3><ul><li>Quinta rueda, puertas y temperatura</li><li>Zumbador, kit de voz y teclado</li><li>Equipo de respaldo (señuelo)</li></ul></div>
+            <div><h3>Acompañamiento</h3><ul><li>Consultoría para diseñar protocolos de reacción</li></ul></div>
+          </div>
+          <p class="v4-nota">Las alternativas de paro de motor disponibles dependen del modelo de la unidad, del equipo instalado y del protocolo acordado.</p>
+        </div>
+        <svg class="v4-ruta" viewBox="0 0 520 420" role="img" aria-label="Ilustración: una unidad sigue su ruta entre una zona autorizada y una zona de riesgo">
+          <circle class="zona" cx="130" cy="300" r="80"/>
+          <circle class="riesgo" cx="390" cy="140" r="70"/>
+          <path class="camino" d="M60 370 C140 330 150 250 230 230 S360 240 400 170 S470 60 500 40"/>
+          <path class="trazo" d="M60 370 C140 330 150 250 230 230 S360 240 400 170 S470 60 500 40"/>
+          <circle class="unidad" cx="230" cy="230" r="9"/>
+          <circle cx="390" cy="140" r="8" fill="#F5A524"/><circle class="alerta" cx="390" cy="140" r="8" fill="none" stroke="#F5A524" stroke-width="2"/>
+          <text x="98" y="304">Zona autorizada</text><text x="350" y="232">Zona de riesgo</text><text x="244" y="222">Unidad</text>
+        </svg>
+      </div>
+    </section>
+    <section class="v4 v4-resultado v4-resultado--b" id="eficiencia-operativa" aria-labelledby="res-b">
+      <div class="v4-resultado__grid">
+        <div>
+          <p class="v4-resultado__num">B · Maximiza ahorros</p>
+          <h2 id="res-b" class="v4-h2">Eficiencia operativa</h2>
+          <p class="v4-lead">Lo que consume y produce cada unidad, medido desde la computadora del motor.</p>
+          <div class="v4-columnas">
+            <div><h3>Combustible</h3><ul><li>Por viaje, por operador y por unidad</li><li>Alertas de extracción de combustible</li></ul></div>
+            <div><h3>Hábitos</h3><ul><li>Litros en ralentí</li><li>Unidad detenida y encendida</li><li>RPM altas</li></ul></div>
+            <div><h3>Mantenimiento</h3><ul><li>Códigos de falla por severidad</li><li>Datos de motor con MotumCore</li></ul></div>
+            <div><h3>Productividad</h3><ul><li>Aprovechamiento de cada unidad</li></ul></div>
+          </div>
+          <p class="v4-nota">Los resultados dependen de cada operación: medimos la tuya en lugar de prometer porcentajes genéricos.</p>
+        </div>
+        <div class="v4-tablero" aria-hidden="true">
+          <div class="v4-medidor v4-medidor--ancho"><b>Combustible por unidad</b><svg viewBox="0 0 200 56" preserveAspectRatio="none"><path class="base" d="M0 50 H200"/><path d="M0 40 C30 36 40 18 70 22 S120 38 150 20 S190 14 200 16"/></svg><span>Tendencia ilustrativa</span></div>
+          <div class="v4-medidor"><b>Ralentí</b><svg viewBox="0 0 100 56"><path class="base" d="M10 50 A40 40 0 0 1 90 50"/><path d="M10 50 A40 40 0 0 1 62 13"/></svg><span>Por unidad y operador</span></div>
+          <div class="v4-medidor"><b>RPM</b><svg viewBox="0 0 100 56"><path class="base" d="M10 50 A40 40 0 0 1 90 50"/><path d="M10 50 A40 40 0 0 1 40 12"/></svg><span>Alertas de RPM altas</span></div>
+          <div class="v4-medidor"><b>Fallas</b><svg viewBox="0 0 100 56"><path class="base" d="M0 46 H100"/><path d="M10 46 V30 M30 46 V18 M50 46 V36 M70 46 V24 M90 46 V40" stroke-width="6"/></svg><span>Por severidad</span></div>
+          <div class="v4-medidor"><b>Aprovechamiento</b><svg viewBox="0 0 100 56"><path class="base" d="M0 28 H100"/><path d="M0 28 H64" stroke-width="8"/></svg><span>Uso real de cada unidad</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="v4 v4-oscura v4-resultado v4-resultado--c" id="seguridad-vial" aria-labelledby="res-c">
+      <div class="v4-resultado__grid">
+        <div>
+          <p class="v4-resultado__num">C · Minimiza accidentes</p>
+          <h2 id="res-c" class="v4-h2">Seguridad vial</h2>
+          <p class="v4-lead">MotumCam observa el camino y la cabina para prevenir, entrenar y respaldar a cada operador.</p>
+          <div class="v4-columnas">
+            <div><h3>En el camino (ADAS)</h3><ul><li>Riesgo de colisión y distancia de seguimiento</li><li>Salida de carril</li><li>Peatones</li><li>Frenado</li></ul></div>
+            <div><h3>En la cabina</h3><ul><li>Uso de celular y cinturón</li><li>Distracción, fumar y comer</li><li>Control de fatiga cuando el servicio lo incluye</li></ul></div>
+            <div><h3>Evidencia</h3><ul><li>Cámaras HD de 140° con visión nocturna</li><li>Video en vivo y 30 días en la nube</li></ul></div>
+            <div><h3>Entrenamiento</h3><ul><li>Hábitos de manejo y Score del operador</li></ul></div>
+          </div>
+          <div class="s-acciones" style="margin-top:1.75rem"><a class="s-btn s-btn--blanco" href="productos.html#motumcam">Conoce MotumCam <span class="flecha" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="v4-cams" aria-hidden="true">
+          <figure><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#10233F"/><path d="M0 128 H320 V200 H0Z" fill="#141B26"/><path d="M150 128 L46 200 M170 128 L274 200" stroke="#A6DBFF" stroke-width="2" opacity=".75"/><rect x="134" y="102" width="52" height="32" rx="4" fill="#2A3B55"/><rect class="deteccion" x="126" y="94" width="68" height="46" rx="3" fill="none" stroke="#F5A524" stroke-width="2"/></svg><figcaption>Camino · ilustración</figcaption></figure>
+          <figure><svg viewBox="0 0 240 200"><rect width="240" height="200" fill="#0E1828"/><path d="M70 200 C70 150 92 130 120 130 C148 130 170 150 170 200Z" fill="#22324A"/><circle cx="120" cy="96" r="28" fill="#22324A"/><rect class="deteccion" x="86" y="60" width="68" height="74" rx="3" fill="none" stroke="#A6DBFF" stroke-width="2"/></svg><figcaption>Cabina · ilustración</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <section class="s-wrap pg-recorrido" id="recorrido" aria-labelledby="sol-rc-t">
       <header class="s-encabezado">
         <p class="s-eyebrow" data-revelar>Recorrido de un riesgo</p>
@@ -180,7 +252,7 @@
       <div data-recorrido data-revelar></div>
     </section>
 
-    <section class="s-wrap sol-apps-intro" aria-labelledby="sol-apps-t">
+    <section class="s-wrap sol-apps-intro" id="apps" aria-labelledby="sol-apps-t">
       <p class="s-eyebrow">Aplicaciones</p>
       <h2 id="sol-apps-t" class="s-h2">Ecosistema de aplicaciones para cada área de tu flota.</h2>
     </section>
@@ -386,6 +458,7 @@
 
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/v4/paginas.js"></script>
   <script>
     function scrollShelf(trackId, distance) {
       const el = document.getElementById(trackId);

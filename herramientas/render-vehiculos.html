@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  Herramienta interna (no se publica: no está en las entradas de vite.config.js).
+  Genera las imágenes WebP de respaldo de los vehículos procedurales para páginas sin WebGL
+  y tarjetas. Uso: npx vite → abrir /herramientas/render-vehiculos.html?c=reparto&cam=9,3,9&mira=0,1.6,0
+  y capturar el lienzo con fondo transparente (ver docs/v4/03-recursos-3d.md).
+-->
+<html lang="es"><head><meta charset="utf-8"><title>Render de vehículos</title>
+<style>html,body{margin:0;height:100%;background:transparent}#v{position:fixed;inset:0}</style></head>
+<body><div id="v"></div><script type="module">
+import { crearEstudio } from '/src/js/3d/estudio.js';
+import { COMPOSICIONES } from '/src/js/3d/vehiculos.js';
+const q = new URLSearchParams(location.search);
+const est = crearEstudio(document.getElementById('v'), { calidad: 'alta' });
+est.suelo.visible = q.get('suelo') === '1';
+est.escena.fog = null;
+const v = COMPOSICIONES[q.get('c') || 'dormitorio-caja-seca']();
+est.escena.add(v);
+// Sombra de contacto suave sin piso visible
+import('three').then((THREE) => {
+  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.ShadowMaterial({ opacity: 0.35 }));
+  sombra.rotation.x = -Math.PI / 2; sombra.receiveShadow = true; est.escena.add(sombra);
+  est.camara.fov = Number(q.get('fov') || 28);
+  est.camara.position.set(...(q.get('cam') || '14,4,12').split(',').map(Number));
+  est.camara.lookAt(...(q.get('mira') || '0,1.6,0').split(',').map(Number));
+  est.camara.updateProjectionMatrix();
+  est.render(); window.listo = true;
+});
+</script></body></html>

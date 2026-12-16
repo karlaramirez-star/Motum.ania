@@ -549,6 +549,52 @@ img, svg, video, canvas {
 }
 .btn-primary-hd:hover { background: var(--indigo-motum); border-color: var(--indigo-motum); }
 
+/* Personalización: "Cambiar mi operación" (abre la bienvenida con las respuestas actuales) */
+.btn-operacion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 0.85rem 0 0.75rem;
+  border: 1px solid rgba(0, 86, 184, 0.2);
+  border-radius: 999px;
+  background: var(--niebla-motum, #F2F6FB);
+  color: var(--deep-blue-motum, #081E43);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-operacion svg { width: 16px; height: 16px; color: var(--azul-motum, #0056B8); }
+.btn-operacion:hover { border-color: var(--azul-motum, #0056B8); background: #FFFFFF; box-shadow: 0 6px 16px rgba(0, 86, 184, 0.12); }
+.btn-operacion:focus-visible { outline: 2px solid var(--azul-motum, #0056B8); outline-offset: 2px; }
+.btn-operacion__actual { padding: 0.12rem 0.5rem; border-radius: 999px; background: rgba(0, 86, 184, 0.1); color: var(--azul-motum, #0056B8); font-size: 0.72rem; font-weight: 600; }
+.mega-feature--operacion { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
+/* El encabezado nunca pasa de 1280 px de contenido (--gutter-x): siete secciones + acciones */
+@media (min-width: 1181px) {
+  .btn-operacion__actual { display: none; }
+  .nav-trigger, .nav-ania { padding: 0 0.6rem; font-size: 0.88rem; }
+  .nav-container { gap: 1rem; }
+  .nav-drawer { gap: 0.75rem; }
+  .header-actions { gap: 0.35rem; }
+  .btn-academy .btn-login__texto { display: none; }
+  .btn-academy { padding: 0 0.6rem; }
+}
+@media (max-width: 1400px) and (min-width: 1181px) {
+  .btn-login:not(.btn-academy) .btn-login__texto { display: none; }
+  .btn-login { padding: 0 0.6rem; }
+}
+@media (max-width: 1330px) and (min-width: 1181px) {
+  .btn-operacion__texto { font-size: 0; }
+  .btn-operacion__texto::after { content: 'Mi operación'; font-size: 0.84rem; }
+}
+@media (max-width: 1250px) and (min-width: 1181px) {
+  .btn-operacion { width: 38px; padding: 0; justify-content: center; }
+  .btn-operacion__texto { display: none; }
+}
+
 /* Academy: misma jerarquía que Iniciar sesión */
 .btn-academy svg { width: 17px; height: 17px; }
 
@@ -629,10 +675,7 @@ img, svg, video, canvas {
 .nav-scrim.visible { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
 
 /* Escritorio intermedio: ocultar "Iniciar sesión" con texto largo */
-@media (max-width: 1320px) and (min-width: 1181px) {
-  .btn-login { font-size: 0; gap: 0; padding: 0 0.7rem; }
-  .btn-login svg { width: 19px; height: 19px; }
-}
+
 
 /* Móvil y tablet: menú tipo cajón con acordeones */
 @media (max-width: 1180px) {
@@ -713,6 +756,8 @@ img, svg, video, canvas {
   }
   .btn-primary-hd { height: 48px; font-size: 0.95rem; order: 1; }
   .btn-login { justify-content: center; height: 46px; order: 2; border: 1px solid var(--border-light); background: #FFFFFF; font-size: 0.92rem; }
+  .btn-operacion { order: 0; justify-content: center; height: 46px; font-size: 0.92rem; }
+  .btn-operacion__actual { display: inline; }
   .btn-cart { margin-left: auto; }
   .mobile-menu-toggle { margin-left: 0.5rem; }
 
