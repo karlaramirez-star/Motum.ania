@@ -43,6 +43,7 @@ Persistencia: `localStorage['motum-visitante'] = { tipo, industria, estado, fech
 ## Hallazgos previos a V4
 
 - `productos.html` usa rutas absolutas `/imagenes/...` en estilos en línea. Con `base: './'` en GitHub Pages (`/Motum.ania/`) esas imágenes no cargan.
+  - **Actualización (fase 3):** se verificó en `dist/productos.html` que Vite reescribe esas rutas a relativas (`./imagenes/...` e `imagenes/...`). No requiere cambio.
 - Los formularios no tienen backend (marcados `PENDIENTE CRM`).
 - `cascadia-provisional.glb` es procedural y provisional (ver `public/modelos/LEEME.md`).
 - Las fotos de `public/imagenes` muestran unidades de un fabricante identificable. No sirven como "tractocamión genérico".

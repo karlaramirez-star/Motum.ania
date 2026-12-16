@@ -647,3 +647,19 @@ body.welcome-locked .ania-widget { display: none !important; }
   .bv-voz-raiz, .bv-capa .bv-voz-raiz { animation: none !important; opacity: 1; }
   .bv-voz__punto, .bv-voz__barras i, .bv-voz__avance { animation: none !important; transition: none !important; }
 }
+
+/* V4 · Pantallas de escritorio bajas (p. ej. 1366×768): todo el paso cabe sin desplazar */
+@media (min-width: 761px) and (max-height: 820px) {
+  .bv-ventana { height: min(760px, calc(100vh - 112px)); top: calc(50% + 34px); }
+  .bv-panel { padding-block: clamp(1rem, 3.2vh, 1.75rem); }
+  .bv-firma { margin-bottom: 0.6rem; }
+  .bv-firma img { max-height: 30px; width: auto; }
+  .bv-titulo { font-size: clamp(1.5rem, 2vw, 1.9rem); }
+  .bv-desc { font-size: 0.88rem; line-height: 1.5; margin-top: 0.35rem; }
+  .bv-form { margin-top: 0.9rem; }
+  .bv-ruta { margin-bottom: 0.7rem; }
+  .bv-ruta__paso { padding-top: 0.45rem; }
+  .bv-pregunta { font-size: 1.1rem; margin-bottom: 0.6rem; }
+  .bv-decision { padding: 0.7rem 0.9rem; }
+  .bv-decision__texto small { font-size: 0.8rem; }
+}
