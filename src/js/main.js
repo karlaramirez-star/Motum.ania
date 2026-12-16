@@ -4,6 +4,7 @@ import { resolverRespuestaAnia } from '../data/ania-preguntas.js';
 import { initCart } from './cart.js';
 import { initParallax } from './parallax.js';
 import { initBienvenida } from './bienvenida.js';
+import { initPersonalizacion } from './personalizacion.js';
 import { initRiesgos } from './riesgos.js';
 import './ania/presencia.js';
 import { initMovimiento } from './sistema/movimiento.js';
@@ -199,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCart();
   initParallax();
   initRiesgos();
+  initPersonalizacion();
   initBienvenida();
 
   initAniaWidget({

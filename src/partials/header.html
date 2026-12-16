@@ -10,54 +10,7 @@
       <nav class="main-menu" id="main-menu" aria-label="Navegación principal">
         <ul class="nav-list">
 
-          <!-- PRODUCTOS -->
-          <li class="nav-group" data-nav-group="productos.html cotizador.html">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-productos">
-              Productos
-              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
-            </button>
-            <div class="mega" id="mega-productos">
-              <div class="mega-inner">
-                <div class="mega-col">
-                  <p class="mega-label">Por tipo de operación</p>
-                  <a class="mega-link" href="productos.html?operacion=autotransporte-federal">
-                    <span class="mega-icon"><i data-lucide="truck"></i></span>
-                    <span><strong>Autotransporte federal de carga</strong><small>Indicadores del camión, video con IA y remolques.</small></span>
-                  </a>
-                  <a class="mega-link" href="productos.html?operacion=reparto">
-                    <span class="mega-icon"><i data-lucide="package"></i></span>
-                    <span><strong>Reparto y última milla</strong><small>Rutas, despachos y tiempos en cada parada.</small></span>
-                  </a>
-                  <a class="mega-link" href="productos.html?operacion=refrigerado">
-                    <span class="mega-icon"><i data-lucide="snowflake"></i></span>
-                    <span><strong>Refrigerado</strong><small>Temperatura, puertas y cajas siempre localizadas.</small></span>
-                  </a>
-                </div>
-                <div class="mega-col">
-                  <p class="mega-label mega-label--spacer" aria-hidden="true">&nbsp;</p>
-                  <a class="mega-link" href="productos.html?operacion=alto-valor">
-                    <span class="mega-icon"><i data-lucide="shield"></i></span>
-                    <span><strong>Carga de alto valor</strong><small>Satélite, equipo de respaldo y rastreo oculto.</small></span>
-                  </a>
-                  <a class="mega-link" href="productos.html?operacion=flota-mixta">
-                    <span class="mega-icon"><i data-lucide="layers"></i></span>
-                    <span><strong>Flota mixta o subcontratada</strong><small>Varios proveedores en una sola plataforma.</small></span>
-                  </a>
-                  <a class="mega-link mega-link--all" href="productos.html#equipos">
-                    Ver equipos y licencias <i data-lucide="arrow-right"></i>
-                  </a>
-                </div>
-                <a class="mega-feature" href="cotizador.html">
-                  <span class="mega-feature__eyebrow">Cotizador 3D</span>
-                  <strong class="mega-feature__title">Configura tu flota</strong>
-                  <span class="mega-feature__text">Elige el equipo para cada unidad y recibe una propuesta.</span>
-                  <span class="mega-feature__cta">Empezar <i data-lucide="arrow-right"></i></span>
-                </a>
-              </div>
-            </div>
-          </li>
-
-          <!-- SOLUCIONES -->
+          <!-- SOLUCIONES: los tres resultados -->
           <li class="nav-group" data-nav-group="soluciones.html">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-soluciones">
               Soluciones
@@ -66,33 +19,33 @@
             <div class="mega" id="mega-soluciones">
               <div class="mega-inner">
                 <div class="mega-col">
-                  <p class="mega-label">Aplicaciones</p>
-                  <a class="mega-link" href="soluciones.html#card-app-manager">
-                    <span class="mega-icon"><i data-lucide="layout-dashboard"></i></span>
-                    <span><strong>Motum Manager</strong><small>Indicadores de la flota para dirección y gerencia.</small></span>
+                  <p class="mega-label">Tres resultados</p>
+                  <a class="mega-link" href="soluciones.html#seguridad-patrimonial">
+                    <span class="mega-icon"><i data-lucide="shield-check"></i></span>
+                    <span><strong>Seguridad patrimonial</strong><small>Minimiza robos: rastreo, paros de motor y protocolos.</small></span>
                   </a>
-                  <a class="mega-link" href="soluciones.html#card-app-monitor">
-                    <span class="mega-icon"><i data-lucide="monitor-dot"></i></span>
-                    <span><strong>Motum Monitor</strong><small>Rastreo y atención de eventos para monitoristas.</small></span>
+                  <a class="mega-link" href="soluciones.html#eficiencia-operativa">
+                    <span class="mega-icon"><i data-lucide="gauge"></i></span>
+                    <span><strong>Eficiencia operativa</strong><small>Maximiza ahorros: combustible, ralentí y mantenimiento.</small></span>
                   </a>
-                  <a class="mega-link" href="soluciones.html#card-app-driver">
-                    <span class="mega-icon"><i data-lucide="smartphone"></i></span>
-                    <span><strong>Motum Driver</strong><small>App del operador: jornada, rutas y conducción segura.</small></span>
+                  <a class="mega-link" href="soluciones.html#seguridad-vial">
+                    <span class="mega-icon"><i data-lucide="video"></i></span>
+                    <span><strong>Seguridad vial</strong><small>Minimiza accidentes: MotumCam, ADAS y Score Operador.</small></span>
                   </a>
                 </div>
                 <div class="mega-col">
-                  <p class="mega-label">Integraciones</p>
+                  <p class="mega-label">Aplicaciones e integraciones</p>
+                  <a class="mega-link" href="soluciones.html#apps">
+                    <span class="mega-icon"><i data-lucide="smartphone"></i></span>
+                    <span><strong>Aplicaciones Motum</strong><small>Driver, Monitor, Supervisor y Manager.</small></span>
+                  </a>
                   <a class="mega-link" href="soluciones.html#web-services">
                     <span class="mega-icon"><i data-lucide="code"></i></span>
-                    <span><strong>Web Services / API</strong><small>Posiciones, ignición y alertas en REST/JSON.</small></span>
+                    <span><strong>API y Web Services</strong><small>Más de 50 variables de tu operación.</small></span>
                   </a>
                   <a class="mega-link" href="soluciones.html#integraciones-erp">
                     <span class="mega-icon"><i data-lucide="database"></i></span>
-                    <span><strong>ERP y TMS</strong><small>Conexión con SAP, Oracle y torres de control.</small></span>
-                  </a>
-                  <a class="mega-link" href="soluciones.html#oem-freightliner">
-                    <span class="mega-icon"><i data-lucide="truck"></i></span>
-                    <span><strong>Freightliner OEM</strong><small>Integración de fábrica en Cascadia y M2.</small></span>
+                    <span><strong>ERP y TMS</strong><small>Tu información en tus sistemas.</small></span>
                   </a>
                 </div>
                 <a class="mega-feature mega-feature--ania" href="ania.html">
@@ -105,8 +58,174 @@
             </div>
           </li>
 
+          <!-- PRODUCTOS: plataforma y ecosistema -->
+          <li class="nav-group" data-nav-group="productos.html cotizador.html">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-productos">
+              Productos
+              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega" id="mega-productos">
+              <div class="mega-inner">
+                <div class="mega-col">
+                  <p class="mega-label">Motum Telematics</p>
+                  <a class="mega-link" href="productos.html#motumtrack">
+                    <span class="mega-icon"><i data-lucide="map-pin"></i></span>
+                    <span><strong>MotumTrack</strong><small>Rastreo, alertas y paro de motor opcional.</small></span>
+                  </a>
+                  <a class="mega-link" href="productos.html#motumcore">
+                    <span class="mega-icon"><i data-lucide="cpu"></i></span>
+                    <span><strong>MotumCore · Telemática</strong><small>Motor, combustible, RPM y códigos de falla.</small></span>
+                  </a>
+                  <a class="mega-link" href="productos.html#motumcam">
+                    <span class="mega-icon"><i data-lucide="video"></i></span>
+                    <span><strong>MotumCam</strong><small>Video con IA para la seguridad vial.</small></span>
+                  </a>
+                  <a class="mega-link" href="productos.html#remolques">
+                    <span class="mega-icon"><i data-lucide="snowflake"></i></span>
+                    <span><strong>Remolques y cadena de frío</strong><small>Puertas, temperatura y batería prolongada.</small></span>
+                  </a>
+                </div>
+                <div class="mega-col">
+                  <p class="mega-label">Ecosistema</p>
+                  <a class="mega-link" href="productos.html#motumcloud">
+                    <span class="mega-icon"><i data-lucide="cloud"></i></span>
+                    <span><strong>MotumCloud</strong><small>Tus proveedores GPS en una sola plataforma.</small></span>
+                  </a>
+                  <a class="mega-link" href="productos.html#enlace-freightliner">
+                    <span class="mega-icon"><i data-lucide="link-2"></i></span>
+                    <span><strong>Enlace Freightliner</strong><small>Telemática, diagnóstico y rastreo integrados.</small></span>
+                  </a>
+                  <a class="mega-link" href="productos.html#satelital">
+                    <span class="mega-icon"><i data-lucide="satellite"></i></span>
+                    <span><strong>Satelital y respaldo</strong><small>Sin cobertura celular y con equipo de respaldo.</small></span>
+                  </a>
+                  <a class="mega-link mega-link--all" href="productos.html#equipos">
+                    Ver catálogo y accesorios <i data-lucide="arrow-right"></i>
+                  </a>
+                </div>
+                <a class="mega-feature" href="cotizador.html">
+                  <span class="mega-feature__eyebrow">Cotizador 3D</span>
+                  <strong class="mega-feature__title">Configura tu flota</strong>
+                  <span class="mega-feature__text">Elige el equipo para cada unidad y recibe una propuesta.</span>
+                  <span class="mega-feature__cta">Empezar <i data-lucide="arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <!-- INDUSTRIAS: por tipo de operación -->
+          <li class="nav-group" data-nav-group="industrias.html">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-industrias">
+              Industrias
+              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega" id="mega-industrias">
+              <div class="mega-inner">
+                <div class="mega-col">
+                  <p class="mega-label">Por tipo de operación</p>
+                  <a class="mega-link" href="industrias.html#autotransporte-federal">
+                    <span class="mega-icon"><i data-lucide="truck"></i></span>
+                    <span><strong>Autotransporte federal</strong><small>Seguridad patrimonial, telemática y remolques.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#reparto">
+                    <span class="mega-icon"><i data-lucide="package"></i></span>
+                    <span><strong>Reparto y última milla</strong><small>Rutas, tiempos y control de entregas.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#refrigerado">
+                    <span class="mega-icon"><i data-lucide="snowflake"></i></span>
+                    <span><strong>Refrigerado</strong><small>Cadena de frío, sensores y temperatura.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#alto-valor">
+                    <span class="mega-icon"><i data-lucide="shield"></i></span>
+                    <span><strong>Carga de alto valor</strong><small>Satelital, redundancia y protocolos de reacción.</small></span>
+                  </a>
+                </div>
+                <div class="mega-col">
+                  <p class="mega-label mega-label--spacer" aria-hidden="true">&nbsp;</p>
+                  <a class="mega-link" href="industrias.html#flota-mixta">
+                    <span class="mega-icon"><i data-lucide="layers"></i></span>
+                    <span><strong>Flota mixta</strong><small>Proveedores integrados con MotumCloud.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#construccion">
+                    <span class="mega-icon"><i data-lucide="hard-hat"></i></span>
+                    <span><strong>Construcción</strong><small>Activos localizados y utilización de unidades.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#pasajeros">
+                    <span class="mega-icon"><i data-lucide="bus"></i></span>
+                    <span><strong>Transporte de pasajeros</strong><small>Localización, seguridad y conducción.</small></span>
+                  </a>
+                  <a class="mega-link mega-link--all" href="industrias.html">
+                    Ver todas las industrias <i data-lucide="arrow-right"></i>
+                  </a>
+                </div>
+                <button type="button" class="mega-feature mega-feature--operacion" data-welcome-open>
+                  <span class="mega-feature__eyebrow">Tu recorrido</span>
+                  <strong class="mega-feature__title">Cambiar mi operación</strong>
+                  <span class="mega-feature__text">El sitio ordena lo que ves según tu tipo de operación.</span>
+                  <span class="mega-feature__cta">Elegir operación <i data-lucide="arrow-right"></i></span>
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- INNOVACIÓN: tecnología y Orizaba Valley -->
+          <li class="nav-group" data-nav-group="tecnologia.html innovacion.html">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-innovacion">
+              Innovación
+              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega mega--compact" id="mega-innovacion">
+              <div class="mega-inner">
+                <div class="mega-col">
+                  <a class="mega-link" href="tecnologia.html">
+                    <span class="mega-icon"><i data-lucide="cpu"></i></span>
+                    <span><strong>Tecnología</strong><small>Plataforma, hardware, IA y centro de I+D propio.</small></span>
+                  </a>
+                  <a class="mega-link" href="innovacion.html">
+                    <span class="mega-icon"><i data-lucide="sparkles"></i></span>
+                    <span><strong>Orizaba Valley</strong><small>Talento e innovación para el transporte, desde Orizaba.</small></span>
+                  </a>
+                </div>
+                <div class="mega-col">
+                  <a class="mega-link" href="ania.html">
+                    <span class="mega-icon"><span class="ania-dot" aria-hidden="true"></span></span>
+                    <span><strong>Ania</strong><small>El Agente Neuronal de Inteligencia Artificial de Motum.</small></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- NOSOTROS -->
+          <li class="nav-group" data-nav-group="nosotros.html socios.html casos-exito.html">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-nosotros">
+              Nosotros
+              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega mega--compact" id="mega-nosotros">
+              <div class="mega-inner">
+                <div class="mega-col">
+                  <a class="mega-link" href="nosotros.html">
+                    <span class="mega-icon"><i data-lucide="building-2"></i></span>
+                    <span><strong>Historia</strong><small>De Tecnomotum a Motum: cómo empezamos y hacia dónde vamos.</small></span>
+                  </a>
+                  <a class="mega-link" href="socios.html">
+                    <span class="mega-icon"><i data-lucide="handshake"></i></span>
+                    <span><strong>Socios comerciales</strong><small>Fabricantes, operadores y aliados tecnológicos.</small></span>
+                  </a>
+                </div>
+                <div class="mega-col">
+                  <a class="mega-link" href="casos-exito.html">
+                    <span class="mega-icon"><i data-lucide="award"></i></span>
+                    <span><strong>Casos de éxito</strong><small>Retos reales de flotas y cómo los resolvimos.</small></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
           <!-- RECURSOS -->
-          <li class="nav-group" data-nav-group="casos-exito.html blog.html articulo.html soporte.html">
+          <li class="nav-group" data-nav-group="recursos.html blog.html articulo.html soporte.html">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-recursos">
               Recursos
               <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
@@ -114,9 +233,9 @@
             <div class="mega mega--compact" id="mega-recursos">
               <div class="mega-inner">
                 <div class="mega-col">
-                  <a class="mega-link" href="casos-exito.html">
-                    <span class="mega-icon"><i data-lucide="award"></i></span>
-                    <span><strong>Casos de éxito</strong><small>Resultados de flotas que ya usan Motum.</small></span>
+                  <a class="mega-link" href="recursos.html">
+                    <span class="mega-icon"><i data-lucide="library"></i></span>
+                    <span><strong>Centro de recursos</strong><small>Guías, documentos y accesos en un solo lugar.</small></span>
                   </a>
                   <a class="mega-link" href="blog.html">
                     <span class="mega-icon"><i data-lucide="book-open"></i></span>
@@ -137,28 +256,6 @@
             </div>
           </li>
 
-          <!-- NOSOTROS -->
-          <li class="nav-group" data-nav-group="nosotros.html socios.html">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-nosotros">
-              Nosotros
-              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
-            </button>
-            <div class="mega mega--compact" id="mega-nosotros">
-              <div class="mega-inner">
-                <div class="mega-col">
-                  <a class="mega-link" href="nosotros.html">
-                    <span class="mega-icon"><i data-lucide="building-2"></i></span>
-                    <span><strong>Historia</strong><small>Quiénes somos, cómo empezamos y cómo trabajamos.</small></span>
-                  </a>
-                  <a class="mega-link" href="socios.html">
-                    <span class="mega-icon"><i data-lucide="handshake"></i></span>
-                    <span><strong>Socios comerciales</strong><small>Fabricantes, operadores y aliados tecnológicos.</small></span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </li>
-
           <li class="nav-group nav-group--single">
             <a class="nav-ania" data-nav-page="ania.html" href="ania.html">
               <span class="ania-dot" aria-hidden="true"></span>Ania
@@ -168,13 +265,19 @@
       </nav>
 
       <div class="header-actions">
-        <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login btn-academy">
+        <!-- Personalización: abre la bienvenida con las respuestas actuales -->
+        <button type="button" class="btn-operacion" data-welcome-open title="Cambiar mi operación">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          <span class="btn-operacion__texto">Cambiar mi operación</span>
+          <span class="btn-operacion__actual" data-operacion-actual hidden></span>
+        </button>
+        <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login btn-academy" aria-label="Motum Academy (se abre en otra pestaña)">
           <i data-lucide="graduation-cap" aria-hidden="true"></i>
-          Academy
+          <span class="btn-login__texto">Academy</span>
         </a>
-        <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login">
+        <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login" aria-label="Iniciar sesión en la plataforma Motum (se abre en otra pestaña)">
           <i data-lucide="log-in" aria-hidden="true"></i>
-          Iniciar sesión
+          <span class="btn-login__texto">Iniciar sesión</span>
         </a>
         <a href="cotizador.html" class="btn-primary-hd" data-nav-page="cotizador.html">Cotizar</a>
       </div>

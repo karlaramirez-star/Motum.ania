@@ -1,17 +1,19 @@
-// Bienvenida: identifica si el visitante ya es cliente o es nuevo.
-// - Nuevo     → lo lleva a Nosotros para conocer la historia (?bienvenida=1).
-// - Existente → se queda en el inicio, con accesos rápidos (plataforma, Academy, soporte).
+// Bienvenida de Motum, presentada por Ania (V4).
+// - Se muestra al entrar al sitio (nueva sesión) y en cada recarga del inicio, también a quien
+//   ya tiene perfil: sus respuestas se precargan y puede confirmarlas o cambiarlas.
+// - No interrumpe la navegación interna de una misma visita (sessionStorage).
+// - Se abre a mano con "Cambiar mi operación" (encabezado e inicio) o "Actualizar mis datos".
+// - Al guardar, la visita se queda en la página actual y el sitio se personaliza (personalizacion.js).
 // Los datos se guardan solo en este navegador (localStorage, clave "motum-visitante").
 // PENDIENTE: enviar el registro al CRM (en guardarPerfil) y enlazar el aviso de privacidad.
 //
-// V2 · Experiencia inmersiva: Ania se forma a partir de su logotipo (escena 3D, ver
-// ./ania/escena-bienvenida.js) y el formulario aparece por pasos dentro de la escena.
-// Sin WebGL o con movimiento reducido se usa la presencia 2D (<ania-presencia>) con los mismos estados.
+// Escena: ./ania/escena-bienvenida.js (partículas → ventana de vidrio → presencia del PR #4 con la voz
+// del PR #5). Sin WebGL o con movimiento reducido se usa la presencia 2D (<ania-presencia>).
 import '../styles/bienvenida.css';
 import { cargarPresentacion, montarReproductor, montarVozBienvenida } from './ania/presentacion.js';
-import { LOGO, muestrearLogo, prng } from './ania/logo-geometria.js';
 
 const KEY = 'motum-visitante';
+const VISTA = 'motum-bienvenida-vista'; // sessionStorage: ya se mostró en esta visita
 
 export const ESTADOS = [
   'Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua',
@@ -33,7 +35,7 @@ export const INDUSTRIAS = [
   { clave: 'utilitarios', nombre: 'Utilitarios y servicios' },
   { clave: 'otra', nombre: 'Otra industria' }
 ];
-const nombreIndustria = (clave) => (INDUSTRIAS.find(i => i.clave === clave) || {}).nombre || '';
+export const nombreIndustria = (clave) => (INDUSTRIAS.find(i => i.clave === clave) || {}).nombre || '';
 const PAGINAS_OPERACION = ['autotransporte-federal', 'reparto', 'refrigerado', 'alto-valor', 'flota-mixta'];
 
 export function leerPerfil() {
@@ -72,17 +74,17 @@ const TEXTO_ESTADO = {
   exito: 'Listo · tu recorrido está preparado',
 };
 
-async function crearMotor({ escenaEl, ancla, marca, modo, onFase }) {
+async function crearMotor({ escenaEl, ancla, ventana, modo, onFase }) {
   if (!reducido() && soportaWebGL()) {
     try {
       const { crearEscenaBienvenida } = await import('./ania/escena-bienvenida.js');
-      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, marca, modo, onFase, urlLogo: 'marca/ania-logo-negativo.svg', nucleoVoz: true });
+      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, ventana, modo, onFase, nucleoVoz: true });
       return {
         tipo: '3d', saltar: m.saltar, destruir: m.destruir,
         set estado(v) { m.estado = v; }, get estado() { return m.estado; },
         set nivel(v) { m.nivel = v; }, set bandas(v) { m.bandas = v; }, set transicion(v) { m.transicion = v; },
         set espectro(v) { m.espectro = v; }, set progreso(v) { m.progreso = v; }, pulso: (a) => m.pulso(a),
-        get nivelVisible() { return m.nivelVisible; },
+        get nivelVisible() { return m.nivelVisible; }, get tiempo() { return m.tiempo; },
       };
     } catch (e) {
       console.warn('[Ania] Escena 3D no disponible, se usa la presencia 2D.', e);
@@ -94,8 +96,7 @@ async function crearMotor({ escenaEl, ancla, marca, modo, onFase }) {
   p.setAttribute('estado', 'reposo');
   p.setAttribute('nucleo-voz', ''); // al hablar, el núcleo permanece y late con la voz
   ancla.appendChild(p);
-  const quitarMarca = marcaParticulas2D(ancla, marca);
-  requestAnimationFrame(() => { onFase('presencia'); onFase('lista'); });
+  requestAnimationFrame(() => { onFase('ventana'); onFase('presencia'); onFase('lista'); });
   return {
     tipo: '2d',
     set estado(v) { p.estado = v; },
@@ -108,46 +109,8 @@ async function crearMotor({ escenaEl, ancla, marca, modo, onFase }) {
     set transicion(v) { p.transicion = v; },
     get nivelVisible() { return p._nivelSuave || 0; },
     saltar() {},
-    destruir() { p.remove(); quitarMarca(); },
+    destruir() { p.remove(); },
   };
-}
-
-// Alternativa 2D: el mismo logotipo de partículas bajo la presencia (estático), inclinado con CSS
-function marcaParticulas2D(ancla, marca) {
-  const escenario = ancla.parentElement;
-  const lienzo = document.createElement('canvas');
-  lienzo.className = 'bv-marca-2d';
-  lienzo.setAttribute('aria-hidden', 'true');
-  escenario.appendChild(lienzo);
-  const pts = muestrearLogo(2400, prng(20261215)).filter((q) => !q[2]); // sin el punto: la presencia es el punto
-  const dibujar = () => {
-    const re = escenario.getBoundingClientRect(), ra = ancla.getBoundingClientRect();
-    const ancho = (marca?.getBoundingClientRect().width || ra.width);
-    const e = ancho / LOGO.ancho, R = Math.min(ra.width, ra.height) * 0.17;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.ceil((LOGO.ancho + 8) * e), h = Math.ceil(104 * e);
-    lienzo.width = w * dpr; lienzo.height = h * dpr;
-    Object.assign(lienzo.style, {
-      width: `${w}px`, height: `${h}px`,
-      left: `${ra.left - re.left + ra.width / 2 - (LOGO.punto.x + 8) * e}px`,
-      top: `${ra.top - re.top + ra.height / 2 + R * 1.6}px`,
-    });
-    const c = lienzo.getContext('2d');
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.clearRect(0, 0, w, h);
-    const rnd = prng(3);
-    for (const [x, y] of pts) {
-      c.globalAlpha = 0.45 + rnd() * 0.45;
-      c.fillStyle = rnd() < 0.6 ? '#EEF1FF' : '#BDBAF0';
-      c.beginPath();
-      c.arc((x + 4 + 4) * e, (y + 2) * e, Math.max(0.7, e * 0.9), 0, Math.PI * 2);
-      c.fill();
-    }
-  };
-  const ro = new ResizeObserver(dibujar);
-  ro.observe(escenario);
-  dibujar();
-  return () => { ro.disconnect(); lienzo.remove(); };
 }
 
 /* ------------------------------------------------------------------ */
@@ -164,27 +127,37 @@ function construir() {
   dialog.dataset.fase = 'inicio';
   dialog.innerHTML = `
     <div class="bv-fondo" aria-hidden="true"></div>
-    <div class="bv-escena" aria-hidden="true"></div>
-    <div class="bv-dialogo" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc" tabindex="-1">
+    <div class="bv-dialogo bv-ventana" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc" tabindex="-1">
       <div class="bv-superior">
-        <button type="button" class="bv-boton-texto bv-saltar" data-bv-saltar>Saltar introducción</button>
         <!-- Obligatoria la primera vez: "Cerrar" solo aparece al actualizar datos ya guardados -->
         <button type="button" class="bv-boton-texto bv-cerrar" data-welcome-close hidden>Cerrar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
       <div class="bv-escenario">
         <div class="bv-ancla" aria-hidden="true"></div>
-        <div class="bv-marca" aria-hidden="true"></div>
         <p class="bv-estado" aria-hidden="true"><span class="bv-estado__punto"></span><span data-bv-estado-texto>${TEXTO_ESTADO.reposo}</span></p>
         <div class="bv-voz-raiz"></div>
       </div>
       <section class="bv-panel" aria-labelledby="welcome-title">
         <div class="bv-panel__cuerpo">
         <header class="bv-cabecera">
-          <p class="bv-firma"><img src="marca/ania-logo-negativo.svg" alt="" width="86" height="34" /><span>by <strong>MOTUM</strong></span></p>
+          <p class="bv-firma" aria-label="Motum y Ania"><img class="bv-firma__motum" src="imagenes/Logo-motum.svg" alt="" width="84" height="38" /><span class="bv-firma__linea" aria-hidden="true"></span><img class="bv-firma__ania" src="marca/ania-logo-negativo.svg" alt="" width="62" height="24" /></p>
           <h2 id="welcome-title" class="bv-titulo">Hola, soy Ania.</h2>
-          <p id="welcome-desc" class="bv-desc">El Agente Neuronal de Inteligencia Artificial de Motum. Cuéntame de tu operación y te muestro lo que más te sirve.</p>
+          <p id="welcome-desc" class="bv-desc">Te doy la bienvenida a Motum. Cuéntame de tu operación y preparo tu recorrido por el sitio.</p>
         </header>
         <div class="bv-av-raiz"></div>
+        <div class="bv-resumen" hidden>
+          <p class="bv-pregunta">¿Seguimos con tu operación?</p>
+          <dl class="bv-resumen__datos">
+            <div><dt>Interés</dt><dd data-r="1"></dd></div>
+            <div><dt>Industria</dt><dd data-r="2"></dd></div>
+            <div><dt>Estado</dt><dd data-r="3"></dd></div>
+          </dl>
+          <p class="bv-resumen__nota">Tu recorrido por el sitio se ordena según esta operación.</p>
+          <div class="bv-acciones">
+            <button type="button" class="bv-boton-texto bv-modificar" data-bv-modificar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Cambiar mi operación</button>
+            <button type="button" class="bv-siguiente" data-bv-confirmar><span>Continuar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
         <form class="bv-form" novalidate>
           <ol class="bv-ruta" aria-label="Pasos de tu bienvenida">
             ${['Interés', 'Industria', 'Estado'].map((e, i) => `<li><button type="button" class="bv-ruta__paso" data-ir="${i + 1}"><span class="bv-ruta__num" aria-hidden="true">0${i + 1}</span><span class="bv-ruta__etq">${e}</span><span class="bv-ruta__resp" data-resp="${i + 1}"></span></button></li>`).join('')}
@@ -247,7 +220,9 @@ function construir() {
         </div>
         </div>
       </section>
-    </div>`;
+    </div>
+    <div class="bv-escena" aria-hidden="true"></div>
+    <button type="button" class="bv-boton-texto bv-saltar" data-bv-saltar>Saltar introducción</button>`;
   document.body.appendChild(dialog);
 
   const form = dialog.querySelector('form');
@@ -311,6 +286,8 @@ function construir() {
   });
 
   dialog.querySelector('[data-bv-atras]').addEventListener('click', () => irPaso(paso - 1, { validar: false }));
+  dialog.querySelector('[data-bv-modificar]').addEventListener('click', () => mostrarFormulario(2));
+  dialog.querySelector('[data-bv-confirmar]').addEventListener('click', confirmar);
   dialog.querySelector('.bv-ruta').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ir]');
     if (b && !b.disabled) irPaso(Number(b.dataset.ir), { validar: false });
@@ -359,7 +336,7 @@ function actualizarAccion() {
   const accion = dialog.querySelector('[data-bv-accion]');
   accion.textContent = paso < 3 ? 'Continuar' : tipo === 'nuevo' ? 'Conocer Motum' : 'Entrar';
   const nombre = ['tipo', 'industria', 'estado'][paso - 1];
-  dialog.querySelector('.bv-siguiente').classList.toggle('is-inactivo', !dialog.querySelector(`[name="${nombre}"]:checked`));
+  dialog.querySelector('.bv-form .bv-siguiente').classList.toggle('is-inactivo', !dialog.querySelector(`[name="${nombre}"]:checked`));
 }
 
 // Ruta de pasos: paso actual, respuestas ya dadas y regreso a pasos contestados
@@ -434,7 +411,7 @@ function fijarEstado(estado) {
 }
 const reproduciendo = () => dialog?.dataset.av === 'reproduciendo' || dialog?.dataset.av === 'cargando';
 
-function finalizar(perfil) {
+function finalizar(perfil, { confirmado = false } = {}) {
   clearTimeout(temporizadorEstado);
   reproductor?.pausar();
   dialog.dataset.fase = 'resultado';
@@ -444,29 +421,48 @@ function finalizar(perfil) {
   const titulo = res.querySelector('.bv-resultado__titulo');
   const texto = res.querySelector('.bv-resultado__texto');
   dialog.querySelector('.bv-form').hidden = true;
+  dialog.querySelector('.bv-resumen').hidden = true;
   res.hidden = false;
   titulo.textContent = 'Un momento…';
   texto.textContent = 'Preparo tu recorrido.';
   dialog.querySelector('.bv-dialogo').focus({ preventScroll: true });
   guardarPerfil(perfil);
+  const industria = nombreIndustria(perfil.industria);
   setTimeout(() => {
     fijarEstado('exito');
-    titulo.textContent = perfil.tipo === 'nuevo' ? 'Listo. Te llevo a conocer Motum.' : 'Listo. Tus accesos están en el inicio.';
-    texto.textContent = perfil.tipo === 'nuevo'
-      ? `Después te muestro las soluciones para ${nombreIndustria(perfil.industria).toLowerCase()}.`
-      : 'Plataforma, Academy y soporte, a un clic.';
-    setTimeout(() => {
-      if (perfil.tipo === 'nuevo') {
-        window.location.href = 'nosotros.html?bienvenida=1';
-      } else {
-        document.querySelector('.client-bar')?.remove();
-        cerrar(() => mostrarBarraCliente(perfil, true));
-      }
-    }, rapido ? 700 : 1500);
-  }, rapido ? 350 : 1100);
+    titulo.textContent = perfil.tipo === 'cliente' ? 'Listo. Tus accesos están a un clic.' : 'Listo. Tu recorrido está preparado.';
+    texto.textContent = perfil.tipo === 'cliente'
+      ? 'Plataforma, Academy y soporte en el inicio; el contenido se ordena para tu operación.'
+      : `Verás primero lo que más pesa en ${industria.toLowerCase()}. Puedes cambiarlo cuando quieras.`;
+    setTimeout(() => cerrar(() => {
+      if (perfil.tipo === 'cliente') mostrarBarraCliente(perfil, !confirmado);
+      else document.querySelector('.client-bar')?.remove();
+    }), rapido ? 700 : confirmado ? 900 : 1500);
+  }, rapido ? 350 : confirmado ? 500 : 1100);
 }
 
-export async function abrirBienvenida() {
+// Quien ya tiene perfil confirma sus respuestas sin volver a llenarlas
+function confirmar() {
+  const p = leerPerfil();
+  if (!p) { mostrarFormulario(1); return; }
+  finalizar({ ...p, confirmado: new Date().toISOString() }, { confirmado: true });
+}
+
+function mostrarFormulario(n = 1) {
+  dialog.querySelector('.bv-resumen').hidden = true;
+  const form = dialog.querySelector('.bv-form');
+  form.hidden = false;
+  irPaso(n, { validar: false });
+}
+
+function pintarResumen(p) {
+  const r = dialog.querySelector('.bv-resumen');
+  r.querySelector('[data-r="1"]').textContent = p.tipo === 'cliente' ? 'Ya soy cliente Motum' : 'Quiero conocer Motum';
+  r.querySelector('[data-r="2"]').textContent = nombreIndustria(p.industria);
+  r.querySelector('[data-r="3"]').textContent = p.estado;
+}
+
+export async function abrirBienvenida({ origen = 'manual' } = {}) {
   if (!dialog) construir();
   if (dialog.classList.contains('is-open')) return;
   const p = leerPerfil();
@@ -483,17 +479,21 @@ export async function abrirBienvenida() {
   }
   dialog.querySelector('[data-welcome-close]').hidden = !p;
   dialog.dataset.fase = 'inicio';
-  dialog.dataset.modo = p ? 'breve' : 'completo';
+  const modo = origen === 'auto' ? 'completo' : 'breve';
+  dialog.dataset.modo = modo;
+  dialog.dataset.origen = origen;
   delete dialog.dataset.av;
   paso = 1;
   pasoMax = p ? 3 : 1;
-  irPaso(1, { validar: false, enfocar: false });
+  const conResumen = Boolean(p) && origen === 'auto';
+  dialog.querySelector('.bv-resumen').hidden = !conResumen;
+  form.hidden = conResumen;
+  if (p) pintarResumen(p);
+  irPaso(p && origen !== 'auto' ? 2 : 1, { validar: false, enfocar: false });
+  if (origen === 'auto') { try { sessionStorage.setItem(VISTA, '1'); } catch { /* */ } }
   lastFocus = document.activeElement;
   dialog.classList.add('is-open');
   dialog.classList.remove('is-saliendo');
-  dialog.style.removeProperty('--bv-cx');
-  dialog.style.removeProperty('--bv-cy');
-  requestAnimationFrame(() => document.documentElement.classList.remove('bv-pendiente'));
   document.body.classList.add('welcome-locked');
   dialog.querySelector('.bv-dialogo').focus({ preventScroll: true });
 
@@ -507,14 +507,12 @@ export async function abrirBienvenida() {
     dialog.dataset.fase = f;
     if (f === 'lista') {
       if (!reproduciendo()) fijarEstado('atencion');
-      // El resplandor del fondo acompaña a la presencia hasta su lugar
-      const a = dialog.querySelector('.bv-ancla').getBoundingClientRect();
-      dialog.style.setProperty('--bv-cx', `${((a.left + a.width / 2) / innerWidth) * 100}%`);
-      dialog.style.setProperty('--bv-cy', `${((a.top + a.height / 2) / innerHeight) * 100}%`);
-      document.documentElement.classList.remove('bv-pendiente');
       const foco = document.activeElement;
       if (!foco || foco === document.body || foco.classList.contains('bv-dialogo') || foco.matches('[data-bv-saltar]')) {
-        (dialog.querySelector('[name="tipo"]:checked') || dialog.querySelector('[name="tipo"]')).focus({ preventScroll: true });
+        const resumen = !dialog.querySelector('.bv-resumen').hidden;
+        const destino = resumen ? dialog.querySelector('[data-bv-confirmar]')
+          : dialog.querySelector(`.bv-paso[data-paso="${paso}"] input:checked`) || dialog.querySelector(`.bv-paso[data-paso="${paso}"] input`);
+        destino?.focus({ preventScroll: true });
       }
     }
   };
@@ -522,14 +520,14 @@ export async function abrirBienvenida() {
   motor = await crearMotor({
     escenaEl: dialog.querySelector('.bv-escena'),
     ancla: dialog.querySelector('.bv-ancla'),
-    marca: dialog.querySelector('.bv-marca'),
-    modo: p ? 'breve' : 'completo',
+    ventana: dialog.querySelector('.bv-ventana'),
+    modo,
     onFase: alFase,
   });
   if (!dialog.classList.contains('is-open')) { motor.destruir(); motor = null; return; }
   dialog.dataset.motor = motor.tipo;
   // Diagnóstico (pruebas): tipo de motor y nivel de voz que está mostrando la presencia
-  window.__aniaBienvenida = { motor: motor.tipo, nivel: () => motor?.nivelVisible ?? 0, estado: () => motor?.estado };
+  window.__aniaBienvenida = { motor: motor.tipo, nivel: () => motor?.nivelVisible ?? 0, estado: () => motor?.estado, tiempo: () => motor?.tiempo ?? 99 };
   if (reproduciendo()) fijarEstado('hablando'); // el visitante pudo pulsar antes de que la escena terminara de cargar
 }
 
@@ -612,7 +610,7 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
         <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="log-in"></i>Plataforma Motum<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
         <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="graduation-cap"></i>Motum Academy<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
         <a href="soporte.html"><i data-lucide="headset"></i>Centro de soporte</a>
-        <button type="button" data-welcome-open class="client-bar__edit"><i data-lucide="sliders-horizontal"></i>Cambiar mis datos</button>
+        <button type="button" data-welcome-open class="client-bar__edit"><i data-lucide="sliders-horizontal"></i>Cambiar mi operación</button>
       </nav>
     </div>`;
   bar.querySelector('.client-bar__co').textContent = ` · ${nombreIndustria(p.industria)}`;
@@ -674,9 +672,17 @@ function mostrarBienvenidaNosotros(p) {
   correr();
 }
 
+// ¿Toca mostrar la bienvenida? Nueva visita (sesión) o recarga del inicio. No al navegar dentro del sitio.
+function debeMostrar() {
+  let vista = false;
+  try { vista = sessionStorage.getItem(VISTA) === '1'; } catch { /* sin almacenamiento: se muestra */ }
+  const tipo = performance.getEntriesByType?.('navigation')?.[0]?.type;
+  return !vista || tipo === 'reload';
+}
+
 export function initBienvenida() {
   document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-welcome-open]')) { e.preventDefault(); abrirBienvenida(); }
+    if (e.target.closest('[data-welcome-open]')) { e.preventDefault(); abrirBienvenida({ origen: 'manual' }); }
   });
   const perfil = leerPerfil();
   // La portada nueva usa .pg-inicio; se conserva .home-pro por compatibilidad con la anterior
@@ -684,8 +690,8 @@ export function initBienvenida() {
   const esNosotros = /nosotros\.html$/.test(location.pathname);
 
   if (esInicio) {
-    if (!perfil) abrirBienvenida();
-    else if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
+    if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
+    if (debeMostrar()) abrirBienvenida({ origen: 'auto' });
   }
   if (esNosotros && perfil && perfil.tipo === 'nuevo' && new URLSearchParams(location.search).has('bienvenida')) {
     mostrarBienvenidaNosotros(perfil);
