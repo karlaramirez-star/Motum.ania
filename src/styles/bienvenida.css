@@ -493,38 +493,47 @@ body.welcome-locked .ania-widget { display: none !important; }
 }
 /* Móvil: ventana bajo el encabezado (se sigue viendo Motum); presencia arriba y conversación abajo */
 @media (max-width: 760px) {
-  .bv-capa { --bv-ancla: min(170px, 44vw); }
+  /* Móvil: la ventana no se desplaza entera. Arriba, la presencia y la voz en una franja compacta;
+     al centro, el paso actual (única zona con desplazamiento); abajo, las acciones fijas y separadas. */
+  .bv-capa { --bv-ancla: clamp(64px, 19vw, 84px); }
   .bv-ventana {
     top: calc(64px + env(safe-area-inset-top));
-    left: 10px;
-    right: 10px;
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
     bottom: calc(10px + env(safe-area-inset-bottom));
     width: auto;
     height: auto;
-    display: block;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     border-radius: 22px;
     transform: translateY(12px) scale(0.98);
   }
   .bv-capa:not([data-fase='inicio']) .bv-ventana { transform: none; }
   .bv-capa.is-saliendo .bv-ventana { transform: translateY(10px) scale(0.98); }
-  .bv-superior { position: sticky; top: 0; justify-content: flex-end; padding: 0.5rem 0.5rem 0; height: 0; overflow: visible; }
-  .bv-escenario { padding: 1.25rem 1rem 0.25rem; }
-  .bv-escenario::after { display: none; }
+  .bv-superior { position: absolute; top: 0.55rem; right: 0.6rem; height: auto; padding: 0; }
+  .bv-escenario { flex: none; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem 0.7rem; }
+  .bv-escenario::after { display: block; top: auto; bottom: 0; left: 6%; right: 6%; width: auto; height: 1px; background: linear-gradient(90deg, rgba(166, 219, 255, 0), rgba(166, 219, 255, 0.35) 50%, rgba(166, 219, 255, 0)); }
   .bv-estado { display: none; }
-  .bv-panel { padding: 1rem 1.15rem 0; transform: translateY(12px); }
-  .bv-panel__cuerpo { max-width: none; max-height: none; }
-  .bv-pasos { overflow: visible; margin: 0; padding: 0; }
-  .bv-titulo { font-size: 1.6rem; }
-  .bv-firma { margin-bottom: 0.7rem; }
-  .bv-desc { font-size: 0.92rem; }
-  .bv-form { margin-top: 1rem; }
-  .bv-ruta { margin-bottom: 0.9rem; }
-  .bv-pie { position: sticky; bottom: 0; z-index: 2; margin: 0 -1.15rem; padding: 0.25rem 1.15rem 0.85rem; background: linear-gradient(180deg, rgba(8, 30, 67, 0) 0, rgba(8, 30, 67, 0.96) 22px); }
-  .bv-acciones { margin-top: 0.75rem; }
-  .bv-legal { margin: 0.25rem 0 1rem; }
-  .bv-estados { max-height: 34svh; }
+  .bv-voz-raiz { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+  .bv-voz { max-width: 100%; }
+  .bv-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 0.8rem 1.1rem 0; transform: translateY(12px); }
+  .bv-panel__cuerpo { flex: 1 1 auto; min-height: 0; max-width: none; max-height: none; display: flex; flex-direction: column; }
+  .bv-cabecera { flex: none; }
+  .bv-firma { margin-bottom: 0.5rem; }
+  .bv-titulo { font-size: 1.45rem; }
+  .bv-desc { font-size: 0.9rem; line-height: 1.5; margin-top: 0.3rem; }
+  .bv-form:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: 0.85rem; }
+  .bv-ruta { margin-bottom: 0.55rem; }
+  .bv-pasos { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; margin: 0 -0.4rem; padding: 0.3rem 0.4rem 0.9rem; }
+  /* Indicio de que hay más contenido: desvanecido inferior solo cuando hay desbordamiento */
+  .bv-pasos.tiene-mas { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
+  .bv-pregunta { font-size: 1.15rem; margin-bottom: 0.7rem; }
+  .bv-estados { max-height: none; overflow: visible; }
+  .bv-pie { flex: none; position: static; margin: 0 -1.1rem; padding: 0.7rem 1.1rem 0; border-top: 1px solid rgba(166, 219, 255, 0.14); background: rgba(8, 30, 67, 0.42); }
+  .bv-acciones { margin-top: 0; }
+  .bv-legal { flex: none; margin: 0 -1.1rem; padding: 0.45rem 1.1rem 0.8rem; background: rgba(8, 30, 67, 0.42); }
+  .bv-resumen:not([hidden]), .bv-resultado:not([hidden]) { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 1rem; }
   .bv-resumen__datos div { grid-template-columns: 6rem 1fr; }
   .client-bar__inner { border-radius: 22px; padding: 0.75rem; }
   .client-bar__links { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.15rem 0.25rem; }
@@ -646,6 +655,35 @@ body.welcome-locked .ania-widget { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .bv-voz-raiz, .bv-capa .bv-voz-raiz { animation: none !important; opacity: 1; }
   .bv-voz__punto, .bv-voz__barras i, .bv-voz__avance { animation: none !important; transition: none !important; }
+}
+
+/* V4 · Teléfonos de pantalla baja (p. ej. 375×667, 360×740): las dos decisiones del primer paso
+   caben completas sin desplazar. Se compactan espacios y marcas, no el texto de las opciones. */
+@media (max-width: 760px) and (max-height: 780px) {
+  .bv-capa { --bv-ancla: 60px; }
+  .bv-escenario { padding: 0.6rem 0.9rem 0.55rem; }
+  .bv-voz { gap: 0.5rem; padding: 0.3rem 0.45rem 0.3rem 0.3rem; }
+  .bv-voz__boton { width: 46px; height: 46px; }
+  .bv-voz__punto { inset: 7px; }
+  .bv-panel { padding-top: 0.65rem; }
+  .bv-firma { margin-bottom: 0.35rem; }
+  .bv-firma__motum { height: 26px; width: auto; }
+  .bv-firma__ania { height: 18px; width: auto; }
+  .bv-titulo { font-size: 1.35rem; }
+  .bv-desc { font-size: 0.86rem; line-height: 1.45; }
+  .bv-form:not([hidden]) { margin-top: 0.6rem; }
+  .bv-ruta { margin-bottom: 0.35rem; }
+  .bv-ruta__paso { padding-top: 0.45rem; }
+  .bv-pregunta { font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .bv-decisiones { gap: 0.4rem; }
+  .bv-decision { padding: 0.65rem 0.8rem; gap: 0.8rem; }
+  .bv-decision__texto small { line-height: 1.35; }
+  .bv-ruta__resp:empty { display: none; }
+  .bv-pasos { padding-bottom: 0.5rem; }
+  .bv-pregunta { margin-bottom: 0.4rem; }
+  .bv-escenario { padding-block: 0.5rem 0.45rem; }
+  .bv-pie { padding-top: 0.55rem; }
+  .bv-legal { padding: 0.25rem 1.1rem 0.5rem; font-size: 0.74rem; }
 }
 
 /* V4 · Pantallas de escritorio bajas (p. ej. 1366×768): todo el paso cabe sin desplazar */

@@ -80,3 +80,34 @@ Regla: solo se publica lo que aparece en estas fuentes o ya estaba en el reposit
 - https://mexicobusiness.news/es/logistics/news/ia-reduce-robo-de-carga-y-costos-de-seguros (resultado de búsqueda; la página no permitió lectura completa)
 - https://t21.com.mx/motum-lanza-orizaba-valley-para-desarrollar-el-talento-tecnologico-del-autotransporte/ (el sitio bloquea la lectura automática; solo se usó el resumen de búsqueda)
 - https://canacar.com.mx/la-inteligencia-artificial-entra-al-juego-tecnomotum-redefine-monitoreo-flotas-mexico/ (resumen de búsqueda)
+
+## Pendiente de validación histórica (revisión del PR #6)
+
+Las fuentes no coinciden en las fechas de origen. Mientras no exista una cronología corporativa aprobada, el sitio **no publica un año de origen**. Las fechas se distinguen así:
+
+| Hito | Lo que dicen las fuentes | Qué publica el sitio |
+|---|---|---|
+| Origen del proyecto tecnológico | 2004 en la animación existente de `nosotros.html` (contenido previo a la V4). 2005 en Mexico Business News ("proyecto interno de Fletes HESA"). | Sin año: "nació como un proyecto tecnológico dentro de una empresa transportista de Orizaba" |
+| Inicio de la operación empresarial | Sin fuente documentada | No se publica |
+| Constitución de TECNOMOTUM | 2011. Publicación de CANACAR del 11/12/2026, aportada por el cliente; la búsqueda no localizó esa publicación, por lo que la referencia no fue verificada de forma independiente. Es coherente con el XV aniversario en 2026. | 2011, solo en la línea de tiempo de Nosotros |
+| XV aniversario de Motum | Celebrado el 26 de noviembre de 2026 (Revista Magazzine; confirmado por el cliente) | "XV aniversario, celebrado el 26 de noviembre de 2026" |
+
+### Para cerrar el pendiente
+
+1. **Aprobar la cronología.** Motum debe aprobar una cronología corporativa con los cuatro hitos.
+2. **Decidir sobre la animación de Nosotros.** Con la cronología aprobada, se decide si la animación conserva "2004" o se ajusta. No se modificó por inferencia.
+
+### Retirado del sitio en esta revisión
+
+- Inicio: "2005 en carretera desde" y "Origen: 2005".
+- Nosotros (línea de tiempo V4): "2005".
+- Orizaba Valley: "nació en Orizaba en 2005".
+
+## Enlaces institucionales (revisión del PR #6)
+
+- **Redes sociales.** El enlace de LinkedIn con el marcador `XXXX` ya no está en el pie. Solo se agregarán redes con URL oficial confirmada.
+- **Aviso de privacidad y Términos y condiciones.** No existen `aviso-de-privacidad.html` ni `terminos.html`, y no hay una URL oficial confirmada. No se muestran como enlaces.
+- **Datos de contacto del pie.**
+  - Se publican la dirección y el teléfono documentados en tecnomotum.com.mx: Autopista Puebla-Córdoba km 275, Orizaba, y 800 8389 009.
+  - La dirección anterior del pie (Carretera Federal México–Veracruz km 321, Ixtaczoquitlán) no tenía fuente. Se sustituyó para que no haya dos direcciones distintas en el sitio; **confirmar con Motum**.
+  - El correo `ventas@tecnomotum.com` no está documentado y sigue sin publicarse.

@@ -224,6 +224,7 @@ function construir() {
     <div class="bv-escena" aria-hidden="true"></div>
     <button type="button" class="bv-boton-texto bv-saltar" data-bv-saltar>Saltar introducción</button>`;
   document.body.appendChild(dialog);
+  vigilarDesborde(dialog.querySelector('.bv-pasos'));
 
   const form = dialog.querySelector('form');
   const error = dialog.querySelector('.bv-error');
@@ -377,6 +378,8 @@ function irPaso(n, { validar = true, enfocar = true } = {}) {
     f.classList.toggle('is-entrando-atras', activo && n < anterior);
   });
   dialog.querySelector('.bv-form').dataset.paso = String(n);
+  const zona = dialog.querySelector('.bv-pasos');
+  if (zona) zona.scrollTop = 0; // cada paso empieza arriba: pregunta y buscador a la vista
   pasoMax = Math.max(pasoMax, n);
   actualizarRuta();
   dialog.querySelector('[data-bv-atras]').hidden = n === 1;
@@ -594,6 +597,23 @@ function cerrar(despues) {
   setTimeout(fin, 480);
 }
 
+// Móvil: el paso actual es la única zona con desplazamiento; un desvanecido inferior indica que hay más
+function vigilarDesborde(zona) {
+  if (!zona) return;
+  const revisar = () => {
+    const mas = zona.scrollHeight - zona.clientHeight - zona.scrollTop > 6;
+    zona.classList.toggle('tiene-mas', mas);
+  };
+  zona.addEventListener('scroll', revisar, { passive: true });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(revisar);
+    ro.observe(zona);
+    zona.querySelectorAll('.bv-paso').forEach((p) => ro.observe(p));
+  }
+  new MutationObserver(revisar).observe(zona, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  requestAnimationFrame(revisar);
+}
+
 // Barra para clientes existentes en el inicio: accesos directos
 function mostrarBarraCliente(p, recienRegistrado = false) {
   const portada = document.querySelector('.in-portada');
@@ -673,11 +693,27 @@ function mostrarBienvenidaNosotros(p) {
 }
 
 // ¿Toca mostrar la bienvenida? Nueva visita (sesión) o recarga del inicio. No al navegar dentro del sitio.
+// Cuándo se abre sola en el inicio:
+//  - entrada nueva (sesión nueva de la pestaña),
+//  - recarga del inicio,
+//  - llegada desde fuera del sitio (otro dominio, otro proyecto del mismo dominio o dirección escrita).
+// No se abre al navegar entre páginas de Motum dentro de la misma visita.
+function vieneDeFuera() {
+  const ref = document.referrer;
+  if (!ref) return true;
+  try {
+    const r = new URL(ref);
+    const base = location.pathname.replace(/[^/]*$/, ''); // carpeta del sitio (p. ej. /Motum.ania/)
+    return r.origin !== location.origin || !r.pathname.startsWith(base);
+  } catch { return true; }
+}
 function debeMostrar() {
   let vista = false;
   try { vista = sessionStorage.getItem(VISTA) === '1'; } catch { /* sin almacenamiento: se muestra */ }
   const tipo = performance.getEntriesByType?.('navigation')?.[0]?.type;
-  return !vista || tipo === 'reload';
+  if (!vista || tipo === 'reload') return true;
+  // Atrás/adelante entre páginas del sitio no cuenta como llegada nueva
+  return tipo === 'navigate' && vieneDeFuera();
 }
 
 export function initBienvenida() {
