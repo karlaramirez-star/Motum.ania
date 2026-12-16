@@ -23,7 +23,7 @@ python3 pruebas-e2e/e2e.py http://localhost:4173   # regresión del cotizador y 
 
 ## Últimos resultados
 
-Revisión del PR #6:
+Segunda revisión del PR #6, que incluye la cronología de Nosotros:
 
-- [`resultado-e2e_v4.txt`](resultado-e2e_v4.txt): **74/74**.
+- [`resultado-e2e_v4.txt`](resultado-e2e_v4.txt): **81/81**.
 - [`resultado-e2e-cotizador.txt`](resultado-e2e-cotizador.txt): **31/31**.

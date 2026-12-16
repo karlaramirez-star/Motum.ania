@@ -358,6 +358,45 @@ async def contenidos(b):
     await ctx.close()
 
 
+async def historia_nosotros(b):
+    """La animación histórica conserva su experiencia y no publica años de origen sin confirmar."""
+    ctx = await contexto(b)
+    await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/soluciones.html')
+    textos = await pg.evaluate("[...document.querySelectorAll('.motum-stage-svg text')].map(t => t.textContent.replace(/\\s+/g, ' ').trim())")
+    anios = sorted({a for t in textos for a in re.findall(r'\b(?:19|20)\d\d\b', t)})
+    ok('Animación de Nosotros: 2011 es el único año (sin 2000–2010 ni 2012–2013)', anios == ['2011'], anios)
+    unido = ' | '.join(textos)
+    ok('Hitos sin fecha: «El origen · Una necesidad real en carretera» y «Primeros desarrollos tecnológicos»',
+       'El origen' in unido and 'necesidad real en carretera' in unido and 'Primeros desarrollos tecnológicos' in unido, [t for t in textos if 'origen' in t or 'desarrollos' in t or 'necesidad' in t])
+    ok('2011 solo con la descripción respaldada: «Constitución de TECNOMOTUM»',
+       'Constitución de TECNOMOTUM' in unido and 'Nace Motum' not in unido)
+    # La experiencia se conserva: recorrido horizontal, radar y foco de 2011
+    await pg.wait_for_function("document.querySelector('.scene-timeline').classList.contains('focus-2004')", timeout=20000)
+    await pg.wait_for_timeout(1200)
+    radar = await pg.evaluate("[getComputedStyle(document.querySelector('.radar-ring.r1')).animationName, getComputedStyle(document.querySelector('#timelineTrackA')).transform]")
+    await pg.screenshot(path=OUT + 'nosotros_origen_1440.jpg', type='jpeg', quality=84)
+    await pg.wait_for_function("document.querySelector('.scene-timeline').classList.contains('focus-2011')", timeout=20000)
+    await pg.wait_for_timeout(1200)
+    tr = await pg.evaluate("getComputedStyle(document.querySelector('#timelineTrackA')).transform")
+    await pg.screenshot(path=OUT + 'nosotros_2011_1440.jpg', type='jpeg', quality=84)
+    ok('La animación conserva el radar, el recorrido horizontal y el foco de 2011', radar[0] == 'radarPing' and radar[1] != tr and tr != 'none', [radar, tr])
+    texto = await pg.evaluate("document.querySelector('main').innerText")
+    origen = sorted(set(re.findall(r'\b(?:200\d|2010)\b', texto)))
+    ok('Nosotros: ningún año de origen sin confirmar (2000–2010) en todo el contenido', not origen, origen)
+    ok('Sin errores de JavaScript (Nosotros)', not errs, errs)
+    # Resto del sitio: ningún año de origen sin confirmar
+    hallados = {}
+    for n in ('index', 'productos', 'soluciones', 'industrias', 'tecnologia', 'innovacion', 'casos-exito', 'socios', 'soporte', 'blog', 'recursos', 'cotizador'):
+        await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(500)
+        t = await pg.evaluate("document.querySelector('main')?.innerText || ''")
+        f = sorted(set(re.findall(r'\b(?:200\d|2010)\b', t)))
+        if f: hallados[n] = f
+    ok('Sitio: ningún año de origen sin confirmar (2000–2010) en las páginas publicadas', not hallados, hallados)
+    await ctx.close()
+
+
 def ania_intacta():
     antes = dict(l.split()[::-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ania_huellas_antes.txt')).read().strip().splitlines())
     cambios = {}
@@ -373,7 +412,7 @@ async def main():
     ania_intacta()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=ARGS)
-        for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (voz, ()), (portada, ()), (portada, (390, 844)), (sin_webgl, ()), (paginas, ()), (contenidos, ())):
+        for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (voz, ()), (portada, ()), (portada, (390, 844)), (sin_webgl, ()), (paginas, ()), (contenidos, ()), (historia_nosotros, ())):
             try:
                 await f(b, *a)
             except Exception as e:

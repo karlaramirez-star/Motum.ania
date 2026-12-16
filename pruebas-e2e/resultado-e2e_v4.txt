@@ -4,7 +4,7 @@
 ✔ Ventana de vidrio ≈72–78 % del ancho, centrada, con el encabezado visible detrás {'w': 0.7599934895833333, 'h': 0.78, 'cx': 0.5, 'top': 99, 'header': 73, 'letras': 0, 'logoAnia': True}
 ✔ Sin letras ANIA deformadas; la palabra Ania solo como SVG oficial {'w': 0.7599934895833333, 'h': 0.78, 'cx': 0.5, 'top': 99, 'header': 73, 'letras': 0, 'logoAnia': True}
 ✔ Catálogo de estados conserva "Fuera de México" ['Fuera de México']
-✔ Perfil guardado en "motum-visitante" con la misma estructura y la página no cambia {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-16T07:03:42.143Z'}
+✔ Perfil guardado en "motum-visitante" con la misma estructura y la página no cambia {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-16T15:11:30.082Z'}
 ✔ Al guardar se personaliza todo el sitio (html, encabezado y portada) ['refrigerado', 'Refrigerado', 'La cadena de frío visible en cada kilómetro.']
 ✔ Navegación interna en la misma visita: no se reabre 
 ✔ Recarga del inicio: se vuelve a mostrar 
@@ -12,7 +12,7 @@
 ✔ "Cambiar mi operación" abre el formulario precargado sin perder datos ['2', 'refrigerado', 'nuevo']
 ✔ Sin errores de JavaScript (visitante nuevo) []
 ✔ Apertura 1 · Primera entrada al sitio: aparece la bienvenida 
-✔ Apertura 2 · Guardar preferencias conserva el perfil en "motum-visitante" {'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-16T07:04:50.381Z'}
+✔ Apertura 2 · Guardar preferencias conserva el perfil en "motum-visitante" {'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-16T15:12:46.214Z'}
 ✔ Apertura 3 · Navegar a Productos: no se abre http://localhost:4173/productos.html
 ✔ Apertura 4 · Regresar al Inicio por navegación interna: no se abre http://localhost:4173/index.html
 ✔ Apertura 5 · Recargar el Inicio: vuelve a abrirse 
@@ -41,15 +41,15 @@
 ✔ Tras guardar se queda en la página actual y actualiza el perfil ['/soluciones.html', 'reparto', 'eficiencia']
 ✔ Inicio reordenado por la industria (recomendaciones y prioridad de escena) [['Rutas, geocercas y entregas', 'Diagnóstico y consumo', 'API e integraciones'], ['eficiencia']]
 ✔ Sin errores de JavaScript (cambio de operación) []
-✔ Voz oficial: reproduce public/audio/ania-bienvenida.mp3 y la presencia habla con la señal real ['hablando', 0.5104666471500465, ['ania-bienvenida.mp3', 'ania-bienvenida.mp3']]
+✔ Voz oficial: reproduce public/audio/ania-bienvenida.mp3 y la presencia habla con la señal real ['hablando', 0.36868085206348167, ['ania-bienvenida.mp3', 'ania-bienvenida.mp3']]
 ✔ Sin errores de JavaScript (voz) []
 ✔ [1440] Escenario 3D cargado de forma diferida 
 ✔ [1440] Puntos interactivos: el botón y el punto sobre el modelo se sincronizan ['Quinta rueda: detecta el enganche y desenganche del remolque.', True, 'visible']
 ✔ [1440] Paro de motor: la secuencia de 6 pasos avanza con el scroll nativo [0, 3, 5]
 ✔ [1440] Aviso de representación conceptual visible 
 ✔ [1440] Diagrama del ecosistema interactivo MotumCloud
-✔ [1440] Sin scroll-jacking: la rueda desplaza la página libremente 600
-✔ [1440] CLS acumulado bajo 0.0509
+✔ [1440] Sin scroll-jacking: la rueda desplaza la página libremente 584
+✔ [1440] CLS acumulado bajo 0.0561
 ✔ [1440] Sin errores de JavaScript en la portada []
 ✔ [390] Escenario 3D cargado de forma diferida 
 ✔ [390] Puntos interactivos: el botón y el punto sobre el modelo se sincronizan ['Quinta rueda: detecta el enganche y desenganche del remolque.', True, 'visible']
@@ -57,7 +57,7 @@
 ✔ [390] Aviso de representación conceptual visible 
 ✔ [390] Diagrama del ecosistema interactivo MotumCloud
 ✔ [390] Sin scroll-jacking: la rueda desplaza la página libremente 600
-✔ [390] CLS acumulado bajo 0.0349
+✔ [390] CLS acumulado bajo 0.0321
 ✔ [390] Sin errores de JavaScript en la portada []
 ✔ Sin WebGL: se muestra el póster WebP y el contenido completo [False, '1', True]
 ✔ Sin WebGL y con movimiento reducido: los pasos del paro de motor se leen como texto 
@@ -72,5 +72,12 @@
 ✔ XV aniversario con su fecha (26 de noviembre de 2026) 
 ✔ Pie: sin marcador XXXX ni enlaces a páginas inexistentes ['cotizador.html', 'productos.html#card-tag', 'index.html', 'ania.html', 'tel:+528008389009', 'productos.html?operacion=autotransporte-federal', 'productos.html?operacion=reparto', 'productos.html?operacion=refrigerado',
 ✔ Pie: teléfono verificado visible 
+✔ Animación de Nosotros: 2011 es el único año (sin 2000–2010 ni 2012–2013) ['2011']
+✔ Hitos sin fecha: «El origen · Una necesidad real en carretera» y «Primeros desarrollos tecnológicos» ['El origen', 'Una necesidad real en carretera', 'Primeros desarrollos tecnológicos']
+✔ 2011 solo con la descripción respaldada: «Constitución de TECNOMOTUM» 
+✔ La animación conserva el radar, el recorrido horizontal y el foco de 2011 [['radarPing', 'matrix(1, 0, 0, 1, -760, 0)'], 'matrix(1, 0, 0, 1, -2860, 0)']
+✔ Nosotros: ningún año de origen sin confirmar (2000–2010) en todo el contenido []
+✔ Sin errores de JavaScript (Nosotros) []
+✔ Sitio: ningún año de origen sin confirmar (2000–2010) en las páginas publicadas {}
 
-74/74 pruebas correctas
+81/81 pruebas correctas

@@ -87,21 +87,26 @@ Las fuentes no coinciden en las fechas de origen. Mientras no exista una cronolo
 
 | Hito | Lo que dicen las fuentes | Qué publica el sitio |
 |---|---|---|
-| Origen del proyecto tecnológico | 2004 en la animación existente de `nosotros.html` (contenido previo a la V4). 2005 en Mexico Business News ("proyecto interno de Fletes HESA"). | Sin año: "nació como un proyecto tecnológico dentro de una empresa transportista de Orizaba" |
+| Origen del proyecto tecnológico | 2004 en la animación previa de `nosotros.html` (contenido anterior a la V4). 2005 en Mexico Business News ("proyecto interno de Fletes HESA"). | Sin año: "nació como un proyecto tecnológico dentro de una empresa transportista de Orizaba". En la animación: "El origen · Una necesidad real en carretera" |
 | Inicio de la operación empresarial | Sin fuente documentada | No se publica |
-| Constitución de TECNOMOTUM | 2011. Publicación de CANACAR del 11/12/2026, aportada por el cliente; la búsqueda no localizó esa publicación, por lo que la referencia no fue verificada de forma independiente. Es coherente con el XV aniversario en 2026. | 2011, solo en la línea de tiempo de Nosotros |
+| Primeros desarrollos tecnológicos | Sin fecha documentada | Sin año: "Primeros desarrollos tecnológicos" en la animación |
+| Constitución de TECNOMOTUM | 2011. Publicación de CANACAR del 11/12/2026, aportada por el cliente; la búsqueda no localizó esa publicación, por lo que la referencia no fue verificada de forma independiente. Es coherente con el XV aniversario en 2026. | 2011, en la línea de tiempo V4 y en la animación de Nosotros como "Constitución de TECNOMOTUM" (antes decía "Nace Motum") |
 | XV aniversario de Motum | Celebrado el 26 de noviembre de 2026 (Revista Magazzine; confirmado por el cliente) | "XV aniversario, celebrado el 26 de noviembre de 2026" |
 
 ### Para cerrar el pendiente
 
 1. **Aprobar la cronología.** Motum debe aprobar una cronología corporativa con los cuatro hitos.
-2. **Decidir sobre la animación de Nosotros.** Con la cronología aprobada, se decide si la animación conserva "2004" o se ajusta. No se modificó por inferencia.
+2. **Restituir fechas en la animación.** Con la cronología aprobada, se pueden devolver las fechas a los hitos sin fecha de la animación. Las clases internas (`focus-2004`, `step-2011`…) no se muestran y se conservaron para no tocar la secuencia.
 
 ### Retirado del sitio en esta revisión
 
 - Inicio: "2005 en carretera desde" y "Origen: 2005".
 - Nosotros (línea de tiempo V4): "2005".
 - Orizaba Valley: "nació en Orizaba en 2005".
+- Animación de Nosotros (segunda revisión):
+  - Se cambiaron dos hitos: el de 2004, ahora "El origen · Una necesidad real en carretera", y el de 2005, ahora "Primeros desarrollos tecnológicos".
+  - Se quitaron las etiquetas 2000–2003, 2006–2010, 2012 y 2013. Los puntos del eje se conservan.
+  - 2011 queda como único año.
 
 ## Enlaces institucionales (revisión del PR #6)
 
