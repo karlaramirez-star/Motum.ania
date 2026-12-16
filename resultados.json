@@ -1,0 +1,277 @@
+[
+ {
+  "prueba": "Primera visita: la bienvenida se abre sola en el inicio (.pg-inicio)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Escena 3D activa y Three.js descargado solo al abrir la bienvenida",
+  "ok": true,
+  "detalle": "3d"
+ },
+ {
+  "prueba": "Diálogo accesible: role=dialog, aria-modal y título",
+  "ok": true,
+  "detalle": "['dialog', 'true', 'Hola, soy Ania.']"
+ },
+ {
+  "prueba": "Al aparecer el formulario: presencia en atención y foco en la primera decisión",
+  "ok": true,
+  "detalle": "atencion tipo:nuevo"
+ },
+ {
+  "prueba": "Voz oficial: control presente y sin descarga ni reproducción automática",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Continuar sin elegir muestra un aviso claro",
+  "ok": true,
+  "detalle": "Elige si ya eres cliente o quieres conocer Motum."
+ },
+ {
+  "prueba": "Al seleccionar una opción la presencia escucha",
+  "ok": true,
+  "detalle": "escuchando"
+ },
+ {
+  "prueba": "Teclado: Enter avanza al paso 2 (sin avance automático con flechas)",
+  "ok": true,
+  "detalle": "2"
+ },
+ {
+  "prueba": "Flechas eligen industria sin saltar de paso",
+  "ok": true,
+  "detalle": "2:refrigerado"
+ },
+ {
+  "prueba": "Paso 3: búsqueda de estado (sin acentos) conserva \"Fuera de México\"",
+  "ok": true,
+  "detalle": "['Nuevo León', 'Fuera de México']"
+ },
+ {
+  "prueba": "Enter elige el único resultado; el botón final dice \"Conocer Motum\"",
+  "ok": true,
+  "detalle": "Nuevo León / Conocer Motum"
+ },
+ {
+  "prueba": "Al guardar: pensando → éxito, y lleva a Nosotros",
+  "ok": true,
+  "detalle": "['pensando', 'exito']"
+ },
+ {
+  "prueba": "Perfil guardado en \"motum-visitante\" con la misma estructura",
+  "ok": true,
+  "detalle": "{'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Nuevo León', 'fecha': '2026-12-16T02:45:27.739Z'}"
+ },
+ {
+  "prueba": "Nosotros (?bienvenida=1): franja con soluciones de su industria y URL limpia",
+  "ok": true,
+  "detalle": "productos.html?operacion=refrigerado http://localhost:4173/nosotros.html"
+ },
+ {
+  "prueba": "Visitante recurrente (nuevo): no vuelve a ver el formulario ni la barra de cliente",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Sin errores de consola en el recorrido del visitante nuevo",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "1440px · \"Saltar introducción\" lleva directo al formulario",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "1440px · Con el puntero, elegir una opción avanza solo",
+  "ok": true,
+  "detalle": "2"
+ },
+ {
+  "prueba": "1440px · Cliente: se queda en el inicio con barra premium dentro de .in-portada",
+  "ok": true,
+  "detalle": "{'n': 1, 'enPortada': True, 'cerrada': True, 'lienzos': 0, 'motor': None, 'bloqueo': False, 'enlaces': ['Plataforma Motum (se abre en otra pestaña)', 'Motum Academy (se abre en otra pestaña)', 'Centro de soporte', 'Cambiar mis datos']}"
+ },
+ {
+  "prueba": "1440px · Barra con Plataforma Motum, Motum Academy, Centro de soporte y Cambiar mis datos",
+  "ok": true,
+  "detalle": "['Plataforma Motum (se abre en otra pestaña)', 'Motum Academy (se abre en otra pestaña)', 'Centro de soporte', 'Cambiar mis datos']"
+ },
+ {
+  "prueba": "1440px · Al cerrar se liberan la escena 3D y el bloqueo de desplazamiento",
+  "ok": true,
+  "detalle": "{'n': 1, 'enPortada': True, 'cerrada': True, 'lienzos': 0, 'motor': None, 'bloqueo': False, 'enlaces': ['Plataforma Motum (se abre en otra pestaña)', 'Motum Academy (se abre en otra pestaña)', 'Centro de soporte', 'Cambiar mis datos']}"
+ },
+ {
+  "prueba": "1440px · Recarga: no repite el formulario; una sola barra \"Hola de nuevo\"",
+  "ok": true,
+  "detalle": "[1, False, 'Hola de nuevo']"
+ },
+ {
+  "prueba": "1440px · \"Cambiar mis datos\": versión breve, precargada y con opción de cerrar",
+  "ok": true,
+  "detalle": "{'modo': 'breve', 'cerrar': True, 'tipo': 'cliente', 'ind': 'autotransporte-federal', 'est': 'Jalisco'}"
+ },
+ {
+  "prueba": "1440px · Escape cierra la edición y el foco regresa al botón",
+  "ok": true,
+  "detalle": "client-bar__edit"
+ },
+ {
+  "prueba": "1440px · Sin errores de consola (cliente)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "390px · \"Saltar introducción\" lleva directo al formulario",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "390px · Con el puntero, elegir una opción avanza solo",
+  "ok": true,
+  "detalle": "2"
+ },
+ {
+  "prueba": "390px · Cliente: se queda en el inicio con barra premium dentro de .in-portada",
+  "ok": true,
+  "detalle": "{'n': 1, 'enPortada': True, 'cerrada': True, 'lienzos': 0, 'motor': None, 'bloqueo': False, 'enlaces': ['Plataforma Motum (se abre en otra pestaña)', 'Motum Academy (se abre en otra pestaña)', 'Centro de soporte', 'Cambiar mis datos']}"
+ },
+ {
+  "prueba": "390px · Barra con Plataforma Motum, Motum Academy, Centro de soporte y Cambiar mis datos",
+  "ok": true,
+  "detalle": "['Plataforma Motum (se abre en otra pestaña)', 'Motum Academy (se abre en otra pestaña)', 'Centro de soporte', 'Cambiar mis datos']"
+ },
+ {
+  "prueba": "390px · Al cerrar se liberan la escena 3D y el bloqueo de desplazamiento",
+  "ok": true,
+  "detalle": "{'n': 1, 'enPortada': True, 'cerrada': True, 'lienzos': 0, 'motor': None, 'bloqueo': False, 'enlaces': ['Plataforma Motum (se abre en otra pestaña)', 'Motum Academy (se abre en otra pestaña)', 'Centro de soporte', 'Cambiar mis datos']}"
+ },
+ {
+  "prueba": "390px · Recarga: no repite el formulario; una sola barra \"Hola de nuevo\"",
+  "ok": true,
+  "detalle": "[1, False, 'Hola de nuevo']"
+ },
+ {
+  "prueba": "390px · \"Cambiar mis datos\": versión breve, precargada y con opción de cerrar",
+  "ok": true,
+  "detalle": "{'modo': 'breve', 'cerrar': True, 'tipo': 'cliente', 'ind': 'autotransporte-federal', 'est': 'Jalisco'}"
+ },
+ {
+  "prueba": "390px · Escape cierra la edición y el foco regresa al botón",
+  "ok": true,
+  "detalle": "client-bar__edit"
+ },
+ {
+  "prueba": "390px · Sin errores de consola (cliente)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Perfil anterior (\"largo-recorrido\") se respeta: sin formulario y se migra al editar",
+  "ok": true,
+  "detalle": "abierta=False autotransporte-federal"
+ },
+ {
+  "prueba": "\"Actualizar mis datos\" abre la bienvenida desde otras páginas (Productos)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Fuera del inicio no se abre sola",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Movimiento reducido: presencia 2D oficial, sin partículas y formulario inmediato",
+  "ok": true,
+  "detalle": "['2d', True, '1']"
+ },
+ {
+  "prueba": "Sin WebGL: alternativa con la presencia 2D y el mismo formulario",
+  "ok": true,
+  "detalle": "['2d', True] []"
+ },
+ {
+  "prueba": "Video (móvil): reproductor integrado, inicia solo al pulsar y con sonido",
+  "ok": true,
+  "detalle": "['hablando', False, False]"
+ },
+ {
+  "prueba": "Archivo declarado pero inexistente: el módulo no aparece (sin simular voz)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Voz oficial: el control aparece desde la introducción, antes del formulario",
+  "ok": true,
+  "detalle": "logo"
+ },
+ {
+  "prueba": "Grabación original publicada sin cambios (SHA-256 idéntico) en audio/ania-bienvenida.mp3",
+  "ok": true,
+  "detalle": "d1e513a0c9b7fe73"
+ },
+ {
+  "prueba": "Sin reproducción automática: el archivo no se descarga hasta pulsar",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Al reproducir: hablando, analizado con Web Audio y botón \"Pausar\" accesible",
+  "ok": true,
+  "detalle": "['hablando', 'si', 'Pausar la presentación de Ania']"
+ },
+ {
+  "prueba": "El núcleo y los halos siguen la intensidad real del audio (nivel variable)",
+  "ok": true,
+  "detalle": "[0.65, 0.35, 0.67, 0.6, 0.52, 0.78, 0.74, 0.47, 0.7, 0.63, 0.67, 0.42]"
+ },
+ {
+  "prueba": "Mientras habla, usar el formulario no cambia su estado",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Pausa: Ania queda atenta y el control lo indica",
+  "ok": true,
+  "detalle": "['atencion', 'pausa', 'En pausa']"
+ },
+ {
+  "prueba": "Al terminar: regresa a reposo y ofrece \"Volver a escuchar\"",
+  "ok": true,
+  "detalle": "['reposo', 'Volver a escuchar', 'Volver a escuchar la presentación de Ania']"
+ },
+ {
+  "prueba": "\"Volver a escuchar\" reproduce desde el inicio",
+  "ok": true,
+  "detalle": "0:00 / 0:27"
+ },
+ {
+  "prueba": "Voz oficial: sin errores de consola",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Sin Web Audio: el audio suena, Ania habla y las barras usan la animación alternativa",
+  "ok": true,
+  "detalle": "['no', 'hablando', 'bvVozBarra'] []"
+ },
+ {
+  "prueba": "Sin WebGL: <ania-presencia> recibe el nivel real y su núcleo late con la voz",
+  "ok": true,
+  "detalle": "[0.57, 0.05, 0.07, 0.58, 0.23, 0.21, 0.67, 0.46, 0.37, 0.59]"
+ },
+ {
+  "prueba": "Movimiento reducido (móvil): ania-presencia recibe \"nivel\" del audio y se mantiene estática",
+  "ok": true,
+  "detalle": "['2d', True, 'hablando'] crudo=[0.48, 1, 0.59, 0.59, 0.28, 0.02]"
+ },
+ {
+  "prueba": "Móvil: el control queda bajo Ania, sin encimarse al panel",
+  "ok": true,
+  "detalle": ""
+ }
+]
