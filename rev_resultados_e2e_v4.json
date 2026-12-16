@@ -1,0 +1,372 @@
+[
+ {
+  "prueba": "ANIA protegida: ania.html, ania.css, ania-pagina.js y componentes de identidad sin cambios (SHA-256)",
+  "ok": true,
+  "detalle": "7 archivos idénticos"
+ },
+ {
+  "prueba": "inicio.css (lo carga ania.html) sin cambios",
+  "ok": true,
+  "detalle": "f5f6450e006b"
+ },
+ {
+  "prueba": "Entrada nueva: la bienvenida se abre al entrar al inicio",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Ventana de vidrio ≈72–78 % del ancho, centrada, con el encabezado visible detrás",
+  "ok": true,
+  "detalle": "{'w': 0.7599934895833333, 'h': 0.78, 'cx': 0.5, 'top': 99, 'header': 73, 'letras': 0, 'logoAnia': True}"
+ },
+ {
+  "prueba": "Sin letras ANIA deformadas; la palabra Ania solo como SVG oficial",
+  "ok": true,
+  "detalle": "{'w': 0.7599934895833333, 'h': 0.78, 'cx': 0.5, 'top': 99, 'header': 73, 'letras': 0, 'logoAnia': True}"
+ },
+ {
+  "prueba": "Catálogo de estados conserva \"Fuera de México\"",
+  "ok": true,
+  "detalle": "['Fuera de México']"
+ },
+ {
+  "prueba": "Perfil guardado en \"motum-visitante\" con la misma estructura y la página no cambia",
+  "ok": true,
+  "detalle": "{'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-16T07:16:22.685Z'}"
+ },
+ {
+  "prueba": "Al guardar se personaliza todo el sitio (html, encabezado y portada)",
+  "ok": true,
+  "detalle": "['refrigerado', 'Refrigerado', 'La cadena de frío visible en cada kilómetro.']"
+ },
+ {
+  "prueba": "Navegación interna en la misma visita: no se reabre",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Recarga del inicio: se vuelve a mostrar",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Visitante con perfil: resumen para confirmar con sus datos",
+  "ok": true,
+  "detalle": " ¿Seguimos con tu operación? InterésQuiero conocer Motum IndustriaRefrigerado y cadena de frío EstadoVeracruz Tu recorrido por el sitio se ordena según esta ope"
+ },
+ {
+  "prueba": "\"Cambiar mi operación\" abre el formulario precargado sin perder datos",
+  "ok": true,
+  "detalle": "['2', 'refrigerado', 'nuevo']"
+ },
+ {
+  "prueba": "Sin errores de JavaScript (visitante nuevo)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Apertura 1 · Primera entrada al sitio: aparece la bienvenida",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Apertura 2 · Guardar preferencias conserva el perfil en \"motum-visitante\"",
+  "ok": true,
+  "detalle": "{'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-16T07:17:29.055Z'}"
+ },
+ {
+  "prueba": "Apertura 3 · Navegar a Productos: no se abre",
+  "ok": true,
+  "detalle": "http://localhost:4173/productos.html"
+ },
+ {
+  "prueba": "Apertura 4 · Regresar al Inicio por navegación interna: no se abre",
+  "ok": true,
+  "detalle": "http://localhost:4173/index.html"
+ },
+ {
+  "prueba": "Apertura 5 · Recargar el Inicio: vuelve a abrirse",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Con perfil guardado: resumen con las respuestas precargadas",
+  "ok": true,
+  "detalle": " ¿Seguimos con tu operación? InterésQuiero conocer Motum IndustriaConstrucción EstadoOaxaca Tu recorrido por el sitio se ordena según esta o"
+ },
+ {
+  "prueba": "Apertura 6 · Salir a un sitio externo y volver por un enlace en la misma pestaña: vuelve a aparecer",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Apertura 7 · Nueva sesión: aparece de nuevo, con el resumen y sin borrar el perfil",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Sin errores de JavaScript (apertura recurrente)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "[390×844] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana",
+  "ok": true,
+  "detalle": "{'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 102}"
+ },
+ {
+  "prueba": "[390×844] Paso 3: empieza arriba con la pregunta y el buscador visibles",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[390×844] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas",
+  "ok": true,
+  "detalle": "[True, True, 'auto']"
+ },
+ {
+  "prueba": "[390×844] Sin errores de JavaScript (bienvenida responsive)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "[375×667] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana",
+  "ok": true,
+  "detalle": "{'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 89}"
+ },
+ {
+  "prueba": "[375×667] Paso 3: empieza arriba con la pregunta y el buscador visibles",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[375×667] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas",
+  "ok": true,
+  "detalle": "[True, True, 'auto']"
+ },
+ {
+  "prueba": "[375×667] Sin errores de JavaScript (bienvenida responsive)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "[360×740] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana",
+  "ok": true,
+  "detalle": "{'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 89}"
+ },
+ {
+  "prueba": "[360×740] Paso 3: empieza arriba con la pregunta y el buscador visibles",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[360×740] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas",
+  "ok": true,
+  "detalle": "[True, True, 'auto']"
+ },
+ {
+  "prueba": "[360×740] Sin errores de JavaScript (bienvenida responsive)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "[1440×900] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana",
+  "ok": true,
+  "detalle": "{'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 85}"
+ },
+ {
+  "prueba": "[1440×900] Paso 3: empieza arriba con la pregunta y el buscador visibles",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[1440×900] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas",
+  "ok": true,
+  "detalle": "[True, True, 'auto']"
+ },
+ {
+  "prueba": "[1440×900] Sin errores de JavaScript (bienvenida responsive)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Fuera del inicio no se abre sola",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Botón global \"Cambiar mi operación\" abre el mismo formulario precargado",
+  "ok": true,
+  "detalle": "['2', 'autotransporte-federal']"
+ },
+ {
+  "prueba": "Tras guardar se queda en la página actual y actualiza el perfil",
+  "ok": true,
+  "detalle": "['/soluciones.html', 'reparto', 'eficiencia']"
+ },
+ {
+  "prueba": "Inicio reordenado por la industria (recomendaciones y prioridad de escena)",
+  "ok": true,
+  "detalle": "[['Rutas, geocercas y entregas', 'Diagnóstico y consumo', 'API e integraciones'], ['eficiencia']]"
+ },
+ {
+  "prueba": "Sin errores de JavaScript (cambio de operación)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Voz oficial: reproduce public/audio/ania-bienvenida.mp3 y la presencia habla con la señal real",
+  "ok": true,
+  "detalle": "['hablando', 0.5872194346934444, ['ania-bienvenida.mp3', 'ania-bienvenida.mp3']]"
+ },
+ {
+  "prueba": "Sin errores de JavaScript (voz)",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "[1440] Escenario 3D cargado de forma diferida",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[1440] Puntos interactivos: el botón y el punto sobre el modelo se sincronizan",
+  "ok": true,
+  "detalle": "['Quinta rueda: detecta el enganche y desenganche del remolque.', True, 'visible']"
+ },
+ {
+  "prueba": "[1440] Paro de motor: la secuencia de 6 pasos avanza con el scroll nativo",
+  "ok": true,
+  "detalle": "[0, 3, 5]"
+ },
+ {
+  "prueba": "[1440] Aviso de representación conceptual visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[1440] Diagrama del ecosistema interactivo",
+  "ok": true,
+  "detalle": "MotumCloud"
+ },
+ {
+  "prueba": "[1440] Sin scroll-jacking: la rueda desplaza la página libremente",
+  "ok": true,
+  "detalle": "584"
+ },
+ {
+  "prueba": "[1440] CLS acumulado bajo",
+  "ok": true,
+  "detalle": "0.0538"
+ },
+ {
+  "prueba": "[1440] Sin errores de JavaScript en la portada",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "[390] Escenario 3D cargado de forma diferida",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[390] Puntos interactivos: el botón y el punto sobre el modelo se sincronizan",
+  "ok": true,
+  "detalle": "['Quinta rueda: detecta el enganche y desenganche del remolque.', True, 'visible']"
+ },
+ {
+  "prueba": "[390] Paro de motor: la secuencia de 6 pasos avanza con el scroll nativo",
+  "ok": true,
+  "detalle": "[0, 3, 5]"
+ },
+ {
+  "prueba": "[390] Aviso de representación conceptual visible",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "[390] Diagrama del ecosistema interactivo",
+  "ok": true,
+  "detalle": "MotumCloud"
+ },
+ {
+  "prueba": "[390] Sin scroll-jacking: la rueda desplaza la página libremente",
+  "ok": true,
+  "detalle": "600"
+ },
+ {
+  "prueba": "[390] CLS acumulado bajo",
+  "ok": true,
+  "detalle": "0.0321"
+ },
+ {
+  "prueba": "[390] Sin errores de JavaScript en la portada",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Sin WebGL: se muestra el póster WebP y el contenido completo",
+  "ok": true,
+  "detalle": "[False, '1', True]"
+ },
+ {
+  "prueba": "Sin WebGL y con movimiento reducido: los pasos del paro de motor se leen como texto",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Sin errores de JavaScript sin WebGL",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Las 14 páginas cargan sin errores y con un h1",
+  "ok": true,
+  "detalle": "{}"
+ },
+ {
+  "prueba": "Enlaces internos y anclas del encabezado, la portada y el pie existen",
+  "ok": true,
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Industrias: se marca la operación del visitante sin ocultar las demás",
+  "ok": true,
+  "detalle": "[False, True, 8]"
+ },
+ {
+  "prueba": "Productos: el ancla abre su pestaña; sin ancla, la operación del perfil queda seleccionada",
+  "ok": true,
+  "detalle": "['true', False, 'tab-autotransporte-federal', 'tab-refrigerado']"
+ },
+ {
+  "prueba": "Pestañas operables con teclado (flechas)",
+  "ok": true,
+  "detalle": "tab-remolques"
+ },
+ {
+  "prueba": "Casos: sin porcentajes no verificados y ordenados por la operación",
+  "ok": true,
+  "detalle": "[0, 'Seguridad patrimonial']"
+ },
+ {
+  "prueba": "Historia: sin años de origen contradictorios en el contenido V4 (2004/2005)",
+  "ok": true,
+  "detalle": "{}"
+ },
+ {
+  "prueba": "XV aniversario con su fecha (26 de noviembre de 2026)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "prueba": "Pie: sin marcador XXXX ni enlaces a páginas inexistentes",
+  "ok": true,
+  "detalle": "['cotizador.html', 'productos.html#card-tag', 'index.html', 'ania.html', 'tel:+528008389009', 'productos.html?operacion=autotransporte-federal', 'productos.html?operacion=reparto', 'productos.html?operacion=refrigerado', 'productos.html?operacion=alto-valor', 'productos.html?operacion=flota-mixta', 'productos.html#equipos', 'cotizador.html', 'soluciones.html#card-app-manager', 'soluciones.html#car"
+ },
+ {
+  "prueba": "Pie: teléfono verificado visible",
+  "ok": true,
+  "detalle": ""
+ }
+]
