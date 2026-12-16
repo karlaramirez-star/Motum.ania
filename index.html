@@ -4,276 +4,355 @@
     <meta charset="UTF-8" />
     <script>document.documentElement.classList.remove('sin-js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Ania by Motum | Ve venir el riesgo y actúa antes</title>
-    <meta name="description" content="Ania, el Agente Neuronal de Inteligencia Artificial de Motum, analiza en tiempo real los eventos de tu flota y los convierte en decisiones a tiempo: telemática, video con IA y GPS para autotransporte en México." />
-    <meta property="og:title" content="Ania by Motum · Ve venir el riesgo y actúa antes" />
-    <meta property="og:description" content="Inteligencia aplicada a la operación de flotas: Ania analiza eventos en tiempo real y transforma datos en decisiones accionables." />
+    <title>Motum | Seguridad patrimonial, eficiencia operativa y seguridad vial para flotas</title>
+    <meta name="description" content="Motum, la evolución de TECNOMOTUM: telemática, video con inteligencia artificial, rastreo satelital y plataforma para flotas de transporte en México, Estados Unidos y Chile." />
+    <meta property="og:title" content="Motum · Simplificamos las decisiones de quienes mueven el mundo" />
+    <meta property="og:description" content="Telemática, video con IA y plataforma para minimizar robos, maximizar ahorros y minimizar accidentes en tu flota." />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0B1A4A" />
+    <meta property="og:image" content="./imagenes/v4/tracto-portada.webp" />
+    <meta name="theme-color" content="#081E43" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/src/styles/motum-theme.css" />
     <link rel="stylesheet" href="/src/styles/sistema.css" />
-    <link rel="stylesheet" href="/src/styles/inicio.css" />
+    <link rel="stylesheet" href="/src/styles/home-v4.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Motum",
+        "alternateName": "TECNOMOTUM",
+        "url": "https://karlaramirez-star.github.io/Motum.ania/",
+        "logo": "https://karlaramirez-star.github.io/Motum.ania/imagenes/Logo-motum.svg",
+        "telephone": "+52 800 8389 009",
+        "address": { "@type": "PostalAddress", "streetAddress": "Autopista Puebla-Córdoba km 275", "addressLocality": "Orizaba", "addressRegion": "Veracruz", "addressCountry": "MX" }
+      }
+    </script>
   </head>
-  <body class="pg-inicio">
+  <body class="pg-inicio pg-inicio-v4">
     <load src="/src/partials/header.html" />
 
     <main id="contenido">
-      <!-- 1 · PORTADA: la presencia -->
-      <section class="in-portada superficie-oscura" data-marca="ania" aria-labelledby="in-portada-titulo">
-        <canvas class="in-campo" aria-hidden="true"></canvas>
-        <div class="in-portada__grid s-wrap">
-          <div class="in-portada__texto">
-            <div class="in-firma" data-revelar>
-              <img src="./marca/ania-logo-negativo.svg" alt="Ania" width="118" height="46" />
-              <span class="in-firma__by">by <strong>MOTUM</strong></span>
-            </div>
-            <h1 id="in-portada-titulo" class="s-display" data-revelar style="--i:1">Ve venir<br />el riesgo.<br /><em>Actúa antes.</em></h1>
-            <p class="s-lead" data-revelar style="--i:2">
-              Ania, el Agente Neuronal de Inteligencia Artificial de Motum, analiza en tiempo real los eventos de tu flota y los
-              convierte en decisiones que puedes tomar a tiempo.
-            </p>
-            <div class="s-acciones" data-revelar style="--i:3">
-              <a class="s-btn s-btn--blanco" href="#experiencia">Experimenta a Ania <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
-            </div>
+      <!-- ================================================================
+           RECORRIDO INMERSIVO
+           Un escenario 3D fijo (sticky) acompaña siete capítulos que avanzan con el scroll nativo.
+           El texto de cada capítulo vive en el flujo del documento: se lee completo sin WebGL ni JavaScript.
+           ================================================================ -->
+      <div class="h-recorrido" data-h-recorrido>
+        <div class="h-escenario superficie-oscura" data-h-escenario data-capitulo="0">
+          <div class="h-lienzo" data-lienzo aria-hidden="true"></div>
+          <img class="h-poster" src="./imagenes/v4/tracto-portada.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+          <div class="h-velo" data-velo aria-hidden="true"></div>
+
+          <!-- Capa de anotaciones (las posiciona escenario-3d.js proyectando puntos del modelo) -->
+          <div class="h-capa" data-capa aria-hidden="true">
+            <svg class="h-red" data-red preserveAspectRatio="none">
+              <path data-linea="motor" /><path data-linea="remolque" /><path data-linea="operador" />
+              <path data-linea="plataforma" /><path data-linea="centro" />
+            </svg>
+            <!-- 02 · Conectividad -->
+            <span class="h-nodo" data-capitulo="1" data-ancla="motor" data-nodo="motor"><i></i>Motor</span>
+            <span class="h-nodo h-nodo--unidad" data-capitulo="1" data-ancla="antena" data-nodo="unidad"><i></i>Unidad</span>
+            <span class="h-nodo" data-capitulo="1" data-ancla="remolque" data-nodo="remolque"><i></i>Remolque</span>
+            <span class="h-nodo" data-capitulo="1" data-ancla="cabina" data-nodo="operador"><i></i>Operador</span>
+            <span class="h-nodo h-nodo--fijo h-nodo--plataforma" data-capitulo="1" data-nodo="plataforma"><i></i>Plataforma</span>
+            <span class="h-nodo h-nodo--fijo h-nodo--centro" data-capitulo="1" data-nodo="centro"><i></i>Centro de monitoreo</span>
+            <!-- 03 · Seguridad patrimonial (los puntos son botones en el panel; aquí solo se señalan) -->
+            <span class="h-punto" data-capitulo="2" data-ancla="antena" data-punto="satelital"><i></i><b>Rastreo satelital</b></span>
+            <span class="h-punto" data-capitulo="2" data-ancla="puertas" data-punto="puertas"><i></i><b>Sensores de puertas</b></span>
+            <span class="h-punto" data-capitulo="2" data-ancla="quintaRueda" data-punto="quinta"><i></i><b>Quinta rueda</b></span>
+            <span class="h-punto" data-capitulo="2" data-ancla="equipo" data-punto="inhibidores"><i></i><b>Detección de inhibidores</b></span>
+            <span class="h-punto" data-capitulo="2" data-ancla="cabina" data-punto="panico"><i></i><b>Botón de pánico</b></span>
+            <span class="h-punto" data-capitulo="2" data-ancla="tablero" data-punto="desconexion"><i></i><b>Desconexión de equipos</b></span>
+            <span class="h-punto" data-capitulo="2" data-ancla="motor" data-punto="paro"><i></i><b>Paros de motor</b></span>
+            <!-- 04 · Paro de motor -->
+            <span class="h-estado-unidad" data-capitulo="3" data-ancla="antena"><i></i><b data-estado-unidad>En ruta</b></span>
+            <!-- 05 · MotumCam -->
+            <span class="h-marco" data-capitulo="4" data-ancla="parabrisas"><i></i><i></i><i></i><i></i></span>
+            <!-- 06 · Eficiencia -->
+            <span class="h-dato" data-capitulo="5" data-ancla="tanque" data-dato="combustible"><i></i>Combustible</span>
+            <span class="h-dato" data-capitulo="5" data-ancla="tablero" data-dato="ralenti"><i></i>Ralentí</span>
+            <span class="h-dato" data-capitulo="5" data-ancla="cabina" data-dato="rpm"><i></i>RPM</span>
+            <span class="h-dato" data-capitulo="5" data-ancla="frente" data-dato="mantenimiento"><i></i>Mantenimiento</span>
+            <span class="h-dato" data-capitulo="5" data-ancla="motor" data-dato="fallas"><i></i>Códigos de falla</span>
+            <span class="h-dato" data-capitulo="5" data-ancla="quintaRueda" data-dato="aprovechamiento"><i></i>Aprovechamiento</span>
           </div>
-          <div class="in-portada__presencia" data-revelar="escala" style="--i:1">
-            <span class="s-arco s-arco--neon in-portada__arco" aria-hidden="true"></span>
-            <ania-presencia tamano="420" sigue-puntero estado="reposo" etiqueta="Mueve el puntero cerca: Ania presta atención."></ania-presencia>
-            <p class="in-portada__estado" aria-hidden="true"><span class="punto"></span><span data-estado-texto>Reposo · atenta, sin interrumpir</span></p>
-          </div>
+
+          <nav class="h-escenas" aria-label="Capítulos del recorrido" data-escenas>
+            <ol>
+              <li><a href="#inicio" data-ir="0"><span>Movimiento</span></a></li>
+              <li><a href="#conectividad" data-ir="1"><span>Conectividad</span></a></li>
+              <li><a href="#seguridad-patrimonial" data-ir="2" data-eje-escena="patrimonial"><span>Seguridad patrimonial</span></a></li>
+              <li><a href="#paro-de-motor" data-ir="3" data-eje-escena="patrimonial"><span>Paro de motor</span></a></li>
+              <li><a href="#seguridad-vial" data-ir="4" data-eje-escena="vial"><span>Seguridad vial</span></a></li>
+              <li><a href="#eficiencia" data-ir="5" data-eje-escena="eficiencia"><span>Eficiencia</span></a></li>
+              <li><a href="#ecosistema" data-ir="6"><span>Ecosistema</span></a></li>
+            </ol>
+            <span class="h-escenas__barra" aria-hidden="true"><span data-barra></span></span>
+          </nav>
         </div>
-        <a class="in-desliza" href="#flujo"><span>Descubre cómo piensa</span><span class="in-desliza__linea" aria-hidden="true"></span></a>
-      </section>
 
-      <!-- 2 · PROPÓSITO: del dato a la decisión -->
-      <section class="s-seccion in-flujo" id="flujo" aria-labelledby="in-flujo-titulo">
-        <div class="s-wrap">
-          <header class="s-encabezado">
-            <p class="s-eyebrow" data-revelar>Del dato a la decisión</p>
-            <h2 id="in-flujo-titulo" class="s-h2" data-revelar style="--i:1">Millones de eventos.<br />Una sola recomendación, a tiempo.</h2>
-            <p class="s-lead" data-revelar style="--i:2">
-              Motum mide lo que pasa en cada unidad. Ania lo interpreta en contexto y lleva a cada persona lo que necesita
-              saber, cuando todavía hay tiempo para actuar.
-            </p>
-          </header>
-
-          <div class="in-flujo__lienzo">
-          <ol class="in-flujo__pasos" data-escalonar>
-            <li class="in-paso" data-revelar>
-              <span class="in-paso__num">01</span>
-              <div class="in-paso__icono" aria-hidden="true"><i data-lucide="radio-tower"></i></div>
-              <h3 class="s-h3">Mide</h3>
-              <p class="s-texto">GPS, cámaras MaxCam y lectura de la computadora del motor capturan ubicación, video, combustible y forma de manejo de cada unidad.</p>
-            </li>
-            <li class="in-paso in-paso--ania" data-revelar data-marca="ania">
-              <span class="in-paso__num">02</span>
-              <div class="in-paso__icono in-paso__icono--ania" aria-hidden="true"><ania-presencia tamano="64" estado="pensando"></ania-presencia></div>
-              <h3 class="s-h3">Ania analiza</h3>
-              <p class="s-texto">Prioriza los eventos que sí requieren atención y los explica en lenguaje claro: primero qué pasa, luego qué hacer.</p>
-            </li>
-            <li class="in-paso" data-revelar>
-              <span class="in-paso__num">03</span>
-              <div class="in-paso__icono" aria-hidden="true"><i data-lucide="route"></i></div>
-              <h3 class="s-h3">Decides y actúas</h3>
-              <p class="s-texto">Motum Manager, Monitor y Driver llevan la información a dirección, monitoristas y operadores, o directo a tu ERP o TMS.</p>
-            </li>
-          </ol>
-          <svg class="in-flujo__linea" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 20 H980" />
-            <circle r="5" class="in-flujo__pulso"><animateMotion dur="3.2s" repeatCount="indefinite" path="M20 20 H980" /></circle>
-          </svg>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3 · EXPERIMENTA: Habla con Ania -->
-      <section class="s-seccion in-experiencia superficie-oscura" id="experiencia" data-marca="ania" aria-labelledby="in-exp-titulo">
-        <div class="s-wrap">
-          <header class="s-encabezado s-encabezado--centro">
-            <p class="s-eyebrow" data-revelar><span class="punto"></span>Experiencia interactiva</p>
-            <h2 id="in-exp-titulo" class="s-h2" data-revelar style="--i:1">Habla con Ania.</h2>
-            <p class="s-lead" data-revelar style="--i:2">Elige una situación o activa tu micrófono. Observa cómo Ania escucha, piensa y responde: breve, clara y tranquila.</p>
-          </header>
-
-          <div class="demo" data-ania-demo data-revelar="escala">
-            <div class="demo__escena">
-              <ania-presencia tamano="300" estado="reposo"></ania-presencia>
-              <p class="demo__estado" data-demo-estado aria-live="polite">Ania está atenta. Elige una situación para empezar.</p>
-              <div class="demo__estados" aria-hidden="true">
-                <span data-e="escuchando">Escuchando</span><span data-e="pensando">Pensando</span><span data-e="hablando">Hablando</span><span data-e="alerta">Alerta</span><span data-e="exito">Confirmado</span>
-              </div>
-            </div>
-            <div class="demo__panel s-vidrio">
-              <div class="demo__escenarios" role="group" aria-label="Situaciones de ejemplo">
-                <button type="button" class="demo__chip" data-escenario="trafico" aria-pressed="false"><i data-lucide="route" aria-hidden="true"></i>Tráfico adelante</button>
-                <button type="button" class="demo__chip" data-escenario="colision" aria-pressed="false"><i data-lucide="triangle-alert" aria-hidden="true"></i>Riesgo de colisión</button>
-                <button type="button" class="demo__chip" data-escenario="pregunta" aria-pressed="false"><i data-lucide="message-circle" aria-hidden="true"></i>Pregunta del operador</button>
-              </div>
-              <ol class="demo__dialogo" data-demo-dialogo aria-live="polite" aria-label="Conversación con Ania">
-                <li class="demo__vacio">“Oye, Ania” · La conversación aparecerá aquí.</li>
-              </ol>
-              <div class="demo__pie">
-                <button type="button" class="s-btn s-btn--blanco s-btn--chico demo__mic" data-demo-mic aria-pressed="false">
-                  <i data-lucide="mic" aria-hidden="true"></i><span>Hablar con mi voz</span>
+        <div class="h-capitulos">
+          <!-- 01 · MOVIMIENTO (portada) -->
+          <section class="h-capitulo h-portada" id="inicio" data-cap="0" aria-labelledby="h-portada-titulo">
+            <div class="h-portada__contenido s-wrap">
+              <p class="h-eyebrow" data-revelar>Motum · La evolución de TECNOMOTUM</p>
+              <h1 id="h-portada-titulo" class="h-display" data-revelar style="--i:1">Simplificamos las decisiones de quienes mueven el mundo.</h1>
+              <p class="h-lead" data-revelar style="--i:2" data-p="titular">Tecnología que conecta vehículos, información y personas.</p>
+              <div class="h-portada__operacion" data-revelar style="--i:3">
+                <p data-p-si-perfil hidden>Tu recorrido está preparado para <strong data-p="industria">tu operación</strong>.</p>
+                <p data-p-sin-perfil>Cuéntanos de tu operación y ordenamos el sitio para ti.</p>
+                <button type="button" class="h-chip-operacion" data-welcome-open>
+                  <i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>Cambiar mi operación</span>
                 </button>
-                <span class="demo__voz" data-demo-voz></span>
+              </div>
+              <div class="s-acciones" data-revelar style="--i:4">
+                <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar" data-segun-interes
+                   data-nuevo-texto="Solicita una demostración" data-nuevo-href="cotizador.html#solicitar"
+                   data-cliente-texto="Entrar a la plataforma" data-cliente-href="https://telematics.tecnomotum.com/"><span data-texto>Solicita una demostración</span> <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="#conectividad">Recorre la experiencia</a>
+              </div>
+              <ul class="h-hechos" data-revelar style="--i:5" aria-label="Motum en cifras verificadas">
+                <li><strong>2005</strong><span>en carretera desde</span></li>
+                <li><strong>+2,000</strong><span>flotas confían en Motum</span></li>
+                <li><strong>MX · US · CL</strong><span>presencia</span></li>
+              </ul>
+            </div>
+            <a class="h-desliza" href="#conectividad"><span>Desliza</span><span class="h-desliza__linea" aria-hidden="true"></span></a>
+          </section>
+
+          <!-- 02 · CONECTIVIDAD -->
+          <section class="h-capitulo" id="conectividad" data-cap="1" aria-labelledby="h-con-titulo">
+            <div class="h-panel">
+              <p class="h-eyebrow">02 · Conectividad</p>
+              <h2 id="h-con-titulo" class="h-h2">Cada unidad, conectada de punta a punta.</h2>
+              <p class="h-texto">El equipo Motum lee el motor, localiza la unidad y el remolque, y lleva cada evento a la plataforma y al centro de monitoreo. Tu equipo ve lo que pasa en carretera.</p>
+              <dl class="h-red-lista">
+                <div><dt>Motor</dt><dd>Diagnóstico y consumo desde la computadora de la unidad.</dd></div>
+                <div><dt>Unidad</dt><dd>Localización y telemetría en tiempo real.</dd></div>
+                <div><dt>Remolque</dt><dd>Rastreo y sensores de la caja.</dd></div>
+                <div><dt>Operador</dt><dd>Apps, botón de pánico y comunicación.</dd></div>
+                <div><dt>Centro de monitoreo</dt><dd>Protocolos de reacción ante eventos.</dd></div>
+                <div><dt>Plataforma</dt><dd>MotumTrack y MotumCloud para toda la flota.</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <!-- 03 · SEGURIDAD PATRIMONIAL -->
+          <section class="h-capitulo" id="seguridad-patrimonial" data-cap="2" data-eje-capitulo="patrimonial" aria-labelledby="h-pat-titulo">
+            <div class="h-panel">
+              <p class="h-eyebrow">03 · Minimiza robos <span class="h-prioridad" data-prioridad-eje="patrimonial" hidden>Prioridad para tu operación</span></p>
+              <h2 id="h-pat-titulo" class="h-h2">Seguridad patrimonial: detectar, validar y reaccionar.</h2>
+              <p class="h-texto">Sensores, alertas y protocolos trabajan juntos para proteger la unidad, el remolque y la carga. Elige un punto para conocerlo.</p>
+              <div class="h-puntos" role="group" aria-label="Puntos de seguridad patrimonial" data-puntos>
+                <button type="button" data-punto="satelital" aria-pressed="false">Rastreo satelital</button>
+                <button type="button" data-punto="puertas" aria-pressed="false">Sensores de puertas</button>
+                <button type="button" data-punto="quinta" aria-pressed="false">Quinta rueda</button>
+                <button type="button" data-punto="inhibidores" aria-pressed="false">Detección de inhibidores</button>
+                <button type="button" data-punto="panico" aria-pressed="false">Botón de pánico</button>
+                <button type="button" data-punto="desconexion" aria-pressed="false">Desconexión de equipos</button>
+                <button type="button" data-punto="geocercas" aria-pressed="false">Geocercas</button>
+                <button type="button" data-punto="ruta" aria-pressed="false">Alertas de ruta</button>
+                <button type="button" data-punto="paro" aria-pressed="false">Paros de motor</button>
+              </div>
+              <p class="h-detalle" aria-live="polite" data-detalle>Selecciona un punto para ver qué hace.</p>
+              <a class="s-enlace" href="soluciones.html#seguridad-patrimonial">Conoce la solución completa <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+
+          <!-- 04 · PARO DE MOTOR -->
+          <section class="h-capitulo h-capitulo--largo" id="paro-de-motor" data-cap="3" data-eje-capitulo="patrimonial" aria-labelledby="h-paro-titulo">
+            <div class="h-panel">
+              <p class="h-eyebrow">04 · Paro de motor</p>
+              <h2 id="h-paro-titulo" class="h-h2">Una secuencia con protocolo, no un botón.</h2>
+              <ol class="h-pasos" data-pasos>
+                <li><b>Evento</b><span>Una regla o un sensor detecta algo fuera de lo normal: puertas, inhibidor, retiro de SIM o manipulación del equipo.</span></li>
+                <li><b>Validación</b><span>El centro de monitoreo confirma el evento con el protocolo acordado con tu empresa.</span></li>
+                <li><b>Decisión</b><span>Se elige la alternativa de detención definida para esa unidad.</span></li>
+                <li><b>Comando</b><span>La orden viaja por red celular o, si no hay señal, por satélite cuando la unidad cuenta con ese equipo.</span></li>
+                <li><b>Detención</b><span>La unidad se detiene con la alternativa instalada, por ejemplo el corte de acelerador.</span></li>
+                <li><b>Seguimiento</b><span>La unidad sigue localizada y el equipo de reacción continúa el protocolo.</span></li>
+              </ol>
+              <p class="h-nota"><i data-lucide="info" aria-hidden="true"></i>Representación conceptual: no está conectada a ninguna unidad. Las alternativas disponibles dependen del modelo de la unidad, del equipo instalado y del protocolo acordado; no todas aplican a todas las unidades.</p>
+            </div>
+          </section>
+
+          <!-- 05 · SEGURIDAD VIAL -->
+          <section class="h-capitulo" id="seguridad-vial" data-cap="4" data-eje-capitulo="vial" aria-labelledby="h-vial-titulo">
+            <div class="h-panel">
+              <p class="h-eyebrow">05 · Minimiza accidentes <span class="h-prioridad" data-prioridad-eje="vial" hidden>Prioridad para tu operación</span></p>
+              <h2 id="h-vial-titulo" class="h-h2">MotumCam: video con inteligencia para cuidar a cada operador.</h2>
+              <div class="h-camaras" aria-hidden="true">
+                <figure class="h-camara h-camara--exterior">
+                  <svg viewBox="0 0 320 180"><defs><linearGradient id="h-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A3A68"/><stop offset="1" stop-color="#0B1E3D"/></linearGradient></defs><rect width="320" height="180" fill="url(#h-cielo)"/><path d="M0 120 L320 120 L320 180 L0 180Z" fill="#141B26"/><path d="M150 120 L40 180 M170 120 L280 180" stroke="#A6DBFF" stroke-width="2" opacity=".75"/><path d="M160 124 L160 132 M160 140 L160 152 M160 160 L160 178" stroke="#E8EEF6" stroke-width="2" opacity=".5"/><rect x="132" y="96" width="56" height="34" rx="4" fill="#2A3B55"/><rect class="h-caja-deteccion" x="126" y="90" width="68" height="46" rx="3" fill="none" stroke="#F5A524" stroke-width="2"/></svg>
+                  <figcaption>Cámara de camino · ADAS</figcaption>
+                </figure>
+                <figure class="h-camara h-camara--interior">
+                  <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#0E1828"/><path d="M110 180 C110 130 130 112 160 112 C190 112 210 130 210 180Z" fill="#22324A"/><circle cx="160" cy="84" r="26" fill="#22324A"/><path d="M120 126 L198 176" stroke="#465D78" stroke-width="6"/><rect class="h-caja-deteccion" x="128" y="52" width="64" height="66" rx="3" fill="none" stroke="#A6DBFF" stroke-width="2"/></svg>
+                  <figcaption>Cámara de cabina</figcaption>
+                </figure>
+              </div>
+              <div class="h-grupos">
+                <div><h3>En la cabina</h3><p>Uso de celular, cinturón, distracción, fumar o comer al volante. Control de fatiga cuando el equipo y el servicio lo incluyen.</p></div>
+                <div><h3>En el camino</h3><p>Asistencias de manejo (ADAS): riesgo de colisión, salida de carril, distancia de seguimiento, peatones y frenado.</p></div>
+                <div><h3>Comportamiento</h3><p>Hábitos de manejo y Score del operador para entrenar con evidencia.</p></div>
+              </div>
+              <p class="h-nota">Ilustración del concepto: no son imágenes reales de una cámara.</p>
+              <a class="s-enlace" href="productos.html#motumcam">Conoce MotumCam <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+
+          <!-- 06 · EFICIENCIA -->
+          <section class="h-capitulo" id="eficiencia" data-cap="5" data-eje-capitulo="eficiencia" aria-labelledby="h-efi-titulo">
+            <div class="h-panel">
+              <p class="h-eyebrow">06 · Maximiza ahorros <span class="h-prioridad" data-prioridad-eje="eficiencia" hidden>Prioridad para tu operación</span></p>
+              <h2 id="h-efi-titulo" class="h-h2">Eficiencia operativa: lo que consume cada unidad, a la vista.</h2>
+              <ul class="h-datos">
+                <li><b>Combustible</b><span>Consumo por viaje, por operador y por unidad, y alertas de extracción.</span></li>
+                <li><b>Ralentí</b><span>Litros y tiempo con la unidad detenida y encendida.</span></li>
+                <li><b>RPM</b><span>Alertas de revoluciones altas para corregir hábitos.</span></li>
+                <li><b>Mantenimiento</b><span>Datos del motor para planear el servicio a tiempo.</span></li>
+                <li><b>Códigos de falla</b><span>Clasificados por severidad para actuar primero en lo crítico.</span></li>
+                <li><b>Aprovechamiento</b><span>Cuánto trabaja realmente cada unidad.</span></li>
+              </ul>
+              <p class="h-nota">Sin promesas genéricas: los resultados dependen de cada operación, por eso medimos la tuya.</p>
+              <a class="s-enlace" href="soluciones.html#eficiencia-operativa">Conoce la solución <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+
+          <!-- 07 · ECOSISTEMA -->
+          <section class="h-capitulo h-capitulo--ecosistema" id="ecosistema" data-cap="6" aria-labelledby="h-eco-titulo">
+            <div class="h-panel h-panel--ancho">
+              <div class="h-eco__texto">
+                <p class="h-eyebrow">07 · Ecosistema</p>
+                <h2 id="h-eco-titulo" class="h-h2">Un ecosistema, no un dispositivo.</h2>
+                <p class="h-texto">Equipos en la unidad, plataforma, integraciones e inteligencia artificial que comparten la misma información.</p>
+                <div class="h-eco__detalle" aria-live="polite" data-eco-detalle>
+                  <h3 data-eco-titulo>Motum Telematics</h3>
+                  <p data-eco-texto>Los equipos en la unidad: MotumTrack, MotumCore, MotumCam, remolque y satelital.</p>
+                  <a class="s-enlace" data-eco-enlace href="productos.html">Ver productos <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+              <div class="h-eco" data-eco>
+                <svg class="h-eco__lineas" viewBox="0 0 600 600" aria-hidden="true"></svg>
+                <button type="button" class="h-eco__nodo h-eco__nodo--centro is-activo" data-eco-nodo="telematics" aria-pressed="true">Motum Telematics</button>
+                <button type="button" class="h-eco__nodo" data-eco-nodo="cloud" aria-pressed="false">MotumCloud</button>
+                <button type="button" class="h-eco__nodo" data-eco-nodo="enlace" aria-pressed="false">Enlace Freightliner</button>
+                <button type="button" class="h-eco__nodo" data-eco-nodo="api" aria-pressed="false">API</button>
+                <button type="button" class="h-eco__nodo" data-eco-nodo="apps" aria-pressed="false">Apps</button>
+                <button type="button" class="h-eco__nodo" data-eco-nodo="analitica" aria-pressed="false">Analítica</button>
+                <button type="button" class="h-eco__nodo" data-eco-nodo="ania" aria-pressed="false">Ania</button>
+                <button type="button" class="h-eco__nodo" data-eco-nodo="consultoria" aria-pressed="false">Consultoría</button>
               </div>
             </div>
-          </div>
-          <p class="demo__nota"><span class="s-demo-tag">Demostración con datos ficticios</span> Los diálogos provienen del manual de voz de Ania. Tu voz no se graba ni se envía a Motum.</p>
+          </section>
         </div>
-      </section>
+      </div>
 
-      <!-- 4 · DÓNDE ACTÚA: escenas con presencia fija -->
-      <section class="s-seccion in-contextos" aria-labelledby="in-ctx-titulo" data-marca="ania">
-        <div class="s-wrap in-contextos__grid">
-          <div class="in-contextos__fijo">
-            <p class="s-eyebrow">Dónde actúa</p>
-            <h2 id="in-ctx-titulo" class="s-h2">Ania vive donde ocurre la operación.</h2>
-            <div class="in-contextos__presencia">
-              <ania-presencia tamano="260" estado="hablando" data-ctx-presencia></ania-presencia>
-              <p class="in-contextos__etiqueta" data-ctx-etiqueta>En cabina · Hablando</p>
+      <!-- ================================================================
+           PARA TU OPERACIÓN (orden según la industria del perfil)
+           ================================================================ -->
+      <section class="s-seccion h-recomendado" aria-labelledby="h-rec-titulo">
+        <div class="s-wrap">
+          <header class="h-recomendado__cabeza">
+            <div>
+              <p class="s-eyebrow">Para tu operación</p>
+              <h2 id="h-rec-titulo" class="s-h2">Recomendado para <span data-p="industria">tu operación</span>.</h2>
             </div>
-          </div>
-          <ol class="in-contextos__escenas">
-            <li class="in-escena is-activa" data-ctx="hablando" data-etiqueta="En cabina · Hablando">
-              <span class="in-escena__num">01</span>
-              <h3 class="s-h3">En cabina</h3>
-              <p class="s-texto">Copiloto de voz. Avisa al operador antes de que pase algo, con frases cortas y una idea a la vez.</p>
-              <blockquote class="in-burbuja"><span>Ania</span>Riesgo de colisión adelante. Reduce la velocidad.</blockquote>
-            </li>
-            <li class="in-escena" data-ctx="alerta" data-etiqueta="Centro de monitoreo · Alerta">
-              <span class="in-escena__num">02</span>
-              <h3 class="s-h3">Centro de monitoreo</h3>
-              <p class="s-texto">Ordena las alertas para que tu equipo atienda primero lo urgente y acompañe al operador con protocolos claros.</p>
-              <blockquote class="in-burbuja"><span>Ania</span>Listo, ya avisé a tráfico.</blockquote>
-            </li>
-            <li class="in-escena" data-ctx="pensando" data-etiqueta="Oficina · Pensando">
-              <span class="in-escena__num">03</span>
-              <h3 class="s-h3">Oficina</h3>
-              <p class="s-texto">Pregúntale por tu flota como a alguien de tu equipo: Ania responde con lo que sabe y te avisa cuando no tiene un dato.</p>
-              <blockquote class="in-burbuja"><span>Ania</span>Hay tráfico denso adelante. Te propongo una ruta alterna.</blockquote>
-            </li>
+            <p class="s-texto"><span data-p="enfoque">Seguridad patrimonial, eficiencia operativa y seguridad vial.</span> <button type="button" class="h-enlace-boton" data-welcome-open>Cambiar mi operación</button></p>
+          </header>
+          <ol class="h-rieles" data-ordenar-temas="3">
+            <li data-temas="patrimonial paro-motor protocolos"><a href="soluciones.html#seguridad-patrimonial"><span class="h-rieles__n"></span><b>Paro de motor y protocolos</b><span>Nueve alternativas de detención por reglas o por protocolo.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="remolques frio sensores"><a href="productos.html#remolques"><span class="h-rieles__n"></span><b>Remolques y cadena de frío</b><span>Rastreo de la caja, puertas, enganche y temperatura.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="satelital redundancia"><a href="productos.html#satelital"><span class="h-rieles__n"></span><b>Satelital y equipo de respaldo</b><span>Localización sin señal celular y equipo señuelo.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="video vial conduccion"><a href="productos.html#motumcam"><span class="h-rieles__n"></span><b>MotumCam</b><span>Video con IA dentro y fuera de la cabina.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="rutas geocercas entregas localizacion productividad"><a href="soluciones.html#apps"><span class="h-rieles__n"></span><b>Rutas, geocercas y entregas</b><span>Puntos de interés, tiempos y control de cada parada.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="diagnostico mantenimiento eficiencia telematica"><a href="productos.html#motumcore"><span class="h-rieles__n"></span><b>Diagnóstico y consumo</b><span>MotumCore lee la computadora del motor.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="cloud integracion visibilidad"><a href="productos.html#motumcloud"><span class="h-rieles__n"></span><b>MotumCloud</b><span>Todos tus proveedores GPS en una sola plataforma.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="activos utilizacion"><a href="productos.html#motumtrack"><span class="h-rieles__n"></span><b>Activos y aprovechamiento</b><span>Localiza cada activo y mide su uso real.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="api integracion apps"><a href="soluciones.html#web-services"><span class="h-rieles__n"></span><b>API e integraciones</b><span>Más de 50 variables para tus sistemas.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
           </ol>
         </div>
       </section>
 
-      <!-- 5 · ATRIBUTOS -->
-      <section class="s-seccion s-seccion--suave in-atributos" aria-labelledby="in-atr-titulo" data-marca="ania">
-        <div class="s-wrap">
-          <header class="s-encabezado">
-            <p class="s-eyebrow" data-revelar>Personalidad</p>
-            <h2 id="in-atr-titulo" class="s-h2" data-revelar style="--i:1">Inteligencia que se comporta<br />como un buen copiloto.</h2>
-          </header>
-          <ul class="in-atributos__lista" data-escalonar>
-            <li data-revelar><strong>Atenta</strong><span>Siempre presente, nunca estorba.</span></li>
-            <li data-revelar><strong>Precisa</strong><span>Dice qué pasa y qué hacer.</span></li>
-            <li data-revelar><strong>Cercana</strong><span>Habla como un buen copiloto.</span></li>
-            <li data-revelar><strong>Anticipa</strong><span>Actúa antes de la pérdida.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 6 · ECOSISTEMA -->
-      <section class="s-seccion in-ecosistema" aria-labelledby="in-eco-titulo">
-        <div class="s-wrap">
-          <header class="s-encabezado">
-            <p class="s-eyebrow" data-revelar>Ecosistema Motum</p>
-            <h2 id="in-eco-titulo" class="s-h2" data-revelar style="--i:1">Inteligencia sobre una operación que ya funciona.</h2>
-            <p class="s-lead" data-revelar style="--i:2">Ania trabaja con los equipos, plataformas e integraciones de Motum. Explora cómo se protege cada unidad.</p>
-          </header>
-          <div class="s-bento" data-escalonar>
-            <a class="in-tile in-tile--config b-7 b-alto" href="cotizador.html" data-revelar>
-              <img src="/imagenes/camion-motum.webp" alt="" loading="lazy" />
-              <div class="in-tile__cuerpo">
-                <span class="s-badge">Configurador interactivo 3D</span>
-                <h3 class="s-h3">Así se protege tu unidad</h3>
-                <p>Elige soluciones y observa en 3D dónde se integra cada equipo y qué riesgo atiende.</p>
-                <span class="s-enlace">Configurar mi unidad <span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-            <a class="in-tile b-5" href="productos.html" data-revelar>
-              <span class="s-badge">Equipos</span>
-              <h3 class="s-h3">Un equipo para cada riesgo</h3>
-              <ul class="in-tile__riesgos">
-                <li><i data-lucide="shield-check" aria-hidden="true"></i>Robo de unidad y carga</li>
-                <li><i data-lucide="eye" aria-hidden="true"></i>Accidentes y fatiga</li>
-                <li><i data-lucide="fuel" aria-hidden="true"></i>Combustible y ralentí</li>
-                <li><i data-lucide="container" aria-hidden="true"></i>Remolques y cadena de frío</li>
-              </ul>
-              <span class="s-enlace">Ver equipos <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="in-tile b-5" href="soluciones.html" data-revelar>
-              <span class="s-badge">Plataforma</span>
-              <h3 class="s-h3">La información correcta para cada persona</h3>
-              <ul class="in-tile__apps">
-                <li><strong>Manager</strong>Dirección y gerencia</li>
-                <li><strong>Monitor</strong>Monitoristas y tráfico</li>
-                <li><strong>Driver</strong>Operadores en ruta</li>
-                <li><strong>API</strong>Sistemas y TI</li>
-              </ul>
-              <span class="s-enlace">Ver soluciones <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="in-tile in-tile--ania b-6" href="ania.html" data-revelar data-marca="ania">
-              <img class="in-tile__logo" src="./marca/ania-logo-blanco.svg" alt="Ania" width="150" height="59" />
-              <h3 class="s-h3">Conoce a Ania a fondo</h3>
-              <span class="s-btn s-btn--blanco s-btn--chico">Descubrir Ania <span class="flecha" aria-hidden="true">→</span></span>
-            </a>
-            <a class="in-tile b-6" href="soporte.html" data-revelar>
-              <span class="s-badge">Acompañamiento</span>
-              <h3 class="s-h3">No solo vendemos equipo: te acompañamos en cada kilómetro</h3>
-              <span class="s-enlace">Centro de soporte <span aria-hidden="true">→</span></span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7 · RESPALDO -->
-      <section class="s-seccion s-seccion--suave in-respaldo" aria-labelledby="in-resp-titulo">
-        <div class="s-wrap">
-          <div class="in-respaldo__grid">
-            <header>
-              <p class="s-eyebrow" data-revelar>Respaldo Motum</p>
-              <h2 id="in-resp-titulo" class="s-h2" data-revelar style="--i:1">Tecnología con experiencia en carretera.</h2>
-            </header>
-            <dl class="in-cifras" data-escalonar>
-              <div data-revelar><dt class="s-cifra" data-contar="+2,000">+2,000</dt><dd class="s-cifra-etiqueta">Flotas conectadas</dd></div>
-              <div data-revelar><dt class="s-cifra" data-contar="+70,000">+70,000</dt><dd class="s-cifra-etiqueta">Equipos en operación</dd></div>
-              <div data-revelar><dt class="s-cifra" data-contar="99.8%">99.8%</dt><dd class="s-cifra-etiqueta">Disponibilidad de plataforma</dd></div>
-              <div data-revelar><dt class="s-cifra" data-contar="12+">12+</dt><dd class="s-cifra-etiqueta">Giros y sectores atendidos</dd></div>
-            </dl>
-          </div>
-          <ul class="in-acompana" data-escalonar>
-            <li data-revelar><i data-lucide="wrench" aria-hidden="true"></i><div><strong>Instalación certificada en tu patio</strong><span>Ingeniería de campo con cobertura nacional para equipar tu flota sin detener tu operación.</span></div></li>
-            <li data-revelar><i data-lucide="shield-alert" aria-hidden="true"></i><div><strong>Centro de reacción y monitoreo</strong><span>Protocolos de paro de motor seguro y acompañamiento ante intentos de robo.</span></div></li>
-            <li data-revelar><i data-lucide="calendar-range" aria-hidden="true"></i><div><strong>Esquemas a 24 y 36 meses</strong><span>Equipo de contado o con licenciamiento mensual adaptado a tu flujo.</span></div></li>
-            <li data-revelar><i data-lucide="graduation-cap" aria-hidden="true"></i><div><strong>Motum Academy</strong><span>Capacitación y certificación para que tu equipo aproveche la plataforma.</span></div></li>
-          </ul>
-          <div class="in-socios">
-            <p>Tecnología integrada con líderes de la industria</p>
-            <ul class="in-socios__lista" aria-label="Socios tecnológicos">
-              <li>Freightliner</li><li>Cummins</li><li>Lytx</li><li>Google Cloud</li><li>AT&amp;T</li><li>Telcel</li><li>ANTP</li><li>Nemodata</li>
-            </ul>
-            <a class="s-enlace" href="socios.html">Conoce a nuestros socios <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8 · CIERRE -->
-      <section class="in-cierre superficie-oscura" data-marca="ania" aria-labelledby="in-cierre-titulo">
-        <div class="s-wrap in-cierre__grid">
-          <ania-presencia tamano="180" estado="reposo"></ania-presencia>
+      <!-- ================================================================
+           INDUSTRIAS
+           ================================================================ -->
+      <section class="s-seccion s-seccion--suave h-industrias" aria-labelledby="h-ind-titulo">
+        <div class="s-wrap h-industrias__grid">
           <div>
-            <h2 id="in-cierre-titulo" class="s-h1" data-revelar>Conoce el futuro<br />de tu operación.</h2>
-            <p class="s-lead" data-revelar style="--i:1">Te mostramos a Ania trabajando con los datos de tu tipo de flota y diseñamos contigo la protección de cada unidad.</p>
-            <div class="s-acciones" data-revelar style="--i:2">
-              <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar">Solicita una demostración <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="ania.html">Experimenta a Ania</a>
-            </div>
+            <p class="s-eyebrow">Industrias</p>
+            <h2 id="h-ind-titulo" class="s-h2">Cada operación mueve algo distinto.</h2>
+            <p class="s-texto">Las mismas capacidades, ordenadas según lo que más importa en tu tipo de flota.</p>
+          </div>
+          <ul class="h-industrias__lista">
+            <li><a href="industrias.html#autotransporte-federal" data-industria-enlace="autotransporte-federal">Autotransporte federal</a></li>
+            <li><a href="industrias.html#reparto" data-industria-enlace="reparto">Reparto y última milla</a></li>
+            <li><a href="industrias.html#refrigerado" data-industria-enlace="refrigerado">Refrigerado</a></li>
+            <li><a href="industrias.html#alto-valor" data-industria-enlace="alto-valor">Carga de alto valor</a></li>
+            <li><a href="industrias.html#flota-mixta" data-industria-enlace="flota-mixta">Flota mixta</a></li>
+            <li><a href="industrias.html#construccion" data-industria-enlace="construccion">Construcción</a></li>
+            <li><a href="industrias.html#pasajeros" data-industria-enlace="pasajeros">Transporte de pasajeros</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           RESPALDO (solo datos documentados)
+           ================================================================ -->
+      <section class="s-seccion h-respaldo" aria-labelledby="h-resp-titulo">
+        <div class="s-wrap h-respaldo__grid">
+          <div>
+            <p class="s-eyebrow">Respaldo</p>
+            <h2 id="h-resp-titulo" class="s-h2">Nacimos en el transporte.</h2>
+            <p class="s-texto">Motum surgió en 2005 como un proyecto interno de una empresa transportista de Orizaba, Veracruz. Hoy desarrolla su propio hardware, software y modelos de inteligencia artificial en un laboratorio de investigación y desarrollo propio.</p>
+            <a class="s-enlace" href="nosotros.html">Nuestra historia <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="h-respaldo__cifras">
+            <div><dt>Flotas</dt><dd>+2,000</dd></div>
+            <div><dt>Origen</dt><dd>2005</dd></div>
+            <div><dt>Países</dt><dd>México, Estados Unidos y Chile</dd></div>
+          </dl>
+          <div class="h-respaldo__socios">
+            <p>Trabajamos con</p>
+            <ul aria-label="Socios">
+              <li>Freightliner</li><li>Cummins</li><li>Google</li><li>AT&amp;T</li><li>Lytx</li><li>ANTP</li>
+            </ul>
+            <a class="s-enlace" href="socios.html">Socios <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ORIZABA VALLEY · ANIA
+           ================================================================ -->
+      <section class="h-dos" aria-label="Innovación">
+        <a class="h-dos__bloque h-dos__ov" href="innovacion.html">
+          <span class="h-dos__malla" aria-hidden="true"></span>
+          <p class="h-eyebrow">Innovación</p>
+          <h2 class="h-h2">Orizaba Valley</h2>
+          <p>El hub de innovación e inteligencia artificial que Motum impulsa desde Orizaba. Contempla formación especializada en software, IA y visión por computadora, junto con universidades y empresas.</p>
+          <span class="h-dos__ir">Conoce el proyecto <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="h-dos__bloque h-dos__ania" href="ania.html" data-marca="ania">
+          <img src="./marca/ania-logo-negativo.svg" alt="Ania" width="118" height="46" />
+          <p>El Agente Neuronal de Inteligencia Artificial de Motum. Ve venir el riesgo y actúa antes.</p>
+          <span class="h-dos__ir">Conoce a Ania <span aria-hidden="true">→</span></span>
+          <ania-presencia class="h-dos__presencia" tamano="180" estado="reposo" aria-hidden="true"></ania-presencia>
+        </a>
+      </section>
+
+      <!-- ================================================================
+           CIERRE
+           ================================================================ -->
+      <section class="h-cierre superficie-oscura" aria-labelledby="h-cierre-titulo">
+        <div class="s-wrap h-cierre__grid">
+          <h2 id="h-cierre-titulo" class="h-h2">Hablemos de tu operación.</h2>
+          <div class="s-acciones">
+            <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar">Solicita una demostración <span class="flecha" aria-hidden="true">→</span></a>
+            <a class="s-btn s-btn--fantasma" href="cotizador.html">Arma tu solución</a>
+            <a class="s-btn s-btn--fantasma" href="soporte.html">Soporte</a>
           </div>
         </div>
       </section>
@@ -281,6 +360,6 @@
 
     <load src="/src/partials/footer.html" />
     <script type="module" src="/src/js/main.js"></script>
-    <script type="module" src="/src/js/inicio.js"></script>
+    <script type="module" src="/src/js/home/inicio-v4.js"></script>
   </body>
 </html>

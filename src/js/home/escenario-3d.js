@@ -1,0 +1,291 @@
+/**
+ * Escenario 3D del inicio V4 (se carga de forma diferida, solo con WebGL)
+ *
+ * - Vehículos genéricos procedurales (src/js/3d/vehiculos.js) en el estudio compartido (src/js/3d/estudio.js).
+ * - La cámara sigue el scroll mediante poses clave por capítulo; nunca intercepta el scroll.
+ * - Proyecta puntos del modelo (anclas) a la capa DOM de anotaciones: nodos, puntos y datos.
+ * - Efectos conceptuales: geocerca, pulso de alerta (ámbar), señal de comando y carriles ADAS.
+ *   Son representaciones visuales: no están conectadas a ninguna unidad real.
+ * - Se pausa fuera de pantalla o con la pestaña oculta y libera la memoria de WebGL al destruirse.
+ */
+import * as THREE from 'three';
+import { crearEstudio } from '../3d/estudio.js';
+import { COMPOSICIONES, liberar } from '../3d/vehiculos.js';
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const suave = (t) => t * t * (3 - 2 * t);
+const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+// Poses de cámara por capítulo (composición larga: tractocamión con remolque, frente en x≈6.6)
+// foco "cabina": encuadra la cabina; "conjunto": encuadra la unidad completa
+const POSES = [
+  { pos: [18.5, 2.1, 10.5], mira: [0.2, 2.0, 0], fov: 30, off: 0.28, foco: 'cabina' },     // 1 Movimiento
+  { pos: [-4.5, 9.5, 47], mira: [-4.4, 2.3, 0], fov: 30, off: 0.19, foco: 'conjunto' },  // 2 Conectividad
+  { pos: [-11, 9.5, 33], mira: [-2.6, 1.9, 0], fov: 32, off: 0.12, foco: 'conjunto' },  // 3 Seguridad patrimonial
+  { pos: [16, 2.0, -12], mira: [0.6, 1.8, 0], fov: 30, off: 0.25, foco: 'cabina' },      // 4 Paro de motor
+  { pos: [12.6, 3.0, 2.8], mira: [4.2, 2.45, 0.2], fov: 34, off: 0.16, foco: 'cabina' }, // 5 Seguridad vial
+  { pos: [12.5, 2.9, 15.5], mira: [1.6, 1.5, 0], fov: 32, off: 0.15, foco: 'cabina' },   // 6 Eficiencia
+  { pos: [10, 24, 26], mira: [-4, 0, 0], fov: 30, off: 0.28, foco: 'conjunto' },         // 7 Ecosistema
+];
+const FRENTE_BASE = 6.62, LARGO_BASE = 21.9;
+
+function material(color, opacidad = 1) {
+  return new THREE.MeshBasicMaterial({ color, transparent: true, opacity: opacidad, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+}
+
+export function crearEscenario({ escenario, contenedor, capa, composicion = 'dormitorio-caja-seca', reducido = false }) {
+  const est = crearEstudio(contenedor, { fondo: null });
+  const { escena, camara, renderer } = est;
+  escena.fog.color.set('#0A2551');
+  renderer.toneMappingExposure = 1.05;
+
+  /* ---------------- Vehículo ---------------- */
+  let vehiculo = null, info = { frente: FRENTE_BASE, cola: -15.3 }, poses = POSES;
+  const raizVehiculo = new THREE.Group();
+  escena.add(raizVehiculo);
+
+  function componer(clave) {
+    if (!COMPOSICIONES[clave] || vehiculo?.userData.clave === clave) return;
+    if (vehiculo) { raizVehiculo.remove(vehiculo); liberar(vehiculo); }
+    vehiculo = COMPOSICIONES[clave]();
+    vehiculo.userData.clave = clave;
+    raizVehiculo.add(vehiculo);
+    const caja = new THREE.Box3().setFromObject(vehiculo);
+    info = { frente: caja.max.x, cola: caja.min.x };
+    const largo = info.frente - info.cola;
+    const s = largo / LARGO_BASE;
+    poses = POSES.map((k) => {
+      const pos = new THREE.Vector3(...k.pos), mira = new THREE.Vector3(...k.mira);
+      if (k.foco === 'cabina') {
+        const dx = info.frente - FRENTE_BASE;
+        pos.x += dx; mira.x += dx;
+      } else {
+        const m2 = mira.clone(); m2.x = info.frente - (FRENTE_BASE - mira.x) * s;
+        pos.sub(mira).multiplyScalar(Math.max(0.55, s)).add(m2);
+        mira.copy(m2);
+      }
+      return { ...k, pos, mira };
+    });
+    // Las anotaciones sin ancla en esta composición se ocultan (por ejemplo, sin remolque)
+    capa.querySelectorAll('[data-ancla]').forEach((el) => el.classList.toggle('sin-ancla', !vehiculo.userData.anclas[el.dataset.ancla]));
+    capa.querySelectorAll('[data-linea="remolque"]').forEach((el) => el.classList.toggle('sin-ancla', !vehiculo.userData.anclas.remolque));
+    centro.set((info.frente + info.cola) / 2, 0, 0);
+    sucio = true;
+  }
+
+  /* ---------------- Efectos conceptuales ---------------- */
+  const centro = new THREE.Vector3();
+  const efectos = new THREE.Group();
+  escena.add(efectos);
+  // Geocerca: anillo y relleno sobre el piso
+  const geocerca = new THREE.Group();
+  const anilloGeo = new THREE.Mesh(new THREE.RingGeometry(13.6, 13.8, 128), material('#A6DBFF', 0.9));
+  const rellenoGeo = new THREE.Mesh(new THREE.CircleGeometry(13.6, 96), material('#0056B8', 0.08));
+  geocerca.add(anilloGeo, rellenoGeo);
+  geocerca.rotation.x = -Math.PI / 2;
+  geocerca.position.y = 0.03;
+  geocerca.scale.set(1, 0.42, 1); // elipse alrededor de la unidad
+  efectos.add(geocerca);
+  // Pulso de alerta (ámbar, solo en el paro de motor)
+  const pulsos = [0, 1, 2].map(() => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 96), material('#F5A524', 0));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.04;
+    efectos.add(m);
+    return m;
+  });
+  // Señal de comando: haz vertical hacia la antena
+  const haz = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.4, 40, 16, 1, true), material('#A6DBFF', 0));
+  efectos.add(haz);
+  // Carriles ADAS por delante de la unidad
+  const carriles = new THREE.Group();
+  [-1.75, 1.75].forEach((z) => {
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(34, 0.12), material('#A6DBFF', 0.85));
+    l.rotation.x = -Math.PI / 2; l.position.set(17, 0.04, z);
+    carriles.add(l);
+  });
+  const zona = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.2), material('#0056B8', 0.16));
+  zona.rotation.x = -Math.PI / 2; zona.position.set(7, 0.035, 0);
+  carriles.add(zona);
+  efectos.add(carriles);
+
+  /* ---------------- Estado y cámara ---------------- */
+  let destino = { t: 0, cap: 0, p: 0, entrada: 0, paso: -1 };
+  let velocidad = reducido ? 0 : 1, sucio = true, reloj = 0;
+  const hacia = (a, b, f) => (reducido ? b : lerp(a, b, f));
+  componer(composicion);
+  const camPos = new THREE.Vector3(), camMira = new THREE.Vector3();
+  let fovBase = 30, off = 0;
+
+  function pose(t) {
+    const i = Math.min(poses.length - 1, Math.floor(t));
+    const j = Math.min(poses.length - 1, i + 1);
+    const f = suave(limitar(t - i));
+    const a = poses[i], b = poses[j];
+    camPos.lerpVectors(a.pos, b.pos, f);
+    camMira.lerpVectors(a.mira, b.mira, f);
+    fovBase = lerp(a.fov, b.fov, f);
+    off = lerp(a.off, b.off, f);
+  }
+
+  function encuadrar() {
+    const r = contenedor.getBoundingClientRect();
+    const W = Math.max(1, r.width), H = Math.max(1, r.height);
+    const aspecto = W / H;
+    // Mantiene la cobertura horizontal en pantallas verticales
+    const tanH = Math.tan(THREE.MathUtils.degToRad(fovBase / 2)) * 1.6;
+    let fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanH / aspecto));
+    fov = limitar(fov, fovBase * 0.82, 72);
+    camara.fov = fov;
+    camara.aspect = aspecto;
+    const desplazar = aspecto < 1 ? 0 : off;
+    camara.setViewOffset(W, H, -desplazar * W, 0, W, H);
+    camara.updateProjectionMatrix();
+    camara.position.copy(camPos);
+    camara.lookAt(camMira);
+  }
+
+  /* ---------------- Proyección de anotaciones ---------------- */
+  const anotaciones = [...capa.querySelectorAll('[data-ancla]')];
+  const svg = capa.querySelector('[data-red]');
+  const lineas = Object.fromEntries([...capa.querySelectorAll('[data-linea]')].map((p) => [p.dataset.linea, p]));
+  const fijos = { plataforma: capa.querySelector('[data-nodo="plataforma"]'), centro: capa.querySelector('[data-nodo="centro"]') };
+  const v = new THREE.Vector3();
+  const pantalla = {};
+
+  function proyectar(nombre, W, H) {
+    const a = vehiculo.userData.anclas[nombre];
+    if (!a) return null;
+    a.getWorldPosition(v);
+    v.project(camara);
+    if (v.z > 1) return null;
+    return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H };
+  }
+
+  function actualizarCapa() {
+    const W = capa.clientWidth, H = capa.clientHeight;
+    const cache = {};
+    for (const el of anotaciones) {
+      const n = el.dataset.ancla;
+      cache[n] ??= proyectar(n, W, H);
+      const q = cache[n];
+      if (!q) { el.style.opacity = '0'; continue; }
+      el.style.removeProperty('opacity');
+      el.style.transform = `translate3d(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px, 0)`;
+    }
+    // Red de conectividad (solo cuando el capítulo 2 está visible)
+    if (destino.cap === 1 && svg) {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const cr = capa.getBoundingClientRect();
+      const centroDe = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - cr.left + 8, y: r.top - cr.top + r.height / 2 }; };
+      const u = cache.antena, plat = centroDe(fijos.plataforma), cen = centroDe(fijos.centro);
+      const curva = (a, b, alto = 60) => (a && b ? `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - alto} ${b.x} ${b.y}` : '');
+      lineas.motor?.setAttribute('d', curva(cache.motor, u, 40));
+      lineas.remolque?.setAttribute('d', curva(cache.remolque, u, 50));
+      lineas.operador?.setAttribute('d', curva(cache.cabina, u, 24));
+      lineas.plataforma?.setAttribute('d', curva(u, plat, 90));
+      lineas.centro?.setAttribute('d', curva(plat, cen, 20));
+      pantalla.red = true;
+    }
+  }
+
+  /* ---------------- Animación ---------------- */
+  function paso(dt) {
+    reloj += dt;
+    const d = destino;
+    // Entrada del vehículo en la portada (aparece con el scroll)
+    const llegada = d.cap === 0 ? suave(limitar(0.3 + d.entrada * 0.7)) : 1;
+    raizVehiculo.position.x = lerp(-16, 0, llegada);
+
+    // Velocidad según el capítulo (el paro de motor detiene la unidad a partir del paso 5)
+    let objetivo = 1;
+    if (d.cap === 3) objetivo = d.paso >= 4 ? 0 : 1;
+    else if (d.cap === 4 || d.cap === 5) objetivo = 0.55;
+    else if (d.cap >= 6) objetivo = 0.3;
+    if (reducido) objetivo = 0;
+    velocidad = lerp(velocidad, objetivo, 1 - Math.exp(-dt * (objetivo < velocidad ? 1.6 : 2.4)));
+    const avance = velocidad * 11 * dt; // m/s simulados para el movimiento visual
+    est.avanzarCamino(avance / 24);
+    vehiculo.userData.ruedas.forEach((r) => { r.rotation.z -= avance / r.userData.radio; });
+
+    // Efectos
+    const conGeocerca = d.cap === 2 || (d.cap === 3 && d.paso >= 5);
+    const alfaGeo = conGeocerca && destino.sostiene !== false ? 1 : 0;
+    anilloGeo.material.opacity = hacia(anilloGeo.material.opacity, alfaGeo * (0.55 + (reducido ? 0.2 : 0.25 * Math.sin(reloj * 2.2))), 0.12);
+    rellenoGeo.material.opacity = hacia(rellenoGeo.material.opacity, alfaGeo * 0.08, 0.12);
+    geocerca.position.x = centro.x + raizVehiculo.position.x;
+
+    const alerta = d.cap === 3 && d.paso >= 0 && d.paso < 4;
+    pulsos.forEach((m, k) => {
+      const fase = reducido ? 0.4 + k * 0.2 : ((reloj * 0.45 + k / 3) % 1);
+      const radio = 4 + fase * 12;
+      m.scale.setScalar(radio);
+      m.position.x = info.frente - 3 + raizVehiculo.position.x;
+      m.material.opacity = hacia(m.material.opacity, alerta ? (1 - fase) * 0.85 : 0, 0.15);
+    });
+    const antena = vehiculo.userData.anclas.antena;
+    if (antena) {
+      antena.getWorldPosition(v);
+      haz.position.set(v.x, v.y + 20, v.z);
+      const conHaz = d.cap === 3 && d.paso === 3;
+      haz.material.opacity = hacia(haz.material.opacity, conHaz ? 0.35 + (reducido ? 0 : 0.15 * Math.sin(reloj * 9)) : 0, 0.15);
+    }
+    carriles.position.x = info.frente - 6.6 + raizVehiculo.position.x;
+    const conCarriles = d.cap === 4;
+    carriles.children.forEach((m, k) => { m.material.opacity = hacia(m.material.opacity, conCarriles ? (k < 2 ? 0.75 : 0.16) : 0, 0.12); });
+
+    // Cámara
+    pose(d.t);
+    encuadrar();
+    // Leve parallax de respiración (desactivado con movimiento reducido)
+    if (!reducido) camara.position.y += Math.sin(reloj * 0.4) * 0.05;
+
+    // Luz principal siguiendo el centro de la unidad para sombras nítidas
+    est.clave.target.position.set(centro.x + raizVehiculo.position.x, 0, 0);
+    est.clave.position.set(est.clave.target.position.x + 12, 18, 10);
+  }
+
+  /* ---------------- Bucle ---------------- */
+  let raf = 0, ultimo = 0, visible = true, destruido = false, resolverListo;
+  const listo = new Promise((r) => { resolverListo = r; });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) arrancar(); }, { threshold: 0 });
+  io.observe(escenario);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) arrancar(); });
+
+  function cuadro(ahora) {
+    raf = 0;
+    if (destruido) return;
+    const dt = Math.min(0.05, ultimo ? (ahora - ultimo) / 1000 : 0.016);
+    ultimo = ahora;
+    paso(dt);
+    est.render();
+    actualizarCapa();
+    sucio = false;
+    if (resolverListo) { resolverListo(); resolverListo = null; }
+    // Con movimiento reducido solo se dibuja cuando cambia algo (scroll o tamaño)
+    if (visible && !document.hidden && (!reducido || sucio)) raf = requestAnimationFrame(cuadro);
+  }
+  function arrancar() {
+    if (!raf && !destruido) { ultimo = 0; raf = requestAnimationFrame(cuadro); }
+  }
+  const alRedimensionar = () => { est.redimensionar(); sucio = true; arrancar(); };
+  addEventListener('resize', alRedimensionar);
+  arrancar();
+
+  return {
+    listo,
+    actualizar(estado) { destino = { ...estado }; sucio = true; arrancar(); },
+    componer(clave) { componer(clave); arrancar(); },
+    tiempo: () => reloj,
+    // Para capturas y pruebas: dibuja un cuadro sincrónico
+    dibujar(dt = 0.016) { paso(dt); est.render(); actualizarCapa(); },
+    destruir() {
+      destruido = true;
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      removeEventListener('resize', alRedimensionar);
+      if (vehiculo) liberar(vehiculo);
+      efectos.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+      est.destruir();
+    },
+  };
+}
