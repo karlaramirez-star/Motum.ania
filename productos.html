@@ -5,7 +5,7 @@
     <script>document.documentElement.classList.remove('sin-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Productos | MOTUM · GPS, videotelemática con IA y seguridad para flotas</title>
-  <meta name="description" content="Soluciones MOTUM por tipo de operación: autotransporte federal de carga, reparto y última milla, refrigerado y carga de alto valor. Telemetría, rastreo, video con IA y seguridad." />
+  <meta name="description" content="Catálogo de productos MOTUM por familia: rastreo, telemetría de motor, video con IA, remolques, MotumCloud, Enlace Freightliner y respaldo satelital. Función, aplicación y ficha técnica de cada equipo." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -13,776 +13,330 @@
   <link rel="stylesheet" href="/src/styles/sistema.css">
   <link rel="stylesheet" href="/src/styles/paginas.css">
   <link rel="stylesheet" href="/src/styles/productos.css">
-  <link rel="stylesheet" href="/src/styles/v4-paginas.css">
-  <link rel="stylesheet" href="/src/styles/productos-v5.css">
+  <link rel="stylesheet" href="/src/styles/v6.css">
+  <link rel="stylesheet" href="/src/styles/productos-v6.css">
 </head>
 <body class="page-productos">
   <load src="src/partials/header.html" />
 
-  <main id="contenido">
-    <!-- Contenido basado en el Catálogo de productos Telematics 2026 (DC-03-PRD v6). Sin precios ni números de parte. -->
-    <!-- PENDIENTE: reemplazar equipo-temporal.webp por la foto real de cada producto -->
-    <!-- PENDIENTE: imágenes temporales; reemplazar por fotos reales de cada operación y de cada producto -->
-    <section class="pd-banner pd-banner--single pd-banner--editorial" aria-labelledby="pd-title">
-      <h1 id="pd-title" class="visually-hidden">Productos MOTUM</h1>
-      <div class="pd-banner__track">
-        <article class="pd-bslide is-active">
-          <div class="pd-bslide__inner">
-            <div class="pd-bslide__copy">
-              <p class="pd-bslide__eyebrow"><i data-lucide="star"></i>Nuestro producto estrella</p>
-              <h2 class="pd-bslide__title">Motum Telematics</h2>
-              <p class="pd-bslide__lead">Los indicadores del camión, directo de la computadora del motor: combustible, RPM, horas de motor, temperaturas y códigos de falla, para reducir costos y prevenir fallas.</p>
-              <ul class="pd-bslide__chips"><li>Rendimiento</li><li>Seguridad</li><li>Monitoreo</li><li>Mantenimiento</li></ul>
-              <div class="pd-bslide__actions">
-                <button type="button" class="pd-btn pd-btn--light pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar <i data-lucide="arrow-right"></i></button>
-                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="openSpecModal('telematics')">Ficha técnica</button>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-
-    <!-- V4 · Familia de productos: experiencias por producto con anclas estables (#motumtrack, #motumcam…) -->
-    <section class="v4 v4-oscura v4-familia s-wrap" id="familia" aria-labelledby="familia-titulo">
-      <div class="v4-familia__cabeza">
+  <main id="contenido" class="pd6">
+    <!-- V6: catálogo editorial por familias. Contenido del Catálogo de productos Telematics 2026 (DC-03-PRD v6).
+         Sin imágenes de producto ni precios. Cada producto aparece una sola vez; la combinación por operación vive en industrias.html. -->
+    <section class="pd6-portada v6-oscuro" aria-labelledby="pd-title">
+      <div class="v6-wrap pd6-portada__grid">
         <div>
-          <p class="v4-eyebrow">Plataforma MOTUM</p>
-          <h2 id="familia-titulo" class="v4-h2">Una familia de productos, una misma información.</h2>
+          <ol class="v4-migas"><li><a href="index.html">Inicio</a></li><li>Productos</li></ol>
+          <h1 id="pd-title" class="v6-titulo v6-titulo--xl">Productos MOTUM</h1>
+          <p class="v6-lead">Equipos y plataforma que se combinan según tu operación. Cada uno con su función, dónde se aplica y su ficha técnica.</p>
         </div>
-        <div class="v4-tabs" role="tablist" aria-label="Productos" data-v4-pestanas><button type="button" role="tab" id="tab-motumtrack" aria-controls="motumtrack" aria-selected="true" tabindex="0">MotumTrack</button><button type="button" role="tab" id="tab-motumcore" aria-controls="motumcore" aria-selected="false" tabindex="-1">MotumCore</button><button type="button" role="tab" id="tab-motumcam" aria-controls="motumcam" aria-selected="false" tabindex="-1">MotumCam</button><button type="button" role="tab" id="tab-remolques" aria-controls="remolques" aria-selected="false" tabindex="-1">Remolques y frío</button><button type="button" role="tab" id="tab-motumcloud" aria-controls="motumcloud" aria-selected="false" tabindex="-1">MotumCloud</button><button type="button" role="tab" id="tab-enlace-freightliner" aria-controls="enlace-freightliner" aria-selected="false" tabindex="-1">Enlace Freightliner</button><button type="button" role="tab" id="tab-satelital" aria-controls="satelital" aria-selected="false" tabindex="-1">Satelital y respaldo</button></div>
+        <nav class="pd6-indice" aria-label="Familias de productos"><p class="v6-divisor">Familias</p><ol><li><a href="#motumtrack" data-pd-ir="motumtrack">MotumTrack</a></li><li><a href="#motumcore" data-pd-ir="motumcore">MotumCore</a></li><li><a href="#motumcam" data-pd-ir="motumcam">MotumCam</a></li><li><a href="#remolques" data-pd-ir="remolques">Remolques y frío</a></li><li><a href="#motumcloud" data-pd-ir="motumcloud">MotumCloud</a></li><li><a href="#enlace-freightliner" data-pd-ir="enlace-freightliner">Enlace Freightliner</a></li><li><a href="#satelital" data-pd-ir="satelital">Satelital y respaldo</a></li></ol></nav>
       </div>
-      <div class="v4-panel v4-panel--texto" role="tabpanel" id="motumtrack" aria-labelledby="tab-motumtrack" tabindex="0">
+      <div class="v6-wrap">
+        <p class="pd6-operacion" data-pd-operacion hidden>
+          <span>Recomendado para <b data-pd-operacion-nombre></b>: los equipos marcados en el catálogo.</span>
+          <a class="v6-enlace" data-pd-operacion-enlace href="industrias.html">Ver la operación completa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button type="button" class="pd6-operacion__cambiar" data-welcome-open>Cambiar mi operación</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="v6-seccion pd6-catalogo" id="familia" aria-labelledby="familia-titulo">
+      <span id="equipos" class="pd6-ancla" aria-hidden="true"></span>
+      <span id="accesorios" class="pd6-ancla" aria-hidden="true"></span>
+      <div class="v6-wrap">
+        <h2 id="familia-titulo" class="visually-hidden">Catálogo por familia</h2>
+        <div class="pd6-grid">
+          <div class="pd6-tabs" role="tablist" aria-label="Familias de productos" data-v4-pestanas><button type="button" role="tab" id="tab-motumtrack" aria-controls="motumtrack" aria-selected="true"><span class="pd6-tab__nombre">MotumTrack</span><span class="pd6-tab__tag">Localización y telemetría</span></button><button type="button" role="tab" id="tab-motumcore" aria-controls="motumcore" aria-selected="false" tabindex="-1"><span class="pd6-tab__nombre">MotumCore</span><span class="pd6-tab__tag">Computadora del motor</span></button><button type="button" role="tab" id="tab-motumcam" aria-controls="motumcam" aria-selected="false" tabindex="-1"><span class="pd6-tab__nombre">MotumCam</span><span class="pd6-tab__tag">Video con inteligencia artificial</span></button><button type="button" role="tab" id="tab-remolques" aria-controls="remolques" aria-selected="false" tabindex="-1"><span class="pd6-tab__nombre">Remolques y frío</span><span class="pd6-tab__tag">La caja también conectada</span></button><button type="button" role="tab" id="tab-motumcloud" aria-controls="motumcloud" aria-selected="false" tabindex="-1"><span class="pd6-tab__nombre">MotumCloud</span><span class="pd6-tab__tag">Una sola visibilidad</span></button><button type="button" role="tab" id="tab-enlace-freightliner" aria-controls="enlace-freightliner" aria-selected="false" tabindex="-1"><span class="pd6-tab__nombre">Enlace Freightliner</span><span class="pd6-tab__tag">Telemática de fábrica para Freightliner</span></button><button type="button" role="tab" id="tab-satelital" aria-controls="satelital" aria-selected="false" tabindex="-1"><span class="pd6-tab__nombre">Satelital y respaldo</span><span class="pd6-tab__tag">Redundancia</span></button></div>
+          <div class="pd6-paneles">
+        <div class="pd6-panel" role="tabpanel" id="motumtrack" aria-labelledby="tab-motumtrack" tabindex="0">
+          <header class="pd6-panel__cabeza">
+            <p class="v6-etiqueta">Localización y telemetría</p>
+            <h2 class="v6-titulo v6-titulo--m">MotumTrack</h2>
+            <p class="v6-lead">Ubicación en tiempo real, reglas y alertas configurables para cada unidad. Es la base sobre la que se suman sensores, video y protocolos.</p>
+            <ul class="pd6-capacidades"><li>Geocercas, puntos de interés y alertas de ruta</li><li>Botón de pánico y alertas de desconexión</li><li>Base para paro de motor según la unidad y el protocolo</li></ul>
+            <div class="pd6-panel__acciones"><a class="s-btn" href="cotizador.html">Cotizar MotumTrack <span class="flecha" aria-hidden="true">→</span></a></div>
+          </header>
+          <div class="pd6-productos">
+          <article class="pd6-producto pd6-producto--principal" id="card-track" data-pd-producto="track">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum Track</h3>
+              <p class="pd6-producto__sub">Rastreo y rutas</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Rastreo confiable y simple. Tres versiones según tu unidad: Track (utilitarios), Track Estándar (ligeros y pesados) y Track Especializado (ligeras con arnés especializado).</dd></div>
+              <div><dt>En tu operación</dt><dd>Localización en tiempo real y reportes automáticos</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Localización en tiempo real y reportes automáticos</li><li>Geocercas, rutas y despacho de viajes, con cortes de viaje automáticos</li><li>Control de estancias y tiempos de carga y descarga</li><li>Alertas por movimientos no autorizados, entrada o salida de zonas, exceso de velocidad y desconexión</li><li>Mantenimiento por kilometraje virtual o por tiempo</li><li>Estándar y Especializado: botón de pánico y paro de motor en unidades compatibles</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('track')">Ficha técnica</button></div>
+          </article>
+          <article class="pd6-producto" id="card-tag" data-pd-producto="tag">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum Tag</h3>
+              <p class="pd6-producto__sub">Rastreador sin cables ni SIM</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Rastreador ultracompacto y sin cables que se localiza con la red Motum Network, sin tarjeta SIM. Pago único con 24 meses de servicio incluidos.</dd></div>
+              <div><dt>En tu operación</dt><dd>Sin renta mensual: pago único con 24 meses de servicio incluidos</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Sin renta mensual: pago único con 24 meses de servicio incluidos</li><li>Plug &amp; Play: sin taller, cableado ni modificaciones al vehículo</li><li>Fácil de ocultar en cabina, remolque o mercancía: plan B contra robos</li><li>Batería de 30 a 45 meses según la configuración de reportes</li><li>Certificación IP54 y operación de -20 °C a +60 °C</li><li>Equipo complementario: respaldo, no sustituto del rastreo principal</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" data-add-to-cart="tag">Agregar al carrito</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('tag')">Ficha técnica</button></div>
+          </article>
+          <article class="pd6-producto" id="card-portatil" data-pd-producto="portatil">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum Portátil</h3>
+              <p class="pd6-producto__sub">Con imanes y recargable</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Seguimiento rápido de activos: se coloca y retira con imanes, y se recarga para uso continuo.</dd></div>
+              <div><dt>En tu operación</dt><dd>Sin instalación fija: se intercambia entre unidades, contenedores o maquinaria</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Sin instalación fija: se intercambia entre unidades, contenedores o maquinaria</li><li>Históricos de posiciones y recorridos</li><li>Alertas de exceso de velocidad</li><li>Ideal para operaciones temporales o traslados sensibles</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('portatil')">Ficha técnica</button></div>
+          </article>
+          </div>
+        </div>
+        <div class="pd6-panel" role="tabpanel" id="motumcore" aria-labelledby="tab-motumcore" tabindex="0" hidden>
+          <header class="pd6-panel__cabeza">
+            <p class="v6-etiqueta">Computadora del motor</p>
+            <h2 class="v6-titulo v6-titulo--m">MotumCore</h2>
+            <p class="v6-lead">Lee la computadora del motor (ECM) para convertir cada viaje en datos de consumo y mantenimiento.</p>
+            <ul class="pd6-capacidades"><li>Combustible por viaje, operador y unidad</li><li>Ralentí, RPM altas y unidad detenida encendida</li><li>Códigos de falla clasificados por severidad</li></ul>
+            <div class="pd6-panel__acciones"><a class="s-btn" href="cotizador.html">Cotizar MotumCore <span class="flecha" aria-hidden="true">→</span></a></div>
+          </header>
+          <div class="pd6-productos">
+          <article class="pd6-producto pd6-producto--principal" id="card-core" data-pd-producto="telematics">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum Telematics</h3>
+              <p class="pd6-producto__sub">Telemetría de motor</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Telemetría avanzada para tractocamiones: lee los datos del ECM para reducir costos, prevenir fallas y proteger la unidad.</dd></div>
+              <div><dt>En tu operación</dt><dd>Lectura del ECM: odómetro, nivel de combustible, RPM, horas de motor, temperaturas y códigos de falla</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Lectura del ECM: odómetro, nivel de combustible, RPM, horas de motor, temperaturas y códigos de falla</li><li>Para tractocamiones desde 2007 con protocolos J1939 y J1708</li><li>Botón de pánico, detección de inhibidores (jammer) y paro de motor remoto</li><li>Alertas de mantenimiento preventivo y correctivo con datos reales del vehículo</li><li>Desempeño por operador, viaje o unidad</li><li>Incluye equipo Core, arnés automotriz, botón de pánico y de asistencia, e instalación</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('telematics')">Ficha técnica</button></div>
+          </article>
+          </div>
+        </div>
+        <div class="pd6-panel" role="tabpanel" id="motumcam" aria-labelledby="tab-motumcam" tabindex="0" hidden>
+          <header class="pd6-panel__cabeza">
+            <p class="v6-etiqueta">Video con inteligencia artificial</p>
+            <h2 class="v6-titulo v6-titulo--m">MotumCam</h2>
+            <p class="v6-lead">Cámaras HD de 140° dentro y fuera de la cabina, con visión nocturna, asistencias de manejo y detección de distracciones.</p>
+            <ul class="pd6-capacidades"><li>Celular, cinturón, fumar, comer y distracción</li><li>Riesgo de colisión, salida de carril, distancia y peatones</li><li>Almacenamiento local de 128 a 512 GB, 30 días en la nube y video en vivo</li></ul>
+            <div class="pd6-panel__acciones"><a class="s-btn" href="cotizador.html">Cotizar MotumCam <span class="flecha" aria-hidden="true">→</span></a></div>
+          </header>
+          <div class="pd6-productos">
+          <article class="pd6-producto pd6-producto--principal" id="card-motumcam" data-pd-producto="motumcam">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">MotumCam</h3>
+              <p class="pd6-producto__sub">Video con IA</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Videotelemática con inteligencia artificial para medir y mejorar los hábitos de conducción.</dd></div>
+              <div><dt>En tu operación</dt><dd>Video Full HD del camino y del interior de la cabina</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Video Full HD del camino y del interior de la cabina</li><li>Alertas sonoras y visuales que corrigen conductas de riesgo antes de un accidente</li><li>Detección de distracciones y conducción riesgosa</li><li>Transmisión en vivo y evidencia en video para reclamos, seguros o auditorías</li><li>Disponible como complemento o como equipo independiente (Stand Alone)</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('motumcam')">Ficha técnica</button></div>
+          </article>
+          <article class="pd6-producto" id="card-maxcam" data-pd-producto="maxcam">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">MaxCam Plus</h3>
+              <p class="pd6-producto__sub">Video con IA + telemetría</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Monitoreo integral: video Full HD de carretera y cabina con telemetría en un solo dispositivo.</dd></div>
+              <div><dt>En tu operación</dt><dd>Detección de fatiga, distracciones y uso de celular</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Detección de fatiga, distracciones y uso de celular</li><li>Alertas en tiempo real ante comportamientos de riesgo</li><li>Transmisión en vivo para acompañar al operador en toda la ruta</li><li>Evidencia en video para casos de robo o incidentes</li><li>Reportes y analítica en la nube por operador</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('maxcam')">Ficha técnica</button></div>
+          </article>
+          </div>
+        </div>
+        <div class="pd6-panel" role="tabpanel" id="remolques" aria-labelledby="tab-remolques" tabindex="0" hidden>
+          <header class="pd6-panel__cabeza">
+            <p class="v6-etiqueta">La caja también conectada</p>
+            <h2 class="v6-titulo v6-titulo--m">Remolques y frío</h2>
+            <p class="v6-lead">Remolque y Remolque frío localizan la caja y suman sensores de puertas, enganche y temperatura.</p>
+            <ul class="pd6-capacidades"><li>Localización del remolque enganchado o no</li><li>Sensores de puertas y de quinta rueda</li><li>Temperatura para la cadena de frío</li></ul>
+            <div class="pd6-panel__acciones"><a class="s-btn" href="cotizador.html">Cotizar Remolques y frío <span class="flecha" aria-hidden="true">→</span></a></div>
+          </header>
+          <div class="pd6-productos">
+          <article class="pd6-producto pd6-producto--principal" id="card-remolque" data-pd-producto="remolque">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum Remolque</h3>
+              <p class="pd6-producto__sub">Remolques, batería hasta 30 días</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Seguimiento de remolques con diseño robusto a prueba de intemperie: ubicación, movimiento y evidencia de entrega.</dd></div>
+              <div><dt>En tu operación</dt><dd>Para cajas secas, jaulas, tolvas, planas, encortinados y refrigerados</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Para cajas secas, jaulas, tolvas, planas, encortinados y refrigerados</li><li>Batería de hasta 30 días y carga rápida en 2.5 horas</li><li>Compatible con sensores de puertas y de temperatura</li><li>Alertas de fuera de ruta, detenido en puntos de riesgo y desconexión de alimentación</li><li>Evidencia de entregas y descargas para tus clientes</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('remolque')">Ficha técnica</button></div>
+          </article>
+          <article class="pd6-producto" id="shelf-accesorios" data-pd-producto="sensores">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Sensores y accesorios</h3>
+              <p class="pd6-producto__sub">Puertas, temperatura y quinta rueda</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Accesorios que amplían lo que mide tu solución, según la unidad y la licencia.</dd></div>
+              <div><dt>En tu operación</dt><dd>Sensores de temperatura para cadena de frío</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Sensores de temperatura para cadena de frío</li><li>Sensores magnéticos de puertas traseras, laterales y de cabina</li><li>Sensor de desenganche de remolque en quinta rueda</li><li>Inhibidor de acelerador y sensor de molduras para modelos compatibles</li><li>Panel solar para remolque, keypad y kit de exceso de velocidad</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('sensores')">Ficha técnica</button></div>
+          </article>
+          </div>
+        </div>
+        <div class="pd6-panel" role="tabpanel" id="motumcloud" aria-labelledby="tab-motumcloud" tabindex="0" hidden>
+          <header class="pd6-panel__cabeza">
+            <p class="v6-etiqueta">Una sola visibilidad</p>
+            <h2 class="v6-titulo v6-titulo--m">MotumCloud</h2>
+            <p class="v6-lead">Reúne a tus proveedores de GPS y sus reglas en una sola plataforma, sin instalar equipo adicional. También para permisionarios.</p>
+            <ul class="pd6-capacidades"><li>Proveedores y reglas unificados</li><li>Sin equipo adicional</li><li>Integración por API con más de 50 variables</li></ul>
+            <div class="pd6-panel__acciones"><a class="s-btn" href="cotizador.html">Cotizar MotumCloud <span class="flecha" aria-hidden="true">→</span></a></div>
+          </header>
+          <div class="pd6-productos">
+          <article class="pd6-producto pd6-producto--principal" id="card-plug" data-pd-producto="plug">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum Plug | Clon</h3>
+              <p class="pd6-producto__sub">Unifica equipos de otras marcas</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Centraliza el monitoreo de unidades con equipos de distintos proveedores.</dd></div>
+              <div><dt>En tu operación</dt><dd>Plug: unidades con equipo de terceros que reportan en Enlace o Telematics</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Plug: unidades con equipo de terceros que reportan en Enlace o Telematics</li><li>Clon: equipo Motum que reporta en Enlace Freightliner, o equipo Enlace que reporta en Telematics</li><li>Un solo lugar para ver el estatus de cada unidad</li><li>Evita duplicar sistemas y perder información entre ellos</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('plug')">Ficha técnica</button></div>
+          </article>
+          </div>
+        </div>
+        <div class="pd6-panel" role="tabpanel" id="enlace-freightliner" aria-labelledby="tab-enlace-freightliner" tabindex="0" hidden>
+          <header class="pd6-panel__cabeza">
+            <p class="v6-etiqueta">Telemática de fábrica para Freightliner</p>
+            <h2 class="v6-titulo v6-titulo--m">Enlace Freightliner</h2>
+            <p class="v6-lead">Telemática, diagnóstico y rastreo para tractocamiones Freightliner, en alianza con Daimler Truck México. La versión 3.0 suma visión por computadora y mantenimiento predictivo.</p>
+            <ul class="pd6-capacidades"><li>Telemática, diagnóstico y rastreo</li><li>Visión por computadora en la versión 3.0</li><li>Enlace Freightliner Academy para capacitación</li></ul>
+            <div class="pd6-panel__acciones"><a class="s-btn" href="cotizador.html">Cotizar Enlace Freightliner <span class="flecha" aria-hidden="true">→</span></a></div>
+          </header>
+          <div class="pd6-productos">
+          <div class="pd6-sin-equipo">
+            <p>Enlace Freightliner viene integrado de fábrica en tractocamiones Freightliner; no requiere un equipo adicional de MOTUM.</p>
+            <a class="v6-enlace" href="soluciones.html#oem-freightliner">Conoce la integración <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          </div>
+        </div>
+        <div class="pd6-panel" role="tabpanel" id="satelital" aria-labelledby="tab-satelital" tabindex="0" hidden>
+          <header class="pd6-panel__cabeza">
+            <p class="v6-etiqueta">Redundancia</p>
+            <h2 class="v6-titulo v6-titulo--m">Satelital y respaldo</h2>
+            <p class="v6-lead">Equipo satelital para ubicar la unidad sin cobertura celular y Backup, un equipo señuelo como segunda línea de rastreo.</p>
+            <ul class="pd6-capacidades"><li>Localización sin señal celular</li><li>Comandos por satélite cuando la unidad cuenta con ese equipo</li><li>Equipo señuelo independiente</li></ul>
+            <div class="pd6-panel__acciones"><a class="s-btn" href="cotizador.html">Cotizar Satelital y respaldo <span class="flecha" aria-hidden="true">→</span></a></div>
+          </header>
+          <div class="pd6-productos">
+          <article class="pd6-producto pd6-producto--principal" id="card-hibrido" data-pd-producto="hibrido">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum Híbrido</h3>
+              <p class="pd6-producto__sub">Celular + satélite</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Posicionamiento satelital cuando no hay cobertura celular y reconexión automática a la red celular al volver la señal.</dd></div>
+              <div><dt>En tu operación</dt><dd>Módulo satelital que se activa con baja o nula cobertura celular</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Módulo satelital que se activa con baja o nula cobertura celular</li><li>Botón de pánico y paro de motor remoto que funcionan incluso sin señal celular</li><li>Alertas de seguridad vial: exceso de velocidad, frenadas y giros bruscos</li><li>Si pierde conexión, guarda los datos y los envía al recuperar la señal</li><li>Para transporte y logística con rutas de poca o nula cobertura (no aplica a utilitarios)</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('hibrido')">Ficha técnica</button></div>
+          </article>
+          <article class="pd6-producto" id="card-backup" data-pd-producto="backup">
+            <header class="pd6-producto__cabeza">
+              <h3 class="pd6-producto__nombre">Motum BackUp</h3>
+              <p class="pd6-producto__sub">Rastreo de respaldo antirrobo</p>
+              <span class="pd6-recomendado" data-pd-recomendado hidden>Recomendado para tu operación</span>
+            </header>
+            <dl class="pd6-producto__datos">
+              <div><dt>Función</dt><dd>Equipo de rastreo adicional que mantiene la unidad localizable y te da más tiempo de reacción ante un intento de robo.</dd></div>
+              <div><dt>En tu operación</dt><dd>Respaldo de ubicación si el equipo principal es desconectado</dd></div>
+            </dl>
+            <details class="v6-acordeon pd6-producto__specs">
+              <summary>Especificaciones técnicas</summary>
+              <div class="v6-acordeon__cuerpo"><ul class="v6-lista-check"><li>Respaldo de ubicación si el equipo principal es desconectado</li><li>Botón de pánico en cabina</li><li>Detección de jammer con paro de motor inmediato o por ciclos</li><li>Opción de un segundo paro de motor</li><li>Pensado para cargas de alto valor y zonas de alto índice de robo</li></ul></div>
+            </details>
+            <div class="pd6-producto__acciones"><button type="button" class="s-btn s-btn--chico" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button><button type="button" class="s-btn s-btn--chico s-btn--fantasma" onclick="openSpecModal('backup')">Ficha técnica</button></div>
+          </article>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v6-seccion v6-seccion--niebla" id="guia" aria-labelledby="guia-titulo">
+      <div class="v6-wrap">
+        <p class="v6-etiqueta">Guía rápida</p>
+        <h2 id="guia-titulo" class="v6-titulo">¿Qué equipo necesito?</h2>
+        <p class="v6-lead">Empieza por lo que quieres resolver. Si combinas varias necesidades, el equipo comercial arma la propuesta para cada unidad.</p>
+        <div class="pd6-tabla"><table>
+          <caption class="visually-hidden">Necesidad y equipo recomendado</caption>
+          <thead><tr><th scope="col">Necesidad</th><th scope="col">Equipo</th><th scope="col">Tipo</th></tr></thead>
+          <tbody><tr><th scope="row">Ubicación en tiempo real, geocercas y rutas</th><td><a href="#card-track" data-pd-ir="motumtrack">Motum Track</a></td><td>Rastreo</td></tr><tr><th scope="row">Consumo, ralentí y fallas desde la computadora del motor</th><td><a href="#card-core" data-pd-ir="motumcore">Motum Telematics</a></td><td>Telemetría de motor</td></tr><tr><th scope="row">Video del camino y de la cabina con alertas de IA</th><td><a href="#card-motumcam" data-pd-ir="motumcam">MotumCam</a></td><td>Video con IA</td></tr><tr><th scope="row">Video con IA y telemetría en un solo equipo</th><td><a href="#card-maxcam" data-pd-ir="motumcam">MaxCam Plus</a></td><td>Video con IA + telemetría</td></tr><tr><th scope="row">Localizar cada remolque, enganchado o no</th><td><a href="#card-remolque" data-pd-ir="remolques">Motum Remolque</a></td><td>Remolques</td></tr><tr><th scope="row">Puertas, temperatura y quinta rueda</th><td><a href="#shelf-accesorios" data-pd-ir="remolques">Sensores y accesorios</a></td><td>Caja, frío y cabina</td></tr><tr><th scope="row">Ubicar la unidad sin cobertura celular</th><td><a href="#card-hibrido" data-pd-ir="satelital">Motum Híbrido</a></td><td>Celular + satélite</td></tr><tr><th scope="row">Una segunda línea de rastreo ante un robo</th><td><a href="#card-backup" data-pd-ir="satelital">Motum BackUp</a></td><td>Antirrobo</td></tr><tr><th scope="row">Seguir activos sin instalación fija</th><td><a href="#card-portatil" data-pd-ir="motumtrack">Motum Portátil</a></td><td>Activos móviles</td></tr><tr><th scope="row">Unificar equipos de otras marcas</th><td><a href="#card-plug" data-pd-ir="motumcloud">Motum Plug | Clon</a></td><td>Flotas mixtas</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="v6-seccion" id="respaldo" aria-labelledby="respaldo-title">
+      <div class="v6-wrap pd6-respaldo">
         <div>
-          <p class="v4-eyebrow">Localización y telemetría</p>
-          <h3 class="v4-panel__nombre">MotumTrack</h3>
-          <p class="v4-lead">Ubicación en tiempo real, reglas y alertas configurables para cada unidad. Es la base sobre la que se suman sensores, video y protocolos.</p>
-          <ul class="v4-lista"><li><span>Geocercas, puntos de interés y alertas de ruta</span></li><li><span>Botón de pánico y alertas de desconexión</span></li><li><span>Base para paro de motor según la unidad y el protocolo</span></li></ul>
-          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="productos.html?operacion=autotransporte-federal">Saber más</a></div>
+          <p class="v6-etiqueta">En todos los equipos</p>
+          <h2 id="respaldo-title" class="v6-titulo v6-titulo--m">El respaldo MOTUM</h2>
+          <div class="pd6-respaldo__acciones"><button type="button" class="s-btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar mi flota <span class="flecha" aria-hidden="true">→</span></button>
+          <a class="v6-enlace" href="servicio-tecnico.html">Servicio técnico <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
-      </div>
-      <div class="v4-panel v4-panel--texto" role="tabpanel" id="motumcore" aria-labelledby="tab-motumcore" tabindex="0" hidden>
-        <div>
-          <p class="v4-eyebrow">Computadora del motor</p>
-          <h3 class="v4-panel__nombre">MotumCore</h3>
-          <p class="v4-lead">Lee la computadora del motor (ECM) para convertir cada viaje en datos de consumo y mantenimiento.</p>
-          <ul class="v4-lista"><li><span>Combustible por viaje, operador y unidad</span></li><li><span>Ralentí, RPM altas y unidad detenida encendida</span></li><li><span>Códigos de falla clasificados por severidad</span></li></ul>
-          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="cotizador.html?producto=telematics">Saber más</a></div>
-        </div>
-      </div>
-      <div class="v4-panel v4-panel--texto" role="tabpanel" id="motumcam" aria-labelledby="tab-motumcam" tabindex="0" hidden>
-        <div>
-          <p class="v4-eyebrow">Video con inteligencia artificial</p>
-          <h3 class="v4-panel__nombre">MotumCam</h3>
-          <p class="v4-lead">Cámaras HD de 140° dentro y fuera de la cabina, con visión nocturna, asistencias de manejo y detección de distracciones.</p>
-          <ul class="v4-lista"><li><span>Celular, cinturón, fumar, comer y distracción</span></li><li><span>Riesgo de colisión, salida de carril, distancia y peatones</span></li><li><span>Almacenamiento local de 128 a 512 GB, 30 días en la nube y video en vivo</span></li></ul>
-          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="soluciones.html#seguridad-vial">Saber más</a></div>
-        </div>
-      </div>
-      <div class="v4-panel v4-panel--texto" role="tabpanel" id="remolques" aria-labelledby="tab-remolques" tabindex="0" hidden>
-        <div>
-          <p class="v4-eyebrow">La caja también conectada</p>
-          <h3 class="v4-panel__nombre">Remolques y frío</h3>
-          <p class="v4-lead">Remolque y Remolque frío localizan la caja y suman sensores de puertas, enganche y temperatura.</p>
-          <ul class="v4-lista"><li><span>Localización del remolque enganchado o no</span></li><li><span>Sensores de puertas y de quinta rueda</span></li><li><span>Temperatura para la cadena de frío</span></li></ul>
-          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="industrias.html#refrigerado">Saber más</a></div>
-        </div>
-      </div>
-      <div class="v4-panel v4-panel--texto" role="tabpanel" id="motumcloud" aria-labelledby="tab-motumcloud" tabindex="0" hidden>
-        <div>
-          <p class="v4-eyebrow">Una sola visibilidad</p>
-          <h3 class="v4-panel__nombre">MotumCloud</h3>
-          <p class="v4-lead">Reúne a tus proveedores de GPS y sus reglas en una sola plataforma, sin instalar equipo adicional. También para permisionarios.</p>
-          <ul class="v4-lista"><li><span>Proveedores y reglas unificados</span></li><li><span>Sin equipo adicional</span></li><li><span>Integración por API con más de 50 variables</span></li></ul>
-          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="industrias.html#flota-mixta">Saber más</a></div>
-        </div>
-      </div>
-      <div class="v4-panel v4-panel--texto" role="tabpanel" id="enlace-freightliner" aria-labelledby="tab-enlace-freightliner" tabindex="0" hidden>
-        <div>
-          <p class="v4-eyebrow">Telemática de fábrica para Freightliner</p>
-          <h3 class="v4-panel__nombre">Enlace Freightliner</h3>
-          <p class="v4-lead">Telemática, diagnóstico y rastreo para tractocamiones Freightliner, en alianza con Daimler Truck México. La versión 3.0 suma visión por computadora y mantenimiento predictivo.</p>
-          <ul class="v4-lista"><li><span>Telemática, diagnóstico y rastreo</span></li><li><span>Visión por computadora en la versión 3.0</span></li><li><span>Enlace Freightliner Academy para capacitación</span></li></ul>
-          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="soluciones.html#oem-freightliner">Saber más</a></div>
-        </div>
-      </div>
-      <div class="v4-panel v4-panel--texto" role="tabpanel" id="satelital" aria-labelledby="tab-satelital" tabindex="0" hidden>
-        <div>
-          <p class="v4-eyebrow">Redundancia</p>
-          <h3 class="v4-panel__nombre">Satelital y respaldo</h3>
-          <p class="v4-lead">Equipo satelital para ubicar la unidad sin cobertura celular y Backup, un equipo señuelo como segunda línea de rastreo.</p>
-          <ul class="v4-lista"><li><span>Localización sin señal celular</span></li><li><span>Comandos por satélite cuando la unidad cuenta con ese equipo</span></li><li><span>Equipo señuelo independiente</span></li></ul>
-          <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html">Cotizar <span class="flecha" aria-hidden="true">→</span></a><a class="s-btn s-btn--fantasma" href="industrias.html#alto-valor">Saber más</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="s-wrap pg-recorrido" id="recorrido" aria-labelledby="pd-rc-t">
-      <header class="s-encabezado">
-        <p class="s-eyebrow" data-revelar>Antes de elegir equipo</p>
-        <h2 id="pd-rc-t" class="s-h2" data-revelar style="--i:1">Empieza por el riesgo que quieres atender.</h2>
-        <p class="s-lead" data-revelar style="--i:2">Cada equipo existe para resolver un problema concreto de tu operación. Recorre cada riesgo y descubre qué equipo lo hace posible.</p>
-      </header>
-      <div data-recorrido data-revelar></div>
-    </section>
-
-    <section class="pd-section" id="pilares" aria-labelledby="pilares-title">
-      <div class="pd-section__head pd-section__head--center">
-        <h2 id="pilares-title" class="pd-h2">Encuentra lo que tu operación necesita</h2>
-      </div>
-      <div class="pd-pillar-tabs" role="tablist" aria-label="Pilares MOTUM">
-          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-rendimiento" aria-controls="pil-rendimiento" aria-selected="true"><i data-lucide="gauge"></i>Rendimiento</button>
-          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-seguridad" aria-controls="pil-seguridad" aria-selected="false" tabindex="-1"><i data-lucide="shield-check"></i>Seguridad</button>
-          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-monitoreo" aria-controls="pil-monitoreo" aria-selected="false" tabindex="-1"><i data-lucide="radar"></i>Monitoreo</button>
-          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-mantenimiento" aria-controls="pil-mantenimiento" aria-selected="false" tabindex="-1"><i data-lucide="wrench"></i>Mantenimiento</button>
-      </div>
-      <div class="pd-pillar-panel" role="tabpanel" id="pil-rendimiento" aria-labelledby="pil-tab-rendimiento">
-        <div class="pd-tile pd-tile--intro">
-          <div class="pd-tile__copy">
-            <p class="pd-tile__eyebrow">Rendimiento</p>
-            <h3 class="pd-tile__title">Cada litro y cada hora cuentan.</h3>
-            <p class="pd-tile__text">Combustible, RPM, ralentí y desempeño por operador, viaje o unidad, con datos de la computadora del motor.</p>
-          </div>
-        </div>
-        <article class="pd-shop pd-shop--hl">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Telematics</h3>
-          <p class="pd-shop__sub">Telemetría de motor</p>
-          <p class="pd-shop__desc">Telemetría avanzada para tractocamiones: lee los datos del ECM para reducir costos, prevenir fallas y proteger la unidad.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Lectura del ECM: odómetro, nivel de combustible, RPM, horas de motor, temperaturas y códigos de falla</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('telematics')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <h3 class="pd-shop__title">MotumCam</h3>
-          <p class="pd-shop__sub">Video con IA</p>
-          <p class="pd-shop__desc">Videotelemática con inteligencia artificial para medir y mejorar los hábitos de conducción.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Video Full HD del camino y del interior de la cabina</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('motumcam')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Track</h3>
-          <p class="pd-shop__sub">Rastreo y rutas</p>
-          <p class="pd-shop__desc">Rastreo confiable y simple. Tres versiones según tu unidad: Track (utilitarios), Track Estándar (ligeros y pesados) y Track Especializado (ligeras con arnés especializado).</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Localización en tiempo real y reportes automáticos</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
-          </div>
-        </article>
-      </div>
-      <div class="pd-pillar-panel" role="tabpanel" id="pil-seguridad" aria-labelledby="pil-tab-seguridad" hidden>
-        <div class="pd-tile pd-tile--intro">
-          <div class="pd-tile__copy">
-            <p class="pd-tile__eyebrow">Seguridad</p>
-            <h3 class="pd-tile__title">Protección en capas para la unidad, la carga y el operador.</h3>
-            <p class="pd-tile__text">Satélite donde no hay señal, rastreo de respaldo y video con IA que detecta fatiga y distracciones.</p>
-          </div>
-        </div>
-        <article class="pd-shop pd-shop--hl">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Híbrido</h3>
-          <p class="pd-shop__sub">Celular + satélite</p>
-          <p class="pd-shop__desc">Posicionamiento satelital cuando no hay cobertura celular y reconexión automática a la red celular al volver la señal.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Módulo satelital que se activa con baja o nula cobertura celular</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('hibrido')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum BackUp</h3>
-          <p class="pd-shop__sub">Rastreo de respaldo antirrobo</p>
-          <p class="pd-shop__desc">Equipo de rastreo adicional que mantiene la unidad localizable y te da más tiempo de reacción ante un intento de robo.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Respaldo de ubicación si el equipo principal es desconectado</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('backup')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <h3 class="pd-shop__title">MaxCam Plus</h3>
-          <p class="pd-shop__sub">Video con IA + telemetría</p>
-          <p class="pd-shop__desc">Monitoreo integral: video Full HD de carretera y cabina con telemetría en un solo dispositivo.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Detección de fatiga, distracciones y uso de celular</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('maxcam')">Ficha técnica</button>
-          </div>
-        </article>
-      </div>
-      <div class="pd-pillar-panel" role="tabpanel" id="pil-monitoreo" aria-labelledby="pil-tab-monitoreo" hidden>
-        <div class="pd-tile pd-tile--intro">
-          <div class="pd-tile__copy">
-            <p class="pd-tile__eyebrow">Monitoreo</p>
-            <h3 class="pd-tile__title">Toda tu flota a la vista, en tiempo real.</h3>
-            <p class="pd-tile__text">Ubicación, rutas, remolques, puertas y temperatura en una sola plataforma.</p>
-          </div>
-        </div>
-        <article class="pd-shop pd-shop--hl">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Track</h3>
-          <p class="pd-shop__sub">Rastreo y rutas</p>
-          <p class="pd-shop__desc">Rastreo confiable y simple. Tres versiones según tu unidad: Track (utilitarios), Track Estándar (ligeros y pesados) y Track Especializado (ligeras con arnés especializado).</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Localización en tiempo real y reportes automáticos</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Remolque</h3>
-          <p class="pd-shop__sub">Remolques, batería hasta 30 días</p>
-          <p class="pd-shop__desc">Seguimiento de remolques con diseño robusto a prueba de intemperie: ubicación, movimiento y evidencia de entrega.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Para cajas secas, jaulas, tolvas, planas, encortinados y refrigerados</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('remolque')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Sensores y accesorios</h3>
-          <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
-          <p class="pd-shop__desc">Accesorios que amplían lo que mide tu solución, según la unidad y la licencia.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Sensores de temperatura para cadena de frío</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('sensores')">Ficha técnica</button>
-          </div>
-        </article>
-      </div>
-      <div class="pd-pillar-panel pd-pillar-panel--wide" role="tabpanel" id="pil-mantenimiento" aria-labelledby="pil-tab-mantenimiento" hidden>
-        <div class="pd-tile pd-tile--intro">
-          <div class="pd-tile__copy">
-            <p class="pd-tile__eyebrow">Mantenimiento</p>
-            <h3 class="pd-tile__title">Preventivo y correctivo, con datos reales.</h3>
-            <p class="pd-tile__text">Códigos de falla del motor, alertas de mantenimiento y programas por kilometraje o por tiempo.</p>
-          </div>
-        </div>
-        <article class="pd-shop pd-shop--hl">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Telematics</h3>
-          <p class="pd-shop__sub">Telemetría de motor</p>
-          <p class="pd-shop__desc">Telemetría avanzada para tractocamiones: lee los datos del ECM para reducir costos, prevenir fallas y proteger la unidad.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Lectura del ECM: odómetro, nivel de combustible, RPM, horas de motor, temperaturas y códigos de falla</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('telematics')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Track</h3>
-          <p class="pd-shop__sub">Rastreo y rutas</p>
-          <p class="pd-shop__desc">Rastreo confiable y simple. Tres versiones según tu unidad: Track (utilitarios), Track Estándar (ligeros y pesados) y Track Especializado (ligeras con arnés especializado).</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Localización en tiempo real y reportes automáticos</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="pd-promo" aria-labelledby="promo-title">
-      <!-- V5: la página Productos no muestra precios. El carrito conserva su funcionamiento (src/data/tienda.js). -->
-      <div class="pd-promo__panel">
-        <p class="pd-promo__eyebrow">Compra en línea · Lanzamiento</p>
-        <h2 id="promo-title" class="pd-promo__title">Motum Tag</h2>
-        <div class="pd-promo__box">
-          <p class="pd-promo__box-label">Compra en línea</p>
-          <p>Rastreador súper pequeño y ligero, sin cables ni SIM, con 24 meses de servicio incluidos.</p>
-          <button type="button" class="pd-shop__btn" data-add-to-cart="tag">Agregar al carrito</button>
-          <button type="button" class="pd-shop__link" onclick="openSpecModal('tag')">Ficha técnica</button>
-        </div>
-      </div>
-      <div class="pd-promo__visual">
-        <p class="pd-promo__big"><span>servicio incluido</span>24 meses<small>sin cables ni SIM</small></p>
-      </div>
-    </section>
-
-    <section class="pd-tiles" aria-label="Destacados">
-      <a class="pd-tile pd-tile--top" href="#card-maxcam">
-        <div class="pd-tile__copy">
-          <h3 class="pd-tile__title">Ve lo que pasa en el camino y en la cabina</h3>
-          <p class="pd-tile__text">Video Full HD con IA que detecta fatiga, distracciones y uso del celular.</p>
-          <span class="pd-tile__btn">Ver video con IA</span>
-        </div>
-      </a>
-      <a class="pd-tile pd-tile--top" href="#card-hibrido">
-        <div class="pd-tile__copy">
-          <h3 class="pd-tile__title">Que tu carga nunca se pierda de vista</h3>
-          <p class="pd-tile__text">Satélite, equipo de respaldo y rastreo oculto para reaccionar a tiempo.</p>
-          <span class="pd-tile__btn">Ver antirrobo</span>
-        </div>
-      </a>
-    </section>
-
-    <nav class="pd-subnav" aria-label="Secciones de productos">
-      <div class="pd-subnav__inner">
-        <a href="#pilares">Por pilar</a>
-        <a href="#por-operacion">Por tipo de operación</a>
-        <a href="#equipos">Equipos y licencias</a>
-        <a href="#respaldo">Respaldo</a>
-      </div>
-    </nav>
-
-    <section class="pd-section" id="por-operacion" aria-labelledby="operacion-title">
-      <div class="pd-section__head">
-        <h2 id="operacion-title" class="pd-h2">¿Qué tipo de operación tienes?</h2>
-        <p class="pd-lead">Elige la que más se parece a la tuya. Si combinas varias, armamos la solución a la medida.</p>
-      </div>
-      <div class="pd-tablist" role="tablist" aria-label="Tipo de operación">
-        <div class="pd-sectors" role="presentation">
-        <button type="button" class="pd-sector" role="tab" id="tab-autotransporte-federal" aria-controls="sector-autotransporte-federal" aria-selected="true">
-          <i data-lucide="truck"></i><span><strong>Autotransporte federal de carga</strong><small>Tractocamiones, sencillos y fulles</small></span>
-        </button>
-        <button type="button" class="pd-sector" role="tab" id="tab-reparto" aria-controls="sector-reparto" aria-selected="false" tabindex="-1">
-          <i data-lucide="package"></i><span><strong>Reparto y última milla</strong><small>Rutas, entregas y visitas</small></span>
-        </button>
-        <button type="button" class="pd-sector" role="tab" id="tab-refrigerado" aria-controls="sector-refrigerado" aria-selected="false" tabindex="-1">
-          <i data-lucide="snowflake"></i><span><strong>Refrigerado</strong><small>Cadena de frío y perecederos</small></span>
-        </button>
-        <button type="button" class="pd-sector" role="tab" id="tab-alto-valor" aria-controls="sector-alto-valor" aria-selected="false" tabindex="-1">
-          <i data-lucide="shield"></i><span><strong>Carga de alto valor</strong><small>Rutas y mercancía de riesgo</small></span>
-        </button>
-        <button type="button" class="pd-sector" role="tab" id="tab-flota-mixta" aria-controls="sector-flota-mixta" aria-selected="false" tabindex="-1">
-          <i data-lucide="layers"></i><span><strong>Flota mixta o subcontratada</strong><small>Varios proveedores y viajes spot</small></span>
-        </button>
-        </div>
-        <div class="pd-sectors-more" role="presentation">
-          <span class="pd-sectors-more__label">También para</span>
-          <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-pasajeros" aria-controls="sector-pasajeros" aria-selected="false" tabindex="-1"><i data-lucide="bus"></i>Pasajeros</button>
-          <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-construccion" aria-controls="sector-construccion" aria-selected="false" tabindex="-1"><i data-lucide="hard-hat"></i>Construcción</button>
-          <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-utilitarios" aria-controls="sector-utilitarios" aria-selected="false" tabindex="-1"><i data-lucide="car"></i>Utilitarios</button>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-autotransporte-federal" aria-labelledby="tab-autotransporte-federal">
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Cada kilómetro cuesta. Mídelo todo.</h3>
-          <p class="pd-panel__desc">En carretera, el diésel, las horas de motor y la seguridad de cada caja definen tu margen.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Consumo de diésel y ralentí que no cuadran</li>
-            <li>Fallas de motor que te detienen en ruta</li>
-            <li>Fatiga y distracción en jornadas largas</li>
-            <li>No saber dónde quedó cada caja de un full</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="gauge"></i></span><div><strong>Indicadores del camión</strong><p>Combustible, RPM, horas de motor, temperaturas y códigos de falla, directo del ECM.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('telematics')">Motum Telematics <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye"></i></span><div><strong>Video con IA en cabina y carretera</strong><p>Detecta fatiga, distracciones y uso de celular, y alerta al operador.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('maxcam')">MaxCam Plus <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="container"></i></span><div><strong>Cada remolque localizado</strong><p>Rastreo de cada caja, con batería de hasta 30 días y sensor de desenganche.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('remolque')">Motum Remolque <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="satellite"></i></span><div><strong>Sin puntos ciegos en la ruta</strong><p>Cambia a satélite en tramos sin cobertura celular.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('hibrido')">Motum Híbrido <i data-lucide="arrow-right"></i></button></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-reparto" aria-labelledby="tab-reparto" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Que cada entrega llegue, y que lo sepas.</h3>
-          <p class="pd-panel__desc">En reparto lo que importa es la ruta: dónde está cada unidad, cuánto tarda con cada cliente y si se desvía.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Confirmar que se visitó a cada cliente</li>
-            <li>Desvíos y paradas no autorizadas</li>
-            <li>Tiempos muertos en carga y descarga</li>
-            <li>Golpes y manejo brusco en ciudad</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="route"></i></span><div><strong>Rutas y despacho de viajes</strong><p>Geocercas por cliente, despachos y cortes de viaje automáticos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="timer"></i></span><div><strong>Tiempos en cada parada</strong><p>Control de estancias y tiempos de carga y descarga.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="smartphone"></i></span><div><strong>App para el operador</strong><p>Rutas y despachos en el celular de tu equipo con Motum Driver.</p><a class="pd-kit__more" href="soluciones.html#card-app-driver">Motum Driver <i data-lucide="arrow-right"></i></a></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="video"></i></span><div><strong>Evidencia en video</strong><p>Cámara con IA para golpes, reclamos y seguros.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('motumcam')">MotumCam <i data-lucide="arrow-right"></i></button></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-refrigerado" aria-labelledby="tab-refrigerado" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">La temperatura correcta, de origen a destino.</h3>
-          <p class="pd-panel__desc">En refrigerado una puerta abierta o un grado de más puede costar toda la carga.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Cambios de temperatura en el trayecto</li>
-            <li>Puertas abiertas fuera de lugar</li>
-            <li>Cajas desenganchadas sin aviso</li>
-            <li>Demostrar a tu cliente que la carga viajó bien</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="thermometer"></i></span><div><strong>Temperatura y puertas</strong><p>Sensores de temperatura y de apertura de puertas.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('sensores')">Sensores y accesorios <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="container"></i></span><div><strong>Remolque refrigerado localizado</strong><p>Con batería propia, aunque la caja esté desenganchada.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('remolque')">Motum Remolque <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="gauge"></i></span><div><strong>Indicadores del tractocamión</strong><p>Combustible, horas de motor y fallas.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('telematics')">Motum Telematics <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="share-2"></i></span><div><strong>Datos para tu cliente</strong><p>Comparte la información con tus sistemas o los de tu cliente.</p><a class="pd-kit__more" href="soluciones.html#web-services">Web Services y API <i data-lucide="arrow-right"></i></a></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-alto-valor" aria-labelledby="tab-alto-valor" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Varias capas de protección para tu carga.</h3>
-          <p class="pd-panel__desc">Cuando la mercancía es atractiva, un solo GPS no basta: hace falta respaldo de comunicación y alguien que reaccione.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Inhibidores de señal (jammers)</li>
-            <li>Tramos sin cobertura celular</li>
-            <li>Sabotaje del equipo principal</li>
-            <li>Reaccionar a tiempo ante un intento de robo</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="satellite"></i></span><div><strong>Celular + satélite</strong><p>Pánico y paro de motor que funcionan incluso sin señal celular.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('hibrido')">Motum Híbrido <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="shield-check"></i></span><div><strong>Segunda línea de defensa</strong><p>Un segundo equipo que sigue localizando la unidad si desconectan el principal.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('backup')">Motum BackUp <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye-off"></i></span><div><strong>Rastreador oculto sin cables</strong><p>Plan B dentro de la cabina, el remolque o la mercancía.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('tag')">Motum Tag <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item pd-kit__item--ania"><span class="pd-kit__icon"><i data-lucide="sparkles"></i></span><div><strong>Alertas priorizadas por Ania</strong><p>Ania separa lo urgente para que tu equipo actúe primero.</p><a class="pd-kit__more" href="ania.html">Conocer a Ania <i data-lucide="arrow-right"></i></a></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-flota-mixta" aria-labelledby="tab-flota-mixta" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Toda tu operación en una sola pantalla.</h3>
-          <p class="pd-panel__desc">Si trabajas con equipos de distintos proveedores o con unidades de terceros, no necesitas varios sistemas.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Varias plataformas para ver una sola flota</li>
-            <li>Unidades subcontratadas sin rastreo</li>
-            <li>Activos que cambian de unidad</li>
-            <li>Información que se pierde entre sistemas</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="layers"></i></span><div><strong>Una sola plataforma</strong><p>Integra equipos de terceros y Enlace Freightliner.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('plug')">Motum Plug | Clon <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="radar"></i></span><div><strong>Viajes spot</strong><p>Rastreador sin cables ni SIM que se coloca en segundos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('tag')">Motum Tag <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="magnet"></i></span><div><strong>Activos móviles</strong><p>Equipo portátil con imanes y recargable.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('portatil')">Motum Portátil <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="share-2"></i></span><div><strong>Conecta tus sistemas</strong><p>Lleva los datos a tu ERP, TMS o torre de control.</p><a class="pd-kit__more" href="soluciones.html#web-services">Web Services y API <i data-lucide="arrow-right"></i></a></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-pasajeros" aria-labelledby="tab-pasajeros" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Pasajeros seguros, operadores atentos.</h3>
-          <p class="pd-panel__desc">En transporte de pasajeros, la conducción del operador es tu reputación: cada viaje tiene que llegar bien.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Fatiga y distracción al volante</li>
-            <li>Uso del celular mientras maneja</li>
-            <li>Exceso de velocidad</li>
-            <li>Evidencia ante reclamos y aseguradoras</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye"></i></span><div><strong>Video con IA en cabina y camino</strong><p>Detecta fatiga, distracciones y uso de celular, y alerta al operador.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('maxcam')">MaxCam Plus <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="radio"></i></span><div><strong>Transmisión en vivo</strong><p>Acompaña al operador durante toda la ruta desde tu centro de monitoreo.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('motumcam')">MotumCam <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="siren"></i></span><div><strong>Botón de pánico</strong><p>Para actuar de inmediato ante una emergencia en cabina.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="gauge"></i></span><div><strong>Velocidad y frenadas bruscas</strong><p>Alertas en tiempo real para corregir hábitos de manejo.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-construccion" aria-labelledby="tab-construccion" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Unidades y maquinaria bajo control, en cada obra.</h3>
-          <p class="pd-panel__desc">Entre obras, patios y caminos de terracería, tus unidades y equipos cambian de lugar todo el tiempo.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Maquinaria y equipos que cambian de obra</li>
-            <li>Robo de activos en obra o en patio</li>
-            <li>Uso de unidades fuera de horario</li>
-            <li>Mantenimiento que se pasa de fecha</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="map-pin"></i></span><div><strong>Rastreo de unidades</strong><p>Ubicación en tiempo real de camiones ligeros y pesados.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="magnet"></i></span><div><strong>Maquinaria y activos sin instalación</strong><p>Equipo portátil con imanes, recargable e intercambiable.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('portatil')">Motum Portátil <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye-off"></i></span><div><strong>Rastreador oculto</strong><p>Plan B contra robo, sin cables ni SIM.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('tag')">Motum Tag <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="wrench"></i></span><div><strong>Mantenimiento a tiempo</strong><p>Por kilometraje virtual o por tiempo.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-utilitarios" aria-labelledby="tab-utilitarios" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Control simple para tus vehículos de servicio.</h3>
-          <p class="pd-panel__desc">Para camionetas y vehículos utilitarios: saber dónde están, que se usen bien y que estén al día.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Uso del vehículo fuera de horario o de zona</li>
-            <li>Recorridos innecesarios que gastan gasolina</li>
-            <li>Mantenimiento olvidado</li>
-            <li>Manejo riesgoso del conductor</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="map-pin"></i></span><div><strong>Rastreo simple y confiable</strong><p>Ubicación en tiempo real y reportes automáticos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="bell"></i></span><div><strong>Movimientos no autorizados</strong><p>Alertas al entrar o salir de zonas, exceso de velocidad o desconexión.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="wrench"></i></span><div><strong>Mantenimiento por kilometraje</strong><p>Kilometraje virtual o por tiempo para no olvidar ningún servicio.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="video"></i></span><div><strong>Cámara con IA</strong><p>Video de camino y cabina, con conexión OBD-II para utilitarios.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('motumcam')">MotumCam <i data-lucide="arrow-right"></i></button></div></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="pd-section pd-section--soft pd-acc" id="accesorios" aria-label="Accesorios">
-      <div class="pd-acc__grid">
-        <a class="pd-tile pd-tile--side" href="#shelf-accesorios">
-          <div class="pd-tile__copy">
-            <h3 class="pd-tile__title">Completa tu equipo</h3>
-            <p class="pd-tile__text">Sensores y accesorios que amplían lo que mide tu solución.</p>
-            <span class="pd-tile__btn pd-tile__btn--outline">Ver accesorios</span>
-          </div>
-        </a>
-        <article class="pd-shop pd-shop--hl">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Sensores y accesorios</h3>
-          <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
-          <p class="pd-shop__desc">Accesorios que amplían lo que mide tu solución, según la unidad y la licencia.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Sensores de temperatura para cadena de frío</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('sensores')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Portátil</h3>
-          <p class="pd-shop__sub">Con imanes y recargable</p>
-          <p class="pd-shop__desc">Seguimiento rápido de activos: se coloca y retira con imanes, y se recarga para uso continuo.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Sin instalación fija: se intercambia entre unidades, contenedores o maquinaria</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('portatil')">Ficha técnica</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="pd-section" id="equipos" aria-labelledby="equipos-title">
-      <div class="pd-section__head">
-        <h2 id="equipos-title" class="pd-h2">Todos los equipos</h2>
-        <p class="pd-lead">El detalle de cada pieza, para tu equipo de mantenimiento o compras. Compatibles con las principales marcas: Freightliner, Kenworth, International, Volvo, Scania, Mercedes-Benz, Isuzu y más.</p>
-      </div>
-      <div class="pd-shop-carousel" data-shop-carousel>
-      <div class="pd-shop-track" tabindex="0" aria-label="Todos los equipos, desplázate para ver más">
-        <article class="pd-shop pd-shop--hl" id="card-tag">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Compra en línea</span><span class="pd-chip">Lanzamiento</span></div>
-          <h3 class="pd-shop__title">Motum Tag</h3>
-          <p class="pd-shop__sub">Rastreador sin cables ni SIM</p>
-          <p class="pd-shop__desc">Rastreador ultracompacto y sin cables que se localiza con la red Motum Network, sin tarjeta SIM. Pago único con 24 meses de servicio incluidos.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Sin renta mensual: pago único con 24 meses de servicio incluidos</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" data-add-to-cart="tag">Agregar al carrito</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('tag')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-core">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Telematics</h3>
-          <p class="pd-shop__sub">Telemetría de motor</p>
-          <p class="pd-shop__desc">Telemetría avanzada para tractocamiones: lee los datos del ECM para reducir costos, prevenir fallas y proteger la unidad.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Lectura del ECM: odómetro, nivel de combustible, RPM, horas de motor, temperaturas y códigos de falla</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('telematics')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-track">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Track</h3>
-          <p class="pd-shop__sub">Rastreo y rutas</p>
-          <p class="pd-shop__desc">Rastreo confiable y simple. Tres versiones según tu unidad: Track (utilitarios), Track Estándar (ligeros y pesados) y Track Especializado (ligeras con arnés especializado).</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Localización en tiempo real y reportes automáticos</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-hibrido">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Híbrido</h3>
-          <p class="pd-shop__sub">Celular + satélite</p>
-          <p class="pd-shop__desc">Posicionamiento satelital cuando no hay cobertura celular y reconexión automática a la red celular al volver la señal.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Módulo satelital que se activa con baja o nula cobertura celular</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('hibrido')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-maxcam">
-          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <h3 class="pd-shop__title">MaxCam Plus</h3>
-          <p class="pd-shop__sub">Video con IA + telemetría</p>
-          <p class="pd-shop__desc">Monitoreo integral: video Full HD de carretera y cabina con telemetría en un solo dispositivo.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Detección de fatiga, distracciones y uso de celular</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('maxcam')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-motumcam">
-          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <h3 class="pd-shop__title">MotumCam</h3>
-          <p class="pd-shop__sub">Video con IA</p>
-          <p class="pd-shop__desc">Videotelemática con inteligencia artificial para medir y mejorar los hábitos de conducción.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Video Full HD del camino y del interior de la cabina</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('motumcam')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-backup">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum BackUp</h3>
-          <p class="pd-shop__sub">Rastreo de respaldo antirrobo</p>
-          <p class="pd-shop__desc">Equipo de rastreo adicional que mantiene la unidad localizable y te da más tiempo de reacción ante un intento de robo.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Respaldo de ubicación si el equipo principal es desconectado</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('backup')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-remolque">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Remolque</h3>
-          <p class="pd-shop__sub">Remolques, batería hasta 30 días</p>
-          <p class="pd-shop__desc">Seguimiento de remolques con diseño robusto a prueba de intemperie: ubicación, movimiento y evidencia de entrega.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Para cajas secas, jaulas, tolvas, planas, encortinados y refrigerados</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('remolque')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="shelf-accesorios">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Sensores y accesorios</h3>
-          <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
-          <p class="pd-shop__desc">Accesorios que amplían lo que mide tu solución, según la unidad y la licencia.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Sensores de temperatura para cadena de frío</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('sensores')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-portatil">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Portátil</h3>
-          <p class="pd-shop__sub">Con imanes y recargable</p>
-          <p class="pd-shop__desc">Seguimiento rápido de activos: se coloca y retira con imanes, y se recarga para uso continuo.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Sin instalación fija: se intercambia entre unidades, contenedores o maquinaria</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('portatil')">Ficha técnica</button>
-          </div>
-        </article>
-        <article class="pd-shop" id="card-plug">
-          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <h3 class="pd-shop__title">Motum Plug | Clon</h3>
-          <p class="pd-shop__sub">Unifica equipos de otras marcas</p>
-          <p class="pd-shop__desc">Centraliza el monitoreo de unidades con equipos de distintos proveedores.</p>
-          <p class="pd-shop__aplica"><span>En tu operación</span>Plug: unidades con equipo de terceros que reportan en Enlace o Telematics</p>
-          <div class="pd-shop__actions">
-            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-            <button type="button" class="pd-shop__link" onclick="openSpecModal('plug')">Ficha técnica</button>
-          </div>
-        </article>
-        <div class="pd-shop pd-shop--cta">
-          <i data-lucide="messages-square"></i>
-          <h3 class="pd-shop__title">¿No sabes cuál elegir?</h3>
-          <p class="pd-shop__sub">Cuéntanos de tu flota y armamos la combinación para cada unidad.</p>
-          <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar mi flota</button>
-        </div>
-      </div>
-      <div class="pd-shop-controls">
-        <button type="button" class="pd-shop-arrow" data-dir="-1" aria-label="Equipos anteriores"><i data-lucide="chevron-left"></i></button>
-        <div class="pd-shop-dots" aria-hidden="true"></div>
-        <button type="button" class="pd-shop-arrow" data-dir="1" aria-label="Más equipos"><i data-lucide="chevron-right"></i></button>
-      </div>
-      </div>
-    </section>
-
-    <section class="pd-tiles" aria-label="Más de MOTUM">
-      <a class="pd-tile pd-tile--top pd-tile--ania" href="ania.html">
-        <div class="pd-tile__copy">
-          <p class="pd-tile__marca">Ania</p>
-          <h3 class="pd-tile__title">Todos tus equipos, conectados a un agente neuronal</h3>
-          <p class="pd-tile__text">La inteligencia artificial de MOTUM prioriza las alertas que sí requieren acción.</p>
-          <span class="pd-tile__btn">Conoce a Ania</span>
-        </div>
-      </a>
-      <a class="pd-tile pd-tile--top" href="#respaldo">
-        <div class="pd-tile__copy">
-          <h3 class="pd-tile__title">Instalación certificada en todo el país</h3>
-          <p class="pd-tile__text">En tu patio y sin detener tu operación, con centro de reacción ante robos.</p>
-          <span class="pd-tile__btn">Conoce el respaldo</span>
-        </div>
-      </a>
-    </section>
-
-    <section class="pd-section" id="respaldo" aria-labelledby="respaldo-title">
-      <div class="pd-section__head">
-        <h2 id="respaldo-title" class="pd-h2">Todos los equipos incluyen el respaldo MOTUM</h2>
-      </div>
-      <div class="pd-values">
-        <div class="pd-value"><i data-lucide="wrench"></i><h3>Instalación certificada</h3><p>Ingeniería de campo con cobertura nacional, en tu patio y sin detener tu operación.</p></div>
-        <div class="pd-value"><i data-lucide="headset"></i><h3>Centro de reacción</h3><p>Protocolos de paro de motor seguro y acompañamiento ante intentos de robo.</p></div>
-        <div class="pd-value"><i data-lucide="credit-card"></i><h3>Esquemas a 24 y 36 meses</h3><p>Equipo de contado o con licenciamiento mensual adaptado a tu flujo.</p></div>
-        <div class="pd-value pd-value--ania"><i data-lucide="sparkles"></i><h3>Conectado a Ania</h3><p>Los eventos de tus equipos llegan a Ania, que prioriza las alertas que sí requieren acción.</p></div>
+        <dl class="pd6-respaldo__lista">
+          <div><dt>Instalación certificada</dt><dd>Ingeniería de campo con cobertura nacional, en tu patio y sin detener tu operación.</dd></div>
+          <div><dt>Centro de reacción</dt><dd>Protocolos de paro de motor seguro y acompañamiento ante intentos de robo.</dd></div>
+          <div><dt>Esquemas a 24 y 36 meses</dt><dd>Equipo de contado o con licenciamiento mensual adaptado a tu flujo.</dd></div>
+          <div><dt>Conectado a Ania</dt><dd>Los eventos de tus equipos llegan a Ania, que prioriza las alertas que sí requieren acción.</dd></div>
+        </dl>
       </div>
     </section>
   </main>
@@ -804,6 +358,7 @@
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
   <script type="module" src="/src/js/v4/paginas.js"></script>
+  <script type="module" src="/src/js/v6/efectos.js"></script>
   <script>
     const specsData = {
   "telematics": {
@@ -1000,153 +555,55 @@
       if (e.key === 'Escape' && document.getElementById('spec-modal').classList.contains('open')) closeSpecModal();
     });
 
-    // Resalta la categoría visible en el submenú
-    const subLinks = Array.from(document.querySelectorAll('.pd-subnav a'));
-    const sections = subLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          subLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      sections.forEach(sec => io.observe(sec));
-    }
-    // Pestañas por tipo de operación
-    const tabs = Array.from(document.querySelectorAll('.pd-sector'));
-    function selectSector(tab, focus) {
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => selectSector(t));
-      t.addEventListener('keydown', (e) => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (d) { e.preventDefault(); selectSector(tabs[(i + d + tabs.length) % tabs.length], true); }
-      });
-    });
-    // Enlace directo: productos.html#sector-reparto
-    const tabFor = (key) => tabs.find(t => t.getAttribute('aria-controls') === 'sector-' + key);
-
-    // Carrusel de tipos de operación (portada)
-    const carousel = document.querySelector('.pd-banner');
-    const slides = Array.from(document.querySelectorAll('.pd-bslide'));
-    const dots = Array.from(document.querySelectorAll('.pd-banner__dot'));
-    let current = 0, timer = null;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function showSlide(i) {
-      current = (i + slides.length) % slides.length;
-      slides.forEach((s, n) => {
-        const on = n === current;
-        s.classList.toggle('is-active', on);
-        s.setAttribute('aria-hidden', on ? 'false' : 'true');
-        s.querySelectorAll('a, button').forEach(el => { el.tabIndex = on ? 0 : -1; });
-      });
-      dots.forEach((d, n) => {
-        d.classList.toggle('is-active', n === current);
-        if (n === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-      });
-    }
-    function play() { if (slides.length < 2) return; if (reduceMotion) { carousel && carousel.classList.add('is-paused'); return; } carousel && carousel.classList.remove('is-paused'); if (!timer) timer = setInterval(() => showSlide(current + 1), 6500); }
-    function pause() { clearInterval(timer); timer = null; carousel && carousel.classList.add('is-paused'); }
-    if (carousel) {
-      dots.forEach(d => d.addEventListener('click', () => { showSlide(+d.dataset.slide); pause(); }));
-      carousel.querySelectorAll('.pd-banner__arrow').forEach(b => b.addEventListener('click', () => { showSlide(current + +b.dataset.dir); pause(); }));
-      carousel.addEventListener('mouseenter', pause);
-      carousel.addEventListener('mouseleave', play);
-      carousel.addEventListener('focusin', pause);
-      play();
-    }
-    // "Ver solución": abre la pestaña de esa operación
-    document.querySelectorAll('[data-go-sector]').forEach(a => a.addEventListener('click', (e) => {
-      const t = tabFor(a.dataset.goSector);
-      if (!t) return;
-      e.preventDefault();
-      selectSector(t);
-      document.getElementById('por-operacion').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    }));
-
-    // productos.html?operacion=reparto → muestra la portada con esa operación y deja lista su pestaña
-    let fromQuery = new URLSearchParams(location.search).get('operacion');
-    if (fromQuery === 'largo-recorrido') fromQuery = 'autotransporte-federal'; // enlaces anteriores
-    if (fromQuery && tabFor(fromQuery)) {
-      selectSector(tabFor(fromQuery));
-      const idx = slides.findIndex(s => s.dataset.sector === fromQuery);
-      if (idx >= 0) showSlide(idx);
-      else requestAnimationFrame(() => document.getElementById('por-operacion').scrollIntoView());
-    }
-    // Enlaces antiguos con #sector-…
-    function sectorFromHash() {
-      const t = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
-      if (t) { selectSector(t); document.getElementById('por-operacion').scrollIntoView(); }
-    }
-    sectorFromHash();
-    window.addEventListener('hashchange', sectorFromHash);
-    // V4: sin parámetro ni ancla, la pestaña inicial sigue la operación del perfil (prioridad, no restricción)
-    if (!fromQuery && !location.hash) {
-      try {
-        const perfil = JSON.parse(localStorage.getItem('motum-visitante') || 'null');
-        let ind = perfil && perfil.industria;
-        if (ind === 'largo-recorrido') ind = 'autotransporte-federal';
-        if (ind && tabFor(ind)) selectSector(tabFor(ind));
-      } catch (e) { /* perfil ilegible: se conserva la pestaña por defecto */ }
-    }
-  </script>
-  <script>
-    // Carrusel de "Todos los equipos": flechas y puntitos por página
-    document.querySelectorAll('[data-shop-carousel]').forEach(box => {
-      const track = box.querySelector('.pd-shop-track');
-      const dots = box.querySelector('.pd-shop-dots');
-      const [prev, next] = box.querySelectorAll('.pd-shop-arrow');
-      const paso = () => {
-        const card = track.querySelector('.pd-shop');
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        const porVista = Math.max(1, Math.round((track.clientWidth + gap) / (card.offsetWidth + gap)));
-        return { ancho: (card.offsetWidth + gap) * porVista, paginas: Math.ceil(track.children.length / porVista) };
-      };
-      const pintar = () => {
-        const { ancho, paginas } = paso();
-        if (dots.children.length !== paginas) dots.innerHTML = '<span></span>'.repeat(paginas);
-        const actual = Math.min(paginas - 1, Math.round(track.scrollLeft / ancho));
-        Array.from(dots.children).forEach((d, i) => d.classList.toggle('is-active', i === actual));
-        prev.disabled = track.scrollLeft <= 4;
-        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      };
-      [prev, next].forEach(b => b.addEventListener('click', () => {
-        track.scrollBy({ left: paso().ancho * Number(b.dataset.dir), behavior: 'smooth' });
-      }));
-      track.addEventListener('scroll', () => requestAnimationFrame(pintar), { passive: true });
-      window.addEventListener('resize', pintar);
-      pintar();
-    });
-
-    // Pestañas de pilares (Rendimiento, Seguridad, Monitoreo, Mantenimiento)
-    (() => {
-      const tabs = Array.from(document.querySelectorAll('.pd-pillar-tab'));
-      const activar = (tab, foco) => {
-        tabs.forEach(t => {
+    // V6 · Recomendación por operación (?operacion=…, #sector-… o perfil del visitante): marca los equipos,
+    // abre su familia y enlaza a la operación completa en Industrias. No oculta nada del catálogo.
+    // Se ejecuta después de los módulos (pestañas de paginas.js), al cargar el documento.
+    addEventListener('DOMContentLoaded', () => {
+      const RECOMENDADOS = {"autotransporte-federal": ["telematics", "maxcam", "remolque", "hibrido"], "reparto": ["track", "motumcam"], "refrigerado": ["sensores", "remolque", "telematics"], "alto-valor": ["hibrido", "backup", "tag"], "flota-mixta": ["plug", "tag", "portatil"], "pasajeros": ["maxcam", "motumcam", "track"], "construccion": ["track", "portatil", "tag"], "utilitarios": ["track", "motumcam"]}; // en el orden del catálogo de cada operación
+      const NOMBRES = {"autotransporte-federal": "Autotransporte federal", "reparto": "Reparto y última milla", "refrigerado": "Refrigerado", "alto-valor": "Carga de alto valor", "flota-mixta": "Flota mixta", "construccion": "Construcción", "pasajeros": "Transporte de pasajeros", "utilitarios": "Utilitarios y servicios"};
+      const params = new URLSearchParams(location.search);
+      let op = params.get('operacion');
+      const hashSector = location.hash.match(/^#sector-([a-z-]+)$/);
+      if (!op && hashSector) op = hashSector[1];
+      if (op === 'largo-recorrido') op = 'autotransporte-federal';
+      const explicito = Boolean(op);
+      if (!op) {
+        try { const p = JSON.parse(localStorage.getItem('motum-visitante') || 'null'); op = p && p.industria; } catch (e) { op = null; }
+        if (op === 'largo-recorrido') op = 'autotransporte-federal';
+      }
+      if (!op || !RECOMENDADOS[op]) return;
+      const marcados = RECOMENDADOS[op].map((k) => document.querySelector(`[data-pd-producto="${k}"]`)).filter(Boolean);
+      marcados.forEach((art) => { art.classList.add('es-recomendado'); art.querySelector('[data-pd-recomendado]').hidden = false; });
+      const nota = document.querySelector('[data-pd-operacion]');
+      nota.querySelector('[data-pd-operacion-nombre]').textContent = NOMBRES[op] || op;
+      nota.querySelector('[data-pd-operacion-enlace]').href = `industrias.html#${op}`;
+      nota.hidden = false;
+      // Sin ancla de familia, se abre la familia del primer equipo recomendado
+      if (marcados[0] && !document.querySelector(`[role="tab"][aria-controls="${location.hash.slice(1)}"]`)) {
+        const panel = marcados[0].closest('[role="tabpanel"]');
+        const tab = panel && document.getElementById(panel.getAttribute('aria-labelledby'));
+        // Se elige la familia sin escribir el ancla en la URL (así la página no salta al catálogo al cargar)
+        if (tab) document.querySelectorAll('.pd6-tabs [role="tab"]').forEach((t) => {
           const on = t === tab;
-          t.setAttribute('aria-selected', on);
+          t.setAttribute('aria-selected', String(on));
           t.tabIndex = on ? 0 : -1;
           document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
         });
-        if (foco) tab.focus();
-      };
-      tabs.forEach((t, i) => {
-        t.addEventListener('click', () => activar(t));
-        t.addEventListener('keydown', e => {
-          const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-          if (n === undefined) return;
-          e.preventDefault();
-          activar(tabs[(n + tabs.length) % tabs.length], true);
-        });
-      });
-    })();
+        if (explicito) requestAnimationFrame(() => document.getElementById('familia').scrollIntoView());
+      }
+    });
+
+    // Enlaces internos (índice y guía): abren la familia correspondiente
+    document.querySelectorAll('[data-pd-ir]').forEach((a) => a.addEventListener('click', (ev) => {
+      const tab = document.getElementById('tab-' + a.dataset.pdIr);
+      if (!tab) return;
+      tab.click();
+      const destino = document.querySelector(a.getAttribute('href'));
+      if (destino && destino.getAttribute('role') !== 'tabpanel') {
+        ev.preventDefault();
+        requestAnimationFrame(() => destino.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
+      }
+    }));
   </script>
 </body>
 </html>
