@@ -19,3 +19,7 @@ Nota: Google Drive no es un CDN especializado. Para una web pública, puede apli
 ## Video de portada
 
 El video original no se incluye en esta entrega para reducir el tamaño. La portada usa una imagen fija. Para volver a mostrar video, será necesario proporcionar el enlace compartido del video alojado en Drive y comprobar que permite reproducción/streaming desde el navegador.
+
+## V5 · Video de portada HEADER.mp4
+
+El video de Drive `HEADER.mp4` (47.6 MB) no se pudo descargar desde el entorno de trabajo (límite de 10 MB del conector y dominio de descarga bloqueado). La portada ya tiene el espacio preparado: al copiar el MP4 H.264 sin audio en `public/videos/` y escribir su ruta en `public/videos/portada.json` (`"src": "videos/portada.mp4"`), se reproducirá silenciado, en bucle y sobre el póster. Detalles en `docs/v5/README.md`.

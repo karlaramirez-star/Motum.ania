@@ -21,19 +21,27 @@ async def estado(pg):
         fantasma: V.mallasCamion.filter(m=>m.material===V.fantasma).length, auto: V.controls.autoRotate};})()""")
 
 
+# V5: misma sesión y llegada interna (referer del propio sitio) para que la bienvenida obligatoria
+# no cubra el cotizador; la apertura de la bienvenida se prueba en e2e_v5.py.
+async def nuevo_contexto(b, **kw):
+    ctx = await b.new_context(**kw)
+    await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+    return ctx
+
+
 async def esperar_listo(pg):
     await pg.wait_for_selector('#configurador-3d-viewport.is-listo', timeout=120000)
     await pg.wait_for_timeout(1200)
 
 
 async def escritorio(b):
-    ctx = await b.new_context(viewport={'width': 1440, 'height': 900})
+    ctx = await nuevo_contexto(b, viewport={'width': 1440, 'height': 900})
     pg = await ctx.new_page()
     errores, fallidos = [], []
     pg.on('pageerror', lambda e: errores.append(str(e)))
     pg.on('response', lambda r: r.status >= 400 and fallidos.append(f'{r.status} {r.url}'))
     t0 = asyncio.get_event_loop().time()
-    await pg.goto(f'{BASE}/cotizador.html?debug3d')
+    await pg.goto(f'{BASE}/cotizador.html?debug3d', referer=f'{BASE}/productos.html')
     await esperar_listo(pg)
     ok('Modelo GLB cargado y escena lista', True, f'{asyncio.get_event_loop().time() - t0:.1f} s (WebGL por software)')
     info = await pg.evaluate("(()=>{const V=window.__visorMotum; let tri=0; V.modelo.traverse(o=>{if(o.isMesh){const n=o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3; tri+= n*(o.isInstancedMesh?o.count:1);}}); const s=V.tamano; return {mallas:V.mallasCamion.length, tri:Math.round(tri), largo:s.x.toFixed(2), alto:s.y.toFixed(2), ancho:s.z.toFixed(2), provisional:V.manifiesto.provisional};})()")
@@ -144,9 +152,9 @@ async def escritorio(b):
 
 
 async def enlace_legado(b):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx = await nuevo_contexto(b, viewport={'width': 1280, 'height': 800})
     pg = await ctx.new_page()
-    await pg.goto(f'{BASE}/cotizador.html?producto=maxcam&volver=productos.html&desde=Productos')
+    await pg.goto(f'{BASE}/cotizador.html?producto=maxcam&volver=productos.html&desde=Productos', referer=f'{BASE}/productos.html')
     await pg.wait_for_selector('.product-toggle-card[data-prod="maxcam"].selected')
     destacada = await pg.locator('.product-toggle-card[data-prod="maxcam"]').get_attribute('class')
     ok('Enlaces existentes ?producto= siguen funcionando', 'is-destacada' in destacada and 'volver=' in pg.url)
@@ -154,9 +162,9 @@ async def enlace_legado(b):
 
 
 async def movil(b):
-    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    ctx = await nuevo_contexto(b, viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     pg = await ctx.new_page()
-    await pg.goto(f'{BASE}/cotizador.html?debug3d&productos=track,maxcam,hibrido')
+    await pg.goto(f'{BASE}/cotizador.html?debug3d&productos=track,maxcam,hibrido', referer=f'{BASE}/productos.html')
     await esperar_listo(pg)
     await pg.screenshot(path=OUT + '09_movil_inicio.png')
     stage = await pg.locator('#configurador-3d-viewport').bounding_box()
@@ -194,9 +202,9 @@ async def movil(b):
 
 
 async def movimiento_reducido(b):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+    ctx = await nuevo_contexto(b, viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
     pg = await ctx.new_page()
-    await pg.goto(f'{BASE}/cotizador.html?debug3d')
+    await pg.goto(f'{BASE}/cotizador.html?debug3d', referer=f'{BASE}/productos.html')
     await esperar_listo(pg)
     await pg.wait_for_timeout(8000)
     st = await estado(pg)
@@ -205,9 +213,9 @@ async def movimiento_reducido(b):
     st2 = await estado(pg)
     ok('Movimiento reducido: sin autorrotación y cambios de vista instantáneos', (not st['auto']) and math.dist(s0, st2['cam']) > 3)
     await ctx.close()
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx = await nuevo_contexto(b, viewport={'width': 1280, 'height': 800})
     pg = await ctx.new_page()
-    await pg.goto(f'{BASE}/cotizador.html?debug3d')
+    await pg.goto(f'{BASE}/cotizador.html?debug3d', referer=f'{BASE}/productos.html')
     await esperar_listo(pg)
     await pg.wait_for_timeout(8500)
     st = await estado(pg)
@@ -216,10 +224,10 @@ async def movimiento_reducido(b):
 
 
 async def error_carga(b):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 800})
+    ctx = await nuevo_contexto(b, viewport={'width': 1280, 'height': 800})
     pg = await ctx.new_page()
     await pg.route('**/modelos/*.glb', lambda r: r.fulfill(status=404, body='no'))
-    await pg.goto(f'{BASE}/cotizador.html')
+    await pg.goto(f'{BASE}/cotizador.html', referer=f'{BASE}/productos.html')
     await pg.wait_for_selector('#cfg-error:not([hidden])', timeout=60000)
     await pg.screenshot(path=OUT + '12_error_carga.png')
     await pg.locator('.product-toggle-card[data-prod="maxcam"]').click()

@@ -1,4 +1,6 @@
-"""Pruebas de aceptación V4 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v4.py"""
+"""Pruebas de aceptación V5 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v5.py
+Amplía la suite V4: bienvenida obligatoria, audio, video de portada, productos editoriales,
+páginas de soporte, socios, integración ERP y menú. Requiere `npx vite preview --port 4173`."""
 import asyncio, json, sys, hashlib, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuentes import rutas
@@ -36,9 +38,23 @@ def vigilar(pg):
 abierta = "!!document.querySelector('.bv-capa.is-open')"
 
 
-async def lista(pg, timeout=45000):
+async def lista(pg, timeout=120000):
     await pg.wait_for_function("['lista','resultado'].includes(document.querySelector('.bv-capa')?.dataset.fase)", timeout=timeout)
     await pg.wait_for_timeout(700)
+
+
+async def avanzar(pg, paso_actual):
+    """Las opciones avanzan solas al elegirlas; solo se pulsa Continuar si el paso no cambió."""
+    await pg.wait_for_timeout(900)
+    if await pg.evaluate("document.querySelector('.bv-form').dataset.paso") == str(paso_actual):
+        await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(700)
+
+
+async def completar(pg, tipo, industria, buscar, estado):
+    await pg.click(f'.bv-form label:has([name=tipo][value={tipo}])'); await avanzar(pg, 1)
+    await pg.click(f'.bv-form label:has([name=industria][value={industria}])'); await avanzar(pg, 2)
+    await pg.fill('[data-bv-buscar]', buscar); await pg.click(f'.bv-op-estado:has([value="{estado}"])')
+    await pg.wait_for_timeout(500)
 
 
 # ------------------------------------------------------------------
@@ -57,45 +73,48 @@ async def visitante_nuevo(b):
     ok('Ventana de vidrio ≈72–78 % del ancho, centrada, con el encabezado visible detrás',
        0.70 <= geo['w'] <= 0.80 and 0.45 <= geo['cx'] <= 0.55 and geo['top'] >= geo['header'] - 2, geo)
     ok('Sin letras ANIA deformadas; la palabra Ania solo como SVG oficial', geo['letras'] == 0 and geo['logoAnia'], geo)
+    oblig = await pg.evaluate("""[document.querySelectorAll('.bv-capa [data-bv-cerrar], .bv-capa .bv-cerrar, .bv-capa [aria-label^="Cerrar"]').length,
+       document.querySelector('.bv-progreso')?.textContent.replace(/\\s+/g,' ').trim(), document.querySelector('main').inert]""")
+    ok('Formulario obligatorio: sin botón de cerrar, progreso «Paso 1 de 3» y la página inerte detrás', oblig[0] == 0 and oblig[1] == 'Paso 1 de 3' and oblig[2] is True, oblig)
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
+    await pg.mouse.click(8, 860); await pg.wait_for_timeout(400)
+    ok('Escape y clic fuera de la ventana no cierran la bienvenida', await pg.evaluate(abierta))
     await pg.screenshot(path=OUT + 'bienvenida_abierta_1440.jpg', type='jpeg', quality=82)
-    # Paso 1 → 3
-    await pg.click('.bv-form [name=tipo][value=nuevo]', force=True)
-    await pg.click('.bv-form .bv-siguiente')
-    await pg.click('.bv-form [name=industria][value=refrigerado]', force=True)
-    await pg.click('.bv-form .bv-siguiente')
-    await pg.fill('[data-bv-buscar]', 'fuera')
-    await pg.wait_for_timeout(200)
+    await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(400)
+    v = await pg.evaluate("[document.querySelector('.bv-form').dataset.paso, !document.querySelector('.bv-error').hidden]")
+    ok('Validación: sin respuesta no avanza y muestra el aviso', v == ['1', True], v)
+    await pg.click('.bv-form label:has([name=tipo][value=nuevo])'); await avanzar(pg, 1)
+    await pg.click('.bv-form label:has([name=industria][value=refrigerado])'); await avanzar(pg, 2)
+    await pg.fill('[data-bv-buscar]', 'fuera'); await pg.wait_for_timeout(200)
     fuera = await pg.evaluate("[...document.querySelectorAll('.bv-op-estado:not([hidden])')].map(e => e.textContent.trim())")
     ok('Catálogo de estados conserva "Fuera de México"', any('Fuera de México' in x for x in fuera), fuera)
-    await pg.fill('[data-bv-buscar]', 'vera')
-    await pg.click('.bv-op-estado:has([value="Veracruz"])')
+    await pg.fill('[data-bv-buscar]', 'vera'); await pg.click('.bv-op-estado:has([value="Veracruz"])')
+    await pg.wait_for_timeout(500)
+    boton = await pg.evaluate("document.querySelector('.bv-form .bv-siguiente').textContent.trim()")
+    ok('Último paso: el botón final dice «Entrar a MOTUM»', boton == 'Entrar a MOTUM', boton)
     url0 = pg.url
     await pg.click('.bv-form .bv-siguiente')
     await pg.wait_for_function(f"!{abierta}", timeout=15000)
     perfil = await pg.evaluate("JSON.parse(localStorage.getItem('motum-visitante'))")
-    ok('Perfil guardado en "motum-visitante" con la misma estructura y la página no cambia',
-       perfil['tipo'] == 'nuevo' and perfil['industria'] == 'refrigerado' and perfil['estado'] == 'Veracruz' and 'fecha' in perfil and pg.url == url0, perfil)
-    datos = await pg.evaluate("[document.documentElement.dataset.industria, document.querySelector('[data-operacion-actual]')?.textContent, document.querySelector('.h-lead[data-p]')?.textContent]")
-    ok('Al guardar se personaliza todo el sitio (html, encabezado y portada)', datos[0] == 'refrigerado' and 'Refrigerado' in (datos[1] or '') and 'frío' in (datos[2] or ''), datos)
+    ok('Perfil guardado en "motum-visitante" (estructura compatible) y la página no cambia',
+       perfil['tipo'] == 'nuevo' and perfil['industria'] == 'refrigerado' and perfil['estado'] == 'Veracruz' and 'fecha' in perfil and 'confirmado' in perfil and pg.url == url0, perfil)
+    datos = await pg.evaluate("[document.documentElement.dataset.industria, document.querySelector('[data-operacion-actual]')?.textContent, document.querySelector('main').inert, document.body.classList.contains('welcome-locked')]")
+    ok('Al entrar se personaliza el sitio y la página vuelve a ser usable', datos[0] == 'refrigerado' and 'Refrigerado' in (datos[1] or '') and not datos[2] and not datos[3], datos)
     await pg.screenshot(path=OUT + 'bienvenida_cerrada_1440.jpg', type='jpeg', quality=82)
     # Navegación interna: no se vuelve a abrir
-    await pg.goto(f'{BASE}/productos.html')  # navegación interna (tipo "navigate", no recarga)
-    await pg.wait_for_timeout(800)
-    await pg.click('a.logo, header a[href="index.html"]')
-    await pg.wait_for_load_state('load')
-    await pg.wait_for_timeout(2500)
-    ok('Navegación interna en la misma visita: no se reabre', not await pg.evaluate(abierta))
+    await pg.click('header a[href="productos.html"]', force=True) if await pg.locator('header a[href="productos.html"]:visible').count() else await pg.evaluate("location.href='productos.html'")
+    await pg.wait_for_load_state('load'); await pg.wait_for_timeout(1200)
+    ok('Navegación interna (Productos): no se reabre', not await pg.evaluate(abierta), pg.url)
+    await pg.click('header a.brand-logo')
+    await pg.wait_for_load_state('load'); await pg.wait_for_timeout(2500)
+    ok('Regreso al inicio por navegación interna: no se reabre', not await pg.evaluate(abierta))
     await pg.reload()
     await pg.wait_for_selector('.bv-capa.is-open', timeout=15000)
     ok('Recarga del inicio: se vuelve a mostrar', True)
     await lista(pg)
-    res = await pg.evaluate("[!document.querySelector('.bv-resumen')?.hidden, document.querySelector('.bv-resumen')?.textContent.replace(/\\s+/g,' ')]")
-    ok('Visitante con perfil: resumen para confirmar con sus datos', res[0] and 'Refrigerado' in res[1] and 'Veracruz' in res[1], res[1][:160])
-    await pg.screenshot(path=OUT + 'bienvenida_resumen_1440.jpg', type='jpeg', quality=82)
-    await pg.click('[data-bv-modificar]')
-    await pg.wait_for_timeout(600)
-    pre = await pg.evaluate("[document.querySelector('.bv-form').dataset.paso, document.querySelector('[name=industria]:checked')?.value, document.querySelector('[name=tipo]:checked')?.value]")
-    ok('"Cambiar mi operación" abre el formulario precargado sin perder datos', pre[0] == '2' and pre[1] == 'refrigerado' and pre[2] == 'nuevo', pre)
+    pre = await pg.evaluate("[document.querySelector('.bv-form').dataset.paso, document.querySelector('[name=tipo]:checked')?.value, document.querySelector('[name=industria]:checked')?.value, document.querySelector('[name=estado]:checked')?.value]")
+    ok('Con perfil guardado: el formulario aparece precargado y se confirma de nuevo desde el paso 1', pre == ['1', 'nuevo', 'refrigerado', 'Veracruz'], pre)
+    await pg.screenshot(path=OUT + 'bienvenida_precargada_1440.jpg', type='jpeg', quality=82)
     ok('Sin errores de JavaScript (visitante nuevo)', not errs, errs)
     await ctx.close()
 
@@ -104,19 +123,16 @@ async def cambio_operacion(b):
     ctx = await contexto(b, perfil={'tipo': 'nuevo', 'industria': 'autotransporte-federal', 'estado': 'Puebla', 'fecha': '2026-12-01'})
     await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
     pg = await ctx.new_page(); errs = vigilar(pg)
-    await pg.goto(f'{BASE}/soluciones.html')
+    await pg.goto(f'{BASE}/soluciones.html', referer=f'{BASE}/index.html')
     await pg.wait_for_timeout(1500)
-    ok('Fuera del inicio no se abre sola', not await pg.evaluate(abierta))
+    ok('Navegación interna a otra página institucional: no se abre sola', not await pg.evaluate(abierta))
     await pg.click('.btn-operacion')
     await pg.wait_for_selector('.bv-capa.is-open', timeout=10000)
     await lista(pg)
     pre = await pg.evaluate("[document.querySelector('.bv-form').dataset.paso, document.querySelector('[name=industria]:checked')?.value]")
     ok('Botón global "Cambiar mi operación" abre el mismo formulario precargado', pre == ['2', 'autotransporte-federal'], pre)
-    await pg.click('.bv-form [name=industria][value=reparto]', force=True)
+    await pg.click('.bv-form label:has([name=industria][value=reparto])'); await avanzar(pg, 2)
     await pg.click('.bv-form .bv-siguiente')
-    await pg.wait_for_timeout(800)
-    if await pg.evaluate("document.querySelector('.bv-form').dataset.paso === '3' && document.querySelector('.bv-capa').dataset.fase !== 'resultado'"):
-        await pg.click('.bv-form .bv-siguiente')
     await pg.wait_for_function(f"!{abierta}", timeout=15000)
     d = await pg.evaluate("[location.pathname, document.documentElement.dataset.industria, document.documentElement.dataset.eje]")
     ok('Tras guardar se queda en la página actual y actualiza el perfil', d[0].endswith('soluciones.html') and d[1] == 'reparto' and d[2] == 'eficiencia', d)
@@ -129,18 +145,63 @@ async def cambio_operacion(b):
     await ctx.close()
 
 
-async def voz(b):
+# Las voces usan objetos Audio() fuera del DOM: se registran todos los medios que llaman a play()
+MEDIOS = "window.__medios = new Set(); const _play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function (...a) { window.__medios.add(this); return _play.apply(this, a) }"
+SONANDO = "[...(window.__medios || [])].filter(a => !a.paused && !a.ended).map(a => a.currentSrc.split('/').pop())"
+ESTADO_VOZ = f"[window.__motumVozFormulario?.estado, window.__motumVozEntrada?.estado ?? null, ({SONANDO}).length]"
+
+
+async def audio(b):
+    """Formulario_ANIA y Bienvenido a MOTUM: autoplay, bloqueo, controles y sin superposición."""
+    # 1) Navegador que bloquea el autoplay con sonido
+    b2 = await b.browser_type.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=[a for a in ARGS if 'autoplay' not in a])
+    try:
+        ctx = await contexto(b2)
+        await ctx.add_init_script(MEDIOS)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html')
+        await pg.wait_for_function("window.__motumVozFormulario && ['bloqueado','reproduciendo','fin'].includes(window.__motumVozFormulario.estado)", timeout=30000)
+        e = await pg.evaluate(ESTADO_VOZ)
+        vis = await pg.evaluate("(() => { const v = document.querySelector('.bv-voz'); const r = v.getBoundingClientRect(); return [v.dataset.estado, r.width > 0 && r.height > 0, !!v.querySelector('[data-voz-volumen]')] })()")
+        ok('Autoplay bloqueado: el audio queda en «bloqueado» con un control visible (sin silenciar para forzarlo)', e[0] == 'bloqueado' and vis[0] == 'bloqueado' and vis[1] and vis[2], [e, vis])
+        await lista(pg)
+        await pg.click('.bv-form label:has([name=tipo][value=nuevo])')
+        await pg.wait_for_function("window.__motumVozFormulario.estado === 'reproduciendo'", timeout=10000)
+        src = await pg.evaluate(SONANDO)
+        ok('Primera interacción válida: Formulario_ANIA empieza a sonar', 'formulario-ania.wav' in src, src)
+        await pg.screenshot(path=OUT + 'bienvenida_audio_bloqueado_1440.jpg', type='jpeg', quality=82)
+        await pg.click('.bv-voz__boton'); await pg.wait_for_timeout(300)
+        pausa = await pg.evaluate("window.__motumVozFormulario.estado")
+        ok('Control de voz: pausa y reanuda', pausa == 'pausa', pausa)
+        ok('Sin errores de JavaScript (autoplay bloqueado)', not errs, errs)
+        await ctx.close()
+    finally:
+        await b2.close()
+    # 2) Autoplay permitido
     ctx = await contexto(b)
+    await ctx.add_init_script(MEDIOS)
     pg = await ctx.new_page(); errs = vigilar(pg)
     await pg.goto(f'{BASE}/index.html')
+    await pg.wait_for_function("window.__motumVozFormulario && ['reproduciendo','fin'].includes(window.__motumVozFormulario.estado)", timeout=30000)
+    ok('Autoplay permitido: Formulario_ANIA se reproduce al abrir', True, await pg.evaluate(ESTADO_VOZ))
     await lista(pg)
-    await pg.click('.bv-voz__boton')
-    await pg.wait_for_function("document.querySelector('.bv-voz').dataset.estado === 'reproduciendo'", timeout=15000)
-    await pg.wait_for_timeout(2500)
-    d = await pg.evaluate("[window.__aniaBienvenida?.estado(), window.__aniaBienvenida?.nivel(), performance.getEntriesByType('resource').map(e => e.name.split('/').pop()).filter(n => n.endsWith('.mp3'))]")
-    ok('Voz oficial: reproduce public/audio/ania-bienvenida.mp3 y la presencia habla con la señal real', d[0] == 'hablando' and 'ania-bienvenida.mp3' in d[2], d)
-    await pg.screenshot(path=OUT + 'bienvenida_voz_1440.jpg', type='jpeg', quality=82)
-    ok('Sin errores de JavaScript (voz)', not errs, errs)
+    await completar(pg, 'cliente', 'reparto', 'pue', 'Puebla')
+    # Volver a reproducir el formulario y entrar mientras suena: debe detenerse y dar paso a la entrada
+    if await pg.evaluate("window.__motumVozFormulario.estado") != 'reproduciendo':
+        await pg.evaluate("window.__motumVozFormulario.reproducir()"); await pg.wait_for_timeout(300)
+    await pg.click('.bv-form .bv-siguiente')
+    await pg.wait_for_function("window.__motumVozEntrada && window.__motumVozEntrada.estado === 'reproduciendo'", timeout=10000)
+    e = await pg.evaluate(ESTADO_VOZ)
+    src = await pg.evaluate(SONANDO)
+    ok('«Entrar a MOTUM»: suena Bienvenido a MOTUM y el formulario se detiene (una sola voz a la vez)', e[0] != 'reproduciendo' and e[1] == 'reproduciendo' and e[2] == 1 and src == ['bienvenido-a-motum.wav'], [e, src])
+    dock = await pg.evaluate("(() => { const d = document.querySelector('.bv-dock'); return d && [!!d.querySelector('ania-presencia'), !!d.querySelector('[data-voz-volumen]'), !!d.querySelector('.bv-voz__boton')] })()")
+    ok('La presencia de Ania acompaña la voz de entrada con controles de reproducción y volumen', dock == [True, True, True], dock)
+    await pg.wait_for_function(f"!{abierta}", timeout=15000)
+    await pg.screenshot(path=OUT + 'entrada_voz_1440.jpg', type='jpeg', quality=82)
+    import hashlib as _h
+    huellas = {f: _h.sha256(open(REPO + 'public/audio/' + f, 'rb').read()).hexdigest()[:16] for f in ('formulario-ania.wav', 'bienvenido-a-motum.wav')}
+    ok('Grabaciones originales sin alterar (mismo SHA-256 que los archivos entregados)', huellas == {'formulario-ania.wav': 'c0c67449aacaea8c', 'bienvenido-a-motum.wav': 'af92d9ed2295ff70'}, huellas)
+    ok('Sin errores de JavaScript (audio)', not errs, errs)
     await ctx.close()
 
 
@@ -173,7 +234,7 @@ async def portada(b, w=1440, h=900):
     t = await pg.evaluate("document.querySelector('[data-eco-titulo]').textContent")
     ok(f'[{w}] Diagrama del ecosistema interactivo', t == 'MotumCloud', t)
     # Sin scroll-jacking: wheel nativo avanza
-    await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(500)
+    await pg.evaluate("scrollTo({ top: 0, behavior: 'instant' })"); await pg.wait_for_timeout(1500)
     await pg.mouse.move(w / 2, h / 2)
     await pg.mouse.wheel(0, 600); await pg.wait_for_timeout(1500)
     sy = await pg.evaluate('scrollY')
@@ -201,7 +262,8 @@ async def sin_webgl(b):
 async def paginas(b):
     ctx = await contexto(b, perfil={'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Puebla', 'fecha': '2026-12-01'})
     await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
-    todas = ['index', 'productos', 'soluciones', 'industrias', 'tecnologia', 'innovacion', 'nosotros', 'casos-exito', 'socios', 'cotizador', 'soporte', 'blog', 'recursos', 'ania']
+    todas = ['index', 'productos', 'soluciones', 'industrias', 'tecnologia', 'innovacion', 'nosotros', 'casos-exito', 'socios', 'cotizador', 'soporte', 'blog', 'recursos', 'ania',
+             'centro-de-soluciones', 'customer-success', 'centro-de-inteligencia', 'servicio-tecnico']
     fallos = {}
     for n in todas:
         pg = await ctx.new_page(); errs = vigilar(pg)
@@ -209,7 +271,7 @@ async def paginas(b):
         h1 = await pg.evaluate("document.querySelectorAll('h1').length")
         if r.status != 200 or errs or h1 < 1: fallos[n] = [r.status, errs, h1]
         await pg.close()
-    ok('Las 14 páginas cargan sin errores y con un h1', not fallos, fallos)
+    ok('Las 18 páginas cargan sin errores y con un h1', not fallos, fallos)
     # Anclas del menú y del sitio
     pg = await ctx.new_page()
     await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
@@ -248,55 +310,49 @@ async def paginas(b):
 
 
 async def apertura_recurrente(b):
-    """Escenarios 1–7 de apertura de la bienvenida."""
+    """Escenarios de apertura: primera entrada, navegación interna, recarga, entrada externa, nueva sesión y ANIA."""
     ctx = await contexto(b)
     async def externo(route):
-        await route.fulfill(status=200, content_type='text/html', body=f'<!doctype html><title>Externo</title><a id="volver" href="{BASE}/index.html">Volver a Motum</a>')
+        await route.fulfill(status=200, content_type='text/html', body=f'<!doctype html><title>Externo</title><a id="volver" href="{BASE}/soluciones.html">Volver a MOTUM</a>')
     await ctx.route('https://externo.test/**', externo)
     pg = await ctx.new_page(); errs = vigilar(pg)
     await pg.goto(f'{BASE}/index.html')
     await pg.wait_for_selector('.bv-capa.is-open', timeout=15000)
     ok('Apertura 1 · Primera entrada al sitio: aparece la bienvenida', True)
     await lista(pg)
-    await pg.click('.bv-form label:has([name=tipo][value=nuevo])'); await pg.wait_for_timeout(900)
-    if await pg.evaluate("document.querySelector('.bv-form').dataset.paso") == '1': await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(900)
-    await pg.click('.bv-form label:has([name=industria][value=construccion])'); await pg.wait_for_timeout(900)
-    if await pg.evaluate("document.querySelector('.bv-form').dataset.paso") == '2': await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(900)
-    await pg.fill('[data-bv-buscar]', 'oaxa'); await pg.click('.bv-op-estado:has([value="Oaxaca"])')
-    await pg.wait_for_timeout(900)
-    if await pg.evaluate(abierta) and await pg.evaluate("document.querySelector('.bv-capa').dataset.fase") != 'resultado':
-        await pg.click('.bv-form .bv-siguiente')
+    await completar(pg, 'nuevo', 'construccion', 'oaxa', 'Oaxaca')
+    await pg.click('.bv-form .bv-siguiente')
     await pg.wait_for_function(f"!{abierta}", timeout=15000)
     perfil = await pg.evaluate("JSON.parse(localStorage.getItem('motum-visitante'))")
-    ok('Apertura 2 · Guardar preferencias conserva el perfil en "motum-visitante"', perfil and perfil['industria'] == 'construccion' and perfil['estado'] == 'Oaxaca', perfil)
-    await pg.click('header a[href="productos.html"]', force=True) if await pg.locator('header a[href="productos.html"]:visible').count() else await pg.evaluate("location.href='productos.html'")
+    ok('Apertura 2 · Entrar a MOTUM conserva el perfil en "motum-visitante"', perfil and perfil['industria'] == 'construccion' and perfil['estado'] == 'Oaxaca', perfil)
+    await pg.evaluate("location.href='soluciones.html'")
     await pg.wait_for_load_state('load'); await pg.wait_for_timeout(1500)
-    ok('Apertura 3 · Navegar a Productos: no se abre', pg.url.endswith('productos.html') and not await pg.evaluate(abierta), pg.url)
-    await pg.click('header a.brand-logo')
-    await pg.wait_for_load_state('load'); await pg.wait_for_timeout(2500)
-    ok('Apertura 4 · Regresar al Inicio por navegación interna: no se abre', pg.url.endswith('index.html') and not await pg.evaluate(abierta), pg.url)
+    ok('Apertura 3 · Navegar a Soluciones: no se abre', pg.url.endswith('soluciones.html') and not await pg.evaluate(abierta), pg.url)
     await pg.reload()
     await pg.wait_for_selector('.bv-capa.is-open', timeout=15000)
-    ok('Apertura 5 · Recargar el Inicio: vuelve a abrirse', True)
+    ok('Apertura 4 · Recargar otra página institucional: se muestra también', True)
     await lista(pg)
-    res = await pg.evaluate("[!document.querySelector('.bv-resumen').hidden, document.querySelector('.bv-resumen').textContent.replace(/\\s+/g,' ')]")
-    ok('Con perfil guardado: resumen con las respuestas precargadas', res[0] and 'Construcción' in res[1] and 'Oaxaca' in res[1], res[1][:140])
-    await pg.click('[data-bv-confirmar]')
+    await pg.click('.bv-form label:has([name=tipo][value=nuevo])'); await avanzar(pg, 1)
+    await avanzar(pg, 2)
+    await pg.click('.bv-form .bv-siguiente')
     await pg.wait_for_function(f"!{abierta}", timeout=15000)
     await pg.goto('https://externo.test/')
     await pg.click('#volver')
     await pg.wait_for_load_state('load')
     await pg.wait_for_selector('.bv-capa.is-open', timeout=15000)
-    ok('Apertura 6 · Salir a un sitio externo y volver por un enlace en la misma pestaña: vuelve a aparecer', True)
+    ok('Apertura 5 · Volver desde un sitio externo: vuelve a aparecer', True)
     await ctx.close()
-    ctx2 = await contexto(b)  # nueva sesión del navegador (sin sessionStorage), con el perfil anterior
+    ctx2 = await contexto(b)
     await ctx2.add_init_script("localStorage.setItem('motum-visitante', JSON.stringify({tipo:'nuevo',industria:'construccion',estado:'Oaxaca',fecha:'2026-12-16'}))")
     pg2 = await ctx2.new_page()
     await pg2.goto(f'{BASE}/index.html')
     await pg2.wait_for_selector('.bv-capa.is-open', timeout=15000)
     await lista(pg2)
-    r2 = await pg2.evaluate("!document.querySelector('.bv-resumen').hidden")
-    ok('Apertura 7 · Nueva sesión: aparece de nuevo, con el resumen y sin borrar el perfil', r2 and await pg2.evaluate("JSON.parse(localStorage.getItem('motum-visitante')).industria") == 'construccion')
+    r2 = await pg2.evaluate("[document.querySelector('[name=industria]:checked')?.value, JSON.parse(localStorage.getItem('motum-visitante')).industria]")
+    ok('Apertura 6 · Nueva sesión: aparece de nuevo con el formulario precargado y sin borrar el perfil', r2 == ['construccion', 'construccion'], r2)
+    await pg2.goto(f'{BASE}/ania.html')
+    await pg2.wait_for_timeout(2500)
+    ok('Apertura 7 · La página ANIA nunca abre la bienvenida', not await pg2.evaluate(abierta))
     ok('Sin errores de JavaScript (apertura recurrente)', not errs, errs)
     await ctx2.close()
 
@@ -320,19 +376,19 @@ async def bienvenida_responsive(b):
         await pg.screenshot(path=OUT + f'bienvenida_paso1_{w}x{h}.jpg', type='jpeg', quality=82)
         ok(f'[{w}×{h}] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana',
            m['completas'] == 2 and not m['solapa'] and m['pieDentro'] and m['fuente'] >= 15 and m['alto'] >= 44, m)
-        await pg.click('.bv-form label:has([name=tipo][value=cliente])'); await pg.wait_for_timeout(900)
-        if await pg.evaluate("document.querySelector('.bv-form').dataset.paso") == '1': await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(900)
+        await pg.click('.bv-form label:has([name=tipo][value=cliente])'); await avanzar(pg, 1)
         await pg.screenshot(path=OUT + f'bienvenida_paso2_{w}x{h}.jpg', type='jpeg', quality=82)
         # La última industria es alcanzable desplazando solo el cuerpo del paso
         await pg.evaluate("document.querySelector('.bv-pasos').scrollTop = 1e5"); await pg.wait_for_timeout(300)
         ult = await pg.evaluate("""(() => { const c=[...document.querySelectorAll('.bv-paso:not([hidden]) .bv-chip')].pop().getBoundingClientRect(); const z=document.querySelector('.bv-pasos').getBoundingClientRect(); const p=document.querySelector('.bv-form .bv-pie').getBoundingClientRect(); return c.bottom<=z.bottom+1 && c.bottom<=p.top+1 })()""")
-        await pg.click('.bv-form label:has([name=industria][value=refrigerado])'); await pg.wait_for_timeout(900)
-        if await pg.evaluate("document.querySelector('.bv-form').dataset.paso") == '2': await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(900)
+        await pg.click('.bv-form label:has([name=industria][value=refrigerado])'); await avanzar(pg, 2)
         await pg.screenshot(path=OUT + f'bienvenida_paso3_{w}x{h}.jpg', type='jpeg', quality=82)
         aviso = await pg.evaluate("document.querySelector('.bv-error').hidden")
         buscador = await pg.evaluate("(() => { const r=document.querySelector('[data-bv-buscar]').getBoundingClientRect(); const z=document.querySelector('.bv-pasos').getBoundingClientRect(); return r.top>=z.top-1 && r.bottom<=z.bottom+1 })()")
         ok(f'[{w}×{h}] Paso 3: empieza arriba con la pregunta y el buscador visibles', buscador)
         ok(f'[{w}×{h}] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas', ult and aviso and m['zonaScroll'] in ('auto', 'scroll'), [ult, aviso, m['zonaScroll']])
+        nav = await pg.evaluate("(() => { const p = document.querySelector('.bv-form .bv-pie').getBoundingClientRect(); const bs = [...document.querySelectorAll('.bv-form .bv-pie button')].filter(x => x.offsetParent); return [document.querySelector('.bv-progreso__txt')?.textContent.trim(), bs.length >= 2, p.bottom <= innerHeight, bs.every(x => x.getBoundingClientRect().height >= 40)] })()")
+        ok(f'[{w}×{h}] Navegación de pasos clara: progreso, Atrás y acción final siempre accesibles', nav[0] == 'Paso 3 de 3' and all(nav[1:]), nav)
         ok(f'[{w}×{h}] Sin errores de JavaScript (bienvenida responsive)', not errs, errs)
         await ctx.close()
 
@@ -397,6 +453,181 @@ async def historia_nosotros(b):
     await ctx.close()
 
 
+async def portada_v5(b):
+    """Video de portada (con respaldo estático), mensajes cinéticos y ERP."""
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h, perfil={'tipo': 'nuevo', 'industria': 'reparto', 'estado': 'Puebla', 'fecha': '2026-12-01'})
+        await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(3000)
+        v = await pg.evaluate("""(() => { const vid = document.querySelector('[data-video-portada]'); const po = document.querySelector('.h-portada__poster');
+          return { atributos: ['muted', 'loop', 'playsInline'].every(a => vid[a]) && vid.preload === 'none', oculto: vid.hidden, src: vid.currentSrc,
+                   poster: !!po && po.complete && po.naturalWidth > 0, iframe: document.querySelectorAll('.h-portada iframe').length,
+                   pistaAudio: vid.audioTracks ? vid.audioTracks.length : 0 } })()""")
+        conf = await pg.evaluate("fetch('videos/portada.json').then(r => r.json())")
+        if conf.get('src'):
+            ok(f'[{w}] Video de portada: MP4 silencioso en bucle, sobre el póster', not v['oculto'] and v['atributos'] and v['src'].endswith('.mp4'), v)
+        else:
+            ok(f'[{w}] Video de portada pendiente: respaldo estático visible, sin iframe ni capturas simuladas', v['oculto'] and v['poster'] and v['iframe'] == 0 and v['atributos'], v)
+        ident = await pg.evaluate("document.querySelector('.h-identidad').textContent.replace(/\\s+/g,' ').trim()")
+        ok(f'[{w}] Identidad fija «MOTUM · La evolución de TECNOMOTUM»', ident.startswith('MOTUM') and 'La evolución de TECNOMOTUM' in ident, ident)
+        msjs = []
+        for _ in range(3):
+            msjs.append(await pg.evaluate("[...document.querySelectorAll('.h-mensaje')].filter(m => m.classList.contains('is-activo')).map(m => m.textContent.replace(/\\s+/g,' ').trim())"))
+            await pg.wait_for_timeout(6800)
+        unicos = {m[0] for m in msjs if len(m) == 1}
+        esperados = {'Simplificamos las decisiones de quienes mueven el mundo.', 'Cada ruta, cada parada y cada entrega bajo control.'}
+        ok(f'[{w}] Mensajes cinéticos: alternan uno a la vez con los dos textos aprobados', all(len(m) == 1 for m in msjs) and unicos == esperados, msjs)
+        h1 = await pg.evaluate("[document.querySelectorAll('h1').length, document.querySelector('h1').textContent.replace(/\\s+/g,' ').trim()]")
+        ok(f'[{w}] Un solo h1 accesible con ambos mensajes', h1[0] == 1 and 'Simplificamos' in h1[1] and 'bajo control' in h1[1], h1)
+        await pg.click('[data-mensajes-pausa]'); await pg.wait_for_timeout(300)
+        antes = await pg.evaluate("document.querySelector('.h-mensaje.is-activo').textContent")
+        await pg.wait_for_timeout(7000)
+        ok(f'[{w}] Botón de pausa detiene la alternancia (WCAG 2.2.2)', antes == await pg.evaluate("document.querySelector('.h-mensaje.is-activo').textContent"))
+        await pg.screenshot(path=OUT + f'portada_v5_{w}.jpg', type='jpeg', quality=82)
+        ok(f'[{w}] Sin errores de JavaScript (portada V5)', not errs, errs)
+        await ctx.close()
+
+
+async def productos_v5(b):
+    ctx = await contexto(b, perfil={'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Puebla', 'fecha': '2026-12-01'})
+    await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/productos.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
+    d = await pg.evaluate("""(() => { const m = document.querySelector('main');
+      const fondos = [...m.querySelectorAll('*')].filter(e => /url\\(/.test(getComputedStyle(e).backgroundImage)).length;
+      return { imgs: document.querySelectorAll('main img, main picture, #spec-modal img').length, fondos,
+               precios: (m.innerText.match(/\\$\\s?\\d/g) || []).length + (document.querySelector('#spec-modal').innerText.match(/\\$\\s?\\d/g) || []).length,
+               tarjetas: m.querySelectorAll('.pd-shop:not(.pd-shop--cta)').length, desc: m.querySelectorAll('.pd-shop__desc').length, aplica: m.querySelectorAll('.pd-shop__aplica').length,
+               h1: document.querySelector('h1').textContent.trim() } })()""")
+    ok('Productos: sin imágenes (fotos, miniaturas, banners ni fondos) y sin precios', d['imgs'] == 0 and d['fondos'] == 0 and d['precios'] == 0, d)
+    ok('Catálogo editorial: cada producto con nombre, descripción y aplicación', d['tarjetas'] >= 20 and d['desc'] == d['tarjetas'] and d['aplica'] == d['tarjetas'] and 'MOTUM' in d['h1'], d)
+    await pg.click(".pd-shop__link[onclick*=\"'motumcam'\"] >> nth=0")
+    await pg.wait_for_timeout(500)
+    modal = await pg.evaluate("[getComputedStyle(document.querySelector('#spec-modal')).display, document.querySelector('#modal-title').textContent]")
+    ok('Ficha técnica: el modal se abre con el producto', modal[0] != 'none' and 'Cam' in modal[1], modal)
+    await pg.keyboard.press('Escape'); await pg.evaluate("window.closeSpecModal && closeSpecModal()"); await pg.wait_for_timeout(300)
+    antes = await pg.evaluate("document.querySelector('[data-cart-count]')?.textContent.trim() || '0'")
+    await pg.evaluate("document.querySelector('[data-add-to-cart]').click()"); await pg.wait_for_timeout(500)
+    despues = await pg.evaluate("document.querySelector('[data-cart-count]')?.textContent.trim() || '0'")
+    ok('Carrito: «Agregar al carrito» sigue funcionando', int(despues or 0) == int(antes or 0) + 1, [antes, despues])
+    cot = await pg.evaluate("[...document.querySelectorAll('.pd-shop__btn')].some(b => (b.getAttribute('onclick') || '').includes('cotizador.html'))")
+    ok('Cotizador enlazado desde el catálogo', cot)
+    await pg.screenshot(path=OUT + 'productos_v5_1440.jpg', type='jpeg', quality=82, full_page=False)
+    ok('Sin errores de JavaScript (productos)', not errs, errs)
+    await ctx.close()
+
+
+async def soporte_v5(b):
+    SOP = ['centro-de-soluciones', 'customer-success', 'centro-de-inteligencia', 'servicio-tecnico']
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+        for n in SOP:
+            pg = await ctx.new_page(); errs = vigilar(pg); malas = []
+            pg.on('response', lambda r: r.status >= 400 and 'localhost' in r.url and malas.append(f'{r.status} {r.url}'))
+            await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+            await pg.evaluate("async () => { for (let y = 0; y < document.body.scrollHeight; y += 350) { scrollTo(0, y); await new Promise(r => setTimeout(r, 70)) } }"); await pg.wait_for_timeout(1200)
+            r = await pg.evaluate("""(() => { const R = document.querySelector('.motum-support-page');
+              return { envoltura: !!R, encabezado: !!document.querySelector('#global-header'), pie: document.querySelectorAll('footer').length,
+                       navSoporte: [...R.querySelectorAll('.sp-nav a')].map(a => a.getAttribute('href')),
+                       activo: R.querySelector('.sp-nav a.active')?.getAttribute('href'),
+                       iconosPend: document.querySelectorAll('i[data-lucide]').length,
+                       imgs: [...R.querySelectorAll('img')].every(i => i.complete && i.naturalWidth > 0), nImgs: R.querySelectorAll('img').length,
+                       reveal: R.querySelectorAll('[data-csm-reveal]').length, ocultos: R.querySelectorAll('[data-csm-reveal].csm-oculto').length,
+                       desborde: document.documentElement.scrollWidth - innerWidth } })()""")
+            okp = (r['envoltura'] and r['encabezado'] and r['pie'] == 1 and len(r['navSoporte']) == 4 and r['activo'] == f'{n}.html'
+                   and r['iconosPend'] == 0 and r['imgs'] and r['desborde'] <= 0 and r['ocultos'] < r['reveal'])
+            ok(f'[{w}] {n}: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP', okp and not malas, [r, malas])
+            ok(f'[{w}] {n}: sin errores de JavaScript ni íconos no registrados', not errs, errs)
+            if n == 'customer-success':
+                tabs = pg.locator('[data-cs-tabs] [role=tab]')
+                await tabs.nth(1).click(); await pg.wait_for_timeout(300)
+                t = await pg.evaluate("[[...document.querySelectorAll('[data-cs-tabs] [role=tab]')].map(t => t.getAttribute('aria-selected')), [...document.querySelectorAll('[role=tabpanel]')].map(p => p.hidden)]")
+                await tabs.nth(1).focus(); await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(200)
+                k = await pg.evaluate("document.activeElement.getAttribute('aria-selected')")
+                ok(f'[{w}] Customer Success: pestañas con clic y flechas del teclado (soporte-tabs.js)', t == [['false', 'true'], [True, False]] and k == 'true', [t, k])
+            if w == 1440: await pg.screenshot(path=OUT + f'soporte_{n}_{w}.jpg', type='jpeg', quality=80)
+            await pg.close()
+        await ctx.close()
+    # Aislamiento: los estilos del ZIP no llegan a otras páginas
+    ctx = await contexto(b)
+    await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+    pg = await ctx.new_page()
+    fuga = {}
+    for n in ('index', 'productos', 'soluciones', 'ania'):
+        await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(600)
+        if await pg.evaluate("[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.includes('motum-support-page') || r.cssText.includes('sp-nav')) } catch (e) { return false } })"): fuga[n] = True
+    ok('Estilos de soporte encapsulados: no se cargan en Inicio, Productos, Soluciones ni ANIA', not fuga, fuga)
+    css = open(REPO + 'src/soporte/base.css', encoding='utf-8').read() + open(REPO + 'src/soporte/soporte.css', encoding='utf-8').read()
+    sueltas = re.findall(r'(?m)^(?:\s*)(:root|body|html|h1|button|section|header|\*)\s*[,{]', css)
+    ok('CSS del soporte sin reglas globales (:root, body, header, button, h1, section)', not sueltas, sueltas)
+    await ctx.close()
+
+
+async def institucional_v5(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/soluciones.html#web-services', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+    erp = await pg.evaluate("(() => { const m = document.querySelector('.v5-erp'); return m && [m.querySelector('h2')?.textContent.trim(), [...m.querySelectorAll('.v5-erp__nodo, [data-erp-nodo], .v5-erp__flujo li')].map(e => e.textContent.replace(/\\s+/g,' ').trim()).slice(0, 3), /SAP|Oracle/.test(document.querySelector('#web-services').innerText)] })()")
+    ok('APIs: «Nos integramos a tu sistema ERP.» con flujo operación → MOTUM → sistema empresarial y sin prometer integraciones no documentadas', bool(erp) and erp[0] == 'Nos integramos a tu sistema ERP.' and not erp[2], erp)
+    await pg.screenshot(path=OUT + 'soluciones_erp_1440.jpg', type='jpeg', quality=82)
+    await pg.goto(f'{BASE}/socios.html#socios-comerciales', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+    so = await pg.evaluate("(() => { const s = document.querySelector('#socios-comerciales'); return [s.querySelector('h2')?.textContent.trim(), s.innerText, document.querySelectorAll('#socios-comerciales img, .logo-ribbon-band img').length] })()")
+    com = all(x in so[1] for x in ('Cementos Fortaleza', 'Holcim', 'Bx+', 'AXA', 'GNP', 'Quálitas'))
+    org = 'ANTP' in so[1] and 'CANACAR' in so[1]
+    ok('Socios comerciales y alianzas estratégicas: 6 socios comerciales y ANTP/CANACAR como organismos (sin logotipos no oficiales)', so[0] == 'Socios comerciales y alianzas estratégicas' and com and org and so[2] == 0, [so[0], so[2]])
+    ok('Socios: sin testimonios inventados', not re.search(r'[“"][^”"]{30,}[”"]\s*[—–-]', so[1]))
+    await pg.screenshot(path=OUT + 'socios_v5_1440.jpg', type='jpeg', quality=82)
+    # Menú
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
+    m = await pg.evaluate("""(() => { const H = document.querySelector('#global-header');
+      const nivel = [...H.querySelectorAll('#main-menu .nav-list > li')].map(li => (li.querySelector(':scope > .nav-trigger, :scope > a')?.textContent || '').replace(/\\s+/g,' ').trim()).filter(Boolean);
+      const emp = [...document.querySelectorAll('#mega-empresa a')].map(a => a.getAttribute('href'));
+      const sop = [...document.querySelectorAll('#mega-soporte a')].map(a => a.getAttribute('href'));
+      return { nivel, emp, sop, acciones: [...H.querySelectorAll('a, button')].filter(e => e.offsetParent).map(e => e.textContent.trim()).filter(t => /Iniciar sesión|Cotizar/.test(t)), carrito: !!H.querySelector('[data-cart-count]') } })()""")
+    ok('Menú: Soluciones, Productos, Industrias, Empresa, Soporte y Ania en el primer nivel', [x.split(' ')[0] for x in m['nivel']][:6] == ['Soluciones', 'Productos', 'Industrias', 'Empresa', 'Soporte', 'Ania'], m['nivel'])
+    ok('Empresa ▾: Nosotros, Innovación/Orizaba Valley, Recursos y Socios comerciales y alianzas', all(x in m['emp'] for x in ('nosotros.html', 'innovacion.html', 'recursos.html', 'socios.html#socios-comerciales')), m['emp'])
+    ok('Soporte ▾: las cuatro páginas de soporte', all(f'{x}.html' in m['sop'] for x in ('centro-de-soluciones', 'customer-success', 'centro-de-inteligencia', 'servicio-tecnico')), m['sop'])
+    ok('Acciones Iniciar sesión y Cotizar, con el carrito disponible', 'Cotizar' in m['acciones'] and any('Iniciar' in x for x in m['acciones']) and m['carrito'], m['acciones'])
+    # Teclado: el submenú se abre sin depender del hover
+    boton = pg.locator('#global-header [aria-controls="mega-soporte"]')
+    await boton.focus(); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
+    abierto = await pg.evaluate("[document.querySelector('[aria-controls=\"mega-soporte\"]').getAttribute('aria-expanded'), getComputedStyle(document.querySelector('#mega-soporte')).visibility]")
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+    cerrado = await pg.evaluate("document.querySelector('[aria-controls=\"mega-soporte\"]').getAttribute('aria-expanded')")
+    ok('Submenú Soporte operable con teclado (Enter abre, Escape cierra)', abierto == ['true', 'visible'] and cerrado == 'false', [abierto, cerrado])
+    await ctx.close()
+    ctx = await contexto(b, 390, 844)
+    await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
+    await pg.click('.mobile-menu-toggle'); await pg.wait_for_timeout(500)
+    grupos = await pg.evaluate("[document.querySelector('.mobile-menu-toggle').getAttribute('aria-expanded'), [...document.querySelectorAll('#main-menu .nav-list > li')].filter(l => l.offsetParent).length]")
+    await pg.click('#global-header [aria-controls="mega-soporte"]'); await pg.wait_for_timeout(400)
+    vis = await pg.evaluate("[...document.querySelectorAll('#mega-soporte a')].filter(a => a.offsetParent).length")
+    await pg.screenshot(path=OUT + 'menu_movil_390.jpg', type='jpeg', quality=82)
+    ok('Menú móvil compacto: se abre con el botón y despliega Soporte por toque', grupos[0] == 'true' and grupos[1] >= 6 and vis >= 4, [grupos, vis])
+    ok('Sin errores de JavaScript (institucional)', not errs, errs)
+    await ctx.close()
+
+
+async def nomenclatura(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
+    pg = await ctx.new_page()
+    prod = r'Motum\s+(?:Telematics|Track|Academy|Manager|Monitor|Driver|Supervisor|Cloud|Core|Cam|Tag|Score|Network|Backup|BackUp|H[ií]brido|Remolque|Port[aá]til|Plug)'
+    hallados = {}
+    for n in ('index', 'productos', 'soluciones', 'industrias', 'tecnologia', 'innovacion', 'nosotros', 'casos-exito', 'socios', 'soporte', 'recursos', 'cotizador'):
+        await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(500)
+        t = await pg.evaluate("[document.title, document.querySelector('#global-header').innerText, ...[...document.querySelectorAll('main h1, main h2, main h3')].map(h => h.textContent)].join(' | ')")
+        sueltos = re.findall(r'\bMotum\b', re.sub(prod, '', t))
+        if sueltos: hallados[n] = len(sueltos)
+    ok('Nomenclatura: «MOTUM» en títulos, navegación y encabezados (nombres de producto oficiales intactos)', not hallados, hallados)
+    await ctx.close()
+
+
 def ania_intacta():
     antes = dict(l.split()[::-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ania_huellas_antes.txt')).read().strip().splitlines())
     cambios = {}
@@ -409,10 +640,14 @@ def ania_intacta():
 
 
 async def main():
-    ania_intacta()
+    if not os.environ.get('SOLO'): ania_intacta()
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=ARGS)
-        for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (voz, ()), (portada, ()), (portada, (390, 844)), (sin_webgl, ()), (paginas, ()), (contenidos, ()), (historia_nosotros, ())):
+        for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (audio, ()),
+                     (portada, ()), (portada, (390, 844)), (portada_v5, ()), (sin_webgl, ()), (paginas, ()), (productos_v5, ()), (soporte_v5, ()),
+                     (institucional_v5, ()), (nomenclatura, ()), (contenidos, ()), (historia_nosotros, ())):
+            if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
+                continue
             try:
                 await f(b, *a)
             except Exception as e:
