@@ -1,0 +1,386 @@
+{
+ "autotransporte-federal": {
+  "fuente": "banner-autotransporte-federal.webp",
+  "proporcion": 2.332,
+  "variantes": [
+   {
+    "archivo": "autotransporte-federal-640.webp",
+    "ancho": 640,
+    "alto": 274,
+    "kb": 15
+   },
+   {
+    "archivo": "autotransporte-federal-1280.webp",
+    "ancho": 1280,
+    "alto": 549,
+    "kb": 71
+   },
+   {
+    "archivo": "autotransporte-federal-1920.webp",
+    "ancho": 1920,
+    "alto": 823,
+    "kb": 158
+   },
+   {
+    "archivo": "autotransporte-federal-2332.webp",
+    "ancho": 2332,
+    "alto": 1000,
+    "kb": 226
+   }
+  ]
+ },
+ "reparto": {
+  "fuente": "banner-reparto.webp",
+  "proporcion": 2.332,
+  "variantes": [
+   {
+    "archivo": "reparto-640.webp",
+    "ancho": 640,
+    "alto": 274,
+    "kb": 13
+   },
+   {
+    "archivo": "reparto-1280.webp",
+    "ancho": 1280,
+    "alto": 549,
+    "kb": 75
+   },
+   {
+    "archivo": "reparto-1920.webp",
+    "ancho": 1920,
+    "alto": 823,
+    "kb": 168
+   },
+   {
+    "archivo": "reparto-2332.webp",
+    "ancho": 2332,
+    "alto": 1000,
+    "kb": 246
+   }
+  ]
+ },
+ "flota-mixta": {
+  "fuente": "banner-flota-mixta.webp",
+  "proporcion": 2.332,
+  "variantes": [
+   {
+    "archivo": "flota-mixta-640.webp",
+    "ancho": 640,
+    "alto": 274,
+    "kb": 16
+   },
+   {
+    "archivo": "flota-mixta-1280.webp",
+    "ancho": 1280,
+    "alto": 549,
+    "kb": 77
+   },
+   {
+    "archivo": "flota-mixta-1920.webp",
+    "ancho": 1920,
+    "alto": 823,
+    "kb": 175
+   },
+   {
+    "archivo": "flota-mixta-2332.webp",
+    "ancho": 2332,
+    "alto": 1000,
+    "kb": 251
+   }
+  ]
+ },
+ "carretera-refrigerado": {
+  "fuente": "banner-refrigerado.webp",
+  "proporcion": 2.332,
+  "variantes": [
+   {
+    "archivo": "carretera-refrigerado-640.webp",
+    "ancho": 640,
+    "alto": 274,
+    "kb": 15
+   },
+   {
+    "archivo": "carretera-refrigerado-1280.webp",
+    "ancho": 1280,
+    "alto": 549,
+    "kb": 72
+   },
+   {
+    "archivo": "carretera-refrigerado-1920.webp",
+    "ancho": 1920,
+    "alto": 823,
+    "kb": 157
+   },
+   {
+    "archivo": "carretera-refrigerado-2332.webp",
+    "ancho": 2332,
+    "alto": 1000,
+    "kb": 225
+   }
+  ]
+ },
+ "alto-valor": {
+  "fuente": "reto-robo-foto.webp",
+  "proporcion": 1.777,
+  "variantes": [
+   {
+    "archivo": "alto-valor-640.webp",
+    "ancho": 640,
+    "alto": 360,
+    "kb": 32
+   },
+   {
+    "archivo": "alto-valor-1024.webp",
+    "ancho": 1024,
+    "alto": 576,
+    "kb": 61
+   },
+   {
+    "archivo": "alto-valor-1400.webp",
+    "ancho": 1400,
+    "alto": 788,
+    "kb": 100
+   }
+  ]
+ },
+ "refrigerado": {
+  "fuente": "reto-remolques-foto.webp",
+  "proporcion": 1.777,
+  "variantes": [
+   {
+    "archivo": "refrigerado-640.webp",
+    "ancho": 640,
+    "alto": 360,
+    "kb": 27
+   },
+   {
+    "archivo": "refrigerado-1024.webp",
+    "ancho": 1024,
+    "alto": 576,
+    "kb": 54
+   },
+   {
+    "archivo": "refrigerado-1400.webp",
+    "ancho": 1400,
+    "alto": 788,
+    "kb": 88
+   }
+  ]
+ },
+ "cabina-operador": {
+  "fuente": "reto-seguridad-foto.webp",
+  "proporcion": 1.775,
+  "variantes": [
+   {
+    "archivo": "cabina-operador-640.webp",
+    "ancho": 640,
+    "alto": 361,
+    "kb": 17
+   },
+   {
+    "archivo": "cabina-operador-1024.webp",
+    "ancho": 1024,
+    "alto": 577,
+    "kb": 29
+   },
+   {
+    "archivo": "cabina-operador-1670.webp",
+    "ancho": 1670,
+    "alto": 941,
+    "kb": 47
+   }
+  ]
+ },
+ "tablero-consumo": {
+  "fuente": "reto-combustible-foto.webp",
+  "proporcion": 1.838,
+  "variantes": [
+   {
+    "archivo": "tablero-consumo-640.webp",
+    "ancho": 640,
+    "alto": 348,
+    "kb": 23
+   },
+   {
+    "archivo": "tablero-consumo-1024.webp",
+    "ancho": 1024,
+    "alto": 557,
+    "kb": 48
+   },
+   {
+    "archivo": "tablero-consumo-1671.webp",
+    "ancho": 1671,
+    "alto": 909,
+    "kb": 104
+   }
+  ]
+ },
+ "instalacion-tecnica": {
+  "fuente": "instalacion.webp",
+  "proporcion": 1.5,
+  "variantes": [
+   {
+    "archivo": "instalacion-tecnica-640.webp",
+    "ancho": 640,
+    "alto": 427,
+    "kb": 28
+   },
+   {
+    "archivo": "instalacion-tecnica-1024.webp",
+    "ancho": 1024,
+    "alto": 683,
+    "kb": 54
+   },
+   {
+    "archivo": "instalacion-tecnica-1536.webp",
+    "ancho": 1536,
+    "alto": 1024,
+    "kb": 92
+   }
+  ]
+ },
+ "capacitacion": {
+  "fuente": "hero-poster.webp",
+  "proporcion": 1.778,
+  "variantes": [
+   {
+    "archivo": "capacitacion-640.webp",
+    "ancho": 640,
+    "alto": 360,
+    "kb": 7
+   },
+   {
+    "archivo": "capacitacion-1280.webp",
+    "ancho": 1280,
+    "alto": 720,
+    "kb": 16
+   },
+   {
+    "archivo": "capacitacion-1920.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "kb": 25
+   }
+  ]
+ },
+ "socios-sesion": {
+  "fuente": "socios-hero.jpg",
+  "proporcion": 1.5,
+  "variantes": [
+   {
+    "archivo": "socios-sesion-640.webp",
+    "ancho": 640,
+    "alto": 427,
+    "kb": 23
+   },
+   {
+    "archivo": "socios-sesion-1280.webp",
+    "ancho": 1280,
+    "alto": 853,
+    "kb": 61
+   },
+   {
+    "archivo": "socios-sesion-2400.webp",
+    "ancho": 2400,
+    "alto": 1600,
+    "kb": 143
+   }
+  ]
+ },
+ "equipo-motum": {
+  "fuente": "nosotros-hero.jpg",
+  "proporcion": 1.778,
+  "variantes": [
+   {
+    "archivo": "equipo-motum-640.webp",
+    "ancho": 640,
+    "alto": 360,
+    "kb": 64
+   },
+   {
+    "archivo": "equipo-motum-1280.webp",
+    "ancho": 1280,
+    "alto": 720,
+    "kb": 260
+   },
+   {
+    "archivo": "equipo-motum-1920.webp",
+    "ancho": 1920,
+    "alto": 1080,
+    "kb": 512
+   }
+  ]
+ },
+ "equipo-laboratorio": {
+  "fuente": "nosotros-equipo.jpg",
+  "proporcion": 1.501,
+  "variantes": [
+   {
+    "archivo": "equipo-laboratorio-640.webp",
+    "ancho": 640,
+    "alto": 427,
+    "kb": 55
+   },
+   {
+    "archivo": "equipo-laboratorio-1024.webp",
+    "ancho": 1024,
+    "alto": 682,
+    "kb": 102
+   },
+   {
+    "archivo": "equipo-laboratorio-1418.webp",
+    "ancho": 1418,
+    "alto": 945,
+    "kb": 151
+   }
+  ]
+ },
+ "equipo-oficina": {
+  "fuente": "nosotros-cultura.jpg",
+  "proporcion": 1.757,
+  "variantes": [
+   {
+    "archivo": "equipo-oficina-640.webp",
+    "ancho": 640,
+    "alto": 364,
+    "kb": 23
+   },
+   {
+    "archivo": "equipo-oficina-1024.webp",
+    "ancho": 1024,
+    "alto": 583,
+    "kb": 43
+   },
+   {
+    "archivo": "equipo-oficina-1662.webp",
+    "ancho": 1662,
+    "alto": 946,
+    "kb": 84
+   }
+  ]
+ },
+ "equipo-instalaciones": {
+  "fuente": "no.jpg",
+  "proporcion": 1.78,
+  "variantes": [
+   {
+    "archivo": "equipo-instalaciones-640.webp",
+    "ancho": 640,
+    "alto": 360,
+    "kb": 31
+   },
+   {
+    "archivo": "equipo-instalaciones-1280.webp",
+    "ancho": 1280,
+    "alto": 719,
+    "kb": 98
+   },
+   {
+    "archivo": "equipo-instalaciones-1920.webp",
+    "ancho": 1920,
+    "alto": 1079,
+    "kb": 178
+   }
+  ]
+ }
+}

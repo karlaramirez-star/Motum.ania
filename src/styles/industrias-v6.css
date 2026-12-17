@@ -1,0 +1,92 @@
+/* =====================================================================
+   MOTUM V6 · Industrias: experiencia editorial fotográfica
+   Recursos dominantes: (1) acordeón de fotografías en la portada, (2) fotografía cinematográfica
+   con parallax suave y revelado en media circunferencia en cada operación. Nada más compite.
+   ===================================================================== */
+.ind6 { background: #fff; }
+.ind6 *, .ind6 *::before, .ind6 *::after { box-sizing: border-box; }
+.ind6 :is(h1, h2, h3, p, li) { overflow-wrap: anywhere; }
+
+/* ---------- Portada ---------- */
+.ind6-portada { background: var(--marino); color: #fff; padding: clamp(6.5rem, 11vw, 8.5rem) 0 clamp(3rem, 6vw, 5rem); overflow: clip; }
+.ind6-portada .v6-titulo { color: #fff; }
+.ind6-portada .v6-lead { color: rgba(235, 242, 255, 0.82); }
+.ind6-portada__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.ind6-portada__acciones { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ind6-portada .v4-migas li + li::before { content: '/'; margin-right: 0.5rem; opacity: 0.6; }
+
+/* Acordeón de fotografías: el elemento activo se abre; los demás quedan como franjas */
+.ind6-acordeon { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; height: clamp(340px, 46vw, 520px); }
+.ind6-acordeon > li { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s var(--v6-ease); }
+.ind6-acordeon > li.is-activo { flex-grow: 5; }
+.ind6-acordeon a { display: block; height: 100%; color: #fff; text-decoration: none; border-radius: var(--v6-radio); }
+.ind6-acordeon a:focus-visible { outline: 3px solid var(--celeste); outline-offset: 3px; }
+.ind6-acordeon .v6-foto { height: 100%; aspect-ratio: auto; }
+.ind6-acordeon .v6-foto img { transition: transform 1.2s var(--v6-ease); }
+.ind6-acordeon li.is-activo .v6-foto img { transform: scale(1.02); }
+.ind6-acordeon__nombre { position: absolute; z-index: 2; left: 1rem; right: 1rem; bottom: 1rem; font: 500 1rem/1.25 'Poppins', sans-serif; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.5s var(--v6-ease); }
+.ind6-acordeon li.is-activo .ind6-acordeon__nombre { opacity: 1; transform: none; transition-delay: 0.2s; }
+
+/* ---------- Índice ---------- */
+.ind6-indice { position: sticky; top: 72px; z-index: 6; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--v6-linea); }
+
+/* ---------- Operaciones ---------- */
+.ind6-op { position: relative; display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); padding-block: clamp(3.5rem, 7vw, 6rem); border-bottom: 1px solid var(--v6-linea); scroll-margin-top: 130px; }
+.ind6-op:last-child { border-bottom: 0; }
+.ind6-op__media { position: relative; min-width: 0; }
+.ind6-op__contenido { min-width: 0; display: grid; gap: 1.75rem; align-content: start; }
+.ind6-op__desc { margin: 0.9rem 0 0; color: var(--pizarra-motum); font-size: 1.05rem; line-height: 1.6; max-width: 58ch; }
+.ind6-op__columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
+.ind6-op__sub { margin: 0 0 0.85rem; font: 600 0.82rem/1.3 'Inter', sans-serif; color: var(--pizarra-motum); }
+.ind6-retos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ind6-retos li { padding: 0.6rem 0.85rem; border-radius: var(--v6-radio-chico); background: var(--niebla-motum); color: var(--tinta); font-size: 0.93rem; line-height: 1.45; }
+.ind6-op .v6-lista-check li { color: var(--tinta); }
+.ind6-op .v6-lista-check b { font-weight: 600; }
+.ind6-op__pie { display: grid; gap: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--v6-linea); }
+.ind6-op__enlaces { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.ind6-op__acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ind6-marca { position: absolute; z-index: 3; top: 1rem; left: 1rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: #fff; color: var(--azul-motum); font: 600 0.8rem 'Inter', sans-serif; box-shadow: var(--v6-sombra); }
+
+/* Composición ancha: fotografía panorámica a todo el ancho y texto debajo en dos zonas */
+.ind6-op--ancha .ind6-op__contenido { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: clamp(2rem, 5vw, 5rem); }
+.ind6-op--ancha .ind6-op__texto { grid-row: span 2; }
+/* Composición dividida: fotografía y texto lado a lado, alternando */
+.ind6-op--dividida { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: clamp(2rem, 5vw, 4.5rem); }
+.ind6-op--dividida .ind6-op__media { position: sticky; top: 140px; }
+.ind6-op--invertida .ind6-op__media { order: 2; }
+.ind6-op--dividida .ind6-op__columnas { grid-template-columns: minmax(0, 1fr); }
+/* Composición tipográfica: sin fotografía propia de la operación */
+.ind6-op--tipografica { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.ind6-op__media--grafica { display: grid; align-content: end; gap: 1.5rem; min-height: 300px; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--v6-radio); background: radial-gradient(110% 90% at 0% 100%, #0f3470, var(--marino)); overflow: hidden; }
+.ind6-op__media--grafica::before { content: ''; position: absolute; right: -60px; top: -60px; width: 240px; height: 120px; border-radius: 240px 240px 0 0; border: 1px solid var(--v6-linea-oscura); border-bottom: 0; transform: rotate(180deg); }
+.ind6-op__palabra { margin: 0; font: 500 clamp(1.8rem, 3.6vw, 2.8rem)/1.05 'Poppins', sans-serif; color: #fff; letter-spacing: -0.02em; }
+.ind6-op__media--grafica svg { width: 100%; max-width: 320px; height: auto; opacity: 0.9; }
+.ind6-op--tipografica .ind6-op__columnas { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Cierre ---------- */
+.ind6-cierre { background: var(--marino); padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+.ind6-cierre .v6-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.ind6-cierre .v6-titulo { color: #fff; }
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width: 1023px) {
+  .ind6-portada__grid { grid-template-columns: minmax(0, 1fr); }
+  .ind6-indice { top: 64px; }
+  .ind6-op--ancha .ind6-op__contenido, .ind6-op--dividida, .ind6-op--tipografica { grid-template-columns: minmax(0, 1fr); }
+  .ind6-op--ancha .ind6-op__texto { grid-row: auto; }
+  .ind6-op--dividida .ind6-op__media { position: relative; top: 0; }
+  .ind6-op--invertida .ind6-op__media { order: 0; }
+  .ind6-op__media--grafica { min-height: 200px; }
+}
+@media (max-width: 760px) {
+  /* En móvil el acordeón se vuelve vertical: franjas apiladas con la activa más alta */
+  .ind6-acordeon { flex-direction: column; height: auto; gap: 6px; }
+  .ind6-acordeon > li { flex: none; height: 64px; transition: height 0.6s var(--v6-ease); }
+  .ind6-acordeon > li.is-activo { height: 220px; }
+  .ind6-op__columnas { grid-template-columns: minmax(0, 1fr); }
+  .ind6-acordeon__nombre { opacity: 1; transform: none; bottom: 50%; translate: 0 50%; }
+  .ind6-acordeon li.is-activo .ind6-acordeon__nombre { bottom: 1rem; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ind6-acordeon > li, .ind6-acordeon .v6-foto img, .ind6-acordeon__nombre { transition: none; }
+}

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
   <link rel="stylesheet" href="/src/styles/sistema.css">
   <link rel="stylesheet" href="/src/styles/paginas.css">
+  <link rel="stylesheet" href="/src/styles/v6.css">
 </head>
 <body class="pg-soporte">
   <load src="src/partials/header.html" />
@@ -64,24 +65,25 @@
           <p class="s-eyebrow" data-revelar>Equipo de operaciones</p>
           <h2 id="sop-equipo-t" class="s-h2" data-revelar style="--i:1">Personas y protocolos detrás de cada alerta.</h2>
         </header>
-        <div class="sop-areas" data-escalonar>
-          <article class="sop-area" data-revelar>
-            <span class="sop-area__icono"><i data-lucide="headset" aria-hidden="true"></i></span>
-            <h3 class="s-h3">Centro de reacción y monitoreo</h3>
-            <p class="s-texto">Protocolos activos ante detección de inhibidores de señal, desenganche no autorizado y activación de paro de motor seguro.</p>
-          </article>
-          <article class="sop-area" data-revelar>
-            <span class="sop-area__icono"><i data-lucide="map-pinned" aria-hidden="true"></i></span>
-            <h3 class="s-h3">Cobertura técnica nacional</h3>
-            <p class="s-texto">Técnicos certificados en arneses especializados para la computadora del motor, telemetría pesada y mantenimiento preventivo en patio.</p>
-          </article>
-          <article class="sop-area" data-revelar>
-            <span class="sop-area__icono"><i data-lucide="book-open-check" aria-hidden="true"></i></span>
-            <h3 class="s-h3">Certificación en Motum Academy</h3>
-            <p class="s-texto">Capacita y certifica a tus monitoristas y operadores para dominar la plataforma y las alertas de Ania.</p>
-          </article>
-        </div>
-      </div>
+        <!-- V6: las cuatro áreas de soporte como entrada visual (fotografías de cada página). Los textos de las tres tarjetas
+             anteriores se conservan; Centro de Soluciones usa su propia descripción original.
+             Cada área se titula con su nombre oficial (antes «Centro de reacción y monitoreo» contradecía la página del CIM,
+             que aclara que no realiza monitoreo preventivo). -->
+        <ul class="v6-areas" data-v6-acordeon-img aria-label="Áreas de soporte">
+          <li data-v6-item class="is-activo"><a href="centro-de-soluciones.html">
+            <figure class="v6-foto v6-foto--velo"><img src="imagenes/soporte/csm-portada.webp" alt="" width="1549" height="900" loading="lazy" decoding="async" style="--v6-encuadre:62% 40%" /></figure>
+            <span class="v6-areas__texto"><span class="v6-areas__nombre">Centro de Soluciones</span><span class="v6-areas__desc">Tu punto de contacto principal con nosotros: soporte y orientación sobre la plataforma, tus equipos y los protocolos de seguridad.</span></span></a></li>
+          <li data-v6-item><a href="centro-de-inteligencia.html">
+            <figure class="v6-foto v6-foto--velo"><img src="imagenes/soporte/cim-portada.webp" alt="" width="969" height="529" loading="lazy" decoding="async" style="--v6-encuadre:55% 50%" /></figure>
+            <span class="v6-areas__texto"><span class="v6-areas__nombre">Centro de Inteligencia</span><span class="v6-areas__desc">Protocolos activos ante detección de inhibidores de señal, desenganche no autorizado y activación de paro de motor seguro.</span></span></a></li>
+          <li data-v6-item><a href="servicio-tecnico.html">
+            <figure class="v6-foto v6-foto--velo"><img src="imagenes/soporte/st-portada.webp" alt="" width="1695" height="900" loading="lazy" decoding="async" style="--v6-encuadre:60% 45%" /></figure>
+            <span class="v6-areas__texto"><span class="v6-areas__nombre">Servicio Técnico</span><span class="v6-areas__desc">Cobertura técnica nacional: técnicos certificados en arneses especializados para la computadora del motor, telemetría pesada y mantenimiento preventivo en patio.</span></span></a></li>
+          <li data-v6-item><a href="customer-success.html">
+            <figure class="v6-foto v6-foto--velo"><img src="imagenes/soporte/cs-portada.webp" alt="" width="1542" height="900" loading="lazy" decoding="async" style="--v6-encuadre:70% 40%" /></figure>
+            <span class="v6-areas__texto"><span class="v6-areas__nombre">Customer Success</span><span class="v6-areas__desc">Certificación en Motum Academy: capacita y certifica a tus monitoristas y operadores para dominar la plataforma y las alertas de Ania.</span></span></a></li>
+        </ul>
+            </div>
     </section>
 
     <section class="s-seccion" aria-labelledby="sop-faq-t">
@@ -118,6 +120,7 @@
 
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/v6/efectos.js"></script>
   <script type="module">
     document.querySelectorAll('[data-abrir-ania]').forEach((b) => b.addEventListener('click', () => {
       if (window.__aniaWidget?.open) window.__aniaWidget.open();

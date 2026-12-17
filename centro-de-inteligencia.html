@@ -18,7 +18,7 @@
 </head>
 <body class="pg-soporte-v5">
   <load src="/src/partials/header.html" />
-  <div class="motum-support-page">
+  <div class="motum-support-page motum-support-page--cim">
 
   <nav class="sp-nav" aria-label="Áreas de soporte">
     <ul class="sp-nav__list">
@@ -64,23 +64,12 @@
         <h2>Configuramos, reaccionamos y acompañamos.</h2>
         <p>Un solo equipo reúne la configuración de seguridad, la reacción técnica ante robos y el soporte operativo especializado, con trazabilidad en cada evento.</p>
       </div>
-      <div class="cim-almacen" role="group" aria-label="Servicios del CIM" data-csm-reveal>
-        <img src="imagenes/soporte/cim-almacen.webp" alt="" width="1084" height="266" loading="lazy" />
-            <button type="button" class="cim-pin" style="left: 13.65%; top: 49.62%">
-              <i data-lucide="plus" aria-hidden="true"></i><span class="cim-pin__txt">Configuraciones de seguridad</span>
-            </button>
-            <button type="button" class="cim-pin" style="left: 31.37%; top: 63.91%">
-              <i data-lucide="plus" aria-hidden="true"></i><span class="cim-pin__txt">Pruebas y capacitación</span>
-            </button>
-            <button type="button" class="cim-pin" style="left: 50.18%; top: 49.62%">
-              <i data-lucide="plus" aria-hidden="true"></i><span class="cim-pin__txt">Ajustes y bajas de seguridad</span>
-            </button>
-            <button type="button" class="cim-pin" style="left: 69.0%; top: 78.2%">
-              <i data-lucide="plus" aria-hidden="true"></i><span class="cim-pin__txt">Gestión de eventos de robo</span>
-            </button>
-            <button type="button" class="cim-pin" style="left: 86.72%; top: 49.62%">
-              <i data-lucide="plus" aria-hidden="true"></i><span class="cim-pin__txt">Reportes técnicos y mejora</span>
-            </button>
+      <!-- V6: los cinco servicios del CIM (mismas etiquetas que los puntos del diseño original) se recorren con el scroll;
+         cada servicio suma una capa a la vista (cim-servicio-1…5 de la biblioteca de imágenes). -->
+      <img class="cim6-banda" src="imagenes/soporte/cim-almacen.webp" alt="" width="1084" height="266" loading="lazy" />
+      <div class="cim6-recorrido" data-cim6-recorrido>
+        <ol class="cim6-recorrido__pasos" aria-label="Servicios del CIM"><li data-cim6-paso="1" class="is-activo"><h3>Configuraciones de seguridad</h3></li><li data-cim6-paso="2"><h3>Pruebas y capacitación</h3></li><li data-cim6-paso="3"><h3>Ajustes y bajas de seguridad</h3></li><li data-cim6-paso="4"><h3>Gestión de eventos de robo</h3></li><li data-cim6-paso="5"><h3>Reportes técnicos y mejora</h3></li></ol>
+        <div class="cim6-recorrido__visor" aria-hidden="true"><img src="imagenes/soporte/cim-servicio-1.webp" alt="" width="480" height="440" loading="lazy" decoding="async" class="is-activo" data-cim6-capa="1" /><img src="imagenes/soporte/cim-servicio-2.webp" alt="" width="480" height="440" loading="lazy" decoding="async" data-cim6-capa="2" /><img src="imagenes/soporte/cim-servicio-3.webp" alt="" width="480" height="440" loading="lazy" decoding="async" data-cim6-capa="3" /><img src="imagenes/soporte/cim-servicio-4.webp" alt="" width="480" height="440" loading="lazy" decoding="async" data-cim6-capa="4" /><img src="imagenes/soporte/cim-servicio-5.webp" alt="" width="480" height="440" loading="lazy" decoding="async" data-cim6-capa="5" /></div>
       </div>
       <p class="cim-alcance"><strong>El CIM no realiza monitoreo preventivo ni recuperación física de unidades.</strong> Su función es la ejecución técnica y el soporte especializado en seguridad.</p>
     </section>

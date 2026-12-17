@@ -28,7 +28,7 @@ function initPestanas() {
         history.replaceState(null, '', `#${t.getAttribute('aria-controls')}`);
       });
       t.addEventListener('keydown', (e) => {
-        const mapa = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        const mapa = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }; // V6: también en vertical
         if (!(e.key in mapa)) return;
         e.preventDefault();
         elegir(tabs[(mapa[e.key] + tabs.length) % tabs.length], { foco: true });

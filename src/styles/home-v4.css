@@ -422,3 +422,29 @@
   .h-palabra > span, .h-mensaje.is-saliendo .h-palabra > span { transform: none !important; transition: opacity 0.8s ease !important; }
   .h-identidad__voz i { animation: none; }
 }
+
+/* =====================================================================
+   V6 · Inicio: menos elementos, más impacto
+   - Portada: fotografía real del tractocamión (antes un render desenfocado), apenas suavizada.
+   - Cierre único (capítulo 8): tres recomendaciones para tu operación, aliados con logotipo oficial y contacto.
+   ===================================================================== */
+.h-portada__poster { opacity: 0.92; filter: blur(1.5px) saturate(96%); object-position: 94% 62%; }
+.h-portada__video { object-position: 50% 50%; }
+
+.h-cierre6 { background: #fff; }
+.h-cierre6__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.h-cierre6__rec .s-texto { margin: 1rem 0 0; color: var(--pizarra-motum); }
+.h-cierre6 .h-rieles { margin: clamp(1.5rem, 3vw, 2.25rem) 0 1rem; }
+/* El orden lo decide el perfil (personalizacion.js); se muestran las tres prioridades */
+.h-cierre6 .h-rieles > li:nth-child(n + 4) { display: none; }
+.h-cierre6__socios { padding-top: 0.4rem; }
+.h-logos { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--v6-linea); border-left: 1px solid var(--v6-linea); }
+.h-logos li { display: grid; place-items: center; min-height: 92px; padding: 1rem; border-right: 1px solid var(--v6-linea); border-bottom: 1px solid var(--v6-linea); }
+.h-logos img { display: block; max-width: 100%; height: 30px; width: auto; object-fit: contain; }
+.h-cierre__mas { flex-basis: 100%; list-style: none; margin: 0.5rem 0 0; padding: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; border-top: 1px solid rgba(255, 255, 255, 0.14); grid-column: 1 / -1; }
+.h-cierre__mas a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(235, 242, 255, 0.82); text-decoration: none; font-size: 0.95rem; }
+.h-cierre__mas a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .h-cierre6__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) { .h-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,6 +1,7 @@
-"""Pruebas de aceptación V5 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v5.py
-Amplía la suite V4: bienvenida obligatoria, audio, video de portada, productos editoriales,
-páginas de soporte, socios, integración ERP y menú. Requiere `npx vite preview --port 4173`."""
+"""Pruebas de aceptación V6 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v6.py
+Conserva la regresión V5 (bienvenida obligatoria, audio, portada, ERP, socios, menú, soporte) y suma V6:
+catálogo editorial de Productos, Industrias fotográfica sin 3D, rediseño del soporte, video remoto con respaldo,
+Inicio depurado y barrido responsive de 18 páginas en 8 resoluciones. Requiere `npx vite preview --port 4173`."""
 import asyncio, json, sys, hashlib, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuentes import rutas
@@ -296,8 +297,8 @@ async def paginas(b):
     await pg.goto(f'{BASE}/productos.html#motumcam', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
     t = await pg.evaluate("[document.querySelector('#tab-motumcam').getAttribute('aria-selected'), document.querySelector('#motumcam').hidden, document.querySelector('.pd-sector[aria-selected=true]')?.id]")
     await pg.goto(f'{BASE}/productos.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1000)
-    t.append(await pg.evaluate("document.querySelector('.pd-sector[aria-selected=true]')?.id"))
-    ok('Productos: el ancla abre su pestaña; sin ancla, la operación del perfil queda seleccionada', t[:2] == ['true', False] and t[3] == 'tab-refrigerado', t)
+    t.append(await pg.evaluate("[document.querySelector('#tab-remolques').getAttribute('aria-selected'), document.querySelector('[data-pd-producto=sensores]').classList.contains('es-recomendado'), !document.querySelector('[data-pd-operacion]').hidden]"))
+    ok('Productos: el ancla abre su familia; sin ancla, se abre la familia recomendada para la operación del perfil', t[:2] == ['true', False] and t[3] == ['true', True, True], t)
     await pg.goto(f'{BASE}/productos.html#motumcam', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(800)
     await pg.keyboard.press('Tab')
     await pg.focus('#tab-motumcam'); await pg.keyboard.press('ArrowRight')
@@ -461,14 +462,14 @@ async def portada_v5(b):
         pg = await ctx.new_page(); errs = vigilar(pg)
         await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(3000)
         v = await pg.evaluate("""(() => { const vid = document.querySelector('[data-video-portada]'); const po = document.querySelector('.h-portada__poster');
-          return { atributos: ['muted', 'loop', 'playsInline'].every(a => vid[a]) && vid.preload === 'none', oculto: vid.hidden, src: vid.currentSrc,
+          return { atributos: ['muted', 'loop', 'playsInline'].every(a => vid[a]), estado: document.querySelector('.h-portada').dataset.videoEstado, oculto: vid.hidden, src: vid.currentSrc,
                    poster: !!po && po.complete && po.naturalWidth > 0, iframe: document.querySelectorAll('.h-portada iframe').length,
                    pistaAudio: vid.audioTracks ? vid.audioTracks.length : 0 } })()""")
         conf = await pg.evaluate("fetch('videos/portada.json').then(r => r.json())")
         if conf.get('src'):
             ok(f'[{w}] Video de portada: MP4 silencioso en bucle, sobre el póster', not v['oculto'] and v['atributos'] and v['src'].endswith('.mp4'), v)
         else:
-            ok(f'[{w}] Video de portada pendiente: respaldo estático visible, sin iframe ni capturas simuladas', v['oculto'] and v['poster'] and v['iframe'] == 0 and v['atributos'], v)
+            ok(f'[{w}] Video de portada sin reproducción confirmada: respaldo fotográfico visible, sin iframe ni capturas simuladas', v['oculto'] and v['poster'] and v['iframe'] == 0 and v['atributos'] and (v['estado'] or '').startswith(('respaldo', 'remoto-')) and v['estado'] != 'remoto-reproduciendo', v)
         ident = await pg.evaluate("document.querySelector('.h-identidad').textContent.replace(/\\s+/g,' ').trim()")
         ok(f'[{w}] Identidad fija «MOTUM · La evolución de TECNOMOTUM»', ident.startswith('MOTUM') and 'La evolución de TECNOMOTUM' in ident, ident)
         msjs = []
@@ -498,11 +499,14 @@ async def productos_v5(b):
       const fondos = [...m.querySelectorAll('*')].filter(e => /url\\(/.test(getComputedStyle(e).backgroundImage)).length;
       return { imgs: document.querySelectorAll('main img, main picture, #spec-modal img').length, fondos,
                precios: (m.innerText.match(/\\$\\s?\\d/g) || []).length + (document.querySelector('#spec-modal').innerText.match(/\\$\\s?\\d/g) || []).length,
-               tarjetas: m.querySelectorAll('.pd-shop:not(.pd-shop--cta)').length, desc: m.querySelectorAll('.pd-shop__desc').length, aplica: m.querySelectorAll('.pd-shop__aplica').length,
+               tarjetas: m.querySelectorAll('.pd6-producto').length, desc: m.querySelectorAll('.pd6-producto__datos dd:first-of-type, .pd6-producto__datos div:first-child dd').length, aplica: m.querySelectorAll('.pd6-producto__datos div:nth-child(2) dd').length,
                h1: document.querySelector('h1').textContent.trim() } })()""")
     ok('Productos: sin imágenes (fotos, miniaturas, banners ni fondos) y sin precios', d['imgs'] == 0 and d['fondos'] == 0 and d['precios'] == 0, d)
-    ok('Catálogo editorial: cada producto con nombre, descripción y aplicación', d['tarjetas'] >= 20 and d['desc'] == d['tarjetas'] and d['aplica'] == d['tarjetas'] and 'MOTUM' in d['h1'], d)
-    await pg.click(".pd-shop__link[onclick*=\"'motumcam'\"] >> nth=0")
+    ok('Catálogo editorial: 11 productos, cada uno una sola vez, con función y aplicación', d['tarjetas'] == 11 and d['aplica'] == 11 and 'MOTUM' in d['h1'], d)
+    unicos = await pg.evaluate("(() => { const n = [...document.querySelectorAll('.pd6-producto__nombre')].map(h => h.textContent.trim()); return [n.length, new Set(n).size] })()")
+    ok('Productos sin descripciones repetidas: cada nombre aparece una sola vez en el catálogo', unicos[0] == unicos[1] == 11, unicos)
+    await pg.click('#tab-motumcam')
+    await pg.click(".pd6-producto button[onclick*=\"'motumcam'\"] >> nth=0")
     await pg.wait_for_timeout(500)
     modal = await pg.evaluate("[getComputedStyle(document.querySelector('#spec-modal')).display, document.querySelector('#modal-title').textContent]")
     ok('Ficha técnica: el modal se abre con el producto', modal[0] != 'none' and 'Cam' in modal[1], modal)
@@ -511,7 +515,7 @@ async def productos_v5(b):
     await pg.evaluate("document.querySelector('[data-add-to-cart]').click()"); await pg.wait_for_timeout(500)
     despues = await pg.evaluate("document.querySelector('[data-cart-count]')?.textContent.trim() || '0'")
     ok('Carrito: «Agregar al carrito» sigue funcionando', int(despues or 0) == int(antes or 0) + 1, [antes, despues])
-    cot = await pg.evaluate("[...document.querySelectorAll('.pd-shop__btn')].some(b => (b.getAttribute('onclick') || '').includes('cotizador.html'))")
+    cot = await pg.evaluate("[...document.querySelectorAll('.pd6-producto button')].filter(b => (b.getAttribute('onclick') || '').includes('cotizador.html')).length >= 9")
     ok('Cotizador enlazado desde el catálogo', cot)
     await pg.screenshot(path=OUT + 'productos_v5_1440.jpg', type='jpeg', quality=82, full_page=False)
     ok('Sin errores de JavaScript (productos)', not errs, errs)
@@ -574,10 +578,10 @@ async def institucional_v5(b):
     ok('APIs: «Nos integramos a tu sistema ERP.» con flujo operación → MOTUM → sistema empresarial y sin prometer integraciones no documentadas', bool(erp) and erp[0] == 'Nos integramos a tu sistema ERP.' and not erp[2], erp)
     await pg.screenshot(path=OUT + 'soluciones_erp_1440.jpg', type='jpeg', quality=82)
     await pg.goto(f'{BASE}/socios.html#socios-comerciales', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
-    so = await pg.evaluate("(() => { const s = document.querySelector('#socios-comerciales'); return [s.querySelector('h2')?.textContent.trim(), s.innerText, document.querySelectorAll('#socios-comerciales img, .logo-ribbon-band img').length] })()")
+    so = await pg.evaluate("(() => { const s = document.querySelector('#socios-comerciales'); return [s.querySelector('h2')?.textContent.trim(), s.innerText, document.querySelectorAll('#socios-comerciales img').length, [...document.querySelectorAll('.logo-ribbon-band img')].filter(i => i.complete && i.naturalWidth > 0 && /imagenes\\/logos\\//.test(i.src)).length] })()")
     com = all(x in so[1] for x in ('Cementos Fortaleza', 'Holcim', 'Bx+', 'AXA', 'GNP', 'Quálitas'))
     org = 'ANTP' in so[1] and 'CANACAR' in so[1]
-    ok('Socios comerciales y alianzas estratégicas: 6 socios comerciales y ANTP/CANACAR como organismos (sin logotipos no oficiales)', so[0] == 'Socios comerciales y alianzas estratégicas' and com and org and so[2] == 0, [so[0], so[2]])
+    ok('Socios comerciales y alianzas estratégicas: 6 socios comerciales y ANTP/CANACAR como organismos; logotipos solo con archivo oficial', so[0] == 'Socios comerciales y alianzas estratégicas' and com and org and so[2] == 0 and so[3] == 8, [so[0], so[2], so[3]])
     ok('Socios: sin testimonios inventados', not re.search(r'[“"][^”"]{30,}[”"]\s*[—–-]', so[1]))
     await pg.screenshot(path=OUT + 'socios_v5_1440.jpg', type='jpeg', quality=82)
     # Menú
@@ -628,6 +632,209 @@ async def nomenclatura(b):
     await ctx.close()
 
 
+# =================================================================== V6
+SOLO_PERFIL = "sessionStorage.setItem('motum-bienvenida-vista','1')"
+
+
+async def industrias_v6(b):
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h, perfil={'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Puebla', 'fecha': '2026-12-01'})
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/industrias.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+        d = await pg.evaluate("""(() => ({
+          renders3d: [...document.querySelectorAll('main img')].filter(i => /imagenes\\/v4\\//.test(i.getAttribute('src'))).length,
+          canvas: document.querySelectorAll('main canvas').length,
+          bloques: document.querySelectorAll('[data-industria-bloque]').length,
+          fotos: [...document.querySelectorAll('.ind6-op__foto img')].map(i => i.getAttribute('src')),
+          tipograficas: [...document.querySelectorAll('.ind6-op--tipografica')].map(s => s.id),
+          retos: [...document.querySelectorAll('[data-industria-bloque]')].map(s => s.querySelectorAll('.ind6-retos li').length),
+          alt: [...document.querySelectorAll('main img')].every(i => i.hasAttribute('alt')),
+          dimensiones: [...document.querySelectorAll('main img')].every(i => i.getAttribute('width') && i.getAttribute('height')),
+          h2: [...document.querySelectorAll('main h2')].map(h => h.textContent.trim()),
+          marca: document.querySelector('#refrigerado [data-tu-operacion]').hidden }))()""")
+        ok(f'[{w}] Industrias: sin tractocamiones 3D (ni renders ni canvas) y con 8 operaciones', d['renders3d'] == 0 and d['canvas'] == 0 and d['bloques'] == 8, [d['renders3d'], d['canvas'], d['bloques']])
+        ok(f'[{w}] Industrias: una fotografía distinta y pertinente por operación (6) y composición tipográfica donde no hay foto propia', len(d['fotos']) == 6 and len(set(d['fotos'])) == 6 and all('/imagenes/v6/' in f for f in d['fotos']) and sorted(d['tipograficas']) == ['construccion', 'utilitarios'], d['fotos'])
+        ok(f'[{w}] Industrias: imágenes con texto alternativo y dimensiones (sin saltos de diseño)', d['alt'] and d['dimensiones'])
+        mensajes_inicio = {'Simplificamos las decisiones de quienes mueven el mundo.', 'Cada ruta, cada parada y cada entrega bajo control.'}
+        ok(f'[{w}] Industrias: retos de cada operación y titulares sin duplicados (ni repetidos del Inicio)', all(n == 4 for n in d['retos']) and len(d['h2']) == len(set(d['h2'])) and not (set(d['h2']) & mensajes_inicio), d['retos'])
+        ok(f'[{w}] Industrias: se marca «Tu operación» según el perfil', d['marca'] is False)
+        # Acordeón de imágenes: el foco cambia el elemento abierto; revelado y parallax al bajar
+        await pg.focus('.ind6-acordeon li:nth-child(3) a'); await pg.wait_for_timeout(300)
+        acc = await pg.evaluate("[...document.querySelectorAll('.ind6-acordeon li')].findIndex(l => l.classList.contains('is-activo'))")
+        ok(f'[{w}] Acordeón de fotografías operable con teclado', acc == 2, acc)
+        await pg.evaluate("document.querySelector('#alto-valor').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1500)
+        an = await pg.evaluate("(() => { const f = document.querySelector('#alto-valor .ind6-op__foto'); return [f.classList.contains('is-visible'), getComputedStyle(f.querySelector('img')).transform] })()")
+        ok(f'[{w}] Fotografía con revelado al entrar y parallax sin deformar (escala uniforme)', an[0] and an[1].startswith('matrix(1.12, 0, 0, 1.12'), an)
+        await pg.screenshot(path=OUT + f'industrias_v6_{w}.jpg', type='jpeg', quality=80)
+        ok(f'[{w}] Sin errores de JavaScript (Industrias V6)', not errs, errs)
+        await ctx.close()
+
+
+async def soporte_v6(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    mods = {'centro-de-soluciones': 'soluciones', 'customer-success': 'cs', 'centro-de-inteligencia': 'cim', 'servicio-tecnico': 'st'}
+    fondos = {}
+    for n, m in mods.items():
+        await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1000)
+        r = await pg.evaluate(f"""(() => {{ const H = document.querySelector('#global-header').getBoundingClientRect(); const N = document.querySelector('.sp-nav').getBoundingClientRect();
+          const hero = getComputedStyle(document.querySelector('.csm-hero'));
+          return [document.querySelector('.motum-support-page').classList.contains('motum-support-page--{m}'), Math.round(N.top - H.bottom), getComputedStyle(document.querySelector('.csm-hero h1')).fontFamily, hero.backgroundColor + '|' + hero.backgroundImage.slice(0, 40)] }})()""")
+        fondos[n] = r[3]
+        ok(f'{n}: identidad MOTUM (Poppins) con personalidad propia y navegación de áreas pegada al encabezado', r[0] and abs(r[1]) <= 1 and 'Poppins' in r[2], r[:3])
+        await pg.evaluate("scrollTo(0, 900)"); await pg.wait_for_timeout(500)
+        fija = await pg.evaluate("Math.round(document.querySelector('.sp-nav').getBoundingClientRect().top - document.querySelector('#global-header').getBoundingClientRect().bottom)")
+        ok(f'{n}: al bajar, la navegación de áreas queda fija bajo el encabezado sin huecos', abs(fija) <= 1, fija)
+    ok('Las cuatro portadas de soporte no son copias de una misma plantilla', len(set(fondos.values())) == 4, fondos)
+    # Centro de Inteligencia: recorrido de los cinco servicios
+    await pg.goto(f'{BASE}/centro-de-inteligencia.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+    activos = []
+    for i in range(1, 6):
+        await pg.evaluate(f"document.querySelector('[data-cim6-paso=\"{i}\"]').scrollIntoView({{ block: 'center' }})"); await pg.wait_for_timeout(700)
+        activos.append(await pg.evaluate("[document.querySelector('[data-cim6-paso].is-activo')?.dataset.cim6Paso, document.querySelector('[data-cim6-capa].is-activo')?.dataset.cim6Capa]"))
+    textos = await pg.evaluate("[...document.querySelectorAll('[data-cim6-paso] h3')].map(h => h.textContent.trim())")
+    ok('Centro de Inteligencia: el recorrido muestra cada servicio con su capa (cim-servicio-1…5) al bajar', activos == [[str(i), str(i)] for i in range(1, 6)], activos)
+    ok('Centro de Inteligencia: el recorrido usa las cinco etiquetas originales del CIM', textos == ['Configuraciones de seguridad', 'Pruebas y capacitación', 'Ajustes y bajas de seguridad', 'Gestión de eventos de robo', 'Reportes técnicos y mejora'], textos)
+    await pg.screenshot(path=OUT + 'cim_recorrido_1440.jpg', type='jpeg', quality=80)
+    # Encapsulado de la capa V6
+    css = re.sub(r'/\*.*?\*/', '', open(REPO + 'src/soporte/v6.css', encoding='utf-8').read(), flags=re.S)
+    # Selector = texto entre el ';', '{' o '}' anterior y el siguiente '{' (sin @media/@keyframes ni sus pasos)
+    reglas = [r.strip() for r in re.findall(r'([^{};]+)\{', css) if not r.strip().startswith('@') and not re.fullmatch(r'(from|to|[\d.]+%)(\s*,\s*(from|to|[\d.]+%))*', r.strip())]
+    def partes(sel):  # separa por comas de primer nivel (no las de :is(...))
+        out, prof, act = [], 0, ''
+        for ch in sel:
+            prof += ch == '(' ; prof -= ch == ')'
+            if ch == ',' and prof == 0: out.append(act); act = ''
+            else: act += ch
+        return out + [act]
+    sueltas = [r for r in reglas if not all('motum-support-page' in p for p in partes(r))]
+    ok('Capa V6 del soporte encapsulada: todas sus reglas empiezan en .motum-support-page', not sueltas, sueltas[:5])
+    ok('Sin errores de JavaScript (soporte V6)', not errs, errs)
+    await ctx.close()
+
+
+async def video_remoto(b):
+    """El video de Drive solo se muestra si el navegador confirma la reproducción; si no, queda la fotografía."""
+    import json as _j
+    conf = _j.load(open(REPO + 'public/videos/portada.json', encoding='utf-8'))
+    remoto = conf.get('remoto', {})
+    ok('Video institucional configurado en Google Drive (sin archivo en el repositorio), video/mp4, sin vista previa ni iframe',
+       remoto.get('id') == '1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i' and remoto.get('tipo') == 'video/mp4' and '/view' not in remoto.get('url', '') and 'preview' not in remoto.get('url', '') and not conf.get('src'), remoto.get('url'))
+    clip = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'video-prueba.mp4'), 'rb').read()
+    async def servir(route):  # simula una respuesta de Drive correcta (video/mp4 con peticiones Range)
+        rango = route.request.headers.get('range')
+        if rango:
+            ini = int(rango.split('=')[1].split('-')[0]); parte = clip[ini:]
+            await route.fulfill(status=206, body=parte, headers={'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Content-Range': f'bytes {ini}-{len(clip) - 1}/{len(clip)}', 'Content-Length': str(len(parte))})
+        else:
+            await route.fulfill(status=200, body=clip, headers={'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes'})
+    async def pagina_html(route):  # Drive responde con una página (cuota o permiso) en lugar del video
+        await route.fulfill(status=200, content_type='text/html', body='<html><body>Google Drive</body></html>')
+    for nombre, manejador, esperado in (('reproducción confirmada', servir, 'remoto-reproduciendo'), ('Drive responde con una página', pagina_html, 'remoto-error')):
+        ctx = await contexto(b)
+        await ctx.add_init_script(SOLO_PERFIL)
+        await ctx.route('https://drive.usercontent.google.com/**', manejador)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+        await pg.wait_for_function("['remoto-reproduciendo','remoto-error','remoto-sin-respuesta','remoto-bloqueado','respaldo'].includes(document.querySelector('.h-portada').dataset.videoEstado)", timeout=40000)
+        r = await pg.evaluate("(() => { const v = document.querySelector('[data-video-portada]'); return [document.querySelector('.h-portada').dataset.videoEstado, v.hidden, v.muted, v.loop, v.playsInline, document.querySelector('.h-portada__poster').naturalWidth > 0] })()")
+        if esperado == 'remoto-reproduciendo':
+            ok('Video remoto: con respuesta video/mp4 y Range, se reproduce silenciado, en bucle y en línea sobre la fotografía', r[0] == esperado and r[1] is False and r[2] and r[3] and r[4], r)
+        else:
+            ok('Video remoto: si Drive no entrega el video, se aborta y queda la fotografía de respaldo', r[0] == esperado and r[1] is True and r[5], r)
+        ok(f'Sin errores de JavaScript (video remoto · {nombre})', not [e for e in errs if 'drive' not in e.lower()], errs)
+        await ctx.close()
+    ctx = await contexto(b, 390, 844)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pedidos = []
+    ctx.on('request', lambda r: 'drive.usercontent.google.com' in r.url and pedidos.append(r.url))
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(4000)
+    ok('Video remoto: en celular no se descarga (respaldo fotográfico, rendimiento móvil)', not pedidos and await pg.evaluate("document.querySelector('.h-portada').dataset.videoEstado") == 'respaldo', pedidos)
+    await ctx.close()
+
+
+async def inicio_v6(b):
+    ctx = await contexto(b, perfil={'tipo': 'nuevo', 'industria': 'reparto', 'estado': 'Puebla', 'fecha': '2026-12-01'})
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
+    d = await pg.evaluate("""(() => ({
+      caps: [...document.querySelectorAll('[data-cap]')].map(c => c.id),
+      retirados: document.querySelectorAll('.h-dos, .h-industrias, .h-respaldo').length,
+      rieles: [...document.querySelectorAll('.h-cierre6 .h-rieles > li')].filter(l => getComputedStyle(l).display !== 'none').length,
+      logos: [...document.querySelectorAll('.h-logos img')].filter(i => /imagenes\\/logos\\//.test(i.getAttribute('src'))).map(i => i.alt),
+      poster: document.querySelector('.h-portada__poster').getAttribute('src'),
+      h2: document.querySelectorAll('main h2').length }))()""")
+    ok('Inicio: recorrido de capítulos conservado (identidad, conectividad, patrimonial, paro de motor, seguridad vial, eficiencia, ecosistema)', d['caps'] == ['inicio', 'conectividad', 'seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema'], d['caps'])
+    ok('Inicio: se retiraron los bloques que repetían Industrias, Nosotros e Innovación; tres recomendaciones visibles', d['retirados'] == 0 and d['rieles'] == 3, [d['retirados'], d['rieles']])
+    ok('Inicio: aliados con logotipo oficial (archivos de imagenes.zip) y portada con fotografía real', len(d['logos']) == 6 and '/v6/' in d['poster'], [d['logos'], d['poster']])
+    ok('Sin errores de JavaScript (Inicio V6)', not errs, errs)
+    await ctx.close()
+
+
+async def responsive_v6(b):
+    """18 páginas × 8 resoluciones: sin scroll horizontal involuntario y sin errores de JavaScript."""
+    P = ['index', 'soluciones', 'productos', 'industrias', 'nosotros', 'innovacion', 'tecnologia', 'recursos', 'socios', 'casos-exito', 'cotizador', 'blog', 'articulo',
+         'centro-de-soluciones', 'customer-success', 'centro-de-inteligencia', 'servicio-tecnico', 'ania']
+    R = [(360, 740), (375, 667), (390, 844), (768, 1024), (1024, 768), (1366, 768), (1440, 900), (1920, 1080)]
+    fallos = {}
+    for w, h in R:
+        ctx = await contexto(b, w, h, perfil={'tipo': 'nuevo', 'industria': 'autotransporte-federal', 'estado': 'Puebla', 'fecha': '2026-12-01'})
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page()
+        for n in P:
+            errs = vigilar(pg)
+            await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(700)
+            await pg.evaluate("async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)) } scrollTo(0, 0) }")
+            x = await pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if x > 0 or errs: fallos[f'{n}@{w}'] = [x, errs[:2]]
+        await ctx.close()
+    ok('Responsive: 18 páginas en 8 resoluciones (360 a 1920) sin scroll horizontal ni errores de JavaScript', not fallos, fallos)
+
+
+async def soporte_navegacion_v6(b):
+    """La navegación entre las cuatro áreas nunca queda cortada: selector hasta 900 px y barra completa en escritorio."""
+    for w, h in ((360, 740), (390, 844), (768, 1024), (1024, 768), (1440, 900)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/servicio-tecnico.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+        r = await pg.evaluate("""(() => { const b = document.querySelector('.sp-nav__actual'); const l = document.querySelector('.sp-nav__list');
+          const enlaces = [...l.querySelectorAll('a')].map(a => { const r = a.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= innerWidth + 1 });
+          return { selector: !!b && getComputedStyle(b).display !== 'none', texto: b ? b.textContent.trim() : '', corte: l.scrollWidth - l.clientWidth, enlaces, scrollX: document.documentElement.scrollWidth - innerWidth } })()""")
+        if w <= 900:
+            await pg.click('.sp-nav__actual'); await pg.wait_for_timeout(300)
+            abierta = await pg.evaluate("[document.querySelector('.sp-nav__actual').getAttribute('aria-expanded'), [...document.querySelectorAll('.sp-nav__list a')].filter(a => { const r = a.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth + 1 }).length, document.querySelector('.sp-nav__list a.active')?.textContent.trim()]")
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+            cerrada = await pg.evaluate("document.querySelector('.sp-nav__actual').getAttribute('aria-expanded')")
+            if w == 390: await pg.screenshot(path=OUT + 'soporte_selector_390.jpg', type='jpeg', quality=80)
+            ok(f'[{w}] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape',
+               r['selector'] and 'Servicio Técnico' in r['texto'] and abierta[0] == 'true' and abierta[1] == 4 and abierta[2] == 'Servicio Técnico' and cerrada == 'false' and r['scrollX'] <= 0, [r, abierta, cerrada])
+        else:
+            ok(f'[{w}] Soporte: barra de áreas completa, sin cortes ni scroll horizontal', not r['selector'] and r['corte'] <= 0 and all(r['enlaces']) and r['scrollX'] <= 0, r)
+        ok(f'[{w}] Sin errores de JavaScript (navegación de soporte)', not errs, errs)
+        await ctx.close()
+    # Entrada de soporte y fotografía de Customer Success
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/soporte.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+    await pg.evaluate("document.querySelector('.v6-areas').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1200)
+    hub = await pg.evaluate("[...document.querySelectorAll('.v6-areas li')].map(li => [li.querySelector('a').getAttribute('href'), li.querySelector('.v6-areas__nombre').textContent.trim(), li.querySelector('img').naturalWidth > 0])")
+    ok('Soporte: entrada visual a las cuatro áreas con su nombre oficial, su fotografía y enlace', [x[0] for x in hub] == ['centro-de-soluciones.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html', 'customer-success.html'] and [x[1] for x in hub] == ['Centro de Soluciones', 'Centro de Inteligencia', 'Servicio Técnico', 'Customer Success'] and all(x[2] for x in hub), hub)
+    await pg.focus('.v6-areas li:nth-child(3) a'); await pg.wait_for_timeout(300)
+    ok('Soporte: el acordeón de áreas responde al teclado', await pg.evaluate("document.querySelectorAll('.v6-areas li')[2].classList.contains('is-activo')"))
+    await pg.goto(f'{BASE}/customer-success.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(800)
+    await pg.evaluate("document.querySelector('.cs6-banda').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1200)
+    cs = await pg.evaluate("(() => { const f = document.querySelector('.cs6-banda'); const i = f.querySelector('img'); return [i.complete && i.naturalWidth > 0, !f.classList.contains('csm-oculto'), i.getAttribute('alt').length > 10, !!i.getAttribute('width')] })()")
+    ok('Customer Success: fotografía grande del equipo, revelada con csm.js, con texto alternativo y dimensiones', all(cs), cs)
+    ok('Sin errores de JavaScript (entrada de soporte y Customer Success)', not errs, errs)
+    await ctx.close()
+
+
 def ania_intacta():
     antes = dict(l.split()[::-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ania_huellas_antes.txt')).read().strip().splitlines())
     cambios = {}
@@ -645,7 +852,8 @@ async def main():
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=ARGS)
         for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (audio, ()),
                      (portada, ()), (portada, (390, 844)), (portada_v5, ()), (sin_webgl, ()), (paginas, ()), (productos_v5, ()), (soporte_v5, ()),
-                     (institucional_v5, ()), (nomenclatura, ()), (contenidos, ()), (historia_nosotros, ())):
+                     (institucional_v5, ()), (nomenclatura, ()), (contenidos, ()), (historia_nosotros, ()),
+                     (industrias_v6, ()), (soporte_v6, ()), (soporte_navegacion_v6, ()), (video_remoto, ()), (inicio_v6, ()), (responsive_v6, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:

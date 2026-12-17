@@ -1,5 +1,11 @@
 {
-  "LEEME": "Video de fondo del Home. Coloque el MP4 optimizado (H.264, sin audio) en public/videos/ y escriba su nombre en 'src'. Mientras 'src' esté vacío, la portada usa el respaldo estático. Fuente original: Google Drive, HEADER.mp4 (1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i), pendiente de entrega.",
+  "LEEME": "Video de fondo del Inicio. 'remoto' apunta al archivo HEADER.mp4 en Google Drive (público con el enlace, video/mp4, 47.6 MB); no se descarga al repositorio. El navegador solo lo muestra si confirma la reproducción; si no, queda la fotografía de respaldo. Para usar un archivo propio, escriba su ruta en 'src' (tiene prioridad).",
   "src": "",
-  "poster": "imagenes/v4/tracto-portada.webp"
+  "remoto": {
+    "proveedor": "google-drive",
+    "id": "1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i",
+    "url": "https://drive.usercontent.google.com/download?id=1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i&export=download",
+    "tipo": "video/mp4"
+  },
+  "poster": "imagenes/v6/autotransporte-federal-1920.webp"
 }
