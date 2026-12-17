@@ -795,6 +795,46 @@ async def responsive_v6(b):
     ok('Responsive: 18 páginas en 8 resoluciones (360 a 1920) sin scroll horizontal ni errores de JavaScript', not fallos, fallos)
 
 
+async def soporte_navegacion_v6(b):
+    """La navegación entre las cuatro áreas nunca queda cortada: selector hasta 900 px y barra completa en escritorio."""
+    for w, h in ((360, 740), (390, 844), (768, 1024), (1024, 768), (1440, 900)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/servicio-tecnico.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+        r = await pg.evaluate("""(() => { const b = document.querySelector('.sp-nav__actual'); const l = document.querySelector('.sp-nav__list');
+          const enlaces = [...l.querySelectorAll('a')].map(a => { const r = a.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= innerWidth + 1 });
+          return { selector: !!b && getComputedStyle(b).display !== 'none', texto: b ? b.textContent.trim() : '', corte: l.scrollWidth - l.clientWidth, enlaces, scrollX: document.documentElement.scrollWidth - innerWidth } })()""")
+        if w <= 900:
+            await pg.click('.sp-nav__actual'); await pg.wait_for_timeout(300)
+            abierta = await pg.evaluate("[document.querySelector('.sp-nav__actual').getAttribute('aria-expanded'), [...document.querySelectorAll('.sp-nav__list a')].filter(a => { const r = a.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth + 1 }).length, document.querySelector('.sp-nav__list a.active')?.textContent.trim()]")
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+            cerrada = await pg.evaluate("document.querySelector('.sp-nav__actual').getAttribute('aria-expanded')")
+            if w == 390: await pg.screenshot(path=OUT + 'soporte_selector_390.jpg', type='jpeg', quality=80)
+            ok(f'[{w}] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape',
+               r['selector'] and 'Servicio Técnico' in r['texto'] and abierta[0] == 'true' and abierta[1] == 4 and abierta[2] == 'Servicio Técnico' and cerrada == 'false' and r['scrollX'] <= 0, [r, abierta, cerrada])
+        else:
+            ok(f'[{w}] Soporte: barra de áreas completa, sin cortes ni scroll horizontal', not r['selector'] and r['corte'] <= 0 and all(r['enlaces']) and r['scrollX'] <= 0, r)
+        ok(f'[{w}] Sin errores de JavaScript (navegación de soporte)', not errs, errs)
+        await ctx.close()
+    # Entrada de soporte y fotografía de Customer Success
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/soporte.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+    await pg.evaluate("document.querySelector('.v6-areas').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1200)
+    hub = await pg.evaluate("[...document.querySelectorAll('.v6-areas li')].map(li => [li.querySelector('a').getAttribute('href'), li.querySelector('.v6-areas__nombre').textContent.trim(), li.querySelector('img').naturalWidth > 0])")
+    ok('Soporte: entrada visual a las cuatro áreas con su nombre oficial, su fotografía y enlace', [x[0] for x in hub] == ['centro-de-soluciones.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html', 'customer-success.html'] and [x[1] for x in hub] == ['Centro de Soluciones', 'Centro de Inteligencia', 'Servicio Técnico', 'Customer Success'] and all(x[2] for x in hub), hub)
+    await pg.focus('.v6-areas li:nth-child(3) a'); await pg.wait_for_timeout(300)
+    ok('Soporte: el acordeón de áreas responde al teclado', await pg.evaluate("document.querySelectorAll('.v6-areas li')[2].classList.contains('is-activo')"))
+    await pg.goto(f'{BASE}/customer-success.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(800)
+    await pg.evaluate("document.querySelector('.cs6-banda').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1200)
+    cs = await pg.evaluate("(() => { const f = document.querySelector('.cs6-banda'); const i = f.querySelector('img'); return [i.complete && i.naturalWidth > 0, !f.classList.contains('csm-oculto'), i.getAttribute('alt').length > 10, !!i.getAttribute('width')] })()")
+    ok('Customer Success: fotografía grande del equipo, revelada con csm.js, con texto alternativo y dimensiones', all(cs), cs)
+    ok('Sin errores de JavaScript (entrada de soporte y Customer Success)', not errs, errs)
+    await ctx.close()
+
+
 def ania_intacta():
     antes = dict(l.split()[::-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ania_huellas_antes.txt')).read().strip().splitlines())
     cambios = {}
@@ -813,7 +853,7 @@ async def main():
         for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (audio, ()),
                      (portada, ()), (portada, (390, 844)), (portada_v5, ()), (sin_webgl, ()), (paginas, ()), (productos_v5, ()), (soporte_v5, ()),
                      (institucional_v5, ()), (nomenclatura, ()), (contenidos, ()), (historia_nosotros, ()),
-                     (industrias_v6, ()), (soporte_v6, ()), (video_remoto, ()), (inicio_v6, ()), (responsive_v6, ())):
+                     (industrias_v6, ()), (soporte_v6, ()), (soporte_navegacion_v6, ()), (video_remoto, ()), (inicio_v6, ()), (responsive_v6, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:

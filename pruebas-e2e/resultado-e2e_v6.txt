@@ -8,7 +8,7 @@
 ✔ Validación: sin respuesta no avanza y muestra el aviso ['1', True]
 ✔ Catálogo de estados conserva "Fuera de México" ['Fuera de México']
 ✔ Último paso: el botón final dice «Entrar a MOTUM» Entrar a MOTUM
-✔ Perfil guardado en "motum-visitante" (estructura compatible) y la página no cambia {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-17T21:03:47.805Z', 'confirmado': '2026-12-17T21:03:47.805Z'}
+✔ Perfil guardado en "motum-visitante" (estructura compatible) y la página no cambia {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-17T21:46:02.914Z', 'confirmado': '2026-12-17T21:46:02.914Z'}
 ✔ Al entrar se personaliza el sitio y la página vuelve a ser usable ['refrigerado', 'Refrigerado', False, False]
 ✔ Navegación interna (Productos): no se reabre http://localhost:4173/productos.html
 ✔ Regreso al inicio por navegación interna: no se reabre 
@@ -16,14 +16,14 @@
 ✔ Con perfil guardado: el formulario aparece precargado y se confirma de nuevo desde el paso 1 ['1', 'nuevo', 'refrigerado', 'Veracruz']
 ✔ Sin errores de JavaScript (visitante nuevo) []
 ✔ Apertura 1 · Primera entrada al sitio: aparece la bienvenida 
-✔ Apertura 2 · Entrar a MOTUM conserva el perfil en "motum-visitante" {'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-17T21:05:10.076Z', 'confirmado': '2026-12-17T21:05:10.076Z'}
+✔ Apertura 2 · Entrar a MOTUM conserva el perfil en "motum-visitante" {'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-17T21:47:27.049Z', 'confirmado': '2026-12-17T21:47:27.049Z'}
 ✔ Apertura 3 · Navegar a Soluciones: no se abre http://localhost:4173/soluciones.html
 ✔ Apertura 4 · Recargar otra página institucional: se muestra también 
 ✔ Apertura 5 · Volver desde un sitio externo: vuelve a aparecer 
 ✔ Apertura 6 · Nueva sesión: aparece de nuevo con el formulario precargado y sin borrar el perfil ['construccion', 'construccion']
 ✔ Apertura 7 · La página ANIA nunca abre la bienvenida 
 ✔ Sin errores de JavaScript (apertura recurrente) []
-✔ [390×844] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana {'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 101}
+✔ [390×844] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana {'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 102}
 ✔ [390×844] Paso 3: empieza arriba con la pregunta y el buscador visibles 
 ✔ [390×844] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas [True, True, 'auto']
 ✔ [390×844] Navegación de pasos clara: progreso, Atrás y acción final siempre accesibles ['Paso 3 de 3', True, True, True]
@@ -62,8 +62,8 @@
 ✔ [1440] Paro de motor: la secuencia de 6 pasos avanza con el scroll nativo [0, 3, 5]
 ✔ [1440] Aviso de representación conceptual visible 
 ✔ [1440] Diagrama del ecosistema interactivo MotumCloud
-✔ [1440] Sin scroll-jacking: la rueda desplaza la página libremente 600
-✔ [1440] CLS acumulado bajo 0.0414
+✔ [1440] Sin scroll-jacking: la rueda desplaza la página libremente 584
+✔ [1440] CLS acumulado bajo 0.0431
 ✔ [1440] Sin errores de JavaScript en la portada []
 ✔ [390] Escenario 3D cargado de forma diferida 
 ✔ [390] Puntos interactivos: el botón y el punto sobre el modelo se sincronizan ['Quinta rueda: detecta el enganche y desenganche del remolque.', True, 'visible']
@@ -71,7 +71,7 @@
 ✔ [390] Aviso de representación conceptual visible 
 ✔ [390] Diagrama del ecosistema interactivo MotumCloud
 ✔ [390] Sin scroll-jacking: la rueda desplaza la página libremente 600
-✔ [390] CLS acumulado bajo 0.0287
+✔ [390] CLS acumulado bajo 0.0277
 ✔ [390] Sin errores de JavaScript en la portada []
 ✔ [1440] Video de portada sin reproducción confirmada: respaldo fotográfico visible, sin iframe ni capturas simuladas {'atributos': True, 'estado': 'remoto-error', 'oculto': True, 'src': 'https://drive.usercontent.google.com/download?id=1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i&export=download', 'poster': True, 'iframe': 0, 'pistaAudio': 0}
 ✔ [1440] Identidad fija «MOTUM · La evolución de TECNOMOTUM» MOTUMLa evolución de TECNOMOTUMAnia te da la bienvenida
@@ -172,6 +172,20 @@
 ✔ Centro de Inteligencia: el recorrido usa las cinco etiquetas originales del CIM ['Configuraciones de seguridad', 'Pruebas y capacitación', 'Ajustes y bajas de seguridad', 'Gestión de eventos de robo', 'Reportes técnicos y mejora']
 ✔ Capa V6 del soporte encapsulada: todas sus reglas empiezan en .motum-support-page []
 ✔ Sin errores de JavaScript (soporte V6) []
+✔ [360] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape [{'selector': True, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [False, False, False, False], 'scrollX': 0}, ['true', 4, 'Servicio Técnico'], 'false']
+✔ [360] Sin errores de JavaScript (navegación de soporte) []
+✔ [390] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape [{'selector': True, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [False, False, False, False], 'scrollX': 0}, ['true', 4, 'Servicio Técnico'], 'false']
+✔ [390] Sin errores de JavaScript (navegación de soporte) []
+✔ [768] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape [{'selector': True, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [False, False, False, False], 'scrollX': 0}, ['true', 4, 'Servicio Técnico'], 'false']
+✔ [768] Sin errores de JavaScript (navegación de soporte) []
+✔ [1024] Soporte: barra de áreas completa, sin cortes ni scroll horizontal {'selector': False, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [True, True, True, True], 'scrollX': 0}
+✔ [1024] Sin errores de JavaScript (navegación de soporte) []
+✔ [1440] Soporte: barra de áreas completa, sin cortes ni scroll horizontal {'selector': False, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [True, True, True, True], 'scrollX': 0}
+✔ [1440] Sin errores de JavaScript (navegación de soporte) []
+✔ Soporte: entrada visual a las cuatro áreas con su nombre oficial, su fotografía y enlace [['centro-de-soluciones.html', 'Centro de Soluciones', True], ['centro-de-inteligencia.html', 'Centro de Inteligencia', True], ['servicio-tecnico.html', 'Servicio Técnico', True], ['customer-success.html', 'Customer Succ
+✔ Soporte: el acordeón de áreas responde al teclado 
+✔ Customer Success: fotografía grande del equipo, revelada con csm.js, con texto alternativo y dimensiones [True, True, True, True]
+✔ Sin errores de JavaScript (entrada de soporte y Customer Success) []
 ✔ Video institucional configurado en Google Drive (sin archivo en el repositorio), video/mp4, sin vista previa ni iframe https://drive.usercontent.google.com/download?id=1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i&export=download
 ✔ Video remoto: con respuesta video/mp4 y Range, se reproduce silenciado, en bucle y en línea sobre la fotografía ['remoto-reproduciendo', False, True, True, True, True]
 ✔ Sin errores de JavaScript (video remoto · reproducción confirmada) []
@@ -184,4 +198,4 @@
 ✔ Sin errores de JavaScript (Inicio V6) []
 ✔ Responsive: 18 páginas en 8 resoluciones (360 a 1920) sin scroll horizontal ni errores de JavaScript {}
 
-185/185 pruebas correctas
+199/199 pruebas correctas
