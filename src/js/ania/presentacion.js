@@ -223,7 +223,10 @@ const ICONO_VOZ = {
  * Reproduce la grabación original tal cual: sin recortes ni procesamiento (el análisis es en paralelo).
  * @returns {{ pausar():void, destruir():void, elemento:HTMLElement }}
  */
-export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, onProgreso, onEstado, onAnalisis } = {}) {
+// Solo una voz de bienvenida suena a la vez (Formulario_ANIA → Bienvenido a MOTUM, sin superponerse)
+let vozActiva = null;
+
+export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, onProgreso, onEstado, onAnalisis, textos = {} } = {}) {
   raiz.innerHTML = `
     <div class="bv-voz" data-estado="listo">
       <button type="button" class="bv-voz__boton">
@@ -239,7 +242,10 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
         <small data-voz-sub></small>
       </span>
       <span class="bv-voz__barras" aria-hidden="true">${'<i></i>'.repeat(7)}</span>
-      <button type="button" class="bv-voz__sonido" aria-pressed="false" aria-label="Silenciar">${ICONO.sonido}</button>
+      <span class="bv-voz__volumen">
+        <button type="button" class="bv-voz__sonido" aria-pressed="false" aria-label="Silenciar">${ICONO.sonido}</button>
+        <label class="bv-voz__rango"><span class="visually-hidden">Volumen de la voz de Ania</span><input type="range" min="0" max="1" step="0.05" value="1" data-voz-volumen /></label>
+      </span>
       <p class="visually-hidden" role="status" data-voz-anuncio></p>
     </div>`;
   const caja = raiz.querySelector('.bv-voz');
@@ -250,19 +256,23 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
   const sub = caja.querySelector('[data-voz-sub]');
   const barras = [...caja.querySelectorAll('.bv-voz__barras i')];
   const btnSonido = caja.querySelector('.bv-voz__sonido');
+  const rango = caja.querySelector('[data-voz-volumen]');
   const anuncio = caja.querySelector('[data-voz-anuncio]');
 
-  let medio = null, ctx = null, analizador = null, raf = 0, preparado = false, estadoActual = 'listo';
+  let medio = null, ctx = null, analizador = null, raf = 0, preparado = false, estadoActual = 'listo', sinWebAudio = false, destruido = false;
+  let quitarEspera = null;
   const datosT = new Uint8Array(1024), datosF = new Uint8Array(512);
   const duracion = () => (medio && Number.isFinite(medio.duration) ? medio.duration : cfg.duracion);
+  const nombre = textos.nombre || 'la presentación de Ania';
 
   const TEXTOS = {
-    listo: ['Escucha a Ania', () => `Su presentación · ${mmss(cfg.duracion)}`, ICONO_VOZ.play, 'Escuchar la presentación de Ania'],
-    cargando: ['Ania va a hablar', () => 'Un momento…', ICONO_VOZ.pausa, 'Pausar la presentación de Ania'],
-    reproduciendo: ['Ania te está hablando', () => `${mmss(medio?.currentTime || 0)} / ${mmss(duracion())}`, ICONO_VOZ.pausa, 'Pausar la presentación de Ania'],
-    pausa: ['En pausa', () => 'Continuar escuchando', ICONO_VOZ.play, 'Continuar la presentación de Ania'],
-    fin: ['¿Quieres oírla otra vez?', () => 'Volver a escuchar', ICONO_VOZ.otraVez, 'Volver a escuchar la presentación de Ania'],
-    error: ['Presentación no disponible', () => 'Puedes continuar con tu bienvenida', ICONO_VOZ.play, 'Presentación no disponible'],
+    listo: [textos.listo || 'Escucha a Ania', () => `${textos.sub || 'Su presentación'} · ${mmss(cfg.duracion)}`, ICONO_VOZ.play, `Escuchar ${nombre}`],
+    bloqueado: [textos.bloqueado || 'Activa la voz de Ania', () => 'Tu navegador espera tu permiso para el sonido', ICONO_VOZ.play, `Activar el sonido y escuchar ${nombre}`],
+    cargando: ['Ania va a hablar', () => 'Un momento…', ICONO_VOZ.pausa, `Pausar ${nombre}`],
+    reproduciendo: [textos.hablando || 'Ania te está hablando', () => `${mmss(medio?.currentTime || 0)} / ${mmss(duracion())}`, ICONO_VOZ.pausa, `Pausar ${nombre}`],
+    pausa: ['En pausa', () => 'Continuar escuchando', ICONO_VOZ.play, `Continuar ${nombre}`],
+    fin: [textos.fin || '¿Quieres oírla otra vez?', () => 'Volver a escuchar', ICONO_VOZ.otraVez, `Volver a escuchar ${nombre}`],
+    error: ['Voz no disponible', () => 'Puedes continuar sin audio', ICONO_VOZ.play, 'Voz no disponible'],
   };
   function pintar(e) {
     const [t, s, ic, etiqueta] = TEXTOS[e];
@@ -276,18 +286,20 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
     if (e === estadoActual) return;
     estadoActual = e;
     pintar(e);
-    if (e === 'reproduciendo') anuncio.textContent = 'Reproduciendo la presentación de Ania.';
-    if (e === 'fin') anuncio.textContent = 'La presentación terminó.';
+    if (e === 'reproduciendo') anuncio.textContent = `Reproduciendo ${nombre}.`;
+    if (e === 'fin') anuncio.textContent = 'La voz terminó.';
+    if (e === 'bloqueado') anuncio.textContent = 'El navegador bloqueó el sonido automático. Pulsa el botón de Ania para escucharla.';
     onEstado?.(e);
   }
   pintar('listo');
 
-  function preparar() {
+  function preparar(precargar = false) {
     if (preparado) return;
     preparado = true;
     medio = new Audio();
-    medio.preload = 'none';
-    medio.src = cfg.src; // grabación original; la descarga empieza con la acción del visitante
+    medio.preload = precargar ? 'auto' : 'none';
+    medio.src = cfg.src; // grabación original, sin procesar
+    medio.volume = Number(rango.value);
     medio.addEventListener('timeupdate', () => {
       const d = duracion();
       if (d) {
@@ -297,31 +309,40 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
       if (estadoActual === 'reproduciendo') sub.textContent = TEXTOS.reproduciendo[1]();
     });
     medio.addEventListener('playing', () => { estado('reproduciendo'); medir(); });
-    medio.addEventListener('waiting', () => estado('cargando'));
-    medio.addEventListener('pause', () => { if (!medio.ended) estado('pausa'); detener(); });
+    medio.addEventListener('waiting', () => { if (!medio.paused) estado('cargando'); });
+    medio.addEventListener('pause', () => { if (!medio.ended && estadoActual !== 'bloqueado') estado('pausa'); detener(); });
     medio.addEventListener('ended', () => {
       avance.style.strokeDasharray = '100 100';
-      onProgreso?.({ valor: 1, visible: false }); // el anillo se desvanece con calma
+      onProgreso?.({ valor: 1, visible: false });
       detener();
       estado('fin');
+      if (vozActiva === control) vozActiva = null;
     });
     medio.addEventListener('error', () => { detener(); estado('error'); boton.disabled = true; });
+  }
+
+  // El analizador solo se conecta con un contexto de audio activo: si el contexto estuviera suspendido,
+  // la voz quedaría en silencio. La señal llega al altavoz sin procesar; el analizador solo observa.
+  function conectar() {
+    if (analizador || sinWebAudio || !medio) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) throw new Error('Sin Web Audio');
-      ctx = new AC();
+      if (!ctx) ctx = new AC();
+      if (ctx.state !== 'running') return;
       const fuente = ctx.createMediaElementSource(medio);
       analizador = ctx.createAnalyser();
       analizador.fftSize = 2048;
       analizador.smoothingTimeConstant = 0.6;
-      // El analizador solo observa: la señal llega al altavoz sin procesar
       fuente.connect(ctx.destination);
       fuente.connect(analizador);
+      caja.dataset.analisis = 'si';
+      onAnalisis?.(true);
     } catch {
-      analizador = null; // se reproduce igual; la presencia usa su animación alternativa
+      sinWebAudio = true;
+      caja.dataset.analisis = 'no';
+      onAnalisis?.(false);
     }
-    caja.dataset.analisis = analizador ? 'si' : 'no';
-    onAnalisis?.(Boolean(analizador));
   }
 
   function medir() {
@@ -329,7 +350,6 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
     if (!analizador) { onNivel?.(0); return; }
     const corte = (hz) => Math.round(hz / (ctx.sampleRate / 2) * datosF.length);
     const bandas = [90, 180, 320, 560, 950, 1600, 2700, 4800].map(corte);
-    // 32 bandas logarítmicas (80 Hz – 8 kHz) para el espectro radial de la presencia
     const bordes = Array.from({ length: 33 }, (_, i) => Math.max(1, corte(80 * Math.pow(100, i / 32))));
     const espectro = new Array(32).fill(0);
     const paso = () => {
@@ -369,14 +389,59 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
     caja.style.removeProperty('--nivel');
   }
 
-  boton.addEventListener('click', async () => {
+  // Reproducir desde una acción del visitante (clic, tecla): el contexto de audio se activa aquí mismo
+  function reproducirConGesto() {
+    if (destruido) return;
     preparar();
-    if (ctx?.state === 'suspended') await ctx.resume().catch(() => {});
-    if (medio.paused || medio.ended) {
-      if (medio.ended) medio.currentTime = 0;
+    cancelarEspera();
+    if (vozActiva && vozActiva !== control) vozActiva.detener();
+    vozActiva = control;
+    conectar();
+    if (ctx && ctx.state === 'suspended') ctx.resume().then(conectar).catch(() => {});
+    if (medio.ended) medio.currentTime = 0;
+    estado('cargando');
+    medio.play().catch((e) => {
+      if (e?.name === 'NotAllowedError') { estado('bloqueado'); esperarInteraccion(); }
+      else if (e?.name !== 'AbortError') { detener(); estado('error'); }
+    });
+  }
+
+  // Intento de reproducción automática al abrir. Si el navegador la bloquea (NotAllowedError), se ofrece
+  // el control visible y se reanuda con la primera interacción válida. Nunca se usa una reproducción
+  // silenciada para eludir la política del navegador.
+  async function intentarAuto() {
+    if (destruido) return;
+    preparar(true);
+    if (vozActiva && vozActiva !== control) vozActiva.detener();
+    vozActiva = control;
+    try {
       estado('cargando');
-      medio.play().catch((e) => { if (e?.name !== 'AbortError') { detener(); estado('error'); } });
-    } else medio.pause();
+      await medio.play();
+      conectar();
+    } catch (e) {
+      if (destruido) return;
+      if (e?.name === 'NotAllowedError') { estado('bloqueado'); esperarInteraccion(); }
+      else if (e?.name !== 'AbortError') { detener(); estado('error'); }
+    }
+  }
+  function esperarInteraccion() {
+    if (quitarEspera) return;
+    const al = (ev) => {
+      if (!ev.isTrusted || caja.contains(ev.target)) return; // el propio botón ya reproduce
+      if (ev.type === 'keydown' && (ev.key === 'Escape' || ev.key === 'Tab' || ev.key === 'Shift')) return;
+      if (estadoActual === 'bloqueado') reproducirConGesto();
+      else cancelarEspera();
+    };
+    const tipos = ['click', 'keydown', 'touchend'];
+    tipos.forEach((t) => document.addEventListener(t, al, true));
+    quitarEspera = () => tipos.forEach((t) => document.removeEventListener(t, al, true));
+  }
+  function cancelarEspera() { quitarEspera?.(); quitarEspera = null; }
+
+  boton.addEventListener('click', () => {
+    preparar();
+    if (estadoActual === 'bloqueado' || medio.paused || medio.ended) reproducirConGesto();
+    else medio.pause();
   });
   btnSonido.addEventListener('click', () => {
     preparar();
@@ -385,15 +450,32 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
     btnSonido.setAttribute('aria-pressed', String(medio.muted));
     btnSonido.setAttribute('aria-label', medio.muted ? 'Activar sonido' : 'Silenciar');
   });
+  rango.addEventListener('input', () => {
+    preparar();
+    medio.volume = Number(rango.value);
+    if (medio.muted && medio.volume > 0) btnSonido.click();
+  });
 
-  return {
+  const control = {
     elemento: caja,
+    get estado() { return estadoActual; },
+    intentarAuto,
+    reproducir: reproducirConGesto,
     pausar() { if (medio && !medio.paused) medio.pause(); },
+    detener() {
+      cancelarEspera();
+      if (medio && !medio.paused) medio.pause();
+      if (vozActiva === control) vozActiva = null;
+    },
     destruir() {
+      destruido = true;
+      cancelarEspera();
       detener();
+      if (vozActiva === control) vozActiva = null;
       if (medio) { medio.pause(); medio.removeAttribute('src'); medio.load(); }
       ctx?.close().catch(() => {});
       raiz.innerHTML = '';
     },
   };
+  return control;
 }

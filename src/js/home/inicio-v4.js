@@ -31,10 +31,10 @@ const ECOSISTEMA = {
   telematics: { t: 'Motum Telematics', d: 'Los equipos en la unidad: MotumTrack, MotumCore, MotumCam, remolque y satelital.', h: 'productos.html', e: 'Ver productos' },
   cloud: { t: 'MotumCloud', d: 'Reúne a tus proveedores de GPS y sus reglas en una sola plataforma, sin instalar equipo adicional.', h: 'productos.html#motumcloud', e: 'Conoce MotumCloud' },
   enlace: { t: 'Enlace Freightliner', d: 'Telemática, diagnóstico y rastreo para tractocamiones Freightliner, en alianza con Daimler Truck México.', h: 'productos.html#enlace-freightliner', e: 'Conoce Enlace Freightliner' },
-  api: { t: 'API', d: 'Más de 50 variables disponibles para integrar la información de tu flota con tus sistemas.', h: 'soluciones.html#web-services', e: 'Ver integraciones' },
+  api: { t: 'API e integración ERP', d: 'Nos integramos a tu sistema ERP: más de 50 variables de tu flota disponibles para tus sistemas empresariales.', h: 'soluciones.html#web-services', e: 'Ver integraciones' },
   apps: { t: 'Apps', d: 'Motum Driver, Monitor, Supervisor y Manager: cada persona con la información que necesita.', h: 'soluciones.html#apps', e: 'Ver apps' },
   analitica: { t: 'Analítica', d: 'Reportes de consumo, aprovechamiento, eventos y Score del operador para decidir con datos.', h: 'soluciones.html#eficiencia-operativa', e: 'Ver eficiencia operativa' },
-  ania: { t: 'Ania', d: 'El Agente Neuronal de Inteligencia Artificial de Motum convierte eventos en recomendaciones a tiempo.', h: 'ania.html', e: 'Conoce a Ania' },
+  ania: { t: 'Ania', d: 'El Agente Neuronal de Inteligencia Artificial de MOTUM convierte eventos en recomendaciones a tiempo.', h: 'ania.html', e: 'Conoce a Ania' },
   consultoria: { t: 'Consultoría', d: 'Acompañamiento para diseñar protocolos de seguridad y sacar provecho de la plataforma.', h: 'soluciones.html#seguridad-patrimonial', e: 'Ver seguridad patrimonial' },
 };
 

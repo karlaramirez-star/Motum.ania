@@ -161,7 +161,7 @@
       <span class="s-arco" aria-hidden="true"></span>
       <div class="s-wrap s-portada-pagina__grid">
         <div>
-          <p class="s-eyebrow" data-revelar>Soluciones Motum</p>
+          <p class="s-eyebrow" data-revelar>Soluciones MOTUM</p>
           <h1 id="sol-t" class="s-h1" data-revelar style="--i:1">Cada riesgo tiene una respuesta inteligente.</h1>
           <p class="s-lead" data-revelar style="--i:2">Equipos que miden, una plataforma que concentra, Ania que interpreta y aplicaciones que llevan la decisión a cada persona de tu operación.</p>
           <div class="s-acciones" data-revelar style="--i:3">
@@ -400,12 +400,37 @@
 
     <div class="motum-container secondary-tech-wrapper">
       <section class="secondary-tech-section" id="web-services">
-        <div class="secondary-tech-header">
-          <div>
-            <span style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Conectividad Empresarial & APIs</span>
-            <h3 style="font-size:1.25rem; color:var(--deep-blue-motum); margin:0.15rem 0 0;">Web Services e Integraciones con tus Sistemas</h3>
+        <!-- V5 · Integración empresarial: flujo entre la operación de transporte, MOTUM y el sistema del cliente -->
+        <div class="v4 v5-erp" aria-labelledby="erp-titulo">
+          <div class="v5-erp__texto">
+            <p class="v5-erp__ante">APIs e integraciones</p>
+            <h2 id="erp-titulo" class="v5-erp__titulo">Nos integramos a tu sistema ERP.</h2>
+            <p class="v5-erp__lead">Los servicios de integración de MOTUM llevan la información de la operación a los sistemas con los que ya administras tu empresa, para que los datos lleguen sin capturas manuales.</p>
           </div>
-          <span style="font-size:0.82rem; color:var(--text-body);">Conecta la telemetría de tus equipos GPS con tu ERP, TMS o torre de control.</span>
+          <figure class="v5-erp__flujo" aria-labelledby="erp-flujo-desc">
+            <div class="v5-erp__nodo">
+              <span class="v5-erp__etq">Operación de transporte</span>
+              <ul><li>Unidades y remolques</li><li>Sensores y video</li><li>Operadores</li></ul>
+            </div>
+            <span class="v5-erp__via" aria-hidden="true"><i></i></span>
+            <div class="v5-erp__nodo v5-erp__nodo--motum">
+              <span class="v5-erp__etq">MOTUM</span>
+              <ul><li>Plataforma y reglas</li><li>API con más de 50 variables</li><li>Web services a la medida</li></ul>
+            </div>
+            <span class="v5-erp__via" aria-hidden="true"><i></i></span>
+            <div class="v5-erp__nodo">
+              <span class="v5-erp__etq">Tu sistema empresarial</span>
+              <ul><li>ERP</li><li>TMS y logística</li><li>Torre de control</li></ul>
+            </div>
+            <figcaption id="erp-flujo-desc" class="visually-hidden">La información fluye de la operación de transporte a MOTUM y de MOTUM al sistema empresarial del cliente.</figcaption>
+          </figure>
+          <dl class="v5-erp__claves">
+            <div><dt>Conectividad</dt><dd>Cada unidad reporta a la plataforma.</dd></div>
+            <div><dt>Interoperabilidad</dt><dd>Datos en formatos estándar para otros sistemas.</dd></div>
+            <div><dt>Integración de datos</dt><dd>Posiciones, eventos y telemetría en un mismo flujo.</dd></div>
+            <div><dt>Variables operativas</dt><dd>Más de 50 variables disponibles por API.</dd></div>
+            <div><dt>Automatización</dt><dd>Menos captura manual y procesos que se alimentan solos.</dd></div>
+          </dl>
         </div>
 
         <div class="secondary-grid-4">
@@ -418,7 +443,7 @@
             <button class="link-subtle" onclick="selectSolutionOption('Diseño de Web Service a la Medida')">Cotizar desarrollo →</button>
           </div>
           <div class="compact-tech-card" id="integraciones-erp">
-            <div><i data-lucide="workflow" style="width:20px; height:20px; color:var(--azul-motum);"></i><h4>Integraciones ERP / TMS</h4><p>Sincronización con SAP, Oracle, sistemas logísticos y torres de monitoreo de clientes 3PL.</p></div>
+            <div><i data-lucide="workflow" style="width:20px; height:20px; color:var(--azul-motum);"></i><h4>Integraciones ERP / TMS</h4><p>Conexión con tu ERP, tu TMS y torres de monitoreo de clientes 3PL mediante los servicios de integración de MOTUM.</p></div>
             <button class="link-subtle" onclick="selectSolutionOption('Integración ERP / TMS / 3PL')">Consultar conectividad →</button>
           </div>
           <div class="compact-tech-card" id="oem-freightliner">
