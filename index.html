@@ -16,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/src/styles/motum-theme.css" />
     <link rel="stylesheet" href="/src/styles/sistema.css" />
+    <link rel="stylesheet" href="/src/styles/v6.css" />
     <link rel="stylesheet" href="/src/styles/home-v4.css" />
     <script type="application/ld+json">
       {
@@ -98,7 +99,7 @@
           <section class="h-capitulo h-portada" id="inicio" data-cap="0" aria-labelledby="h-portada-titulo">
             <!-- Fondo cinematográfico: video institucional (public/videos/portada.json) con respaldo estático -->
             <div class="h-portada__fondo" aria-hidden="true">
-              <img class="h-portada__poster" src="./imagenes/v4/tracto-portada.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+              <img class="h-portada__poster" src="./imagenes/v6/autotransporte-federal-1920.webp" srcset="./imagenes/v6/autotransporte-federal-640.webp 640w, ./imagenes/v6/autotransporte-federal-1280.webp 1280w, ./imagenes/v6/autotransporte-federal-1920.webp 1920w, ./imagenes/v6/autotransporte-federal-2332.webp 2332w" sizes="100vw" alt="" width="1920" height="823" decoding="async" fetchpriority="high" />
               <video class="h-portada__video" muted loop playsinline preload="none" disablepictureinpicture data-video-portada hidden></video>
               <span class="h-portada__velo"></span>
             </div>
@@ -266,18 +267,16 @@
       </div>
 
       <!-- ================================================================
-           PARA TU OPERACIÓN (orden según la industria del perfil)
+           8 · CIERRE Y CONVERSIÓN (V6): recomendaciones para tu operación, aliados y contacto.
+           Se retiraron los bloques que repetían Industrias, Nosotros e Innovación; cada tema vive en su página.
            ================================================================ -->
-      <section class="s-seccion h-recomendado" aria-labelledby="h-rec-titulo">
-        <div class="s-wrap">
-          <header class="h-recomendado__cabeza">
-            <div>
-              <p class="s-eyebrow">Para tu operación</p>
-              <h2 id="h-rec-titulo" class="s-h2">Recomendado para <span data-p="industria">tu operación</span>.</h2>
-            </div>
+      <section class="s-seccion h-cierre6" aria-labelledby="h-rec-titulo">
+        <div class="v6-wrap h-cierre6__grid">
+          <div class="h-cierre6__rec">
+            <p class="v6-etiqueta">Para tu operación</p>
+            <h2 id="h-rec-titulo" class="v6-titulo v6-titulo--m">Recomendado para <span data-p="industria">tu operación</span>.</h2>
             <p class="s-texto"><span data-p="enfoque">Seguridad patrimonial, eficiencia operativa y seguridad vial.</span> <button type="button" class="h-enlace-boton" data-welcome-open>Cambiar mi operación</button></p>
-          </header>
-          <ol class="h-rieles" data-ordenar-temas="3">
+            <ol class="h-rieles" data-ordenar-temas="3">
             <li data-temas="patrimonial paro-motor protocolos"><a href="soluciones.html#seguridad-patrimonial"><span class="h-rieles__n"></span><b>Paro de motor y protocolos</b><span>Nueve alternativas de detención por reglas o por protocolo.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
             <li data-temas="remolques frio sensores"><a href="productos.html#remolques"><span class="h-rieles__n"></span><b>Remolques y cadena de frío</b><span>Rastreo de la caja, puertas, enganche y temperatura.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
             <li data-temas="satelital redundancia"><a href="productos.html#satelital"><span class="h-rieles__n"></span><b>Satelital y equipo de respaldo</b><span>Localización sin señal celular y equipo señuelo.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
@@ -288,74 +287,14 @@
             <li data-temas="activos utilizacion"><a href="productos.html#motumtrack"><span class="h-rieles__n"></span><b>Activos y aprovechamiento</b><span>Localiza cada activo y mide su uso real.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
             <li data-temas="api integracion apps"><a href="soluciones.html#web-services"><span class="h-rieles__n"></span><b>Integración con tu ERP</b><span>Más de 50 variables de tu flota para tus sistemas.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
           </ol>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           INDUSTRIAS
-           ================================================================ -->
-      <section class="s-seccion s-seccion--suave h-industrias" aria-labelledby="h-ind-titulo">
-        <div class="s-wrap h-industrias__grid">
-          <div>
-            <p class="s-eyebrow">Industrias</p>
-            <h2 id="h-ind-titulo" class="s-h2">Cada operación mueve algo distinto.</h2>
-            <p class="s-texto">Las mismas capacidades, ordenadas según lo que más importa en tu tipo de flota.</p>
+            <a class="v6-enlace" href="soluciones.html">Todas las soluciones <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <ul class="h-industrias__lista">
-            <li><a href="industrias.html#autotransporte-federal" data-industria-enlace="autotransporte-federal">Autotransporte federal</a></li>
-            <li><a href="industrias.html#reparto" data-industria-enlace="reparto">Reparto y última milla</a></li>
-            <li><a href="industrias.html#refrigerado" data-industria-enlace="refrigerado">Refrigerado</a></li>
-            <li><a href="industrias.html#alto-valor" data-industria-enlace="alto-valor">Carga de alto valor</a></li>
-            <li><a href="industrias.html#flota-mixta" data-industria-enlace="flota-mixta">Flota mixta</a></li>
-            <li><a href="industrias.html#construccion" data-industria-enlace="construccion">Construcción</a></li>
-            <li><a href="industrias.html#pasajeros" data-industria-enlace="pasajeros">Transporte de pasajeros</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           RESPALDO (solo datos documentados)
-           ================================================================ -->
-      <section class="s-seccion h-respaldo" aria-labelledby="h-resp-titulo">
-        <div class="s-wrap h-respaldo__grid">
-          <div>
-            <p class="s-eyebrow">Respaldo</p>
-            <h2 id="h-resp-titulo" class="s-h2">Nacimos en el transporte.</h2>
-            <p class="s-texto">MOTUM nació como un proyecto tecnológico dentro de una empresa transportista de Orizaba, Veracruz, y en 2026 celebró su XV aniversario. Hoy desarrolla su propio hardware, software y modelos de inteligencia artificial en un laboratorio de investigación y desarrollo propio.</p>
-            <a class="s-enlace" href="nosotros.html">Nuestra historia <span aria-hidden="true">→</span></a>
-          </div>
-          <dl class="h-respaldo__cifras">
-            <div><dt>Flotas</dt><dd>+2,000</dd></div>
-            <div><dt>Aniversario</dt><dd>XV · 2026</dd></div>
-            <div><dt>Países</dt><dd>México, Estados Unidos y Chile</dd></div>
-          </dl>
-          <div class="h-respaldo__socios">
-            <p>Trabajamos con</p>
-            <ul aria-label="Socios">
-              <li>Freightliner</li><li>Cummins</li><li>Google</li><li>AT&amp;T</li><li>Lytx</li><li>ANTP</li>
-            </ul>
-            <a class="s-enlace" href="socios.html">Socios <span aria-hidden="true">→</span></a>
+          <div class="h-cierre6__socios">
+            <p class="v6-divisor">Trabajamos con</p>
+            <ul class="h-logos" aria-label="Socios y aliados"><li><img src="./imagenes/logos/logo-freightliner.png" alt="Freightliner" width="158" height="32" loading="lazy" decoding="async" /></li><li><img src="./imagenes/logos/logo-cummins.png" alt="Cummins" width="32" height="32" loading="lazy" decoding="async" /></li><li><img src="./imagenes/logos/logo-google-cloud.png" alt="Google Cloud" width="204" height="32" loading="lazy" decoding="async" /></li><li><img src="./imagenes/logos/logo-att.png" alt="AT&amp;T" width="78" height="32" loading="lazy" decoding="async" /></li><li><img src="./imagenes/logos/logo-lytx.png" alt="Lytx" width="61" height="32" loading="lazy" decoding="async" /></li><li><img src="./imagenes/logos/logo-antp.png" alt="ANTP" width="111" height="32" loading="lazy" decoding="async" /></li></ul>
+            <a class="v6-enlace" href="socios.html">Socios comerciales y alianzas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
-      </section>
-
-      <!-- ================================================================
-           ORIZABA VALLEY · ANIA
-           ================================================================ -->
-      <section class="h-dos" aria-label="Innovación">
-        <a class="h-dos__bloque h-dos__ov" href="innovacion.html">
-          <span class="h-dos__malla" aria-hidden="true"></span>
-          <p class="h-eyebrow">Innovación</p>
-          <h2 class="h-h2">Orizaba Valley</h2>
-          <p>El hub de innovación e inteligencia artificial que MOTUM impulsa desde Orizaba. Contempla formación especializada en software, IA y visión por computadora, junto con universidades y empresas.</p>
-          <span class="h-dos__ir">Conoce el proyecto <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="h-dos__bloque h-dos__ania" href="ania.html" data-marca="ania">
-          <img src="./marca/ania-logo-negativo.svg" alt="Ania" width="118" height="46" />
-          <p>El Agente Neuronal de Inteligencia Artificial de MOTUM. Ve venir el riesgo y actúa antes.</p>
-          <span class="h-dos__ir">Conoce a Ania <span aria-hidden="true">→</span></span>
-          <ania-presencia class="h-dos__presencia" tamano="180" estado="reposo" aria-hidden="true"></ania-presencia>
-        </a>
       </section>
 
       <!-- ================================================================
@@ -369,6 +308,11 @@
             <a class="s-btn s-btn--fantasma" href="cotizador.html">Arma tu solución</a>
             <a class="s-btn s-btn--fantasma" href="soporte.html">Soporte</a>
           </div>
+          <ul class="h-cierre__mas" aria-label="Conoce más">
+            <li><a href="nosotros.html">Nuestra historia</a></li>
+            <li><a href="innovacion.html">Orizaba Valley</a></li>
+            <li><a href="ania.html">Conoce a Ania</a></li>
+          </ul>
         </div>
       </section>
     </main>

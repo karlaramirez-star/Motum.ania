@@ -1,8 +1,8 @@
 /**
  * Portada V5 · fondo de video institucional y titulares cinéticos
  *
- * Video: se declara en public/videos/portada.json ({ "src": "videos/portada.mp4" }). Con "src" vacío,
- * o si el archivo no carga, se queda el respaldo estático. El video nunca bloquea el encabezado ni la
+ * Video: se declara en public/videos/portada.json: "src" (archivo local) o "remoto" (Google Drive, V6).
+ * Sin fuente válida, o si no se confirma la reproducción, se queda el respaldo estático. El video nunca bloquea el encabezado ni la
  * bienvenida: se pide cuando el navegador está libre, silenciado, en bucle y en línea.
  *
  * Titulares: la identidad "MOTUM · La evolución de TECNOMOTUM" permanece; los dos mensajes alternan
@@ -18,34 +18,59 @@ const reducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').mat
 const INTERVALO = 6500;
 
 /* ---------------- Video de fondo ---------------- */
+// V6: la fuente puede ser remota (Google Drive) sin descargar el archivo al repositorio.
+// Solo se muestra si el navegador confirma reproducción real (evento "playing"); si Drive responde con
+// error, con una página en lugar del video o tarda demasiado, se aborta y queda la fotografía de respaldo.
+// En pantallas chicas, con ahorro de datos, conexión lenta o movimiento reducido no se descarga.
+const ESPERA_MAX = 12000;
+function fuenteDe(cfg) {
+  const local = typeof cfg?.src === 'string' ? cfg.src.trim() : '';
+  if (local && /\.(mp4|webm)(\?.*)?$/i.test(local)) return { url: /^(https?:)?\/\//.test(local) ? local : BASE + local.replace(/^\.?\//, ''), origen: 'local' };
+  const r = cfg?.remoto;
+  if (r && typeof r.url === 'string' && /^https:\/\//.test(r.url) && /^video\/(mp4|webm)$/.test(r.tipo || '')) return { url: r.url, origen: 'remoto' };
+  return null;
+}
 async function iniciarVideo() {
   const video = document.querySelector('[data-video-portada]');
-  if (!video || navigator.connection?.saveData) return;
+  const portada = video?.closest('.h-portada');
+  const estado = (e) => { if (portada) portada.dataset.videoEstado = e; };
+  if (!video) return;
+  const conexion = navigator.connection;
+  if (conexion?.saveData || /(^|-)(2g|3g)$/.test(conexion?.effectiveType || '') || reducido() || innerWidth < 900) { estado('respaldo'); return; }
   let cfg;
   try {
     const r = await fetch(`${BASE}videos/portada.json`, { cache: 'no-cache' });
-    if (!r.ok) return;
+    if (!r.ok) { estado('respaldo'); return; }
     cfg = await r.json();
-  } catch { return; }
-  const src = typeof cfg?.src === 'string' ? cfg.src.trim() : '';
-  if (!src || !/\.(mp4|webm)(\?.*)?$/i.test(src)) return; // sin video declarado: respaldo estático
-  const url = /^(https?:)?\/\//.test(src) ? src : BASE + src.replace(/^\.?\//, '');
-  if (cfg.poster) video.poster = BASE + String(cfg.poster).replace(/^\.?\//, '');
+  } catch { estado('respaldo'); return; }
+  const fuente = fuenteDe(cfg);
+  if (!fuente) { estado('respaldo'); return; } // sin video declarado: respaldo estático
+  estado(`${fuente.origen}-cargando`);
   video.muted = true;
   video.defaultMuted = true;
   video.setAttribute('muted', '');
-  video.preload = 'metadata';
-  video.addEventListener('error', () => { video.hidden = true; video.removeAttribute('src'); }, { once: true });
-  video.addEventListener('loadeddata', () => {
+  video.preload = 'auto';
+  let listo = false;
+  const abortar = (motivo) => {
+    if (listo) return;
+    video.pause(); video.removeAttribute('src'); video.load(); video.hidden = true;
+    estado(`${fuente.origen}-${motivo}`);
+  };
+  const reloj = setTimeout(() => abortar('sin-respuesta'), ESPERA_MAX);
+  video.addEventListener('error', () => { clearTimeout(reloj); abortar('error'); }, { once: true });
+  video.addEventListener('playing', () => {
+    if (listo) return;
+    listo = true; clearTimeout(reloj);
     video.hidden = false;
     requestAnimationFrame(() => video.classList.add('is-lista'));
-    if (reducido()) video.pause(); // movimiento reducido: primer cuadro fijo
+    estado(`${fuente.origen}-reproduciendo`);
   }, { once: true });
-  video.src = url;
-  if (!reducido()) video.play().catch(() => { /* el navegador lo impide: se queda el respaldo */ });
+  video.src = fuente.url;
+  // NotAllowedError: el navegador impide la reproducción; cualquier otro motivo (p. ej. Drive devuelve una página) es un error
+  video.play().catch((e) => abortar(e && e.name === 'NotAllowedError' ? 'bloqueado' : 'error'));
   // Fuera de pantalla o con la pestaña oculta, el video se detiene
   const io = new IntersectionObserver(([e]) => {
-    if (reducido()) return;
+    if (!listo) return;
     if (e.isIntersecting && !document.hidden) video.play().catch(() => {}); else video.pause();
   });
   io.observe(video);

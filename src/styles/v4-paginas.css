@@ -186,7 +186,7 @@
 /* =====================================================================
    V5 · Integración empresarial (Soluciones › APIs): "Nos integramos a tu sistema ERP."
    ===================================================================== */
-.v5-erp { display: grid; gap: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: 2rem; padding: clamp(1.75rem, 4vw, 3rem); border-radius: 28px; background: radial-gradient(120% 100% at 90% 0%, #123A73 0%, #081E43 70%); color: rgba(226, 236, 250, 0.86); }
+.v5-erp { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: 2rem; padding: clamp(1.75rem, 4vw, 3rem); border-radius: 28px; background: radial-gradient(120% 100% at 90% 0%, #123A73 0%, #081E43 70%); color: rgba(226, 236, 250, 0.86); }
 .v5-erp__ante { font: 600 0.82rem 'Poppins', sans-serif; color: #A6DBFF; margin: 0 0 0.5rem; }
 .v5-erp__titulo { font: 500 clamp(1.9rem, 3.4vw, 3rem)/1.05 'Poppins', sans-serif; letter-spacing: -0.025em; color: #FFFFFF; margin: 0; max-width: 18ch; }
 .v5-erp__lead { margin: 1rem 0 0; max-width: 58ch; line-height: 1.6; }
@@ -206,7 +206,8 @@
   .v5-erp__flujo { grid-template-columns: 1fr; gap: 0; }
   .v5-erp__via { width: 2px; height: 36px; margin: 6px auto; }
   .v5-erp__via i { left: 0; top: -40%; width: 100%; height: 40%; background: linear-gradient(180deg, transparent, #A6DBFF, transparent); animation-name: v5-flujo-v; }
-  .v5-erp__claves { grid-template-columns: 1fr 1fr; }
+  .v5-erp__claves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v5-erp__claves dt { overflow-wrap: anywhere; }
 }
 @keyframes v5-flujo-v { to { top: 100%; } }
 @media (prefers-reduced-motion: reduce) { .v5-erp__via i { animation: none; left: 30%; top: 0; } }
@@ -232,10 +233,12 @@
 .v5-socios__grupo--sector { padding: 1.5rem 1.75rem; border-radius: 24px; background: #F2F6FB; }
 .v5-socios__grupo--sector .v5-socios__nombres li { min-height: 88px; }
 .v5-socios__nota { margin: 1rem 0 0; font-size: 0.85rem; color: #465D78; }
-.logo-ribbon-band .logo-fallback-text { display: inline-block !important; }
 @media (max-width: 900px) {
   .v5-socios__grupos { grid-template-columns: 1fr; }
   .v5-socios__nombres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v5-socios__nombres li { min-height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .v5-socios__nombres li { transition: none; } }
+
+/* V6 · ERP en pantallas angostas: una columna de claves y menos relleno */
+@media (max-width: 420px) { .v5-erp { padding: 1.4rem 1.15rem; border-radius: 20px; } .v5-erp__claves { grid-template-columns: minmax(0, 1fr); } }

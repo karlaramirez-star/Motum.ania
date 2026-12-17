@@ -252,37 +252,10 @@
       <div data-recorrido data-revelar></div>
     </section>
 
-    <section class="s-wrap sol-apps-intro" id="apps" aria-labelledby="sol-apps-t">
-      <p class="s-eyebrow">Aplicaciones</p>
-      <h2 id="sol-apps-t" class="s-h2">Ecosistema de aplicaciones para cada área de tu flota.</h2>
-    </section>
-
-    <section class="motum-container apps-dock-wrapper">
-      <div class="apps-menu-strip">
-        <button class="app-launcher-btn" onclick="scrollToApp('card-app-manager')">
-          <div class="app-squircle-icon" style="color:#0057E7;">Mn</div>
-          <span>Motum Manager</span>
-        </button>
-        <button class="app-launcher-btn" onclick="scrollToApp('card-app-monitor')">
-          <div class="app-squircle-icon" style="color:#149B7E;">Mt</div>
-          <span>Motum Monitor</span>
-        </button>
-        <button class="app-launcher-btn" onclick="scrollToApp('card-app-driver')">
-          <div class="app-squircle-icon" style="color:#14B82A;">Dv</div>
-          <span>Motum Driver</span>
-        </button>
-        <button class="app-launcher-btn" onclick="document.getElementById('web-services').scrollIntoView({behavior:'smooth'})">
-          <div class="app-squircle-icon" style="color:#002F5F; font-style:normal; font-size:1.15rem;">
-            <i data-lucide="code-2" style="width:28px; height:28px;"></i>
-          </div>
-          <span>Web Services</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="apps-shelf-section">
+    <section class="apps-shelf-section" id="apps" aria-labelledby="sol-apps-t">
+      <!-- V6: un solo encabezado para las aplicaciones (antes había tres: introducción, lanzador y estante). -->
       <div class="motum-container apps-shelf-header">
-        <h2 class="apps-shelf-title">Suite de aplicaciones. <span>Descárgalas y conecta tu operación en tiempo real.</span></h2>
+        <h2 id="sol-apps-t" class="apps-shelf-title">Aplicaciones para cada área de tu flota. <span>Descárgalas y conecta tu operación en tiempo real.</span></h2>
       </div>
 
       <div class="apps-track" id="track-apps" onscroll="updateShelfButtons('track-apps')">
