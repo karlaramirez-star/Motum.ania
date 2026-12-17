@@ -1,0 +1,40 @@
+# Evidencia MOTUM V6
+
+Capturas de la rama `feat/motum-experience-refinement-v6` (Chrome + SwiftShader). Los archivos `-completa` son la página entera.
+
+- Pruebas V6: 185/185 (`resultado-e2e_v6.txt`)
+- Regresión del cotizador: 31/31 (`resultado-e2e-cotizador.txt`)
+
+- ania-1440x900.jpg
+- ania-390x844.jpg
+- centro-de-inteligencia-1440-completa.jpg
+- centro-de-inteligencia-1440x900.jpg
+- centro-de-inteligencia-390-completa.jpg
+- centro-de-inteligencia-390x844.jpg
+- centro-de-soluciones-1440-completa.jpg
+- centro-de-soluciones-1440x900.jpg
+- centro-de-soluciones-390-completa.jpg
+- centro-de-soluciones-390x844.jpg
+- customer-success-1440-completa.jpg
+- customer-success-1440x900.jpg
+- customer-success-390-completa.jpg
+- customer-success-390x844.jpg
+- industrias-1440-completa.jpg
+- industrias-1440x900.jpg
+- industrias-390-completa.jpg
+- industrias-390x844.jpg
+- inicio-1440-completa.jpg
+- inicio-1440x900.jpg
+- innovacion-1440x900.jpg
+- productos-1440-completa.jpg
+- productos-1440x900.jpg
+- productos-390-completa.jpg
+- productos-390x844.jpg
+- productos-refrigerado-1440x900.jpg
+- servicio-tecnico-1440-completa.jpg
+- servicio-tecnico-1440x900.jpg
+- servicio-tecnico-390-completa.jpg
+- servicio-tecnico-390x844.jpg
+- socios-1440x900.jpg
+- soluciones-erp-390x844.jpg
+- tecnologia-1440x900.jpg
