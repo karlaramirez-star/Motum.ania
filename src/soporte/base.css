@@ -1,0 +1,258 @@
+/* Encapsulado automáticamente bajo .motum-support-page a partir de base.css (motum-soporte.zip).
+   Las reglas originales no cambian; solo se limitan al contenido de soporte. */
+.motum-support-page {
+  /* MOTUM · Sistema visual (Brand Board 2026) */
+  --marino: #081E43;          /* Fondos oscuros, portadas */
+  --azul-motum: #0056B8;      /* Pantone 2935 C */
+  --celeste: #A6DBFF;         /* Acentos sobre fondo oscuro */
+  --tinta: #102A50;           /* Títulos y texto */
+  --pizarra-motum: #465D78;   /* Texto secundario */
+  --niebla-motum: #F2F6FB;    /* Fondo digital */
+  --grad-cielo: linear-gradient(225deg, #A8D5FF 0%, #FFFFFF 100%);
+  --grad-profundo: linear-gradient(180deg, #003C82 0%, #081E43 100%);
+
+  /* Alias heredados (se mantienen para no romper páginas existentes) */
+  --indigo-motum: #003C82;
+  --deep-blue-motum: #102A50;
+
+  /* Gama secundaria Motum (manual 2023) */
+  --purple-motum: #272445;
+  --olive-motum: #9EB28F;
+  --terra-motum: #CAC0B6;
+
+  /* ANIA · Paleta oficial (solo para todo lo relacionado con Ania) */
+  --ania-medianoche: #0B1A4A;
+  --ania-azul: #2252E8;
+  --ania-lavanda: #BDBAF0;
+  --ania-indigo: #6170D0;
+  --ania-profundo: #2D3A9E;
+  --ania-niebla: #F3F5FA;
+  --ania-pizarra: #34405C;
+  --ania-ambar: #F5A524;      /* Solo alertas */
+  --ania-degradado: linear-gradient(160deg, #BDBAF0 0%, #9A9FE6 33%, #6170D0 66%, #2D3A9E 100%);
+
+  /* Tokens de interfaz */
+  --bg-page: #FFFFFF;
+  --bg-soft: var(--niebla-motum);
+  --border-light: #DCE4EE;
+  --text-primary: var(--tinta);
+  --text-body: var(--tinta);
+  --text-muted: var(--pizarra-motum);
+  --shadow-soft: 0 14px 36px rgba(8, 30, 67, 0.08);
+  --shadow-card: 0 4px 20px rgba(8, 30, 67, 0.05);
+  --font-titulos: 'Poppins', sans-serif;
+  --font-texto: 'Inter', sans-serif;
+  /* Margen lateral: mínimo fluido y, en pantallas anchas, el contenido se limita a 1280px centrado */
+  --gutter-x: max(clamp(1.75rem, 5vw, 5.5rem), calc((100vw - 1280px) / 2));
+  --header-row-h: 72px;
+}
+
+.motum-support-page, .motum-support-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tipografía dupla: Poppins para títulos, Inter para texto y cifras */
+.motum-support-page, .motum-support-page input, .motum-support-page button, .motum-support-page select, .motum-support-page textarea {
+  font-family: var(--font-texto);
+}
+.motum-support-page h1, .motum-support-page h2, .motum-support-page h3, .motum-support-page h4, .motum-support-page h5, .motum-support-page h6 {
+  font-family: var(--font-titulos);
+}
+
+.motum-support-page {
+  -webkit-text-size-adjust: 100%;
+}
+
+.motum-support-page {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.motum-support-page main {
+  flex: 1;
+}
+
+.motum-support-page img, .motum-support-page svg, .motum-support-page video, .motum-support-page canvas {
+  max-width: 100%;
+}
+
+/* ================================================================= */
+/* CONTENEDOR MAESTRO ALINEADO AL MARGEN DEL MENÚ PRINCIPAL          */
+/* ================================================================= */
+.motum-support-page .motum-container, .motum-support-page .motum-inner-1240 {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding-inline: var(--gutter-x);
+}
+
+.motum-support-page .section-container {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding: clamp(2.25rem, 4vw, 3.25rem) var(--gutter-x) clamp(3.5rem, 6vw, 5rem);
+}
+
+.motum-support-page .section-container > h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  line-height: 1.2;
+}
+
+/* HEADER Y FOOTER: ver bloque "HEADER B2B" al final del archivo */
+
+/* Barra Flotante de Retorno Contextual */
+.motum-support-page #context-return-bar {
+  display: none;
+  background: var(--indigo-motum);
+  color: #FFFFFF;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.motum-support-page #context-return-bar.visible {
+  display: block;
+}
+
+.motum-support-page .return-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.motum-support-page .btn-return {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.motum-support-page .btn-return:hover {
+  background: #FFFFFF;
+  color: var(--deep-blue-motum);
+}
+
+/* BOTONES Y COMPONENTES GENERALES */
+.motum-support-page .eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--azul-motum);
+  background: rgba(0, 91, 187, 0.08);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.motum-support-page .btn-primary {
+  background: var(--azul-motum);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 8px 20px rgba(0, 91, 187, 0.25);
+  transition: all 0.2s;
+}
+
+.motum-support-page .btn-primary:hover {
+  background: var(--indigo-motum);
+  transform: translateY(-1px);
+}
+
+.motum-support-page .btn-secondary {
+  background: #FFFFFF;
+  color: var(--azul-motum);
+  border: 1px solid var(--border-light);
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s;
+}
+
+.motum-support-page .btn-secondary:hover {
+  background: var(--bg-soft);
+  border-color: var(--azul-motum);
+}
+
+.motum-support-page .card-light {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.motum-support-page .card-light:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.motum-support-page .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+
+.motum-support-page .media-slot {
+  height: 195px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1.5px dashed #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--azul-motum);
+  margin-bottom: 1rem;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+
+
+/* ================================================================= */
+/* UTILIDADES                                                         */
+/* ================================================================= */
+.motum-support-page .visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
