@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
   <link rel="stylesheet" href="/src/styles/sistema.css">
+  <link rel="stylesheet" href="/src/styles/v4-paginas.css">
   <style>
     html { scroll-behavior: smooth; }
     body { overflow-x: clip !important; background-color: var(--bg-page); }
@@ -209,40 +210,63 @@
       </div>
     </section>
 
+    <!-- V5 · Socios comerciales y alianzas estratégicas.
+         Nombres en composición tipográfica: los logotipos se incorporarán solo con archivos oficiales autorizados. -->
+    <section class="v4 v5-socios" id="socios-comerciales" aria-labelledby="socios-com-t">
+      <div class="v5-socios__cabeza">
+        <p class="v5-socios__ante">Empresa</p>
+        <h2 id="socios-com-t" class="v5-socios__titulo">Socios comerciales y alianzas estratégicas</h2>
+        <p class="v5-socios__lead">Empresas con las que MOTUM mantiene relación comercial y organismos del autotransporte con los que colabora.</p>
+      </div>
+      <div class="v5-socios__grupos">
+        <section class="v5-socios__grupo" aria-labelledby="socios-com-g1">
+          <h3 id="socios-com-g1">Socios comerciales</h3>
+          <ul class="v5-socios__nombres">
+            <li>Cementos Fortaleza</li>
+            <li>Holcim</li>
+            <li>Bx+</li>
+            <li>AXA</li>
+            <li>GNP</li>
+            <li>Quálitas</li>
+          </ul>
+        </section>
+        <section class="v5-socios__grupo v5-socios__grupo--sector" aria-labelledby="socios-com-g2">
+          <h3 id="socios-com-g2">Alianzas y organismos del sector</h3>
+          <ul class="v5-socios__nombres">
+            <li>ANTP</li>
+            <li>CANACAR</li>
+          </ul>
+          <p class="v5-socios__nota">Organismos del autotransporte en México.</p>
+        </section>
+      </div>
+    </section>
+
     <section class="logo-ribbon-band" aria-label="Nuestros 8 socios comerciales">
       <div class="motum-container">
         <div class="logo-ribbon-label">Alianzas oficiales que integran nuestro ecosistema</div>
         <div class="partner-logos-strip">
           <a href="#socio-freightliner" class="partner-logo-link" title="Freightliner">
-            <img src="imagenes/logo-freightliner.png" alt="Freightliner" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">Freightliner</span>
           </a>
           <a href="#socio-cummins" class="partner-logo-link" title="Cummins">
-            <img src="imagenes/logo-cummins.png" alt="Cummins" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">Cummins</span>
           </a>
           <a href="#socio-googlecloud" class="partner-logo-link" title="Google Cloud">
-            <img src="imagenes/logo-google-cloud.png" alt="Google Cloud" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">Google Cloud</span>
           </a>
           <a href="#socio-antp" class="partner-logo-link" title="ANTP">
-            <img src="imagenes/logo-antp.png" alt="ANTP" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">ANTP</span>
           </a>
           <a href="#socio-att" class="partner-logo-link" title="AT&T">
-            <img src="imagenes/logo-att.png" alt="AT&T" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">AT&amp;T</span>
           </a>
           <a href="#socio-lytx" class="partner-logo-link" title="Lytx">
-            <img src="imagenes/logo-lytx.png" alt="Lytx" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">Lytx®</span>
           </a>
           <a href="#socio-telcel" class="partner-logo-link" title="Telcel">
-            <img src="imagenes/logo-telcel.png" alt="Telcel" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">Telcel</span>
           </a>
           <a href="#socio-nemodata" class="partner-logo-link" title="Nemodata">
-            <img src="imagenes/logo-nemodata.png" alt="Nemodata" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
             <span class="logo-fallback-text">Nemodata</span>
           </a>
         </div>
@@ -272,7 +296,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-freightliner.png" alt="Freightliner" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">Freightliner</span>
               </div>
               <div class="partner-meta-badges">
@@ -306,7 +329,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-cummins.png" alt="Cummins" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">Cummins</span>
               </div>
               <div class="partner-meta-badges">
@@ -340,7 +362,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-google-cloud.png" alt="Google Cloud" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">Google Cloud</span>
               </div>
               <div class="partner-meta-badges">
@@ -374,7 +395,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-antp.png" alt="ANTP" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">ANTP</span>
               </div>
               <div class="partner-meta-badges">
@@ -408,7 +428,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-att.png" alt="AT&T" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">AT&amp;T</span>
               </div>
               <div class="partner-meta-badges">
@@ -442,7 +461,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-lytx.png" alt="Lytx" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">Lytx®</span>
               </div>
               <div class="partner-meta-badges">
@@ -476,7 +494,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-telcel.png" alt="Telcel" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">Telcel</span>
               </div>
               <div class="partner-meta-badges">
@@ -510,7 +527,6 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logo-nemodata.png" alt="Nemodata" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <span class="band-logo-fallback">Nemodata</span>
               </div>
               <div class="partner-meta-badges">

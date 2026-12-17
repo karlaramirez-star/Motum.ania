@@ -1045,3 +1045,16 @@ body.cart-locked .ania-widget { display: none !important; }
 .welcome-strip.is-paused .welcome-strip__timer { animation-play-state: paused; }
 @keyframes stripTimer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .welcome-strip { transition: none; } .welcome-strip__timer { animation: none; display: none; } }
+
+/* V5 · Encabezado agrupado (Soluciones, Productos, Industrias, Empresa, Soporte, Ania):
+   "Cambiar mi operación" queda como botón de icono y "Iniciar sesión" recupera su texto */
+@media (min-width: 1181px) {
+  .btn-operacion--compacto { width: 38px; padding: 0; justify-content: center; }
+  .btn-operacion--compacto .btn-operacion__texto { display: none; }
+}
+@media (max-width: 1400px) and (min-width: 1181px) {
+  .btn-login:not(.btn-academy) .btn-login__texto { display: inline; }
+}
+@media (max-width: 1250px) and (min-width: 1181px) {
+  .btn-login:not(.btn-academy) .btn-login__texto { display: none; }
+}
