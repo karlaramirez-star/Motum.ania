@@ -1,0 +1,92 @@
+/* =====================================================================
+   MOTUM V6 · Capa editorial compartida
+   Se apoya en los tokens de sistema.css (paleta oficial, Poppins + Inter, escalas, radios).
+   Agrega lo que faltaba para una experiencia homogénea:
+   - Contenedor y ritmo vertical comunes (.v6-wrap, .v6-seccion).
+   - Tratamiento fotográfico único (.v6-foto) con dimensiones fijas para evitar saltos (CLS).
+   - Recurso gráfico de la marca: la media circunferencia (logotipo y Brand Board) en divisores y revelados.
+   - Utilidades de movimiento (parallax y revelado) controladas por src/js/v6/efectos.js
+     y desactivadas con prefers-reduced-motion.
+   No se carga en ania.html.
+   ===================================================================== */
+
+:root {
+  --v6-ancho: 1240px;
+  --v6-ancho-texto: 64ch;
+  --v6-margen: clamp(1.25rem, 5vw, 4rem);
+  --v6-seccion: clamp(4rem, 8vw, 7.5rem);
+  --v6-hueco: clamp(1.25rem, 2.6vw, 2.25rem);
+  --v6-linea: rgba(16, 42, 80, 0.12);
+  --v6-linea-oscura: rgba(166, 219, 255, 0.18);
+  --v6-radio: 20px;
+  --v6-radio-chico: 12px;
+  --v6-sombra: 0 1px 2px rgba(8, 30, 67, 0.06), 0 12px 32px -12px rgba(8, 30, 67, 0.18);
+  --v6-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Contenedores y ritmo ---------- */
+.v6-wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--v6-ancho) + 2 * var(--v6-margen)); margin-inline: auto; padding-inline: var(--v6-margen); }
+.v6-seccion { padding-block: var(--v6-seccion); position: relative; }
+.v6-seccion--niebla { background: var(--niebla-motum); }
+.v6-seccion--marino { background: var(--marino); color: #fff; }
+.v6-seccion *, .v6-seccion *::before, .v6-seccion *::after { box-sizing: border-box; }
+.v6-seccion :is(h1, h2, h3, p, li, dd, dt) { overflow-wrap: anywhere; hyphens: manual; }
+
+/* ---------- Tipografía editorial ---------- */
+.v6-titulo { font-family: 'Poppins', sans-serif; font-weight: 500; color: var(--tinta); letter-spacing: -0.02em; line-height: 1.08; margin: 0; font-size: clamp(2rem, 4.2vw, 3.4rem); text-wrap: balance; }
+.v6-titulo--xl { font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.02; }
+.v6-titulo--m { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.15; }
+.v6-seccion--marino .v6-titulo, .v6-oscuro .v6-titulo { color: #fff; }
+.v6-lead { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.6; color: var(--pizarra-motum); max-width: var(--v6-ancho-texto); margin: 1rem 0 0; text-wrap: pretty; }
+.v6-seccion--marino .v6-lead, .v6-oscuro .v6-lead { color: rgba(235, 242, 255, 0.82); }
+.v6-etiqueta { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.82rem/1.2 'Inter', sans-serif; color: var(--azul-motum); margin: 0 0 0.9rem; }
+.v6-seccion--marino .v6-etiqueta, .v6-oscuro .v6-etiqueta { color: var(--celeste); }
+.v6-etiqueta::before { content: ''; width: 14px; height: 7px; border-radius: 14px 14px 0 0; background: currentColor; flex: none; }
+
+/* Divisor tipográfico: línea fina que remata en media circunferencia */
+.v6-divisor { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); font: 500 0.95rem/1.3 'Poppins', sans-serif; color: var(--tinta); }
+.v6-divisor::after { content: ''; height: 1px; background: linear-gradient(90deg, var(--v6-linea), transparent); }
+.v6-seccion--marino .v6-divisor, .v6-oscuro .v6-divisor { color: #fff; }
+.v6-seccion--marino .v6-divisor::after, .v6-oscuro .v6-divisor::after { background: linear-gradient(90deg, var(--v6-linea-oscura), transparent); }
+
+/* ---------- Enlaces de texto ---------- */
+.v6-enlace { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font: 600 0.95rem/1.2 'Inter', sans-serif; color: var(--azul-motum); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s, gap 0.25s var(--v6-ease); }
+.v6-enlace:hover { border-bottom-color: currentColor; gap: 0.6rem; }
+.v6-enlace:focus-visible { outline: 3px solid color-mix(in srgb, var(--azul-motum) 45%, transparent); outline-offset: 3px; border-radius: 4px; }
+.v6-seccion--marino .v6-enlace, .v6-oscuro .v6-enlace { color: var(--celeste); }
+.v6-enlace svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Fotografía ---------- */
+.v6-foto { position: relative; margin: 0; overflow: hidden; border-radius: var(--v6-radio); background: #0d2450; isolation: isolate; aspect-ratio: var(--v6-proporcion, 16 / 9); }
+.v6-foto > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--v6-encuadre, 50% 50%); filter: saturate(0.92) contrast(1.03); }
+.v6-foto--plena { border-radius: 0; }
+.v6-foto--velo::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8, 30, 67, 0) 45%, rgba(8, 30, 67, 0.72) 100%); }
+.v6-foto figcaption { position: absolute; z-index: 2; left: clamp(1rem, 2.4vw, 1.75rem); bottom: clamp(0.9rem, 2vw, 1.5rem); right: 1rem; color: rgba(255, 255, 255, 0.86); font: 500 0.82rem/1.4 'Inter', sans-serif; }
+
+/* Parallax: la imagen es un poco mayor que su marco y se desplaza en vertical (sin deformar) */
+[data-v6-parallax] > img { transform: translate3d(0, var(--v6-desplazamiento, 0px), 0) scale(1.12); will-change: transform; }
+
+/* Revelado con media circunferencia (solo cuando hay JS y movimiento permitido) */
+.v6-movimiento [data-v6-revelar] { clip-path: circle(0% at 50% 100%); transition: clip-path 1.2s var(--v6-ease); }
+.v6-movimiento [data-v6-revelar].is-visible { clip-path: circle(150% at 50% 100%); }
+.v6-movimiento [data-v6-subir] { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--v6-ease), transform 0.7s var(--v6-ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.v6-movimiento [data-v6-subir].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Acordeón técnico (details/summary) ---------- */
+.v6-acordeon { border-top: 1px solid var(--v6-linea); }
+.v6-acordeon > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; padding: 0.75rem 0; font: 600 0.92rem/1.3 'Inter', sans-serif; color: var(--tinta); }
+.v6-acordeon > summary::-webkit-details-marker { display: none; }
+.v6-acordeon > summary::after { content: ''; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform 0.3s var(--v6-ease); flex: none; }
+.v6-acordeon[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.v6-acordeon > summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--azul-motum) 40%, transparent); outline-offset: 2px; border-radius: 6px; }
+.v6-acordeon__cuerpo { padding: 0 0 1.1rem; }
+.v6-lista-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.v6-lista-check li { position: relative; padding-left: 1.4rem; color: var(--pizarra-motum); line-height: 1.55; font-size: 0.95rem; }
+.v6-lista-check li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 8px; height: 4px; border-radius: 8px 8px 0 0; background: var(--azul-motum); }
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-v6-parallax] > img { transform: none; will-change: auto; }
+  .v6-movimiento [data-v6-revelar], .v6-movimiento [data-v6-subir] { clip-path: none; opacity: 1; transform: none; transition: none; }
+}
+.v6-ov-foto { max-height: 560px; }

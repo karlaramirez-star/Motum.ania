@@ -354,7 +354,8 @@ h1, h2, h3 { letter-spacing: -0.015em; }
    Recorrido de un riesgo
    ===================================================================== */
 .rc { --rc-borde: var(--linea); }
-.rc__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.rc__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; min-width: 0; }
+.rc__tabs button { max-width: 100%; text-align: left; line-height: 1.25 !important; } /* V6: las píldoras largas ya no salen del contenedor en 360 px */
 .rc__tabs button {
   display: inline-flex; align-items: center; gap: 0.5rem;
   font: 500 0.9rem/1 'Poppins', sans-serif; color: var(--texto);
