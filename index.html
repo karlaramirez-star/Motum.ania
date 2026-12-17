@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <script>document.documentElement.classList.remove('sin-js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Motum | Seguridad patrimonial, eficiencia operativa y seguridad vial para flotas</title>
-    <meta name="description" content="Motum, la evolución de TECNOMOTUM: telemática, video con inteligencia artificial, rastreo satelital y plataforma para flotas de transporte en México, Estados Unidos y Chile." />
-    <meta property="og:title" content="Motum · Simplificamos las decisiones de quienes mueven el mundo" />
+    <title>MOTUM | Seguridad patrimonial, eficiencia operativa y seguridad vial para flotas</title>
+    <meta name="description" content="MOTUM, la evolución de TECNOMOTUM: telemática, video con inteligencia artificial, rastreo satelital y plataforma para flotas de transporte en México, Estados Unidos y Chile." />
+    <meta property="og:title" content="MOTUM · Simplificamos las decisiones de quienes mueven el mundo" />
     <meta property="og:description" content="Telemática, video con IA y plataforma para minimizar robos, maximizar ahorros y minimizar accidentes en tu flota." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="./imagenes/v4/tracto-portada.webp" />
@@ -96,10 +96,25 @@
         <div class="h-capitulos">
           <!-- 01 · MOVIMIENTO (portada) -->
           <section class="h-capitulo h-portada" id="inicio" data-cap="0" aria-labelledby="h-portada-titulo">
+            <!-- Fondo cinematográfico: video institucional (public/videos/portada.json) con respaldo estático -->
+            <div class="h-portada__fondo" aria-hidden="true">
+              <img class="h-portada__poster" src="./imagenes/v4/tracto-portada.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+              <video class="h-portada__video" muted loop playsinline preload="none" disablepictureinpicture data-video-portada hidden></video>
+              <span class="h-portada__velo"></span>
+            </div>
             <div class="h-portada__contenido s-wrap">
-              <p class="h-eyebrow" data-revelar>Motum · La evolución de TECNOMOTUM</p>
-              <h1 id="h-portada-titulo" class="h-display" data-revelar style="--i:1">Simplificamos las decisiones de quienes mueven el mundo.</h1>
-              <p class="h-lead" data-revelar style="--i:2" data-p="titular">Tecnología que conecta vehículos, información y personas.</p>
+              <p class="h-identidad" data-revelar><span>MOTUM</span><span class="h-identidad__sep" aria-hidden="true"></span><span>La evolución de TECNOMOTUM</span><span class="h-identidad__voz" data-voz-indicador hidden><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>Ania te da la bienvenida</span></p>
+              <div class="h-mensajes" data-mensajes>
+                <h1 id="h-portada-titulo" class="visually-hidden">MOTUM. Simplificamos las decisiones de quienes mueven el mundo. Cada ruta, cada parada y cada entrega bajo control.</h1>
+                <p class="h-mensaje h-display is-activo" aria-hidden="true">Simplificamos las decisiones de quienes mueven el mundo.</p>
+                <p class="h-mensaje h-display" aria-hidden="true">Cada ruta, cada parada y cada entrega bajo control.</p>
+              </div>
+              <div class="h-mensajes__control" data-revelar style="--i:2">
+                <span class="h-mensajes__pistas" aria-hidden="true"><i class="is-activo"></i><i></i></span>
+                <button type="button" class="h-mensajes__pausa" data-mensajes-pausa aria-pressed="false" aria-label="Pausar el cambio de mensajes">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/><path class="i-play" d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg>
+                </button>
+              </div>
               <div class="h-portada__operacion" data-revelar style="--i:3">
                 <p data-p-si-perfil hidden>Tu recorrido está preparado para <strong data-p="industria">tu operación</strong>.</p>
                 <p data-p-sin-perfil>Cuéntanos de tu operación y ordenamos el sitio para ti.</p>
@@ -110,13 +125,13 @@
               <div class="s-acciones" data-revelar style="--i:4">
                 <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar" data-segun-interes
                    data-nuevo-texto="Solicita una demostración" data-nuevo-href="cotizador.html#solicitar"
-                   data-cliente-texto="Entrar a la plataforma" data-cliente-href="https://telematics.tecnomotum.com/"><span data-texto>Solicita una demostración</span> <span class="flecha" aria-hidden="true">→</span></a>
-                <a class="s-btn s-btn--fantasma" href="#conectividad">Recorre la experiencia</a>
+                   data-cliente-texto="Entrar a la plataforma" data-cliente-href="https://telematics.tecnomotum.com/"><span data-texto>Solicita una demostración</span></a>
+                <a class="s-btn s-btn--fantasma" href="#conectividad">Conoce cómo funciona</a>
               </div>
-              <ul class="h-hechos" data-revelar style="--i:5" aria-label="Motum en cifras verificadas">
+              <ul class="h-hechos" data-revelar style="--i:5" aria-label="MOTUM en cifras verificadas">
                 <li><strong>XV</strong><span>aniversario en 2026</span></li>
-                <li><strong>+2,000</strong><span>flotas confían en Motum</span></li>
-                <li><strong>MX · US · CL</strong><span>presencia</span></li>
+                <li><strong>+2,000</strong><span>flotas confían en MOTUM</span></li>
+                <li><strong>México, Estados Unidos y Chile</strong><span>presencia</span></li>
               </ul>
             </div>
             <a class="h-desliza" href="#conectividad"><span>Desliza</span><span class="h-desliza__linea" aria-hidden="true"></span></a>
@@ -127,7 +142,7 @@
             <div class="h-panel">
               <p class="h-eyebrow">02 · Conectividad</p>
               <h2 id="h-con-titulo" class="h-h2">Cada unidad, conectada de punta a punta.</h2>
-              <p class="h-texto">El equipo Motum lee el motor, localiza la unidad y el remolque, y lleva cada evento a la plataforma y al centro de monitoreo. Tu equipo ve lo que pasa en carretera.</p>
+              <p class="h-texto">El equipo MOTUM lee el motor, localiza la unidad y el remolque, y lleva cada evento a la plataforma y al centro de monitoreo. Tu equipo ve lo que pasa en carretera.</p>
               <dl class="h-red-lista">
                 <div><dt>Motor</dt><dd>Diagnóstico y consumo desde la computadora de la unidad.</dd></div>
                 <div><dt>Unidad</dt><dd>Localización y telemetría en tiempo real.</dd></div>
@@ -271,7 +286,7 @@
             <li data-temas="diagnostico mantenimiento eficiencia telematica"><a href="productos.html#motumcore"><span class="h-rieles__n"></span><b>Diagnóstico y consumo</b><span>MotumCore lee la computadora del motor.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
             <li data-temas="cloud integracion visibilidad"><a href="productos.html#motumcloud"><span class="h-rieles__n"></span><b>MotumCloud</b><span>Todos tus proveedores GPS en una sola plataforma.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
             <li data-temas="activos utilizacion"><a href="productos.html#motumtrack"><span class="h-rieles__n"></span><b>Activos y aprovechamiento</b><span>Localiza cada activo y mide su uso real.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
-            <li data-temas="api integracion apps"><a href="soluciones.html#web-services"><span class="h-rieles__n"></span><b>API e integraciones</b><span>Más de 50 variables para tus sistemas.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
+            <li data-temas="api integracion apps"><a href="soluciones.html#web-services"><span class="h-rieles__n"></span><b>Integración con tu ERP</b><span>Más de 50 variables de tu flota para tus sistemas.</span><em data-prioridad-marca hidden>Prioridad</em></a></li>
           </ol>
         </div>
       </section>
@@ -306,7 +321,7 @@
           <div>
             <p class="s-eyebrow">Respaldo</p>
             <h2 id="h-resp-titulo" class="s-h2">Nacimos en el transporte.</h2>
-            <p class="s-texto">Motum nació como un proyecto tecnológico dentro de una empresa transportista de Orizaba, Veracruz, y en 2026 celebró su XV aniversario. Hoy desarrolla su propio hardware, software y modelos de inteligencia artificial en un laboratorio de investigación y desarrollo propio.</p>
+            <p class="s-texto">MOTUM nació como un proyecto tecnológico dentro de una empresa transportista de Orizaba, Veracruz, y en 2026 celebró su XV aniversario. Hoy desarrolla su propio hardware, software y modelos de inteligencia artificial en un laboratorio de investigación y desarrollo propio.</p>
             <a class="s-enlace" href="nosotros.html">Nuestra historia <span aria-hidden="true">→</span></a>
           </div>
           <dl class="h-respaldo__cifras">
@@ -332,12 +347,12 @@
           <span class="h-dos__malla" aria-hidden="true"></span>
           <p class="h-eyebrow">Innovación</p>
           <h2 class="h-h2">Orizaba Valley</h2>
-          <p>El hub de innovación e inteligencia artificial que Motum impulsa desde Orizaba. Contempla formación especializada en software, IA y visión por computadora, junto con universidades y empresas.</p>
+          <p>El hub de innovación e inteligencia artificial que MOTUM impulsa desde Orizaba. Contempla formación especializada en software, IA y visión por computadora, junto con universidades y empresas.</p>
           <span class="h-dos__ir">Conoce el proyecto <span aria-hidden="true">→</span></span>
         </a>
         <a class="h-dos__bloque h-dos__ania" href="ania.html" data-marca="ania">
           <img src="./marca/ania-logo-negativo.svg" alt="Ania" width="118" height="46" />
-          <p>El Agente Neuronal de Inteligencia Artificial de Motum. Ve venir el riesgo y actúa antes.</p>
+          <p>El Agente Neuronal de Inteligencia Artificial de MOTUM. Ve venir el riesgo y actúa antes.</p>
           <span class="h-dos__ir">Conoce a Ania <span aria-hidden="true">→</span></span>
           <ania-presencia class="h-dos__presencia" tamano="180" estado="reposo" aria-hidden="true"></ania-presencia>
         </a>
@@ -361,5 +376,6 @@
     <load src="/src/partials/footer.html" />
     <script type="module" src="/src/js/main.js"></script>
     <script type="module" src="/src/js/home/inicio-v4.js"></script>
+    <script type="module" src="/src/js/home/portada-v5.js"></script>
   </body>
 </html>
