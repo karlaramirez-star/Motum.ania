@@ -41,7 +41,26 @@ body:has(.site-header.is-compact) .motum-support-page .sp-nav { top: 56px; }
   /* Desvanecido en los bordes: indica que la barra se desplaza */
   .motum-support-page .sp-nav__list { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 }
-@media (max-width: 560px) { .motum-support-page .sp-nav__list::before { display: none; } }
+/* Selector en móvil y tablet (v6-nav.js): botón con el área actual y lista vertical completa.
+   Hasta 900 px las cuatro áreas no caben en una fila sin cortarse. */
+.motum-support-page .sp-nav__actual { display: none; }
+@media (max-width: 900px) {
+  .motum-support-page .sp-nav__actual { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 52px; padding: 0 var(--gutter-x); border: 0; background: transparent; font: 500 0.95rem/1.2 'Inter', sans-serif; color: var(--tinta); cursor: pointer; text-align: left; }
+  .motum-support-page .sp-nav__seccion { font: 600 0.8rem/1 'Poppins', sans-serif; color: var(--pizarra-motum); padding-right: 0.65rem; border-right: 1px solid var(--v6s-linea); }
+  .motum-support-page .sp-nav__area { flex: 1; font-weight: 600; }
+  .motum-support-page .sp-nav__actual svg { width: 20px; height: 20px; flex: none; transition: transform 0.3s ease; }
+  .motum-support-page .sp-nav.is-abierta .sp-nav__actual svg { transform: rotate(180deg); }
+  .motum-support-page .sp-nav__actual:focus-visible { outline: 3px solid color-mix(in srgb, var(--azul-motum) 40%, transparent); outline-offset: -3px; }
+  .motum-support-page .sp-nav__list { display: none; flex-direction: column; align-items: stretch; gap: 0; overflow: visible; padding: 0 var(--gutter-x) 0.75rem; -webkit-mask-image: none; mask-image: none; }
+  .motum-support-page .sp-nav.is-abierta .sp-nav__list { display: flex; }
+  .motum-support-page .sp-nav__list::before { display: none; }
+  .motum-support-page .sp-nav__list li { border-top: 1px solid var(--v6s-linea); }
+  .motum-support-page .sp-nav a { height: 48px; padding: 0 0.25rem; }
+  .motum-support-page .sp-nav a::after { left: -0.5rem; right: auto; top: 12px; bottom: 12px; width: 3px; height: auto; border-radius: 3px; transform: scaleY(0); }
+  .motum-support-page .sp-nav a.active::after { transform: none; }
+}
+/* Sin JavaScript, la barra horizontal original sigue disponible */
+html.sin-js .motum-support-page .sp-nav__list { display: flex; }
 
 /* ---------- Botones con el lenguaje de MOTUM ---------- */
 .motum-support-page :is(.sp-btn-light, .sp-btn-ghost) { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0.75rem 1.4rem; border-radius: 999px; font: 600 0.95rem/1.2 'Inter', sans-serif; text-decoration: none; transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.2s; }
@@ -127,3 +146,10 @@ body:has(.site-header.is-compact) .motum-support-page .sp-nav { top: 56px; }
 @media (prefers-reduced-motion: reduce) {
   .motum-support-page .cim6-recorrido__visor img, .motum-support-page .cim6-recorrido__pasos h3 { transition: none; }
 }
+
+/* ---------- Customer Success · fotografía grande del equipo ---------- */
+.motum-support-page .cs6-banda { margin: 0 auto clamp(3.5rem, 7vw, 6rem); width: min(100% - 2 * var(--gutter-x), 1320px); aspect-ratio: 21 / 8; border-radius: var(--v6s-radio); overflow: clip; background: var(--marino); }
+.motum-support-page .cs6-banda img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(1.04); transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.motum-support-page .cs6-banda:not(.csm-oculto) img { transform: none; }
+@media (max-width: 760px) { .motum-support-page .cs6-banda { aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { .motum-support-page .cs6-banda img { transform: none; transition: none; } }

@@ -12,3 +12,4 @@ import './js/iconos.js';
 import './js/nav.js';
 import './js/csm.js';
 import './js/v6-recorrido.js'; // V6: recorrido de servicios del CIM
+import './js/v6-nav.js'; // V6: selector de áreas en móvil

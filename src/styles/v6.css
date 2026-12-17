@@ -90,3 +90,29 @@
   .v6-movimiento [data-v6-revelar], .v6-movimiento [data-v6-subir] { clip-path: none; opacity: 1; transform: none; transition: none; }
 }
 .v6-ov-foto { max-height: 560px; }
+
+/* ---------- Acordeón de áreas (entrada a Soporte) ---------- */
+.v6-areas { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; height: clamp(380px, 40vw, 480px); }
+.v6-areas > li { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s var(--v6-ease); }
+.v6-areas > li.is-activo { flex-grow: 3.2; }
+.v6-areas a { display: block; height: 100%; color: #fff; text-decoration: none; border-radius: var(--v6-radio); }
+.v6-areas a:focus-visible { outline: 3px solid var(--azul-motum); outline-offset: 3px; }
+.v6-areas .v6-foto { height: 100%; aspect-ratio: auto; }
+.v6-areas .v6-foto::after { background: linear-gradient(180deg, rgba(8, 30, 67, 0.1) 30%, rgba(8, 30, 67, 0.88) 100%); }
+.v6-areas__texto { position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: grid; gap: 0.5rem; }
+.v6-areas__nombre { font: 500 clamp(1.05rem, 1.6vw, 1.35rem)/1.2 'Poppins', sans-serif; }
+.v6-areas__desc { font-size: 0.92rem; line-height: 1.5; color: rgba(235, 242, 255, 0.88); max-width: 46ch; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.5s var(--v6-ease); }
+.v6-areas li.is-activo .v6-areas__desc { opacity: 1; transform: none; transition-delay: 0.2s; }
+/* Franjas cerradas: el nombre se lee en vertical y nunca invade la franja vecina */
+.v6-areas li:not(.is-activo) .v6-areas__texto { right: auto; left: 50%; bottom: 1.25rem; translate: -50% 0; }
+.v6-areas li:not(.is-activo) .v6-areas__nombre { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: 1rem; }
+@media (max-width: 860px) {
+  .v6-areas { flex-direction: column; height: auto; }
+  .v6-areas > li { flex: none; height: 96px; transition: height 0.6s var(--v6-ease); }
+  .v6-areas > li.is-activo { height: 300px; }
+  .v6-areas__desc { display: none; }
+  .v6-areas li:not(.is-activo) .v6-areas__texto { left: 1.25rem; right: 1.25rem; bottom: 50%; translate: 0 50%; }
+  .v6-areas li:not(.is-activo) .v6-areas__nombre { writing-mode: horizontal-tb; transform: none; }
+  .v6-areas li.is-activo .v6-areas__desc { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .v6-areas > li, .v6-areas__desc { transition: none; } }
