@@ -1,16 +1,23 @@
-// Bienvenida de Motum, presentada por Ania (V4).
-// - Se muestra al entrar al sitio (nueva sesión) y en cada recarga del inicio, también a quien
-//   ya tiene perfil: sus respuestas se precargan y puede confirmarlas o cambiarlas.
-// - No interrumpe la navegación interna de una misma visita (sessionStorage).
-// - Se abre a mano con "Cambiar mi operación" (encabezado e inicio) o "Actualizar mis datos".
-// - Al guardar, la visita se queda en la página actual y el sitio se personaliza (personalizacion.js).
-// Los datos se guardan solo en este navegador (localStorage, clave "motum-visitante").
+// Bienvenida de MOTUM, presentada por Ania (V5).
+// - Formulario obligatorio (flujo original del PR #4: tres pasos, "Paso N de 3"), sin botón para cerrar,
+//   sin cierre al pulsar fuera y sin Escape. Se entra a MOTUM solo con el botón final "Entrar a MOTUM".
+// - Se muestra en cada recarga, en cada llegada desde fuera del sitio y en cada sesión nueva, en todas
+//   las páginas institucionales salvo ania.html. No interrumpe la navegación interna de una misma visita.
+// - Con perfil guardado, las respuestas se precargan y se vuelve a pedir la confirmación. El perfil
+//   (localStorage, clave "motum-visitante") nunca se borra: se actualiza conservando su fecha original.
+// - Voz: Formulario_ANIA acompaña la aparición del formulario (intento automático; si el navegador lo
+//   bloquea, control visible). Bienvenido a MOTUM suena al pulsar "Entrar a MOTUM". Nunca se superponen.
 // PENDIENTE: enviar el registro al CRM (en guardarPerfil) y enlazar el aviso de privacidad.
 //
-// Escena: ./ania/escena-bienvenida.js (partículas → ventana de vidrio → presencia del PR #4 con la voz
-// del PR #5). Sin WebGL o con movimiento reducido se usa la presencia 2D (<ania-presencia>).
+// Escena: ./ania/escena-bienvenida.js (presencia → partículas → ventana de vidrio). Sin WebGL o con
+// movimiento reducido se usa la presencia 2D (<ania-presencia>).
 import '../styles/bienvenida.css';
-import { cargarPresentacion, montarReproductor, montarVozBienvenida } from './ania/presentacion.js';
+import { montarVozBienvenida } from './ania/presentacion.js';
+
+// Grabaciones oficiales de la bienvenida V5 (archivos originales, sin procesar)
+const BASE_URL = import.meta.env?.BASE_URL || './';
+export const VOZ_FORMULARIO = { tipo: 'audio', src: `${BASE_URL}audio/formulario-ania.wav`, duracion: 5.7 };
+export const VOZ_ENTRADA = { tipo: 'audio', src: `${BASE_URL}audio/bienvenido-a-motum.wav`, duracion: 11.9 };
 
 const KEY = 'motum-visitante';
 const VISTA = 'motum-bienvenida-vista'; // sessionStorage: ya se mostró en esta visita
@@ -69,7 +76,7 @@ const TEXTO_ESTADO = {
   atencion: 'Atención · lista para ayudarte',
   escuchando: 'Escuchando · registro tu respuesta',
   pensando: 'Pensando · preparo tu recorrido',
-  hablando: 'Hablando · Ania se presenta',
+  hablando: 'Hablando · Ania te da la bienvenida',
   alerta: 'Alerta',
   exito: 'Listo · tu recorrido está preparado',
 };
@@ -128,10 +135,6 @@ function construir() {
   dialog.innerHTML = `
     <div class="bv-fondo" aria-hidden="true"></div>
     <div class="bv-dialogo bv-ventana" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc" tabindex="-1">
-      <div class="bv-superior">
-        <!-- Obligatoria la primera vez: "Cerrar" solo aparece al actualizar datos ya guardados -->
-        <button type="button" class="bv-boton-texto bv-cerrar" data-welcome-close hidden>Cerrar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-      </div>
       <div class="bv-escenario">
         <div class="bv-ancla" aria-hidden="true"></div>
         <p class="bv-estado" aria-hidden="true"><span class="bv-estado__punto"></span><span data-bv-estado-texto>${TEXTO_ESTADO.reposo}</span></p>
@@ -140,28 +143,15 @@ function construir() {
       <section class="bv-panel" aria-labelledby="welcome-title">
         <div class="bv-panel__cuerpo">
         <header class="bv-cabecera">
-          <p class="bv-firma" aria-label="Motum y Ania"><img class="bv-firma__motum" src="imagenes/Logo-motum.svg" alt="" width="84" height="38" /><span class="bv-firma__linea" aria-hidden="true"></span><img class="bv-firma__ania" src="marca/ania-logo-negativo.svg" alt="" width="62" height="24" /></p>
+          <p class="bv-firma" aria-label="MOTUM y Ania"><img class="bv-firma__motum" src="imagenes/Logo-motum.svg" alt="" width="84" height="38" /><span class="bv-firma__linea" aria-hidden="true"></span><img class="bv-firma__ania" src="marca/ania-logo-negativo.svg" alt="" width="62" height="24" /></p>
           <h2 id="welcome-title" class="bv-titulo">Hola, soy Ania.</h2>
-          <p id="welcome-desc" class="bv-desc">Te doy la bienvenida a Motum. Cuéntame de tu operación y preparo tu recorrido por el sitio.</p>
+          <p id="welcome-desc" class="bv-desc">Te doy la bienvenida a MOTUM. Cuéntame de tu operación y preparo tu recorrido por el sitio.</p>
         </header>
-        <div class="bv-av-raiz"></div>
-        <div class="bv-resumen" hidden>
-          <p class="bv-pregunta">¿Seguimos con tu operación?</p>
-          <dl class="bv-resumen__datos">
-            <div><dt>Interés</dt><dd data-r="1"></dd></div>
-            <div><dt>Industria</dt><dd data-r="2"></dd></div>
-            <div><dt>Estado</dt><dd data-r="3"></dd></div>
-          </dl>
-          <p class="bv-resumen__nota">Tu recorrido por el sitio se ordena según esta operación.</p>
-          <div class="bv-acciones">
-            <button type="button" class="bv-boton-texto bv-modificar" data-bv-modificar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Cambiar mi operación</button>
-            <button type="button" class="bv-siguiente" data-bv-confirmar><span>Continuar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        </div>
         <form class="bv-form" novalidate>
-          <ol class="bv-ruta" aria-label="Pasos de tu bienvenida">
-            ${['Interés', 'Industria', 'Estado'].map((e, i) => `<li><button type="button" class="bv-ruta__paso" data-ir="${i + 1}"><span class="bv-ruta__num" aria-hidden="true">0${i + 1}</span><span class="bv-ruta__etq">${e}</span><span class="bv-ruta__resp" data-resp="${i + 1}"></span></button></li>`).join('')}
-          </ol>
+          <div class="bv-progreso" aria-hidden="true">
+            <span class="bv-progreso__txt">Paso <b data-bv-num>1</b> de 3</span>
+            <span class="bv-progreso__pistas"><i></i><i></i><i></i></span>
+          </div>
           <p class="visually-hidden" aria-live="polite" data-bv-anuncio></p>
           <div class="bv-pasos">
 
@@ -171,13 +161,13 @@ function construir() {
               <label class="bv-decision">
                 <input type="radio" name="tipo" value="nuevo" required />
                 <span class="bv-decision__punto" aria-hidden="true"></span>
-                <span class="bv-decision__texto"><strong>Quiero conocer Motum</strong><small>Descubrir nuestras soluciones y tecnología.</small></span>
+                <span class="bv-decision__texto"><strong>Quiero conocer MOTUM</strong><small>Descubrir nuestras soluciones y tecnología.</small></span>
                 <svg class="bv-decision__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </label>
               <label class="bv-decision">
                 <input type="radio" name="tipo" value="cliente" />
                 <span class="bv-decision__punto" aria-hidden="true"></span>
-                <span class="bv-decision__texto"><strong>Ya soy cliente Motum</strong><small>Acceder a mi plataforma, herramientas y servicios.</small></span>
+                <span class="bv-decision__texto"><strong>Ya soy cliente MOTUM</strong><small>Acceder a mi plataforma, herramientas y servicios.</small></span>
                 <svg class="bv-decision__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </label>
             </div>
@@ -222,7 +212,7 @@ function construir() {
       </section>
     </div>
     <div class="bv-escena" aria-hidden="true"></div>
-    <button type="button" class="bv-boton-texto bv-saltar" data-bv-saltar>Saltar introducción</button>`;
+    <button type="button" class="bv-boton-texto bv-saltar" data-bv-saltar>Ir al formulario</button>`;
   document.body.appendChild(dialog);
   vigilarDesborde(dialog.querySelector('.bv-pasos'));
 
@@ -245,7 +235,6 @@ function construir() {
     void opcion?.offsetWidth;
     opcion?.classList.add('is-ping');
     actualizarAccion();
-    actualizarRuta();
     // Con el puntero, los pasos 1 y 2 avanzan solos; con teclado se confirma con "Continuar"
     const conPuntero = performance.now() - ultimoPuntero < 600;
     if (conPuntero && (e.target.name === 'tipo' || e.target.name === 'industria')) {
@@ -268,39 +257,38 @@ function construir() {
     e.preventDefault();
     if (paso < 3) { irPaso(paso + 1); return; }
     const data = new FormData(form);
-    const perfil = {
+    const datos = {
       tipo: data.get('tipo'),
       industria: String(data.get('industria') || ''),
       estado: String(data.get('estado') || ''),
-      fecha: new Date().toISOString()
     };
-    const falta = !perfil.tipo ? 'Elige si ya eres cliente o quieres conocer Motum.'
-      : !nombreIndustria(perfil.industria) ? 'Selecciona tu industria.'
-      : !ESTADOS.includes(perfil.estado) ? 'Selecciona tu estado.' : '';
+    const falta = !datos.tipo ? 'Elige si ya eres cliente o quieres conocer MOTUM.'
+      : !nombreIndustria(datos.industria) ? 'Selecciona tu industria.'
+      : !ESTADOS.includes(datos.estado) ? 'Selecciona tu estado.' : '';
     if (falta) {
-      const destino = !perfil.tipo ? 1 : !nombreIndustria(perfil.industria) ? 2 : 3;
+      const destino = !datos.tipo ? 1 : !nombreIndustria(datos.industria) ? 2 : 3;
       if (destino !== paso) irPaso(destino, { validar: false });
       mostrarError(falta);
       return;
     }
-    finalizar(perfil);
+    // El clic en "Entrar a MOTUM" es la interacción explícita que inicia la segunda voz.
+    // Se detiene primero la voz del formulario para que nunca suenen las dos.
+    reproductor?.detener();
+    if (dialog.dataset.origen === 'auto') iniciarVozEntrada();
+    // El perfil se actualiza sin perder lo guardado: conserva su fecha original y registra la confirmación
+    const anterior = leerPerfil() || {};
+    const ahora = new Date().toISOString();
+    finalizar({ ...anterior, ...datos, fecha: anterior.fecha || ahora, confirmado: ahora });
   });
 
   dialog.querySelector('[data-bv-atras]').addEventListener('click', () => irPaso(paso - 1, { validar: false }));
-  dialog.querySelector('[data-bv-modificar]').addEventListener('click', () => mostrarFormulario(2));
-  dialog.querySelector('[data-bv-confirmar]').addEventListener('click', confirmar);
-  dialog.querySelector('.bv-ruta').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-ir]');
-    if (b && !b.disabled) irPaso(Number(b.dataset.ir), { validar: false });
-  });
   dialog.querySelector('[data-bv-saltar]').addEventListener('click', () => motor?.saltar());
-  dialog.querySelector('[data-welcome-close]').addEventListener('click', () => { if (leerPerfil()) cerrar(); });
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      // La bienvenida es obligatoria: Escape no la cierra. Solo limpia la búsqueda o acelera la entrada.
       e.preventDefault();
       if (e.target === buscar && buscar.value) { buscar.value = ''; filtrarEstados(''); return; }
-      if (dialog.dataset.fase !== 'lista') { motor?.saltar(); return; }
-      if (leerPerfil()) cerrar();
+      if (dialog.dataset.fase !== 'lista') motor?.saltar();
       return;
     }
     if (e.key !== 'Tab') return;
@@ -333,30 +321,10 @@ function filtrarEstados(q) {
 }
 
 function actualizarAccion() {
-  const tipo = dialog.querySelector('[name="tipo"]:checked')?.value;
   const accion = dialog.querySelector('[data-bv-accion]');
-  accion.textContent = paso < 3 ? 'Continuar' : tipo === 'nuevo' ? 'Conocer Motum' : 'Entrar';
+  accion.textContent = paso < 3 ? 'Continuar' : 'Entrar a MOTUM';
   const nombre = ['tipo', 'industria', 'estado'][paso - 1];
   dialog.querySelector('.bv-form .bv-siguiente').classList.toggle('is-inactivo', !dialog.querySelector(`[name="${nombre}"]:checked`));
-}
-
-// Ruta de pasos: paso actual, respuestas ya dadas y regreso a pasos contestados
-const RESPUESTA = {
-  1: () => ({ nuevo: 'Conocer Motum', cliente: 'Cliente Motum' })[dialog.querySelector('[name="tipo"]:checked')?.value] || '',
-  2: () => nombreIndustria(dialog.querySelector('[name="industria"]:checked')?.value || ''),
-  3: () => dialog.querySelector('[name="estado"]:checked')?.value || '',
-};
-function actualizarRuta() {
-  dialog.querySelectorAll('.bv-ruta__paso').forEach((b) => {
-    const n = Number(b.dataset.ir);
-    const resp = RESPUESTA[n]();
-    b.querySelector('.bv-ruta__resp').textContent = n !== paso ? resp : '';
-    b.disabled = n > pasoMax;
-    b.classList.toggle('is-hecho', n !== paso && !!resp);
-    if (n === paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-    const etq = b.querySelector('.bv-ruta__etq').textContent;
-    b.setAttribute('aria-label', `Paso ${n}: ${etq}${resp ? ` — ${resp}` : ''}${n === paso ? ' (actual)' : n <= pasoMax ? '. Ir a este paso' : ''}`);
-  });
 }
 
 function irPaso(n, { validar = true, enfocar = true } = {}) {
@@ -365,7 +333,7 @@ function irPaso(n, { validar = true, enfocar = true } = {}) {
   if (validar && n > paso) {
     const nombre = paso === 1 ? 'tipo' : 'industria';
     if (!dialog.querySelector(`[name="${nombre}"]:checked`)) {
-      mostrarError(paso === 1 ? 'Elige si ya eres cliente o quieres conocer Motum.' : 'Selecciona tu industria.');
+      mostrarError(paso === 1 ? 'Elige si ya eres cliente o quieres conocer MOTUM.' : 'Selecciona tu industria.');
       return;
     }
   }
@@ -381,7 +349,7 @@ function irPaso(n, { validar = true, enfocar = true } = {}) {
   const zona = dialog.querySelector('.bv-pasos');
   if (zona) zona.scrollTop = 0; // cada paso empieza arriba: pregunta y buscador a la vista
   pasoMax = Math.max(pasoMax, n);
-  actualizarRuta();
+  dialog.querySelector('[data-bv-num]').textContent = String(n);
   dialog.querySelector('[data-bv-atras]').hidden = n === 1;
   dialog.querySelector('[data-bv-anuncio]').textContent = `Paso ${n} de 3. ${PREGUNTAS[n - 1]}`;
   actualizarAccion();
@@ -414,9 +382,8 @@ function fijarEstado(estado) {
 }
 const reproduciendo = () => dialog?.dataset.av === 'reproduciendo' || dialog?.dataset.av === 'cargando';
 
-function finalizar(perfil, { confirmado = false } = {}) {
+function finalizar(perfil) {
   clearTimeout(temporizadorEstado);
-  reproductor?.pausar();
   dialog.dataset.fase = 'resultado';
   const rapido = reducido();
   fijarEstado('pensando');
@@ -424,7 +391,6 @@ function finalizar(perfil, { confirmado = false } = {}) {
   const titulo = res.querySelector('.bv-resultado__titulo');
   const texto = res.querySelector('.bv-resultado__texto');
   dialog.querySelector('.bv-form').hidden = true;
-  dialog.querySelector('.bv-resumen').hidden = true;
   res.hidden = false;
   titulo.textContent = 'Un momento…';
   texto.textContent = 'Preparo tu recorrido.';
@@ -438,31 +404,53 @@ function finalizar(perfil, { confirmado = false } = {}) {
       ? 'Plataforma, Academy y soporte en el inicio; el contenido se ordena para tu operación.'
       : `Verás primero lo que más pesa en ${industria.toLowerCase()}. Puedes cambiarlo cuando quieras.`;
     setTimeout(() => cerrar(() => {
-      if (perfil.tipo === 'cliente') mostrarBarraCliente(perfil, !confirmado);
+      if (perfil.tipo === 'cliente') mostrarBarraCliente(perfil, true);
       else document.querySelector('.client-bar')?.remove();
-    }), rapido ? 700 : confirmado ? 900 : 1500);
-  }, rapido ? 350 : confirmado ? 500 : 1100);
+    }), rapido ? 500 : 900);
+  }, rapido ? 250 : 600);
 }
 
-// Quien ya tiene perfil confirma sus respuestas sin volver a llenarlas
-function confirmar() {
-  const p = leerPerfil();
-  if (!p) { mostrarFormulario(1); return; }
-  finalizar({ ...p, confirmado: new Date().toISOString() }, { confirmado: true });
-}
-
-function mostrarFormulario(n = 1) {
-  dialog.querySelector('.bv-resumen').hidden = true;
-  const form = dialog.querySelector('.bv-form');
-  form.hidden = false;
-  irPaso(n, { validar: false });
-}
-
-function pintarResumen(p) {
-  const r = dialog.querySelector('.bv-resumen');
-  r.querySelector('[data-r="1"]').textContent = p.tipo === 'cliente' ? 'Ya soy cliente Motum' : 'Quiero conocer Motum';
-  r.querySelector('[data-r="2"]').textContent = nombreIndustria(p.industria);
-  r.querySelector('[data-r="3"]').textContent = p.estado;
+/* ------------------------------------------------------------------ */
+/* Voz de entrada: "Bienvenido a MOTUM"                                  */
+/* La presencia de Ania acompaña la voz mientras se revela el sitio.    */
+/* ------------------------------------------------------------------ */
+let vozEntrada = null;
+function iniciarVozEntrada() {
+  document.querySelector('.bv-dock')?.remove();
+  vozEntrada?.destruir();
+  const dock = document.createElement('div');
+  dock.className = 'bv-dock';
+  dock.setAttribute('role', 'region');
+  dock.setAttribute('aria-label', 'Ania te da la bienvenida a MOTUM');
+  dock.innerHTML = `
+    <ania-presencia class="bv-dock__presencia" tamano="58" estado="hablando" nucleo-voz aria-hidden="true"></ania-presencia>
+    <div class="bv-dock__voz"></div>
+    <button type="button" class="bv-dock__cerrar" aria-label="Ocultar el reproductor de la bienvenida">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>`;
+  document.body.appendChild(dock);
+  const presencia = dock.querySelector('ania-presencia');
+  let ocultar = 0;
+  const quitar = () => {
+    clearTimeout(ocultar);
+    dock.classList.add('is-saliendo');
+    setTimeout(() => { vozEntrada?.destruir(); vozEntrada = null; dock.remove(); }, reducido() ? 0 : 420);
+  };
+  vozEntrada = montarVozBienvenida(dock.querySelector('.bv-dock__voz'), VOZ_ENTRADA, {
+    textos: { nombre: 'la bienvenida de Ania', listo: 'Bienvenido a MOTUM', sub: 'Mensaje de Ania', hablando: 'Bienvenido a MOTUM', fin: 'Bienvenido a MOTUM' },
+    onNivel: (n) => { presencia.nivel = n; },
+    onEstado: (e) => {
+      clearTimeout(ocultar);
+      dock.dataset.estado = e;
+      if (e === 'reproduciendo' || e === 'cargando') presencia.setAttribute('estado', 'hablando');
+      else if (e === 'fin') { presencia.setAttribute('estado', 'exito'); ocultar = setTimeout(quitar, 5000); }
+      else presencia.setAttribute('estado', 'atencion');
+      window.dispatchEvent(new CustomEvent('motum:voz-entrada', { detail: { estado: e } }));
+    },
+  });
+  dock.querySelector('.bv-dock__cerrar').addEventListener('click', quitar);
+  vozEntrada.reproducir(); // dentro del clic en "Entrar a MOTUM"
+  window.__motumVozEntrada = vozEntrada;
 }
 
 export async function abrirBienvenida({ origen = 'manual' } = {}) {
@@ -475,12 +463,12 @@ export async function abrirBienvenida({ origen = 'manual' } = {}) {
   dialog.querySelector('.bv-resultado').hidden = true;
   dialog.querySelector('[data-bv-buscar]').value = '';
   filtrarEstados('');
+  // Precarga de respuestas guardadas: se confirman de nuevo antes de entrar
   if (p) {
     const tipo = form.querySelector(`[name="tipo"][value="${p.tipo}"]`); if (tipo) tipo.checked = true;
     const ind = form.querySelector(`[name="industria"][value="${p.industria}"]`); if (ind) ind.checked = true;
     const est = [...form.querySelectorAll('[name="estado"]')].find((r) => r.value === p.estado); if (est) est.checked = true;
   }
-  dialog.querySelector('[data-welcome-close]').hidden = !p;
   dialog.dataset.fase = 'inicio';
   const modo = origen === 'auto' ? 'completo' : 'breve';
   dialog.dataset.modo = modo;
@@ -488,20 +476,15 @@ export async function abrirBienvenida({ origen = 'manual' } = {}) {
   delete dialog.dataset.av;
   paso = 1;
   pasoMax = p ? 3 : 1;
-  const conResumen = Boolean(p) && origen === 'auto';
-  dialog.querySelector('.bv-resumen').hidden = !conResumen;
-  form.hidden = conResumen;
-  if (p) pintarResumen(p);
   irPaso(p && origen !== 'auto' ? 2 : 1, { validar: false, enfocar: false });
   if (origen === 'auto') { try { sessionStorage.setItem(VISTA, '1'); } catch { /* */ } }
   lastFocus = document.activeElement;
   dialog.classList.add('is-open');
   dialog.classList.remove('is-saliendo');
   document.body.classList.add('welcome-locked');
+  // El contenido de la página queda inerte hasta entrar: no se puede usar ni enfocar
+  [...document.body.children].forEach((el) => { if (el !== dialog && !el.inert) { el.inert = true; el.dataset.bvInerte = '1'; } });
   dialog.querySelector('.bv-dialogo').focus({ preventScroll: true });
-
-  // La presentación se consulta en paralelo: el control de voz aparece desde el primer momento
-  const presentacion = cargarPresentacion();
 
   // Presencia (la escena 3D se descarga solo ahora)
   const alFase = (f) => {
@@ -512,14 +495,12 @@ export async function abrirBienvenida({ origen = 'manual' } = {}) {
       if (!reproduciendo()) fijarEstado('atencion');
       const foco = document.activeElement;
       if (!foco || foco === document.body || foco.classList.contains('bv-dialogo') || foco.matches('[data-bv-saltar]')) {
-        const resumen = !dialog.querySelector('.bv-resumen').hidden;
-        const destino = resumen ? dialog.querySelector('[data-bv-confirmar]')
-          : dialog.querySelector(`.bv-paso[data-paso="${paso}"] input:checked`) || dialog.querySelector(`.bv-paso[data-paso="${paso}"] input`);
+        const destino = dialog.querySelector(`.bv-paso[data-paso="${paso}"] input:checked`) || dialog.querySelector(`.bv-paso[data-paso="${paso}"] input`);
         destino?.focus({ preventScroll: true });
       }
     }
   };
-  presentacion.then((cfg) => montarPresentacion(cfg));
+  montarPresentacion(VOZ_FORMULARIO, { auto: origen === 'auto' });
   motor = await crearMotor({
     escenaEl: dialog.querySelector('.bv-escena'),
     ancla: dialog.querySelector('.bv-ancla'),
@@ -536,7 +517,7 @@ export async function abrirBienvenida({ origen = 'manual' } = {}) {
 
 let temporizadorReposo = 0;
 // Presentación oficial: audio → control de voz junto a la presencia; video → reproductor en el panel
-function montarPresentacion(cfg) {
+function montarPresentacion(cfg, { auto = false } = {}) {
   if (!cfg || !dialog.classList.contains('is-open') || reproductor) return;
   const alEstado = (e) => {
     dialog.dataset.av = e;
@@ -545,6 +526,8 @@ function montarPresentacion(cfg) {
     if (e === 'reproduciendo' || e === 'cargando') {
       if (motor) motor.transicion = 7;
       fijarEstado('hablando');
+    } else if (e === 'bloqueado' || e === 'listo') {
+      fijarEstado('atencion');
     } else if (e === 'fin') {
       // Al terminar, vuelve a reposo poco a poco
       if (motor) motor.transicion = 1.6;
@@ -565,13 +548,14 @@ function montarPresentacion(cfg) {
     onEstado: alEstado,
     onAnalisis: (ok) => { dialog.dataset.analisis = ok ? 'si' : 'no'; },
   };
-  if (cfg.tipo === 'audio') {
-    reproductor = montarVozBienvenida(dialog.querySelector('.bv-voz-raiz'), cfg, cb);
-    dialog.classList.add('tiene-voz');
-  } else {
-    reproductor = montarReproductor(dialog.querySelector('.bv-av-raiz'), cfg, cb);
-    dialog.classList.add('tiene-av');
-  }
+  reproductor = montarVozBienvenida(dialog.querySelector('.bv-voz-raiz'), cfg, {
+    ...cb,
+    textos: { nombre: 'la voz de Ania', listo: 'Escucha a Ania', sub: 'Su saludo', hablando: 'Ania te está hablando' },
+  });
+  dialog.classList.add('tiene-voz');
+  window.__motumVozFormulario = reproductor;
+  // La voz acompaña la aparición del formulario: se intenta al abrir y no se reinicia mientras siga abierto
+  if (auto) reproductor.intentarAuto();
 }
 
 function cerrar(despues) {
@@ -589,6 +573,7 @@ function cerrar(despues) {
     motor = null;
     window.__aniaBienvenida = { motor: null };
     document.body.classList.remove('welcome-locked');
+    document.querySelectorAll('[data-bv-inerte]').forEach((el) => { el.inert = false; delete el.dataset.bvInerte; });
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
     despues?.();
   };
@@ -625,9 +610,9 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
   bar.setAttribute('aria-label', 'Accesos para clientes');
   bar.innerHTML = `
     <div class="client-bar__inner">
-      <p class="client-bar__hi"><ania-presencia tamano="34" estado="${recienRegistrado ? 'exito' : 'reposo'}" aria-hidden="true"></ania-presencia><span><strong>${recienRegistrado ? 'Gracias por ser cliente Motum' : 'Hola de nuevo'}</strong><span class="client-bar__co"></span></span></p>
+      <p class="client-bar__hi"><ania-presencia tamano="34" estado="${recienRegistrado ? 'exito' : 'reposo'}" aria-hidden="true"></ania-presencia><span><strong>${recienRegistrado ? 'Gracias por ser cliente MOTUM' : 'Hola de nuevo'}</strong><span class="client-bar__co"></span></span></p>
       <nav class="client-bar__links" aria-label="Accesos rápidos">
-        <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="log-in"></i>Plataforma Motum<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+        <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="log-in"></i>Plataforma MOTUM<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
         <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="graduation-cap"></i>Motum Academy<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
         <a href="soporte.html"><i data-lucide="headset"></i>Centro de soporte</a>
         <button type="button" data-welcome-open class="client-bar__edit"><i data-lucide="sliders-horizontal"></i>Cambiar mi operación</button>
@@ -725,10 +710,10 @@ export function initBienvenida() {
   const esInicio = document.body.classList.contains('pg-inicio') || document.body.classList.contains('home-pro');
   const esNosotros = /nosotros\.html$/.test(location.pathname);
 
-  if (esInicio) {
-    if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
-    if (debeMostrar()) abrirBienvenida({ origen: 'auto' });
-  }
+  const esAnia = document.body.classList.contains('pg-ania') || /(^|\/)ania\.html$/.test(location.pathname);
+  if (esInicio && perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
+  // Política de entrada recurrente en todas las páginas institucionales; ania.html queda excluida
+  if (!esAnia && debeMostrar()) abrirBienvenida({ origen: 'auto' });
   if (esNosotros && perfil && perfil.tipo === 'nuevo' && new URLSearchParams(location.search).has('bienvenida')) {
     mostrarBienvenidaNosotros(perfil);
   }
