@@ -13,139 +13,213 @@
     <link rel="stylesheet" href="/src/styles/motum-theme.css" />
     <link rel="stylesheet" href="/src/styles/sistema.css" />
     <link rel="stylesheet" href="/src/styles/v4-paginas.css" />
+    <link rel="stylesheet" href="/src/styles/v6.css" />
+    <link rel="stylesheet" href="/src/styles/industrias-v6.css" />
   </head>
   <body class="v4 pg-industrias">
     <load src="/src/partials/header.html" />
-    <main id="contenido">
-      <section class="v4-portada v4-oscura" aria-labelledby="ind-titulo">
-        <div class="v4-portada__grid">
-          <div>
+    <main id="contenido" class="ind6">
+      <!-- V6: fotografía real por operación (biblioteca public/imagenes/v6, ver manifiesto.json). Los renders 3D se retiraron.
+           Construcción y Utilitarios usan composición tipográfica hasta contar con fotografías propias de esas operaciones. -->
+      <section class="ind6-portada superficie-oscura" aria-labelledby="ind-titulo">
+        <div class="v6-wrap ind6-portada__grid">
+          <div class="ind6-portada__texto">
             <ol class="v4-migas"><li><a href="index.html">Inicio</a></li><li>Industrias</li></ol>
-            <p class="v4-eyebrow">Industrias</p>
-            <h1 id="ind-titulo" class="v4-h1">Cada operación mueve algo distinto.</h1>
-            <p class="v4-lead">Las mismas capacidades de MOTUM, ordenadas según lo que más importa en tu tipo de flota. Nada se oculta: solo cambia el orden.</p>
-            <div class="s-acciones">
+            <h1 id="ind-titulo" class="v6-titulo v6-titulo--xl">Cada operación mueve algo distinto.</h1>
+            <p class="v6-lead">Las mismas capacidades de MOTUM, combinadas según lo que más importa en tu tipo de flota.</p>
+            <div class="ind6-portada__acciones">
               <button type="button" class="s-btn s-btn--blanco" data-welcome-open>Cambiar mi operación</button>
               <a class="s-btn s-btn--fantasma" href="cotizador.html">Arma tu solución</a>
             </div>
           </div>
-          <div class="v4-portada__media"><img src="./imagenes/v4/tracto-lateral.webp" alt="" width="1192" height="224" /></div>
+          <ul class="ind6-acordeon" data-v6-acordeon-img aria-label="Operaciones con fotografía"><li data-v6-item class="is-activo"><a href="#autotransporte-federal">
+            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/autotransporte-federal-1280.webp" srcset="./imagenes/v6/autotransporte-federal-640.webp 640w, ./imagenes/v6/autotransporte-federal-1280.webp 1280w, ./imagenes/v6/autotransporte-federal-1920.webp 1920w, ./imagenes/v6/autotransporte-federal-2332.webp 2332w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="549" alt="Tractocamión azul con remolque de caja seca en carretera" loading="eager" decoding="async" fetchpriority="high" style="--v6-encuadre:62% 60%" /></figure>
+            <span class="ind6-acordeon__nombre">Autotransporte federal</span></a></li><li data-v6-item><a href="#reparto">
+            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/reparto-1280.webp" srcset="./imagenes/v6/reparto-640.webp 640w, ./imagenes/v6/reparto-1280.webp 1280w, ./imagenes/v6/reparto-1920.webp 1920w, ./imagenes/v6/reparto-2332.webp 2332w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="549" alt="Camión de reparto con caja seca en carretera" loading="eager" decoding="async" style="--v6-encuadre:68% 62%" /></figure>
+            <span class="ind6-acordeon__nombre">Reparto y última milla</span></a></li><li data-v6-item><a href="#refrigerado">
+            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/refrigerado-1024.webp" srcset="./imagenes/v6/refrigerado-640.webp 640w, ./imagenes/v6/refrigerado-1024.webp 1024w, ./imagenes/v6/refrigerado-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 50vw" width="1024" height="576" alt="Interior de una caja refrigerada con tarimas y el equipo de frío marcando −18 °C" loading="lazy" decoding="async" style="--v6-encuadre:50% 45%" /></figure>
+            <span class="ind6-acordeon__nombre">Refrigerado</span></a></li><li data-v6-item><a href="#alto-valor">
+            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/alto-valor-1024.webp" srcset="./imagenes/v6/alto-valor-640.webp 640w, ./imagenes/v6/alto-valor-1024.webp 1024w, ./imagenes/v6/alto-valor-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 50vw" width="1024" height="576" alt="Tractocamión blanco con un marcador de ubicación sobre la cabina" loading="lazy" decoding="async" style="--v6-encuadre:50% 55%" /></figure>
+            <span class="ind6-acordeon__nombre">Carga de alto valor</span></a></li><li data-v6-item><a href="#flota-mixta">
+            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/flota-mixta-1280.webp" srcset="./imagenes/v6/flota-mixta-640.webp 640w, ./imagenes/v6/flota-mixta-1280.webp 1280w, ./imagenes/v6/flota-mixta-1920.webp 1920w, ./imagenes/v6/flota-mixta-2332.webp 2332w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="549" alt="Un tractocamión y un camión de reparto circulando en la misma carretera" loading="lazy" decoding="async" style="--v6-encuadre:55% 62%" /></figure>
+            <span class="ind6-acordeon__nombre">Flota mixta</span></a></li><li data-v6-item><a href="#pasajeros">
+            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/cabina-operador-1024.webp" srcset="./imagenes/v6/cabina-operador-640.webp 640w, ./imagenes/v6/cabina-operador-1024.webp 1024w, ./imagenes/v6/cabina-operador-1670.webp 1670w" sizes="(max-width: 760px) 100vw, 50vw" width="1024" height="577" alt="Vista de la cámara de cabina con detección del rostro del operador" loading="lazy" decoding="async" style="--v6-encuadre:72% 40%" /></figure>
+            <span class="ind6-acordeon__nombre">Transporte de pasajeros</span></a></li></ul>
         </div>
       </section>
-      <nav class="v4-indice" aria-label="Industrias"><ul><li><a href="#autotransporte-federal">Autotransporte federal</a></li><li><a href="#reparto">Reparto y última milla</a></li><li><a href="#refrigerado">Refrigerado</a></li><li><a href="#alto-valor">Carga de alto valor</a></li><li><a href="#flota-mixta">Flota mixta</a></li><li><a href="#construccion">Construcción</a></li><li><a href="#pasajeros">Transporte de pasajeros</a></li><li><a href="#utilitarios">Utilitarios y servicios</a></li></ul></nav>
-      <div class="s-wrap">
-        <section class="v4-bloque" id="autotransporte-federal" data-industria-bloque="autotransporte-federal" aria-labelledby="t-autotransporte-federal">
-          <div>
-            <p class="v4-eyebrow">Autotransporte federal</p>
-            <h2 id="t-autotransporte-federal" class="v4-h2">Protección y control para cada tractocamión, remolque y operador.</h2>
-            <ul class="v4-lista"><li><span><b>Seguridad patrimonial</b>: sensores, alertas, protocolos y alternativas de paro de motor.</span></li><li><span><b>Telemática y diagnóstico</b>: consumo, RPM, ralentí y códigos de falla desde la computadora del motor.</span></li><li><span><b>Video con IA</b>: MotumCam dentro y fuera de la cabina.</span></li><li><span><b>Remolques</b>: localización de la caja, puertas y enganche.</span></li></ul>
-            <div class="v4-enlaces"><a href="productos.html#motumtrack">MotumTrack</a><a href="productos.html#motumcore">MotumCore</a><a href="productos.html#motumcam">MotumCam</a><a href="productos.html#remolques">Remolques</a><a href="soluciones.html#seguridad-patrimonial">Seguridad patrimonial</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=autotransporte-federal">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+      <nav class="v4-indice ind6-indice" aria-label="Industrias"><ul><li><a href="#autotransporte-federal">Autotransporte federal</a></li><li><a href="#reparto">Reparto y última milla</a></li><li><a href="#refrigerado">Refrigerado</a></li><li><a href="#alto-valor">Carga de alto valor</a></li><li><a href="#flota-mixta">Flota mixta</a></li><li><a href="#construccion">Construcción</a></li><li><a href="#pasajeros">Transporte de pasajeros</a></li><li><a href="#utilitarios">Utilitarios y servicios</a></li></ul></nav>
+      <div class="v6-wrap">
+        <section class="ind6-op ind6-op--ancha" id="autotransporte-federal" data-industria-bloque="autotransporte-federal" aria-labelledby="t-autotransporte-federal">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:2.332"><img src="./imagenes/v6/autotransporte-federal-1280.webp" srcset="./imagenes/v6/autotransporte-federal-640.webp 640w, ./imagenes/v6/autotransporte-federal-1280.webp 1280w, ./imagenes/v6/autotransporte-federal-1920.webp 1920w, ./imagenes/v6/autotransporte-federal-2332.webp 2332w" sizes="(max-width: 1023px) 100vw, 1240px" width="1280" height="549" alt="Tractocamión azul con remolque de caja seca en carretera" loading="lazy" decoding="async" style="--v6-encuadre:62% 60%" /></figure></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Autotransporte federal</p>
+              <h2 id="t-autotransporte-federal" class="v6-titulo v6-titulo--m">Protección y control para cada tractocamión, remolque y operador.</h2>
+              <p class="ind6-op__desc">En carretera, el diésel, las horas de motor y la seguridad de cada caja definen tu margen.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Consumo de diésel y ralentí que no cuadran</li><li>Fallas de motor que te detienen en ruta</li><li>Fatiga y distracción en jornadas largas</li><li>No saber dónde quedó cada caja de un full</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>Seguridad patrimonial</b>: sensores, alertas, protocolos y alternativas de paro de motor.</li><li><b>Telemática y diagnóstico</b>: consumo, RPM, ralentí y códigos de falla desde la computadora del motor.</li><li><b>Video con IA</b>: MotumCam dentro y fuera de la cabina.</li><li><b>Remolques</b>: localización de la caja, puertas y enganche.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Autotransporte federal"><a class="v6-enlace" href="productos.html#motumtrack">MotumTrack <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#motumcore">MotumCore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#motumcam">MotumCam <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#remolques">Remolques <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#seguridad-patrimonial">Seguridad patrimonial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=autotransporte-federal">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><img src="./imagenes/v4/tracto-lateral.webp" alt="Tractocamión genérico con remolque de caja seca" loading="lazy" decoding="async" /></div>
         </section>
-        <section class="v4-bloque" id="reparto" data-industria-bloque="reparto" aria-labelledby="t-reparto">
-          <div>
-            <p class="v4-eyebrow">Reparto y última milla</p>
-            <h2 id="t-reparto" class="v4-h2">Cada ruta, cada parada y cada entrega bajo control.</h2>
-            <ul class="v4-lista"><li><span><b>Rutas y geocercas</b>: puntos de interés, tiempos de permanencia y alertas fuera de ruta.</span></li><li><span><b>Productividad</b>: aprovechamiento de cada unidad y tiempos de operación.</span></li><li><span><b>Entregas</b>: Motum Driver y Motum Monitor para el operador y el equipo de tráfico.</span></li><li><span><b>Conducción</b>: hábitos de manejo y video cuando la operación lo necesita.</span></li></ul>
-            <div class="v4-enlaces"><a href="soluciones.html#apps">Apps</a><a href="soluciones.html#eficiencia-operativa">Eficiencia operativa</a><a href="productos.html#motumtrack">MotumTrack</a><a href="productos.html#motumcam">MotumCam</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=reparto">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+        <section class="ind6-op ind6-op--ancha" id="reparto" data-industria-bloque="reparto" aria-labelledby="t-reparto">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:2.332"><img src="./imagenes/v6/reparto-1280.webp" srcset="./imagenes/v6/reparto-640.webp 640w, ./imagenes/v6/reparto-1280.webp 1280w, ./imagenes/v6/reparto-1920.webp 1920w, ./imagenes/v6/reparto-2332.webp 2332w" sizes="(max-width: 1023px) 100vw, 1240px" width="1280" height="549" alt="Camión de reparto con caja seca en carretera" loading="lazy" decoding="async" style="--v6-encuadre:68% 62%" /></figure></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Reparto y última milla</p>
+              <h2 id="t-reparto" class="v6-titulo v6-titulo--m">Que cada entrega llegue, y que lo sepas.</h2>
+              <p class="ind6-op__desc">En reparto lo que importa es la ruta: dónde está cada unidad, cuánto tarda con cada cliente y si se desvía.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Confirmar que se visitó a cada cliente</li><li>Desvíos y paradas no autorizadas</li><li>Tiempos muertos en carga y descarga</li><li>Golpes y manejo brusco en ciudad</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>Rutas y geocercas</b>: puntos de interés, tiempos de permanencia y alertas fuera de ruta.</li><li><b>Productividad</b>: aprovechamiento de cada unidad y tiempos de operación.</li><li><b>Entregas</b>: Motum Driver y Motum Monitor para el operador y el equipo de tráfico.</li><li><b>Conducción</b>: hábitos de manejo y video cuando la operación lo necesita.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Reparto y última milla"><a class="v6-enlace" href="soluciones.html#apps">Apps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#eficiencia-operativa">Eficiencia operativa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#motumtrack">MotumTrack <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#motumcam">MotumCam <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=reparto">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><img src="./imagenes/v4/reparto.webp" alt="Camión de reparto genérico" loading="lazy" decoding="async" /></div>
         </section>
-        <section class="v4-bloque" id="refrigerado" data-industria-bloque="refrigerado" aria-labelledby="t-refrigerado">
-          <div>
-            <p class="v4-eyebrow">Refrigerado</p>
-            <h2 id="t-refrigerado" class="v4-h2">La cadena de frío visible en cada kilómetro.</h2>
-            <ul class="v4-lista"><li><span><b>Remolque frío</b>: localización de la caja y lectura de temperatura.</span></li><li><span><b>Sensores</b>: temperatura y apertura de puertas.</span></li><li><span><b>Alertas</b>: desconexión del equipo y enganche o desenganche.</span></li><li><span><b>Seguridad patrimonial</b> para la unidad y la carga.</span></li></ul>
-            <div class="v4-enlaces"><a href="productos.html#remolques">Remolques y frío</a><a href="soluciones.html#seguridad-patrimonial">Seguridad patrimonial</a><a href="productos.html#motumtrack">MotumTrack</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=refrigerado">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+        <section class="ind6-op ind6-op--dividida" id="refrigerado" data-industria-bloque="refrigerado" aria-labelledby="t-refrigerado">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:4 / 3"><img src="./imagenes/v6/refrigerado-1024.webp" srcset="./imagenes/v6/refrigerado-640.webp 640w, ./imagenes/v6/refrigerado-1024.webp 1024w, ./imagenes/v6/refrigerado-1400.webp 1400w" sizes="(max-width: 1023px) 100vw, 640px" width="1024" height="576" alt="Interior de una caja refrigerada con tarimas y el equipo de frío marcando −18 °C" loading="lazy" decoding="async" style="--v6-encuadre:50% 45%" /></figure></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Refrigerado</p>
+              <h2 id="t-refrigerado" class="v6-titulo v6-titulo--m">La cadena de frío visible en cada kilómetro.</h2>
+              <p class="ind6-op__desc">En refrigerado una puerta abierta o un grado de más puede costar toda la carga.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Cambios de temperatura en el trayecto</li><li>Puertas abiertas fuera de lugar</li><li>Cajas desenganchadas sin aviso</li><li>Demostrar a tu cliente que la carga viajó bien</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>Remolque frío</b>: localización de la caja y lectura de temperatura.</li><li><b>Sensores</b>: temperatura y apertura de puertas.</li><li><b>Alertas</b>: desconexión del equipo y enganche o desenganche.</li><li><b>Seguridad patrimonial</b> para la unidad y la carga.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Refrigerado"><a class="v6-enlace" href="productos.html#remolques">Remolques y frío <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#seguridad-patrimonial">Seguridad patrimonial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#motumtrack">MotumTrack <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=refrigerado">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><img src="./imagenes/v4/refrigerado.webp" alt="Tractocamión genérico con remolque refrigerado" loading="lazy" decoding="async" /></div>
         </section>
-        <section class="v4-bloque" id="alto-valor" data-industria-bloque="alto-valor" aria-labelledby="t-alto-valor">
-          <div>
-            <p class="v4-eyebrow">Carga de alto valor</p>
-            <h2 id="t-alto-valor" class="v4-h2">Redundancia y reacción para la carga que no puede perderse.</h2>
-            <ul class="v4-lista"><li><span><b>Satelital</b>: localización aun sin señal celular.</span></li><li><span><b>Equipo de respaldo</b> (señuelo) como segunda línea de rastreo.</span></li><li><span><b>Sensores y detección de inhibidores</b> para reaccionar a tiempo.</span></li><li><span><b>Protocolos y consultoría</b> para definir cómo y cuándo actuar.</span></li></ul>
-            <div class="v4-enlaces"><a href="productos.html#satelital">Satelital y respaldo</a><a href="soluciones.html#seguridad-patrimonial">Paro de motor y protocolos</a><a href="productos.html#motumcam">MotumCam</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=alto-valor">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+        <section class="ind6-op ind6-op--dividida ind6-op--invertida" id="alto-valor" data-industria-bloque="alto-valor" aria-labelledby="t-alto-valor">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:4 / 3"><img src="./imagenes/v6/alto-valor-1024.webp" srcset="./imagenes/v6/alto-valor-640.webp 640w, ./imagenes/v6/alto-valor-1024.webp 1024w, ./imagenes/v6/alto-valor-1400.webp 1400w" sizes="(max-width: 1023px) 100vw, 640px" width="1024" height="576" alt="Tractocamión blanco con un marcador de ubicación sobre la cabina" loading="lazy" decoding="async" style="--v6-encuadre:50% 55%" /></figure></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Carga de alto valor</p>
+              <h2 id="t-alto-valor" class="v6-titulo v6-titulo--m">Redundancia y reacción para la carga que no puede perderse.</h2>
+              <p class="ind6-op__desc">Cuando la mercancía es atractiva, un solo GPS no basta: hace falta respaldo de comunicación y alguien que reaccione.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Inhibidores de señal (jammers)</li><li>Tramos sin cobertura celular</li><li>Sabotaje del equipo principal</li><li>Reaccionar a tiempo ante un intento de robo</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>Satelital</b>: localización aun sin señal celular.</li><li><b>Equipo de respaldo</b> (señuelo) como segunda línea de rastreo.</li><li><b>Sensores y detección de inhibidores</b> para reaccionar a tiempo.</li><li><b>Protocolos y consultoría</b> para definir cómo y cuándo actuar.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Carga de alto valor"><a class="v6-enlace" href="productos.html#satelital">Satelital y respaldo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#seguridad-patrimonial">Paro de motor y protocolos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#motumcam">MotumCam <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=alto-valor">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><img src="./imagenes/v4/alto-valor.webp" alt="Tractocamión genérico" loading="lazy" decoding="async" /></div>
         </section>
-        <section class="v4-bloque" id="flota-mixta" data-industria-bloque="flota-mixta" aria-labelledby="t-flota-mixta">
-          <div>
-            <p class="v4-eyebrow">Flota mixta</p>
-            <h2 id="t-flota-mixta" class="v4-h2">Todos tus proveedores GPS en una sola visibilidad.</h2>
-            <ul class="v4-lista"><li><span><b>MotumCloud</b> reúne la información de distintos proveedores de GPS y sus reglas.</span></li><li><span><b>Sin equipo adicional</b> para comenzar a ver la flota completa.</span></li><li><span><b>API</b> con más de 50 variables para integrar con tus sistemas.</span></li><li><span><b>Permisionarios</b>: visibilidad de las unidades de terceros que mueven tu carga.</span></li></ul>
-            <div class="v4-enlaces"><a href="productos.html#motumcloud">MotumCloud</a><a href="soluciones.html#web-services">API e integraciones</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=flota-mixta">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+        <section class="ind6-op ind6-op--ancha" id="flota-mixta" data-industria-bloque="flota-mixta" aria-labelledby="t-flota-mixta">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:2.332"><img src="./imagenes/v6/flota-mixta-1280.webp" srcset="./imagenes/v6/flota-mixta-640.webp 640w, ./imagenes/v6/flota-mixta-1280.webp 1280w, ./imagenes/v6/flota-mixta-1920.webp 1920w, ./imagenes/v6/flota-mixta-2332.webp 2332w" sizes="(max-width: 1023px) 100vw, 1240px" width="1280" height="549" alt="Un tractocamión y un camión de reparto circulando en la misma carretera" loading="lazy" decoding="async" style="--v6-encuadre:55% 62%" /></figure></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Flota mixta</p>
+              <h2 id="t-flota-mixta" class="v6-titulo v6-titulo--m">Todos tus proveedores GPS en una sola visibilidad.</h2>
+              <p class="ind6-op__desc">Si trabajas con equipos de distintos proveedores o con unidades de terceros, no necesitas varios sistemas.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Varias plataformas para ver una sola flota</li><li>Unidades subcontratadas sin rastreo</li><li>Activos que cambian de unidad</li><li>Información que se pierde entre sistemas</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>MotumCloud</b> reúne la información de distintos proveedores de GPS y sus reglas.</li><li><b>Sin equipo adicional</b> para comenzar a ver la flota completa.</li><li><b>API</b> con más de 50 variables para integrar con tus sistemas.</li><li><b>Permisionarios</b>: visibilidad de las unidades de terceros que mueven tu carga.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Flota mixta"><a class="v6-enlace" href="productos.html#motumcloud">MotumCloud <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#web-services">API e integraciones <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=flota-mixta">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><svg viewBox="0 0 320 220" aria-hidden="true"><g fill="none" stroke="#0056B8" stroke-width="1.5" stroke-dasharray="4 6"><path d="M50 50 C120 50 120 110 160 110"/><path d="M50 110 L160 110"/><path d="M50 170 C120 170 120 110 160 110"/><path d="M160 110 L270 110"/></g><g fill="#FFFFFF" stroke="#A6DBFF" stroke-width="2"><circle cx="50" cy="50" r="16"/><circle cx="50" cy="110" r="16"/><circle cx="50" cy="170" r="16"/></g><circle cx="160" cy="110" r="34" fill="#0056B8"/><text x="160" y="114" text-anchor="middle" font-family="Poppins" font-size="12" fill="#fff">MotumCloud</text><rect x="240" y="86" width="64" height="48" rx="10" fill="#081E43"/><text x="272" y="114" text-anchor="middle" font-family="Poppins" font-size="10" fill="#A6DBFF">Tu flota</text><g font-family="Inter" font-size="9" fill="#465D78" text-anchor="middle"><text x="50" y="80">GPS A</text><text x="50" y="140">GPS B</text><text x="50" y="200">GPS C</text></g></svg></div>
         </section>
-        <section class="v4-bloque" id="construccion" data-industria-bloque="construccion" aria-labelledby="t-construccion">
-          <div>
-            <p class="v4-eyebrow">Construcción</p>
-            <h2 id="t-construccion" class="v4-h2">Cada activo localizado y cada unidad aprovechada.</h2>
-            <ul class="v4-lista"><li><span><b>Activos</b>: localización de unidades y equipos.</span></li><li><span><b>Utilización</b>: cuánto trabaja realmente cada unidad.</span></li><li><span><b>Mantenimiento</b> con datos de motor y códigos de falla.</span></li><li><span><b>Control operativo</b> con geocercas en obras y patios.</span></li></ul>
-            <div class="v4-enlaces"><a href="productos.html#motumtrack">MotumTrack</a><a href="productos.html#motumcore">MotumCore</a><a href="soluciones.html#eficiencia-operativa">Eficiencia operativa</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=construccion">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+        <section class="ind6-op ind6-op--tipografica" id="construccion" data-industria-bloque="construccion" aria-labelledby="t-construccion">
+          <div class="ind6-op__media ind6-op__media--grafica" aria-hidden="true"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><p class="ind6-op__palabra">Construcción</p></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Construcción</p>
+              <h2 id="t-construccion" class="v6-titulo v6-titulo--m">Cada activo localizado y cada unidad aprovechada.</h2>
+              <p class="ind6-op__desc">Entre obras, patios y caminos de terracería, tus unidades y equipos cambian de lugar todo el tiempo.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Maquinaria y equipos que cambian de obra</li><li>Robo de activos en obra o en patio</li><li>Uso de unidades fuera de horario</li><li>Mantenimiento que se pasa de fecha</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>Activos</b>: localización de unidades y equipos.</li><li><b>Utilización</b>: cuánto trabaja realmente cada unidad.</li><li><b>Mantenimiento</b> con datos de motor y códigos de falla.</li><li><b>Control operativo</b> con geocercas en obras y patios.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Construcción"><a class="v6-enlace" href="productos.html#motumtrack">MotumTrack <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="productos.html#motumcore">MotumCore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#eficiencia-operativa">Eficiencia operativa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=construccion">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><img src="./imagenes/v4/cabina-corta.webp" alt="Tractocamión genérico de cabina corta" loading="lazy" decoding="async" /></div>
         </section>
-        <section class="v4-bloque" id="pasajeros" data-industria-bloque="pasajeros" aria-labelledby="t-pasajeros">
-          <div>
-            <p class="v4-eyebrow">Transporte de pasajeros</p>
-            <h2 id="t-pasajeros" class="v4-h2">Viajes seguros, operadores acompañados.</h2>
-            <ul class="v4-lista"><li><span><b>Seguridad vial</b>: MotumCam con asistencias de manejo y detección de distracciones.</span></li><li><span><b>Localización</b> en tiempo real de cada unidad.</span></li><li><span><b>Conducción</b>: hábitos de manejo y Score del operador.</span></li><li><span><b>Botón de pánico</b> y protocolos con el centro de monitoreo.</span></li></ul>
-            <div class="v4-enlaces"><a href="productos.html#motumcam">MotumCam</a><a href="soluciones.html#seguridad-vial">Seguridad vial</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=pasajeros">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+        <section class="ind6-op ind6-op--dividida" id="pasajeros" data-industria-bloque="pasajeros" aria-labelledby="t-pasajeros">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:4 / 3"><img src="./imagenes/v6/cabina-operador-1024.webp" srcset="./imagenes/v6/cabina-operador-640.webp 640w, ./imagenes/v6/cabina-operador-1024.webp 1024w, ./imagenes/v6/cabina-operador-1670.webp 1670w" sizes="(max-width: 1023px) 100vw, 640px" width="1024" height="577" alt="Vista de la cámara de cabina con detección del rostro del operador" loading="lazy" decoding="async" style="--v6-encuadre:72% 40%" /></figure></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Transporte de pasajeros</p>
+              <h2 id="t-pasajeros" class="v6-titulo v6-titulo--m">Viajes seguros, operadores acompañados.</h2>
+              <p class="ind6-op__desc">En transporte de pasajeros, la conducción del operador es tu reputación: cada viaje tiene que llegar bien.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Fatiga y distracción al volante</li><li>Uso del celular mientras maneja</li><li>Exceso de velocidad</li><li>Evidencia ante reclamos y aseguradoras</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>Seguridad vial</b>: MotumCam con asistencias de manejo y detección de distracciones.</li><li><b>Localización</b> en tiempo real de cada unidad.</li><li><b>Conducción</b>: hábitos de manejo y Score del operador.</li><li><b>Botón de pánico</b> y protocolos con el centro de monitoreo.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Transporte de pasajeros"><a class="v6-enlace" href="productos.html#motumcam">MotumCam <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#seguridad-vial">Seguridad vial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=pasajeros">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><svg viewBox="0 0 320 220" aria-hidden="true"><path d="M20 170 C80 170 90 60 160 60 S250 160 300 120" fill="none" stroke="#A6DBFF" stroke-width="12" stroke-linecap="round" opacity=".5"/><path d="M20 170 C80 170 90 60 160 60 S250 160 300 120" fill="none" stroke="#0056B8" stroke-width="2.5" stroke-dasharray="6 8"/><g fill="#FFFFFF" stroke="#0056B8" stroke-width="2.5"><circle cx="20" cy="170" r="8"/><circle cx="102" cy="96" r="8"/><circle cx="160" cy="60" r="8"/><circle cx="236" cy="128" r="8"/><circle cx="300" cy="120" r="8"/></g><circle cx="160" cy="60" r="22" fill="none" stroke="#0056B8" opacity=".3"/></svg></div>
         </section>
-        <section class="v4-bloque" id="utilitarios" data-industria-bloque="utilitarios" aria-labelledby="t-utilitarios">
-          <div>
-            <p class="v4-eyebrow">Utilitarios y servicios</p>
-            <h2 id="t-utilitarios" class="v4-h2">Unidades productivas y servicios a tiempo.</h2>
-            <ul class="v4-lista"><li><span><b>Utilización</b> de cada unidad.</span></li><li><span><b>Rutas</b> y visitas a clientes con geocercas.</span></li><li><span><b>Mantenimiento</b> programado con datos reales.</span></li><li><span><b>Conducción</b> segura con alertas y video.</span></li></ul>
-            <div class="v4-enlaces"><a href="productos.html#motumtrack">MotumTrack</a><a href="soluciones.html#apps">Apps</a></div>
-            <div class="s-acciones" style="margin-top:1.75rem">
-              <a class="s-btn" href="productos.html?operacion=utilitarios">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
-              <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+        <section class="ind6-op ind6-op--tipografica" id="utilitarios" data-industria-bloque="utilitarios" aria-labelledby="t-utilitarios">
+          <div class="ind6-op__media ind6-op__media--grafica" aria-hidden="true"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><p class="ind6-op__palabra">Utilitarios y servicios</p><svg viewBox="0 0 320 220" aria-hidden="true"><g fill="none" stroke="#DCE4EE"><path d="M20 40 H300 M20 80 H300 M20 120 H300 M20 160 H300 M20 200 H300"/></g><g fill="#0056B8"><rect x="40" y="120" width="26" height="80" rx="6"/><rect x="90" y="90" width="26" height="110" rx="6"/><rect x="140" y="60" width="26" height="140" rx="6"/><rect x="190" y="100" width="26" height="100" rx="6"/><rect x="240" y="70" width="26" height="130" rx="6" fill="#A6DBFF"/></g></svg></div><div class="ind6-op__contenido">
+            <div class="ind6-op__texto">
+              <p class="v6-etiqueta">Utilitarios y servicios</p>
+              <h2 id="t-utilitarios" class="v6-titulo v6-titulo--m">Unidades productivas y servicios a tiempo.</h2>
+              <p class="ind6-op__desc">Para camionetas y vehículos utilitarios: saber dónde están, que se usen bien y que estén al día.</p>
+            </div>
+            <div class="ind6-op__columnas">
+              <div><h3 class="ind6-op__sub">Retos de la operación</h3><ul class="ind6-retos"><li>Uso del vehículo fuera de horario o de zona</li><li>Recorridos innecesarios que gastan gasolina</li><li>Mantenimiento olvidado</li><li>Manejo riesgoso del conductor</li></ul></div>
+              <div><h3 class="ind6-op__sub">Cómo lo resuelve MOTUM</h3><ul class="v6-lista-check"><li><b>Utilización</b> de cada unidad.</li><li><b>Rutas</b> y visitas a clientes con geocercas.</li><li><b>Mantenimiento</b> programado con datos reales.</li><li><b>Conducción</b> segura con alertas y video.</li></ul></div>
+            </div>
+            <div class="ind6-op__pie">
+              <nav class="ind6-op__enlaces" aria-label="Relacionado con Utilitarios y servicios"><a class="v6-enlace" href="productos.html#motumtrack">MotumTrack <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v6-enlace" href="soluciones.html#apps">Apps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+              <div class="ind6-op__acciones">
+                <a class="s-btn" href="productos.html?operacion=utilitarios">Equipos para esta operación <span class="flecha" aria-hidden="true">→</span></a>
+                <a class="s-btn s-btn--fantasma" href="cotizador.html#solicitar">Solicita una demostración</a>
+              </div>
             </div>
           </div>
-          <div class="v4-bloque__media"><span class="v4-bloque__marca" data-tu-operacion hidden>Tu operación</span><svg viewBox="0 0 320 220" aria-hidden="true"><g fill="none" stroke="#DCE4EE"><path d="M20 40 H300 M20 80 H300 M20 120 H300 M20 160 H300 M20 200 H300"/></g><g fill="#0056B8"><rect x="40" y="120" width="26" height="80" rx="6"/><rect x="90" y="90" width="26" height="110" rx="6"/><rect x="140" y="60" width="26" height="140" rx="6"/><rect x="190" y="100" width="26" height="100" rx="6"/><rect x="240" y="70" width="26" height="130" rx="6" fill="#A6DBFF"/></g></svg></div>
         </section>
       </div>
-      <section class="v4-cierre v4-oscura" aria-label="Contacto">
-        <h2 class="v4-h2">¿Tu operación no aparece aquí?</h2>
-        <div class="s-acciones"><a class="s-btn s-btn--blanco" href="cotizador.html#solicitar">Cuéntanos de tu flota <span class="flecha" aria-hidden="true">→</span></a></div>
+      <section class="ind6-cierre" aria-labelledby="ind-cierre">
+        <div class="v6-wrap">
+          <h2 id="ind-cierre" class="v6-titulo v6-titulo--m">¿Tu operación no aparece aquí?</h2>
+          <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar">Cuéntanos de tu flota <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
       </section>
     </main>
     <load src="/src/partials/footer.html" />
     <script type="module" src="/src/js/main.js"></script>
     <script type="module" src="/src/js/v4/paginas.js"></script>
+    <script type="module" src="/src/js/v6/efectos.js"></script>
   </body>
 </html>
