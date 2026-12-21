@@ -762,7 +762,6 @@ img, svg, video, canvas {
   .mobile-menu-toggle { margin-left: 0.5rem; }
 
   body.nav-locked { overflow: hidden; }
-  body.nav-locked .ania-widget { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -956,7 +955,6 @@ footer.motum-footer {
 }
 .cart-layer.is-open .cart-drawer { transform: none; }
 body.cart-locked { overflow: hidden; }
-body.cart-locked .ania-widget { display: none !important; }
 .cart-head {
   display: flex;
   align-items: center;

@@ -1,5 +1,8 @@
 /**
  * Ania by Motum — Widget flotante
+ *
+ * V8: el sitio ya no carga este componente (se retiró el chat flotante global). Se conserva el código como
+ * referencia; ningún módulo lo importa, por eso tampoco entra al build ni se monta solo.
  * Archivo: /src/js/ania-widget.js
  *
  * Uso:

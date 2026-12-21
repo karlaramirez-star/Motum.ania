@@ -119,6 +119,8 @@ export function crearBarrasVoz({ clase = '' } = {}) {
     get estado() { return estado; },
     set estado(v) {
       estado = POSE[v] ? v : 'reposo';
+      svg.dataset.estado = estado; // V8: el estado se refleja al instante, sin esperar al siguiente cuadro
+      if (estado !== 'hablando') svg.dataset.senal = '0';
       colorAlerta(estado === 'alerta');
       if (estado !== 'hablando') { bandas = new Array(7).fill(0); nivel = 0; }
       if (reducido()) poseFija();

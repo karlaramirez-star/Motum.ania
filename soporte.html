@@ -29,9 +29,9 @@
         <div class="sop-ania" data-revelar="escala" data-marca="ania">
           <ania-presencia tamano="120" estado="reposo"></ania-presencia>
           <div>
-            <strong>Ania está disponible</strong>
-            <span>Pregúntale cómo usar la plataforma o a dónde acudir.</span>
-            <button type="button" class="s-btn s-btn--chico" data-abrir-ania>Preguntar a Ania <span class="flecha" aria-hidden="true">→</span></button>
+            <strong>Ania, en la plataforma MOTUM</strong>
+            <span>Explica cada evento en lenguaje claro y ordena las alertas para atender primero lo urgente.</span>
+            <a class="s-btn s-btn--chico" href="ania.html#experiencia">Conoce a Ania <span class="flecha" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -121,11 +121,5 @@
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
   <script type="module" src="/src/js/v6/efectos.js"></script>
-  <script type="module">
-    document.querySelectorAll('[data-abrir-ania]').forEach((b) => b.addEventListener('click', () => {
-      if (window.__aniaWidget?.open) window.__aniaWidget.open();
-      else window.location.href = 'ania.html';
-    }));
-  </script>
 </body>
 </html>

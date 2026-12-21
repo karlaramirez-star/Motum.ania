@@ -354,8 +354,8 @@ function irPaso(n, { validar = true, enfocar = true } = {}) {
   dialog.querySelector('[data-bv-atras]').hidden = n === 1;
   dialog.querySelector('[data-bv-anuncio]').textContent = `Paso ${n} de 3. ${PREGUNTAS[n - 1]}`;
   actualizarAccion();
-  if (n === 3) {
-    const sel = dialog.querySelector('[name="estado"]:checked');
+  if (n === 3 || n === 2) {
+    const sel = dialog.querySelector(`[name="${n === 3 ? 'estado' : 'industria'}"]:checked`);
     sel?.closest('label').scrollIntoView({ block: 'nearest' });
   }
   if (enfocar) {
@@ -374,12 +374,17 @@ function reaccionar(estado, duracion = 0) {
   fijarEstado(estado);
   if (duracion) temporizadorEstado = setTimeout(() => fijarEstado('atencion'), duracion);
 }
+// V8: en la bienvenida, la presencia de Ania solo muestra dos estados: «hablando» mientras una grabación
+// suena de verdad y «reposo» en cualquier otro momento (formulario sin audio, carga, pausa, bloqueo, fin o error).
+// Atención, escucha, pensando o éxito no se muestran aquí para no sugerir que Ania habla cuando está en silencio.
+const estadoVisible = (estado) => (estado === 'hablando' ? 'hablando' : 'reposo');
 function fijarEstado(estado) {
   if (!motor) return;
-  motor.estado = estado;
+  const visible = estadoVisible(estado);
+  motor.estado = visible;
   const t = dialog.querySelector('[data-bv-estado-texto]');
-  if (t) t.textContent = TEXTO_ESTADO[estado] || '';
-  dialog.dataset.estado = estado;
+  if (t) t.textContent = TEXTO_ESTADO[visible] || '';
+  dialog.dataset.estado = visible;
 }
 const reproduciendo = () => dialog?.dataset.av === 'reproduciendo' || dialog?.dataset.av === 'cargando';
 
@@ -432,7 +437,7 @@ function iniciarVozEntrada() {
   document.body.appendChild(dock);
   // V7: barras de voz oficiales en lugar de la esfera; solo «hablan» mientras el audio suena de verdad
   const barras = crearBarrasVoz({ clase: 'bv-barras--dock' });
-  barras.estado = 'atencion';
+  barras.estado = 'reposo';
   dock.querySelector('.bv-dock__barras').appendChild(barras.elemento);
   let ocultar = 0;
   const quitar = () => {
@@ -447,10 +452,9 @@ function iniciarVozEntrada() {
     onEstado: (e) => {
       clearTimeout(ocultar);
       dock.dataset.estado = e;
-      if (e === 'reproduciendo') barras.estado = 'hablando';
-      else if (e === 'fin') { barras.estado = 'exito'; setTimeout(() => { if (barras.estado === 'exito') barras.estado = 'reposo'; }, 1400); ocultar = setTimeout(quitar, 5000); }
-      else if (e === 'pausa' || e === 'error') barras.estado = 'reposo';
-      else barras.estado = 'atencion';
+      // V8: hablando solo mientras la grabación suena; cargando, pausa, bloqueo, fin o error → reposo
+      barras.estado = e === 'reproduciendo' ? 'hablando' : 'reposo';
+      if (e === 'fin') ocultar = setTimeout(quitar, 5000);
       window.dispatchEvent(new CustomEvent('motum:voz-entrada', { detail: { estado: e } }));
     },
   });
@@ -519,7 +523,7 @@ export async function abrirBienvenida({ origen = 'manual' } = {}) {
   dialog.dataset.motor = motor.tipo;
   // Diagnóstico (pruebas): tipo de motor y nivel de voz que está mostrando la presencia
   window.__aniaBienvenida = { motor: motor.tipo, nivel: () => motor?.nivelVisible ?? 0, estado: () => motor?.estado, tiempo: () => motor?.tiempo ?? 99 };
-  if (reproduciendo()) fijarEstado('hablando'); // el visitante pudo pulsar antes de que la escena terminara de cargar
+  if (dialog.dataset.av === 'reproduciendo') fijarEstado('hablando'); // el audio pudo empezar antes de que la escena terminara de cargar
 }
 
 let temporizadorReposo = 0;
@@ -530,20 +534,21 @@ function montarPresentacion(cfg, { auto = false } = {}) {
     dialog.dataset.av = e;
     if (dialog.dataset.fase === 'resultado') return;
     clearTimeout(temporizadorReposo);
-    if (e === 'reproduciendo' || e === 'cargando') {
+    if (e === 'reproduciendo') {
+      // V8: «hablando» solo durante la reproducción efectiva; la carga del audio se muestra en reposo
       if (motor) motor.transicion = 7;
       fijarEstado('hablando');
-    } else if (e === 'bloqueado' || e === 'listo') {
-      fijarEstado('atencion');
+    } else if (e === 'cargando' || e === 'bloqueado' || e === 'listo') {
+      fijarEstado('reposo');
     } else if (e === 'fin') {
       // Al terminar, vuelve a reposo poco a poco
       if (motor) motor.transicion = 1.6;
       fijarEstado('reposo');
       temporizadorReposo = setTimeout(() => { if (motor) motor.transicion = 7; }, 3000);
     } else {
-      // Pausa: transición suave a atención
+      // Pausa o error: vuelve a reposo de inmediato
       if (motor) motor.transicion = 2.4;
-      fijarEstado('atencion');
+      fijarEstado('reposo');
       temporizadorReposo = setTimeout(() => { if (motor) motor.transicion = 7; }, 2600);
     }
   };
@@ -710,7 +715,9 @@ function debeMostrar() {
 
 export function initBienvenida() {
   document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-welcome-open]')) { e.preventDefault(); abrirBienvenida({ origen: 'manual' }); }
+    const abrir = e.target.closest('[data-welcome-open]');
+    // V8: «Cambiar mi industria» (menú Industrias) abre la misma bienvenida en el paso de industria
+    if (abrir) { e.preventDefault(); abrirBienvenida({ origen: abrir.dataset.welcomeOpen === 'industria' ? 'industria' : 'manual' }); }
   });
   const perfil = leerPerfil();
   // La portada nueva usa .pg-inicio; se conserva .home-pro por compatibilidad con la anterior
