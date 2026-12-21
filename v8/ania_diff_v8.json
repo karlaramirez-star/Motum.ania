@@ -1,0 +1,104 @@
+{
+ "1440": {
+  "MAIN": {
+   "elementos": [
+    177,
+    177
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "HEADER": {
+   "elementos": [
+    199,
+    250
+   ],
+   "diferencias": 148,
+   "ejemplos": [
+    [
+     "NAV|main-menu|main-menu|194|16|683|40|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|block|static|HEADER|",
+     "NAV|main-menu|main-menu|194|16|595|40|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|block|static|HEADER|"
+    ],
+    [
+     "UL||nav-list|194|16|683|40|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|flex|static|HEADER|",
+     "UL||nav-list|194|16|595|40|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|flex|static|HEADER|"
+    ],
+    [
+     "LI||nav-group nav-group--single nav-group--i|420|16|194|40|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|list-item|static|HEADER|",
+     "LI||nav-group|420|16|106|40|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|list-item|static|HEADER|"
+    ],
+    [
+     "BUTTON||nav-industria|420|16|194|40|rgb(45, 58, 158)|rgba(0, 0, 0, 0)|Inter, sans-serif|13.6px|inline-flex|static|HEADER|",
+     "BUTTON||nav-trigger|420|16|106|40|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|14.08px|inline-flex|static|HEADER|"
+    ]
+   ]
+  },
+  "FOOTER": {
+   "elementos": [
+    97,
+    97
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "OTRO": {
+   "elementos": [
+    1,
+    1
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  }
+ },
+ "390": {
+  "MAIN": {
+   "elementos": [
+    177,
+    177
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "HEADER": {
+   "elementos": [
+    199,
+    250
+   ],
+   "diferencias": 148,
+   "ejemplos": [
+    [
+     "NAV|main-menu|main-menu|390|65|390|373|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|block|static|HEADER|",
+     "NAV|main-menu|main-menu|390|65|390|357|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|block|static|HEADER|"
+    ],
+    [
+     "UL||nav-list|390|65|390|373|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|flex|static|HEADER|",
+     "UL||nav-list|390|65|390|357|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|flex|static|HEADER|"
+    ],
+    [
+     "LI||nav-group nav-group--single nav-group--i|418|187|334|73|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|list-item|static|HEADER|",
+     "LI||nav-group|418|187|334|57|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|list-item|static|HEADER|"
+    ],
+    [
+     "BUTTON||nav-industria|418|199|231|48|rgb(45, 58, 158)|rgba(0, 0, 0, 0)|Inter, sans-serif|16px|inline-flex|static|HEADER|",
+     "BUTTON||nav-trigger|418|187|334|56|rgb(16, 42, 80)|rgba(0, 0, 0, 0)|Inter, sans-serif|16.32px|inline-flex|static|HEADER|"
+    ]
+   ]
+  },
+  "FOOTER": {
+   "elementos": [
+    97,
+    97
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "OTRO": {
+   "elementos": [
+    1,
+    1
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  }
+ }
+}
