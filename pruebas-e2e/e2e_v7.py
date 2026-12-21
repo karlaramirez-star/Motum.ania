@@ -47,9 +47,13 @@ async def lista(pg, timeout=120000):
 
 
 async def avanzar(pg, paso_actual):
-    """Las opciones avanzan solas al elegirlas; solo se pulsa Continuar si el paso no cambió."""
-    await pg.wait_for_timeout(900)
-    if await pg.evaluate("document.querySelector('.bv-form').dataset.paso") == str(paso_actual):
+    """Las opciones avanzan solas al elegirlas; solo se pulsa Continuar si el paso no cambió.
+    V7: se espera el avance automático hasta 3 s (con WebGL por software el temporizador de 420 ms puede
+    retrasarse); antes, un clic tardío en «Continuar» coincidía con el avance y enviaba el paso 3 vacío."""
+    try:
+        await pg.wait_for_function(f"document.querySelector('.bv-form').dataset.paso !== '{paso_actual}'", timeout=3000)
+        await pg.wait_for_timeout(300)
+    except Exception:
         await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(700)
 
 
