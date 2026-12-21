@@ -153,7 +153,22 @@ Ninguna página publicada usa ya el archivo `logo-freightliner.png`. El archivo 
 - Encabezado y pie compartidos: difieren solo por los nombres de navegación pedidos («Dime qué industria eres», «Nosotros») y los enlaces nuevos («Configura tu solución», «Industrias»).
 - En `ania.html`, el acceso del encabezado abre el mismo chat guiado sin alterar el contenido de la página.
 
-## 10. Archivos
+## 10. Pruebas ejecutadas
+
+Todas se ejecutaron en esta rama, sobre el sitio compilado (`npm run build` + `vite preview`), con Chrome y WebGL por software.
+
+| Prueba | Resultado |
+|---|---|
+| `npm run build` | Correcto |
+| `pruebas-e2e/e2e_v7.py`: regresión V5/V6 más las pruebas V7 | **259/259** ([registro](../../pruebas-e2e/resultado-e2e_v7.txt)) |
+| `pruebas-e2e/e2e.py`: cotizador y configurador 3D | **31/31** ([registro](../../pruebas-e2e/resultado-e2e-cotizador.txt)) |
+| Enlaces del sitio compilado (archivo y ancla) | 1,506 revisados, 0 rotos |
+| Regresión visual de `ania.html` frente a `main` | `<main>`: 177 elementos, 0 diferencias (1440 y 390 px) |
+| SHA-256 de los archivos protegidos de Ania | Idénticos |
+
+La primera ejecución completa dio 258/259. El fallo era una carrera de la propia prueba: un clic tardío en «Continuar» coincidía con el avance automático del paso. Se corrigió el ayudante de la prueba para esperar ese avance, sin cambiar el sitio. La ejecución final dio 259/259.
+
+## 11. Archivos
 
 **Nuevos**
 
@@ -181,8 +196,9 @@ Ninguna página publicada usa ya el archivo `logo-freightliner.png`. El archivo 
 - `src/styles/home-v4.css`
 - `pruebas-e2e/e2e_v6.py` → `pruebas-e2e/e2e_v7.py` (renombrado con su historial)
 - `pruebas-e2e/LEEME.md`
+- `pruebas-e2e/resultado-e2e_v7.txt` (nuevo) y `pruebas-e2e/resultado-e2e-cotizador.txt`
 
-## 11. Pendientes y limitaciones
+## 12. Pendientes y limitaciones
 
 - **Transcripción de `bienvenido-a-motum.wav`.** No se pudo verificar automáticamente que la grabación diga exactamente «Bienvenido a MOTUM»: el entorno bloquea la descarga de modelos de reconocimiento de voz. Se usa la grabación oficial entregada en la V5 (11.9 s).
 - **Indicador de «unidades conectadas».** No existía en `main`, así que no hubo un indicador que sustituir. «+100 millones de kilómetros analizados» se añadió como dato nuevo.

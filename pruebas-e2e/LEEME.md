@@ -27,8 +27,8 @@ python3 pruebas-e2e/e2e.py http://localhost:4173   # regresión del cotizador y 
 
 ## Últimos resultados
 
-Entrega V6 (rama `feat/motum-experience-refinement-v6`):
+Entrega V7 (rama `feat/motum-experiencia-corporativa-v7`):
 
-- [`resultado-e2e_v6.txt`](resultado-e2e_v6.txt): **199/199** (incluye la regresión V5, la navegación de soporte en 5 resoluciones y el barrido de 18 páginas × 8 resoluciones).
+- [`resultado-e2e_v7.txt`](resultado-e2e_v7.txt): **259/259** (regresión V5/V6 completa más las pruebas V7: indicadores, barras de voz sincronizadas con el audio, Impacto, Configura tu solución, CTA, «Dime qué industria eres», Somos MOTUM, DAIMLER y responsive).
 - [`resultado-e2e-cotizador.txt`](resultado-e2e-cotizador.txt): **31/31**.
-- [`resultado-e2e_v5.txt`](resultado-e2e_v5.txt) y [`resultado-e2e_v4.txt`](resultado-e2e_v4.txt): registros de entregas anteriores.
+- [`resultado-e2e_v6.txt`](resultado-e2e_v6.txt), [`resultado-e2e_v5.txt`](resultado-e2e_v5.txt) y [`resultado-e2e_v4.txt`](resultado-e2e_v4.txt): registros de entregas anteriores.

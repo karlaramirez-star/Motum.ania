@@ -1,0 +1,264 @@
+✔ ANIA protegida: ania.html, ania.css, ania-pagina.js y componentes de identidad sin cambios (SHA-256) 7 archivos idénticos
+✔ inicio.css (lo carga ania.html) sin cambios f5f6450e006b
+✔ Entrada nueva: la bienvenida se abre al entrar al inicio 
+✔ Ventana de vidrio ≈72–78 % del ancho, centrada, con el encabezado visible detrás {'w': 0.7599934895833333, 'h': 0.78, 'cx': 0.5, 'top': 99, 'header': 73, 'letras': 0, 'logoAnia': True}
+✔ Sin letras ANIA deformadas; la palabra Ania solo como SVG oficial {'w': 0.7599934895833333, 'h': 0.78, 'cx': 0.5, 'top': 99, 'header': 73, 'letras': 0, 'logoAnia': True}
+✔ Formulario obligatorio: sin botón de cerrar, progreso «Paso 1 de 3» y la página inerte detrás [0, 'Paso 1 de 3', True]
+✔ Escape y clic fuera de la ventana no cierran la bienvenida 
+✔ Validación: sin respuesta no avanza y muestra el aviso ['1', True]
+✔ Catálogo de estados conserva "Fuera de México" ['Fuera de México']
+✔ Último paso: el botón final dice «Entrar a MOTUM» Entrar a MOTUM
+✔ Perfil guardado en "motum-visitante" (estructura compatible) y la página no cambia {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-21T19:23:59.168Z', 'confirmado': '2026-12-21T19:23:59.168Z'}
+✔ Al entrar se personaliza el sitio y la página vuelve a ser usable ['refrigerado', 'Refrigerado', False, False]
+✔ Navegación interna (Productos): no se reabre http://localhost:4173/productos.html
+✔ Regreso al inicio por navegación interna: no se reabre 
+✔ Recarga del inicio: se vuelve a mostrar 
+✔ Con perfil guardado: el formulario aparece precargado y se confirma de nuevo desde el paso 1 ['1', 'nuevo', 'refrigerado', 'Veracruz']
+✔ Sin errores de JavaScript (visitante nuevo) []
+✔ Apertura 1 · Primera entrada al sitio: aparece la bienvenida 
+✔ Apertura 2 · Entrar a MOTUM conserva el perfil en "motum-visitante" {'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-21T19:25:19.339Z', 'confirmado': '2026-12-21T19:25:19.339Z'}
+✔ Apertura 3 · Navegar a Soluciones: no se abre http://localhost:4173/soluciones.html
+✔ Apertura 4 · Recargar otra página institucional: se muestra también 
+✔ Apertura 5 · Volver desde un sitio externo: vuelve a aparecer 
+✔ Apertura 6 · Nueva sesión: aparece de nuevo con el formulario precargado y sin borrar el perfil ['construccion', 'construccion']
+✔ Apertura 7 · La página ANIA nunca abre la bienvenida 
+✔ Sin errores de JavaScript (apertura recurrente) []
+✔ [390×844] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana {'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 101}
+✔ [390×844] Paso 3: empieza arriba con la pregunta y el buscador visibles 
+✔ [390×844] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas [True, True, 'auto']
+✔ [390×844] Navegación de pasos clara: progreso, Atrás y acción final siempre accesibles ['Paso 3 de 3', True, True, True]
+✔ [390×844] Sin errores de JavaScript (bienvenida responsive) []
+✔ [375×667] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana {'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 89}
+✔ [375×667] Paso 3: empieza arriba con la pregunta y el buscador visibles 
+✔ [375×667] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas [True, True, 'auto']
+✔ [375×667] Navegación de pasos clara: progreso, Atrás y acción final siempre accesibles ['Paso 3 de 3', True, True, True]
+✔ [375×667] Sin errores de JavaScript (bienvenida responsive) []
+✔ [360×740] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana {'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 89}
+✔ [360×740] Paso 3: empieza arriba con la pregunta y el buscador visibles 
+✔ [360×740] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas [True, True, 'auto']
+✔ [360×740] Navegación de pasos clara: progreso, Atrás y acción final siempre accesibles ['Paso 3 de 3', True, True, True]
+✔ [360×740] Sin errores de JavaScript (bienvenida responsive) []
+✔ [1440×900] Paso 1: las dos opciones completas, sin superponerse al pie; acciones dentro de la ventana {'completas': 2, 'solapa': False, 'pieDentro': True, 'zonaScroll': 'auto', 'fuente': 16.8, 'alto': 85}
+✔ [1440×900] Paso 3: empieza arriba con la pregunta y el buscador visibles 
+✔ [1440×900] Pasos 2 y 3: la lista se desplaza dentro del cuerpo y las acciones quedan separadas [True, True, 'auto']
+✔ [1440×900] Navegación de pasos clara: progreso, Atrás y acción final siempre accesibles ['Paso 3 de 3', True, True, True]
+✔ [1440×900] Sin errores de JavaScript (bienvenida responsive) []
+✔ Navegación interna a otra página institucional: no se abre sola 
+✔ Botón global "Cambiar mi operación" abre el mismo formulario precargado ['2', 'autotransporte-federal']
+✔ Tras guardar se queda en la página actual y actualiza el perfil ['/soluciones.html', 'reparto', 'eficiencia']
+✔ Inicio reordenado por la industria (recomendaciones y prioridad de escena) [['Rutas, geocercas y entregas', 'Diagnóstico y consumo', 'Integración con tu ERP'], ['eficiencia']]
+✔ Sin errores de JavaScript (cambio de operación) []
+✔ Autoplay bloqueado: el audio queda en «bloqueado» con un control visible (sin silenciar para forzarlo) [['bloqueado', None, 0], ['bloqueado', True, True]]
+✔ Primera interacción válida: Formulario_ANIA empieza a sonar ['formulario-ania.wav']
+✔ Control de voz: pausa y reanuda pausa
+✔ Sin errores de JavaScript (autoplay bloqueado) []
+✔ Autoplay permitido: Formulario_ANIA se reproduce al abrir ['reproduciendo', None, 1]
+✔ «Entrar a MOTUM»: suena Bienvenido a MOTUM y el formulario se detiene (una sola voz a la vez) [['pausa', 'reproduciendo', 1], ['bienvenido-a-motum.wav']]
+✔ V7: las barras de voz de Ania (estado Hablando) acompañan la voz de entrada, con controles de reproducción y volumen [True, True, True, True]
+✔ Grabaciones originales sin alterar (mismo SHA-256 que los archivos entregados) {'formulario-ania.wav': 'c0c67449aacaea8c', 'bienvenido-a-motum.wav': 'af92d9ed2295ff70'}
+✔ Sin errores de JavaScript (audio) []
+✔ [1440] Escenario 3D cargado de forma diferida 
+✔ [1440] Puntos interactivos: el botón y el punto sobre el modelo se sincronizan ['Quinta rueda: detecta el enganche y desenganche del remolque.', True, 'visible']
+✔ [1440] Paro de motor: la secuencia de 6 pasos avanza con el scroll nativo [0, 3, 5]
+✔ [1440] Aviso de representación conceptual visible 
+✔ [1440] Diagrama del ecosistema interactivo MotumCloud
+✔ [1440] Sin scroll-jacking: la rueda desplaza la página libremente 584
+✔ [1440] CLS acumulado bajo 0.0374
+✔ [1440] Sin errores de JavaScript en la portada []
+✔ [390] Escenario 3D cargado de forma diferida 
+✔ [390] Puntos interactivos: el botón y el punto sobre el modelo se sincronizan ['Quinta rueda: detecta el enganche y desenganche del remolque.', True, 'visible']
+✔ [390] Paro de motor: la secuencia de 6 pasos avanza con el scroll nativo [0, 3, 5]
+✔ [390] Aviso de representación conceptual visible 
+✔ [390] Diagrama del ecosistema interactivo MotumCloud
+✔ [390] Sin scroll-jacking: la rueda desplaza la página libremente 600
+✔ [390] CLS acumulado bajo 0.029
+✔ [390] Sin errores de JavaScript en la portada []
+✔ [1440] Video de portada sin reproducción confirmada: respaldo fotográfico visible, sin iframe ni capturas simuladas {'atributos': True, 'estado': 'remoto-cargando', 'oculto': True, 'src': 'https://drive.usercontent.google.com/download?id=1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i&export=download', 'poster': True, 'iframe': 0, 'pistaAudio': 0}
+✔ [1440] Identidad fija «MOTUM · La evolución de TECNOMOTUM» MOTUMLa evolución de TECNOMOTUMAnia te da la bienvenida
+✔ [1440] Mensajes cinéticos: alternan uno a la vez con los dos textos aprobados [['Simplificamos las decisiones de quienes mueven el mundo.'], ['Cada ruta, cada parada y cada entrega bajo control.'], ['Simplificamos las decisiones de quienes mueven el mundo.']]
+✔ [1440] Un solo h1 accesible con ambos mensajes [1, 'MOTUM. Simplificamos las decisiones de quienes mueven el mundo. Cada ruta, cada parada y cada entrega bajo control.']
+✔ [1440] Botón de pausa detiene la alternancia (WCAG 2.2.2) 
+✔ [1440] Sin errores de JavaScript (portada V5) []
+✔ [390] Video de portada sin reproducción confirmada: respaldo fotográfico visible, sin iframe ni capturas simuladas {'atributos': True, 'estado': 'respaldo', 'oculto': True, 'src': '', 'poster': True, 'iframe': 0, 'pistaAudio': 0}
+✔ [390] Identidad fija «MOTUM · La evolución de TECNOMOTUM» MOTUMLa evolución de TECNOMOTUMAnia te da la bienvenida
+✔ [390] Mensajes cinéticos: alternan uno a la vez con los dos textos aprobados [['Simplificamos las decisiones de quienes mueven el mundo.'], ['Cada ruta, cada parada y cada entrega bajo control.'], ['Simplificamos las decisiones de quienes mueven el mundo.']]
+✔ [390] Un solo h1 accesible con ambos mensajes [1, 'MOTUM. Simplificamos las decisiones de quienes mueven el mundo. Cada ruta, cada parada y cada entrega bajo control.']
+✔ [390] Botón de pausa detiene la alternancia (WCAG 2.2.2) 
+✔ [390] Sin errores de JavaScript (portada V5) []
+✔ Sin WebGL: se muestra el póster WebP y el contenido completo [False, '1', True]
+✔ Sin WebGL y con movimiento reducido: los pasos del paro de motor se leen como texto 
+✔ Sin errores de JavaScript sin WebGL []
+✔ Las 18 páginas cargan sin errores y con un h1 {}
+✔ Enlaces internos y anclas del encabezado, la portada y el pie existen []
+✔ Industrias: se marca la operación del visitante sin ocultar las demás [False, True, 8]
+✔ Productos: el ancla abre su familia; sin ancla, se abre la familia recomendada para la operación del perfil ['true', False, None, ['true', True, True]]
+✔ Pestañas operables con teclado (flechas) tab-remolques
+✔ Casos: sin porcentajes no verificados y ordenados por la operación [0, 'Seguridad patrimonial']
+✔ Productos: sin imágenes (fotos, miniaturas, banners ni fondos) y sin precios {'imgs': 0, 'fondos': 0, 'precios': 0, 'tarjetas': 11, 'desc': 22, 'aplica': 11, 'h1': 'Productos MOTUM'}
+✔ Catálogo editorial: 11 productos, cada uno una sola vez, con función y aplicación {'imgs': 0, 'fondos': 0, 'precios': 0, 'tarjetas': 11, 'desc': 22, 'aplica': 11, 'h1': 'Productos MOTUM'}
+✔ Productos sin descripciones repetidas: cada nombre aparece una sola vez en el catálogo [11, 11]
+✔ Ficha técnica: el modal se abre con el producto ['flex', 'MotumCam']
+✔ Carrito: «Agregar al carrito» sigue funcionando ['0', '1']
+✔ Cotizador enlazado desde el catálogo 
+✔ Sin errores de JavaScript (productos) []
+✔ [1440] centro-de-soluciones: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'centro-de-soluciones.html', 'ico
+✔ [1440] centro-de-soluciones: sin errores de JavaScript ni íconos no registrados []
+✔ [1440] customer-success: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'customer-success.html', 'iconosP
+✔ [1440] customer-success: sin errores de JavaScript ni íconos no registrados []
+✔ [1440] Customer Success: pestañas con clic y flechas del teclado (soporte-tabs.js) [[['false', 'true'], [True, False]], 'true']
+✔ [1440] centro-de-inteligencia: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'centro-de-inteligencia.html', 'i
+✔ [1440] centro-de-inteligencia: sin errores de JavaScript ni íconos no registrados []
+✔ [1440] servicio-tecnico: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'servicio-tecnico.html', 'iconosP
+✔ [1440] servicio-tecnico: sin errores de JavaScript ni íconos no registrados []
+✔ [390] centro-de-soluciones: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'centro-de-soluciones.html', 'ico
+✔ [390] centro-de-soluciones: sin errores de JavaScript ni íconos no registrados []
+✔ [390] customer-success: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'customer-success.html', 'iconosP
+✔ [390] customer-success: sin errores de JavaScript ni íconos no registrados []
+✔ [390] Customer Success: pestañas con clic y flechas del teclado (soporte-tabs.js) [[['false', 'true'], [True, False]], 'true']
+✔ [390] centro-de-inteligencia: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'centro-de-inteligencia.html', 'i
+✔ [390] centro-de-inteligencia: sin errores de JavaScript ni íconos no registrados []
+✔ [390] servicio-tecnico: encabezado y pie MOTUM, navegación interna, íconos, imágenes y animaciones del ZIP [{'envoltura': True, 'encabezado': True, 'pie': 1, 'navSoporte': ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html'], 'activo': 'servicio-tecnico.html', 'iconosP
+✔ [390] servicio-tecnico: sin errores de JavaScript ni íconos no registrados []
+✔ Estilos de soporte encapsulados: no se cargan en Inicio, Productos, Soluciones ni ANIA {}
+✔ CSS del soporte sin reglas globales (:root, body, header, button, h1, section) []
+✔ APIs: «Nos integramos a tu sistema ERP.» con flujo operación → MOTUM → sistema empresarial y sin prometer integraciones no documentadas ['Nos integramos a tu sistema ERP.', ['Operación de transporte Unidades y remolquesSensores y videoOperadores', 'Unidades y remolques', 'Sensores y video'], False]
+✔ Socios comerciales y alianzas estratégicas: 6 socios comerciales y ANTP/CANACAR como organismos; logotipos solo con archivo oficial ['Socios comerciales y alianzas estratégicas', 0, 8]
+✔ Socios: sin testimonios inventados 
+✔ V7 · Menú: Soluciones, Productos, «Dime qué industria eres», Nosotros, Soporte y Ania en el primer nivel ['Soluciones', 'Productos', 'Dime qué industria eres', 'Nosotros', 'Soporte', 'Ania']
+✔ Nosotros ▾: Somos MOTUM, Innovación/Orizaba Valley, Recursos, Socios comerciales y alianzas e Industrias ['nosotros.html', 'innovacion.html', 'tecnologia.html', 'recursos.html', 'socios.html#socios-comerciales', 'industrias.html', 'casos-exito.html']
+✔ Soporte ▾: las cuatro páginas de soporte ['centro-de-soluciones.html', 'customer-success.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html', 'https://academy.tecnomotum.com/']
+✔ Acciones Iniciar sesión y Cotizar, con el carrito disponible ['Iniciar sesión', 'Cotizar']
+✔ Submenú Soporte operable con teclado (Enter abre, Escape cierra) [['true', 'visible'], 'false']
+✔ Menú móvil compacto: se abre con el botón y despliega Soporte por toque [['true', 6], 5]
+✔ Sin errores de JavaScript (institucional) []
+✔ Nomenclatura: «MOTUM» en títulos, navegación y encabezados (nombres de producto oficiales intactos) {}
+✔ Historia: sin años de origen contradictorios en el contenido V4 (2004/2005) {}
+✔ XV aniversario con su fecha (26 de noviembre de 2026) 
+✔ Pie: sin marcador XXXX ni enlaces a páginas inexistentes ['cotizador.html', 'productos.html#card-tag', 'index.html', 'ania.html', 'tel:+528008389009', 'productos.html?operacion=autotransporte-federal', 'productos.html?operacion=reparto', 'productos.html?operacion=refrigerado',
+✔ Pie: teléfono verificado visible 
+✔ Animación de Nosotros: 2011 es el único año (sin 2000–2010 ni 2012–2013) ['2011']
+✔ Hitos sin fecha: «El origen · Una necesidad real en carretera» y «Primeros desarrollos tecnológicos» ['El origen', 'Una necesidad real en carretera', 'Primeros desarrollos tecnológicos']
+✔ 2011 solo con la descripción respaldada: «Constitución de TECNOMOTUM» 
+✔ La animación conserva el radar, el recorrido horizontal y el foco de 2011 [['radarPing', 'matrix(1, 0, 0, 1, -760, 0)'], 'matrix(1, 0, 0, 1, -2860, 0)']
+✔ Nosotros: ningún año de origen sin confirmar (2000–2010) en todo el contenido []
+✔ Sin errores de JavaScript (Nosotros) []
+✔ Sitio: ningún año de origen sin confirmar (2000–2010) en las páginas publicadas {}
+✔ [1440] Industrias: sin tractocamiones 3D (ni renders ni canvas) y con 8 operaciones [0, 0, 8]
+✔ [1440] Industrias: una fotografía distinta y pertinente por operación (6) y composición tipográfica donde no hay foto propia ['./imagenes/v6/autotransporte-federal-1280.webp', './imagenes/v6/reparto-1280.webp', './imagenes/v6/refrigerado-1024.webp', './imagenes/v6/alto-valor-1024.webp', './imagenes/v6/flota-mixta-1280.webp', './imagenes/v6/cab
+✔ [1440] Industrias: imágenes con texto alternativo y dimensiones (sin saltos de diseño) 
+✔ [1440] Industrias: retos de cada operación y titulares sin duplicados (ni repetidos del Inicio) [4, 4, 4, 4, 4, 4, 4, 4]
+✔ [1440] Industrias: se marca «Tu operación» según el perfil 
+✔ [1440] Acordeón de fotografías operable con teclado 2
+✔ [1440] Fotografía con revelado al entrar y parallax sin deformar (escala uniforme) [True, 'matrix(1.12, 0, 0, 1.12, 0, 3.6)']
+✔ [1440] Sin errores de JavaScript (Industrias V6) []
+✔ [390] Industrias: sin tractocamiones 3D (ni renders ni canvas) y con 8 operaciones [0, 0, 8]
+✔ [390] Industrias: una fotografía distinta y pertinente por operación (6) y composición tipográfica donde no hay foto propia ['./imagenes/v6/autotransporte-federal-1280.webp', './imagenes/v6/reparto-1280.webp', './imagenes/v6/refrigerado-1024.webp', './imagenes/v6/alto-valor-1024.webp', './imagenes/v6/flota-mixta-1280.webp', './imagenes/v6/cab
+✔ [390] Industrias: imágenes con texto alternativo y dimensiones (sin saltos de diseño) 
+✔ [390] Industrias: retos de cada operación y titulares sin duplicados (ni repetidos del Inicio) [4, 4, 4, 4, 4, 4, 4, 4]
+✔ [390] Industrias: se marca «Tu operación» según el perfil 
+✔ [390] Acordeón de fotografías operable con teclado 2
+✔ [390] Fotografía con revelado al entrar y parallax sin deformar (escala uniforme) [True, 'matrix(1.12, 0, 0, 1.12, 0, 0)']
+✔ [390] Sin errores de JavaScript (Industrias V6) []
+✔ centro-de-soluciones: identidad MOTUM (Poppins) con personalidad propia y navegación de áreas pegada al encabezado [True, 0, 'Poppins, sans-serif']
+✔ centro-de-soluciones: al bajar, la navegación de áreas queda fija bajo el encabezado sin huecos -1
+✔ customer-success: identidad MOTUM (Poppins) con personalidad propia y navegación de áreas pegada al encabezado [True, 0, 'Poppins, sans-serif']
+✔ customer-success: al bajar, la navegación de áreas queda fija bajo el encabezado sin huecos -1
+✔ centro-de-inteligencia: identidad MOTUM (Poppins) con personalidad propia y navegación de áreas pegada al encabezado [True, 0, 'Poppins, sans-serif']
+✔ centro-de-inteligencia: al bajar, la navegación de áreas queda fija bajo el encabezado sin huecos -1
+✔ servicio-tecnico: identidad MOTUM (Poppins) con personalidad propia y navegación de áreas pegada al encabezado [True, 0, 'Poppins, sans-serif']
+✔ servicio-tecnico: al bajar, la navegación de áreas queda fija bajo el encabezado sin huecos -1
+✔ Las cuatro portadas de soporte no son copias de una misma plantilla {'centro-de-soluciones': 'rgb(242, 246, 251)|none', 'customer-success': 'rgb(255, 255, 255)|none', 'centro-de-inteligencia': 'rgb(8, 30, 67)|radial-gradient(70% 90% at 85% 30%, rgba', 'servicio-tecnico': 'rgb(8, 30, 67)|
+✔ Centro de Inteligencia: el recorrido muestra cada servicio con su capa (cim-servicio-1…5) al bajar [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']]
+✔ Centro de Inteligencia: el recorrido usa las cinco etiquetas originales del CIM ['Configuraciones de seguridad', 'Pruebas y capacitación', 'Ajustes y bajas de seguridad', 'Gestión de eventos de robo', 'Reportes técnicos y mejora']
+✔ Capa V6 del soporte encapsulada: todas sus reglas empiezan en .motum-support-page []
+✔ Sin errores de JavaScript (soporte V6) []
+✔ [360] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape [{'selector': True, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [False, False, False, False], 'scrollX': 0}, ['true', 4, 'Servicio Técnico'], 'false']
+✔ [360] Sin errores de JavaScript (navegación de soporte) []
+✔ [390] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape [{'selector': True, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [False, False, False, False], 'scrollX': 0}, ['true', 4, 'Servicio Técnico'], 'false']
+✔ [390] Sin errores de JavaScript (navegación de soporte) []
+✔ [768] Soporte: selector con el área actual que despliega las cuatro áreas completas y se cierra con Escape [{'selector': True, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [False, False, False, False], 'scrollX': 0}, ['true', 4, 'Servicio Técnico'], 'false']
+✔ [768] Sin errores de JavaScript (navegación de soporte) []
+✔ [1024] Soporte: barra de áreas completa, sin cortes ni scroll horizontal {'selector': False, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [True, True, True, True], 'scrollX': 0}
+✔ [1024] Sin errores de JavaScript (navegación de soporte) []
+✔ [1440] Soporte: barra de áreas completa, sin cortes ni scroll horizontal {'selector': False, 'texto': 'SoporteServicio Técnico', 'corte': 0, 'enlaces': [True, True, True, True], 'scrollX': 0}
+✔ [1440] Sin errores de JavaScript (navegación de soporte) []
+✔ Soporte: entrada visual a las cuatro áreas con su nombre oficial, su fotografía y enlace [['centro-de-soluciones.html', 'Centro de Soluciones', True], ['centro-de-inteligencia.html', 'Centro de Inteligencia', True], ['servicio-tecnico.html', 'Servicio Técnico', True], ['customer-success.html', 'Customer Succ
+✔ Soporte: el acordeón de áreas responde al teclado 
+✔ Customer Success: fotografía grande del equipo, revelada con csm.js, con texto alternativo y dimensiones [True, True, True, True]
+✔ Sin errores de JavaScript (entrada de soporte y Customer Success) []
+✔ Video institucional configurado en Google Drive (sin archivo en el repositorio), video/mp4, sin vista previa ni iframe https://drive.usercontent.google.com/download?id=1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i&export=download
+✔ Video remoto: con respuesta video/mp4 y Range, se reproduce silenciado, en bucle y en línea sobre la fotografía ['remoto-reproduciendo', False, True, True, True, True]
+✔ Sin errores de JavaScript (video remoto · reproducción confirmada) []
+✔ Video remoto: si Drive no entrega el video, se aborta y queda la fotografía de respaldo ['remoto-error', True, True, True, True, True]
+✔ Sin errores de JavaScript (video remoto · Drive responde con una página) []
+✔ Video remoto: en celular no se descarga (respaldo fotográfico, rendimiento móvil) []
+✔ Inicio: recorrido de capítulos conservado (identidad, conectividad, patrimonial, paro de motor, seguridad vial, eficiencia, ecosistema) ['inicio', 'conectividad', 'seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema']
+✔ Inicio: se retiraron los bloques que repetían Industrias, Nosotros e Innovación; tres recomendaciones visibles [0, 3]
+✔ Inicio: aliados con logotipo oficial (archivos de imagenes.zip) y portada con fotografía real [['DAIMLER', 'Cummins', 'Google Cloud', 'AT&T', 'Lytx', 'ANTP'], './imagenes/v6/autotransporte-federal-1920.webp']
+✔ Sin errores de JavaScript (Inicio V6) []
+✔ Responsive: 18 páginas en 8 resoluciones (360 a 1920) sin scroll horizontal ni errores de JavaScript {}
+✔ V7 · Indicadores: +15 años trabajando para el transporte y +100 millones de kilómetros analizados ['+15 años trabajando para el transporte', '+100 millones de kilómetros analizados', '+2,000 flotas confían en MOTUM', 'México, Estados Unidos y Latinoamérica presencia']
+✔ V7 · Se conserva el indicador de flotas (+2,000 flotas confían en MOTUM), sin cifras nuevas ['+15 años trabajando para el transporte', '+100 millones de kilómetros analizados', '+2,000 flotas confían en MOTUM', 'México, Estados Unidos y Latinoamérica presencia']
+✔ V7 · Presencia en México, Estados Unidos y Latinoamérica en la portada y en los metadatos MOTUM, la evolución de TECNOMOTUM: telemática, video con inteligencia artificial, rastreo satelital y plataforma para flotas de transporte, con presencia en México, Estados Unidos y Latinoamérica.
+✔ V7 · Ninguna página publicada menciona Chile []
+✔ [1440] V7 · Indicadores de la portada sin desbordes [0, True]
+✔ [768] V7 · Indicadores de la portada sin desbordes [0, True]
+✔ [390] V7 · Indicadores de la portada sin desbordes [0, True]
+✔ [360] V7 · Indicadores de la portada sin desbordes [0, True]
+✔ Sin errores de JavaScript (indicadores V7) []
+✔ V7 · Bienvenida: barras «Hablando» del manual en lugar de la esfera (sin <ania-presencia> en el formulario) [True, 0]
+✔ V7 · Siete barras redondeadas y simétricas con los colores de la marca (blanco al centro, lavanda/azul a los lados) [7, ['#7489F2', '#A9B6FF', '#D9DFFF', '#FFFFFF', '#D9DFFF', '#A9B6FF', '#7489F2']]
+✔ V7 · Formulario_ANIA: las barras se mueven solo con la señal real del audio (estado hablando, nivel medido) [20, 18, 0.96]
+✔ V7 · Pausa del audio: las barras vuelven a reposo y dejan de simular voz ['reposo', 0.536, '0']
+✔ V7 · «Bienvenido a MOTUM» (grabación oficial) suena tras enviar el formulario, una sola voz a la vez ['bienvenido-a-motum.wav']
+✔ V7 · Las barras del reproductor de entrada siguen la intensidad real de la grabación [6, 5]
+✔ V7 · Interrupción: al pausar la bienvenida a mitad de la grabación, las barras dejan de hablar ['reproduciendo', ['reposo', 0.597, '0', 'pausa']]
+✔ V7 · Fin de la grabación: las barras pasan a éxito/reposo, sin movimiento residual ['exito', 0.415, '0']
+✔ V7 · Sin reproductores duplicados de la bienvenida 1
+✔ Sin errores de JavaScript (voz y barras V7) []
+✔ V7 · Movimiento reducido: barras en pose fija (sin animación continua) [['28.9', '46.8', '68.0', '85.0', '68.0', '46.8', '28.9'], ['28.9', '46.8', '68.0', '85.0', '68.0', '46.8', '28.9']]
+✔ V7 · Inicio: capítulos 03–06 orientados a resultados bajo «Impacto», sin capítulos nuevos (escena 3D intacta) ['', '02 · Conectividad', '03 · Impacto · Seguridad patrimonial Prioridad para tu operación', '04 · Impacto · Prevención de riesgos', '05 · Impacto · Reducción de incidentes Prioridad para tu operación', '06 · Impacto · 
+✔ V7 · Inicio: el cierre conserva «Soluciones» como puente al catálogo 07 · Soluciones
+✔ V7 · La página comercial Soluciones conserva su nombre y sus secciones ['MOTUM | Soluciones y Aplicaciones', True]
+✔ Sin errores de JavaScript (Impacto V7) []
+✔ V7 · Soluciones: «Configura tu solución» visible desde la portada [['Ver cómo funciona →', '#recorrido'], ['Configura tu solución', '#configura'], ['Conoce MotumCam →', 'productos.html#motumcam'], ['Motum Híbrido', 'cotizador.html?producto=hibrido']]
+✔ V7 · Configurador en Soluciones con el catálogo del cotizador (5 equipos) y kit de la operación preseleccionado {'sel': 'hibrido,backup', 'nota': 'Preseleccionamos los equipos para Carga de alto valor. Ajusta lo que necesites.', 'equipos': 5, 'riesgos': 6, 'cont': 'cotizador.html?productos=hibrido,backup', 'sol': 'cotizador.html?p
+✔ V7 · Sin iframe: el primer paso vive en la página y enlaza al configurador 3D con la selección {'sel': 'hibrido,backup', 'nota': 'Preseleccionamos los equipos para Carga de alto valor. Ajusta lo que necesites.', 'equipos': 5, 'riesgos': 6, 'cont': 'cotizador.html?productos=hibrido,backup', 'sol': 'cotizador.html?p
+✔ V7 · Sin equipos elegidos, las acciones quedan inactivas (sin enlace roto) [['true', True, ''], 'http://localhost:4173/soluciones.html#configura']
+✔ V7 · «Continuar en el configurador 3D» abre cotizador.html con los mismos equipos seleccionados ['cotizador.html?productos=track%2Cmaxcam', ['track', 'maxcam']]
+✔ V7 · Formulario de acceso con nombre accesible en cada campo [True, True, True, True]
+✔ V7 · Enviar la solicitud muestra una confirmación en pantalla (sin alert del navegador) [[True, False, True], []]
+✔ V7 · Otro «Solicitar…» vuelve a mostrar el formulario con la opción elegida [False, 'Web Service Genérico']
+✔ Sin errores de JavaScript (configurador en Soluciones V7) []
+✔ V7 · CTA: enlaces con destino existente (archivo y ancla), sin «#» vacíos ni botones sin nombre en 6 páginas {}
+✔ V7 · Soluciones: cada botón tiene una acción (onclick, envío o comportamiento declarado) []
+✔ V7 · Estados de foco visibles en los botones del sistema y del configurador [True, True]
+✔ Sin errores de JavaScript (CTA V7) []
+✔ V7 · «Dime qué industria eres» sustituye al menú Industrias en el encabezado ['Dime qué industria eres', False]
+✔ V7 · Ania se abre sola y pregunta por la operación (conversación, no formulario) ¡Claro! Cuéntame, ¿en qué tipo de operación trabajas? Quiero conocer tu industria para mostrarte cómo MOTUM puede ayudarte.
+✔ V7 · Opciones: las 8 industrias publicadas en industrias.html y «Otra operación» ['Autotransporte federal', 'Reparto y última milla', 'Refrigerado', 'Carga de alto valor', 'Flota mixta', 'Construcción', 'Transporte de pasajeros', 'Utilitarios y servicios', 'Otra operación']
+✔ V7 · Ania pregunta por el reto principal con los retos de esa operación ['Confirmar que se visitó a cada cliente', 'Desvíos y paradas no autorizadas', 'Tiempos muertos en carga y descarga', 'Golpes y manejo brusco en ciudad', 'Varios de estos']
+✔ V7 · Recomendación con soluciones de MOTUM y equipos que existen en el catálogo Cómo lo resuelve MOTUM · Reparto y última milla
+
+Rutas y geocercas: puntos de interés, tiempos de permanencia y alertas fuera de ruta.
+Productividad: aprovechamiento de cada unidad y tiempos de operac
+✔ V7 · Siguiente acción: solución, equipos, configurar/cotizar y demostración [['Ver la solución para mi industria', './industrias.html#reparto'], ['Equipos para mi operación', './productos.html?operacion=reparto'], ['Configurar y cotizar', './cotizador.html?productos=track,maxcam'], ['Solicitar u
+✔ V7 · Si el visitante escribe, Ania reconoce la industria por palabras clave y sigue el recorrido Entendido: Refrigerado. En operaciones como la tuya, estos retos son los más comunes. ¿Cuál te preocupa más?
+✔ V7 · Respuesta no reconocida: Ania lo dice con claridad y vuelve a ofrecer las industrias (sin inventar) ['No identifiqué tu industria con esa respuesta. Elige la más parecida a tu operación:', 9]
+✔ Sin errores de JavaScript (Dime qué industria eres V7) []
+✔ V7 · Móvil: el acceso cierra el menú y abre la conversación guiada sin desbordes [False, True, 9, 0]
+✔ V7 · industrias.html sigue enlazada (pie de página y menú Nosotros) 2
+✔ V7 · En ania.html el acceso del encabezado abre el mismo chat guiado [True, 9]
+✔ Sin errores de JavaScript (ania.html con el acceso V7) []
+✔ [1440] V7 · Nosotros: un solo h1 «Somos MOTUM», con el lema institucional y la misma URL [1, 'Somos MOTUM', 'Transformamos cada kilómetro en decisiones rentables y seguras.', 'nosotros.html', 0]
+✔ [390] V7 · Nosotros: un solo h1 «Somos MOTUM», con el lema institucional y la misma URL [1, 'Somos MOTUM', 'Transformamos cada kilómetro en decisiones rentables y seguras.', 'nosotros.html', 0]
+✔ Sin errores de JavaScript (Nosotros V7) []
+✔ V7 · Inicio: DAIMLER con su logotipo oficial (logo-daimler-truck.png) en Socios y aliados ['./imagenes/logos/logo-daimler-truck.png', True]
+✔ V7 · Socios: la alianza se presenta como DAIMLER con su logotipo; sin el logotipo de Freightliner [['DAIMLER', 'logo-daimler-truck.png', True], ['DAIMLER', 'logo-daimler-truck.png', True]]
+✔ V7 · Se conservan «Enlace Freightliner» (producto) y los identificadores/rutas existentes {'logos': [['DAIMLER', 'logo-daimler-truck.png', True], ['DAIMLER', 'logo-daimler-truck.png', True]], 'ids': True, 'efl': True}
+✔ V7 · Ninguna página usa el logotipo de Freightliner para la alianza []
+✔ V7 · Productos: «Enlace Freightliner» intacto (nombre, ruta e identificador) [True, 'Enlace Freightliner', True]
+✔ Sin errores de JavaScript (DAIMLER V7) []
+✔ V7 · Encabezado sin cruces y «Configura tu solución» sin desbordes en 8 resoluciones (360–1920) {}
+
+259/259 pruebas correctas
