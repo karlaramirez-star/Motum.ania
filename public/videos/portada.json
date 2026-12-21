@@ -1,11 +1,20 @@
 {
-  "LEEME": "Video de fondo del Inicio. 'remoto' apunta al archivo HEADER.mp4 en Google Drive (público con el enlace, video/mp4, 47.6 MB); no se descarga al repositorio. El navegador solo lo muestra si confirma la reproducción; si no, queda la fotografía de respaldo. Para usar un archivo propio, escriba su ruta en 'src' (tiene prioridad).",
-  "src": "",
-  "remoto": {
+  "LEEME": "Video institucional del capítulo 01 de la portada. Origen: VPB-ESP.mp4 en Google Drive (ID 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4, público con el enlace). Drive rechaza con 403 las peticiones de otro sitio (Sec-Fetch-Site: cross-site), así que un <video> en GitHub Pages no puede reproducirlo directamente; se sirven dos copias web generadas desde ese original (H.264, sin audio, inicio rápido). Ver docs/v9/README.md.",
+  "src": "videos/vpb-esp-1080.mp4",
+  "srcMovil": "videos/vpb-esp-720.mp4",
+  "origen": {
     "proveedor": "google-drive",
-    "id": "1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i",
-    "url": "https://drive.usercontent.google.com/download?id=1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i&export=download",
-    "tipo": "video/mp4"
+    "id": "1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4",
+    "archivo": "VPB-ESP.mp4",
+    "url": "https://drive.usercontent.google.com/download?id=1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4&export=download",
+    "vista": "https://drive.google.com/file/d/1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4/view",
+    "tipo": "video/mp4",
+    "sha256": "5079e5cb55350cce81ce8a239840a21de384f7c9582e4b0d7a10b4cd9e233cec",
+    "original": "H.264 High 1920×1080, 30 fps, AAC estéreo, 73.8 s, 95.3 MB (moov al final)",
+    "copias": {
+      "videos/vpb-esp-1080.mp4": "H.264 High 1920×1080, 30 fps, sin audio, faststart, 18.2 MB",
+      "videos/vpb-esp-720.mp4": "H.264 High 1280×720, 30 fps, sin audio, faststart, 8.1 MB"
+    }
   },
   "poster": "imagenes/v6/autotransporte-federal-1920.webp"
 }
