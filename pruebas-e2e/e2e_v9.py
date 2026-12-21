@@ -152,7 +152,8 @@ async def cambio_operacion(b):
 
 # Las voces usan objetos Audio() fuera del DOM: se registran todos los medios que llaman a play()
 MEDIOS = "window.__medios = new Set(); const _play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function (...a) { window.__medios.add(this); return _play.apply(this, a) }"
-SONANDO = "[...(window.__medios || [])].filter(a => !a.paused && !a.ended).map(a => a.currentSrc.split('/').pop())"
+# Medios que suenan: el video de portada va silenciado y sin pista de audio (V9), así que no cuenta como voz
+SONANDO = "[...(window.__medios || [])].filter(a => !a.paused && !a.ended && !a.muted).map(a => a.currentSrc.split('/').pop())"
 ESTADO_VOZ = f"[window.__motumVozFormulario?.estado, window.__motumVozEntrada?.estado ?? null, ({SONANDO}).length]"
 
 
