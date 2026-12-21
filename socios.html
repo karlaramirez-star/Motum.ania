@@ -97,6 +97,8 @@
     .partner-identity-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
     .partner-band-logo-wrap { min-height: 54px; display: flex; align-items: center; }
     .partner-band-logo-wrap img { max-height: 48px; max-width: 185px; width: auto; height: auto; object-fit: contain; display: block; }
+    .partner-logo-link img.logo-daimler { max-height: 44px; }
+    .partner-band-logo-wrap img.logo-daimler { max-height: 58px; } /* V7: DAIMLER en dos líneas */
     .partner-band-logo-wrap .band-logo-fallback { display: none; font-size: clamp(1.4rem, 2vw, 1.7rem); font-weight: 800; color: var(--deep-blue-motum); }
     .partner-meta-badges { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .partner-category-tag { font-size: 0.72rem; font-weight: 600; color: var(--azul-motum); background: rgba(0, 91, 187, 0.09); padding: 0.3rem 0.75rem; border-radius: 999px; }
@@ -186,7 +188,7 @@
           <div class="story-thumbs-row">
             <button type="button" class="story-thumb-btn active" data-goto-story="0">
               <span class="story-thumb-icon"><i data-lucide="truck" style="width:17px; height:17px;"></i></span>
-              <div class="story-thumb-info"><strong>Freightliner</strong><span>EFL Cascadia®</span></div>
+              <div class="story-thumb-info"><strong>DAIMLER</strong><span>EFL Cascadia®</span></div>
             </button>
             <button type="button" class="story-thumb-btn" data-goto-story="1">
               <span class="story-thumb-icon"><i data-lucide="cloud" style="width:17px; height:17px;"></i></span>
@@ -245,8 +247,8 @@
       <div class="motum-container">
         <div class="logo-ribbon-label">Aliados tecnológicos que integran nuestro ecosistema</div>
         <div class="partner-logos-strip">
-          <a href="#socio-freightliner" class="partner-logo-link" title="Freightliner">
-            <img src="imagenes/logos/logo-freightliner.png" alt="Freightliner" width="198" height="40" loading="lazy" decoding="async" /><span class="logo-fallback-text">Freightliner</span>
+          <a href="#socio-freightliner" class="partner-logo-link" title="DAIMLER">
+            <img class="logo-daimler" src="imagenes/logos/logo-daimler-truck.png" alt="DAIMLER" width="136" height="50" loading="lazy" decoding="async" /><span class="logo-fallback-text">DAIMLER</span>
           </a>
           <a href="#socio-cummins" class="partner-logo-link" title="Cummins">
             <img src="imagenes/logos/logo-cummins.png" alt="Cummins" width="40" height="40" loading="lazy" decoding="async" /><span class="logo-fallback-text">Cummins</span>
@@ -296,7 +298,7 @@
           <div class="motum-container panoramic-band-grid">
             <div class="partner-identity-col">
               <div class="partner-band-logo-wrap">
-                <img src="imagenes/logos/logo-freightliner.png" alt="Freightliner" width="238" height="48" loading="lazy" decoding="async" /><span class="band-logo-fallback">Freightliner</span>
+                <img class="logo-daimler" src="imagenes/logos/logo-daimler-truck.png" alt="DAIMLER" width="163" height="60" loading="lazy" decoding="async" /><span class="band-logo-fallback">DAIMLER</span>
               </div>
               <div class="partner-meta-badges">
                 <span class="partner-category-tag">Armadora OEM</span>
@@ -653,7 +655,7 @@
     (function () {
       const partnerDetails = {
         freightliner: {
-          badge: 'Freightliner • Daimler Trucks® (Desde 2015)',
+          badge: 'DAIMLER • Daimler Trucks® (Desde 2015)',
           title: 'Conectividad Oficial Enlace Freightliner (EFL)',
           desc: 'Desde 2015 somos aliado estratégico en el desarrollo de conectividad para todo el portafolio de Daimler Trucks®. Cada Cascadia® producido para el mercado mexicano cuenta con tecnología de conectividad TecnoMotum® incluida durante los primeros 3 años.',
           spec1: 'Conectividad OEM de Fábrica (EFL)',

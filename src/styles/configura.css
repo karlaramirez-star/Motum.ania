@@ -1,0 +1,39 @@
+/* MOTUM V7 · «Configura tu solución» en Soluciones (primer paso del cotizador, mismo catálogo). */
+.cfg7 { background: var(--niebla-motum, #F2F6FB); padding: clamp(4rem, 8vw, 6.5rem) 0; scroll-margin-top: 80px; }
+.cfg7 *, .cfg7 *::before, .cfg7 *::after { box-sizing: border-box; }
+.cfg7__wrap { width: 100%; max-width: calc(1240px + 2 * clamp(1.25rem, 5vw, 4rem)); margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem); }
+.cfg7__cabeza { max-width: 62ch; }
+.cfg7__etiqueta { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.9rem; font: 600 0.82rem/1.2 'Inter', sans-serif; color: var(--azul-motum, #0056B8); }
+.cfg7__etiqueta::before { content: ''; width: 14px; height: 7px; border-radius: 14px 14px 0 0; background: currentColor; }
+.cfg7__titulo { margin: 0; font: 500 clamp(1.9rem, 3.8vw, 3rem)/1.1 'Poppins', sans-serif; letter-spacing: -0.02em; color: var(--tinta, #102A50); text-wrap: balance; }
+.cfg7__lead { margin: 1rem 0 0; color: var(--pizarra-motum, #465D78); font-size: 1.05rem; line-height: 1.6; }
+.cfg7__nota { margin: 1rem 0 0; display: inline-flex; padding: 0.55rem 0.9rem; border-radius: 999px; background: #E6F1FF; color: var(--azul-motum, #0056B8); font: 600 0.85rem/1.35 'Inter', sans-serif; }
+.cfg7__grid { margin-top: clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+.cfg7__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.cfg7-equipo { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; text-align: left; padding: 1rem 1.15rem; border-radius: 16px; border: 1px solid rgba(16, 42, 80, 0.12); background: #fff; cursor: pointer; font: inherit; color: inherit; transition: border-color 0.2s, box-shadow 0.25s, transform 0.2s; }
+.cfg7-equipo:hover { border-color: rgba(0, 86, 184, 0.45); }
+.cfg7-equipo:focus-visible { outline: 3px solid rgba(0, 86, 184, 0.45); outline-offset: 2px; }
+.cfg7-equipo[aria-pressed='true'] { border-color: var(--azul-motum, #0056B8); box-shadow: 0 12px 28px -16px rgba(0, 86, 184, 0.55); }
+.cfg7-equipo__marca { width: 22px; height: 22px; margin-top: 0.15rem; border-radius: 7px; border: 2px solid rgba(16, 42, 80, 0.28); display: grid; place-items: center; transition: background 0.2s, border-color 0.2s; }
+.cfg7-equipo[aria-pressed='true'] .cfg7-equipo__marca { background: var(--azul-motum, #0056B8); border-color: var(--azul-motum, #0056B8); }
+.cfg7-equipo[aria-pressed='true'] .cfg7-equipo__marca::after { content: ''; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+.cfg7-equipo__texto { display: grid; gap: 0.2rem; min-width: 0; }
+.cfg7-equipo__nombre { font: 500 1.05rem/1.25 'Poppins', sans-serif; color: var(--tinta, #102A50); }
+.cfg7-equipo__tipo { font: 600 0.8rem/1.3 'Inter', sans-serif; color: var(--cfg-color, #0056B8); }
+.cfg7-equipo__resumen { margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.5; color: var(--pizarra-motum, #465D78); }
+.cfg7__panel { position: sticky; top: 96px; padding: clamp(1.4rem, 2.6vw, 2rem); border-radius: 20px; background: var(--marino, #081E43); color: #fff; }
+.cfg7__panel h3 { margin: 0 0 0.75rem; font: 500 1.1rem/1.3 'Poppins', sans-serif; }
+.cfg7__riesgos { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.5rem; }
+.cfg7__riesgos li { position: relative; padding-left: 1.3rem; font-size: 0.92rem; line-height: 1.45; color: rgba(235, 242, 255, 0.88); }
+.cfg7__riesgos li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 9px; height: 5px; border-radius: 9px 9px 0 0; background: var(--celeste, #A6DBFF); }
+.cfg7__riesgos .cfg7-vacio::before { display: none; }
+.cfg7__resumen { margin: 0 0 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(166, 219, 255, 0.18); font-size: 0.88rem; color: rgba(214, 226, 244, 0.8); }
+.cfg7__acciones { display: grid; gap: 0.6rem; }
+.cfg7__acciones .s-btn { justify-content: center; min-height: 48px; }
+.cfg7__acciones .is-inactivo { opacity: 0.45; cursor: not-allowed; }
+.cfg7__aviso { margin: 0.9rem 0 0; font-size: 0.78rem; line-height: 1.45; color: rgba(214, 226, 244, 0.65); }
+@media (max-width: 900px) {
+  .cfg7__grid { grid-template-columns: minmax(0, 1fr); }
+  .cfg7__panel { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .cfg7-equipo, .cfg7-equipo__marca { transition: none; } }
