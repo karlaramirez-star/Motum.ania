@@ -9,10 +9,12 @@
 //   bloquea, control visible). Bienvenido a MOTUM suena al pulsar "Entrar a MOTUM". Nunca se superponen.
 // PENDIENTE: enviar el registro al CRM (en guardarPerfil) y enlazar el aviso de privacidad.
 //
-// Escena: ./ania/escena-bienvenida.js (presencia → partículas → ventana de vidrio). Sin WebGL o con
-// movimiento reducido se usa la presencia 2D (<ania-presencia>).
+// Escena: ./ania/escena-bienvenida.js (partículas → ventana de vidrio) sin la esfera de la presencia.
+// V7: mientras Ania habla se muestran las barras de voz oficiales del manual (./bienvenida/barras-voz.js),
+// también sin WebGL o con movimiento reducido. La pestaña ANIA conserva su propio componente <ania-presencia>.
 import '../styles/bienvenida.css';
 import { montarVozBienvenida } from './ania/presentacion.js';
+import { crearBarrasVoz } from './bienvenida/barras-voz.js';
 
 // Grabaciones oficiales de la bienvenida V5 (archivos originales, sin procesar)
 const BASE_URL = import.meta.env?.BASE_URL || './';
@@ -85,38 +87,37 @@ async function crearMotor({ escenaEl, ancla, ventana, modo, onFase }) {
   if (!reducido() && soportaWebGL()) {
     try {
       const { crearEscenaBienvenida } = await import('./ania/escena-bienvenida.js');
-      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, ventana, modo, onFase, nucleoVoz: true });
+      const m = crearEscenaBienvenida({ contenedor: escenaEl, ancla, ventana, modo, onFase, nucleoVoz: true, conPresencia: false });
+      const barras = crearBarrasVoz({ clase: 'bv-barras--escena' });
+      ancla.appendChild(barras.elemento);
       return {
-        tipo: '3d', saltar: m.saltar, destruir: m.destruir,
-        set estado(v) { m.estado = v; }, get estado() { return m.estado; },
-        set nivel(v) { m.nivel = v; }, set bandas(v) { m.bandas = v; }, set transicion(v) { m.transicion = v; },
+        tipo: '3d', saltar: m.saltar, destruir: () => { barras.destruir(); m.destruir(); },
+        set estado(v) { m.estado = v; barras.estado = v; }, get estado() { return m.estado; },
+        set nivel(v) { m.nivel = v; barras.nivel = v; }, set bandas(v) { m.bandas = v; barras.bandas = v; }, set transicion(v) { m.transicion = v; },
         set espectro(v) { m.espectro = v; }, set progreso(v) { m.progreso = v; }, pulso: (a) => m.pulso(a),
-        get nivelVisible() { return m.nivelVisible; }, get tiempo() { return m.tiempo; },
+        get nivelVisible() { return barras.nivelVisible; }, get tiempo() { return m.tiempo; },
       };
     } catch (e) {
       console.warn('[Ania] Escena 3D no disponible, se usa la presencia 2D.', e);
     }
   }
-  // Alternativa: presencia 2D oficial (también respeta el movimiento reducido)
-  const p = document.createElement('ania-presencia');
-  p.setAttribute('tamano', '260');
-  p.setAttribute('estado', 'reposo');
-  p.setAttribute('nucleo-voz', ''); // al hablar, el núcleo permanece y late con la voz
-  ancla.appendChild(p);
+  // Alternativa sin WebGL o con movimiento reducido: las mismas barras de voz oficiales, sin partículas
+  const barras = crearBarrasVoz({ clase: 'bv-barras--escena' });
+  ancla.appendChild(barras.elemento);
   requestAnimationFrame(() => { onFase('ventana'); onFase('presencia'); onFase('lista'); });
   return {
     tipo: '2d',
-    set estado(v) { p.estado = v; },
-    get estado() { return p.estado; },
-    set nivel(v) { p.nivel = v; },
-    set bandas(_) {},
+    set estado(v) { barras.estado = v; },
+    get estado() { return barras.estado; },
+    set nivel(v) { barras.nivel = v; },
+    set bandas(v) { barras.bandas = v; },
     set espectro(_) {},
     set progreso(_) {},
     pulso() {},
-    set transicion(v) { p.transicion = v; },
-    get nivelVisible() { return p._nivelSuave || 0; },
+    set transicion(_) {},
+    get nivelVisible() { return barras.nivelVisible; },
     saltar() {},
-    destruir() { p.remove(); },
+    destruir() { barras.destruir(); },
   };
 }
 
@@ -412,7 +413,7 @@ function finalizar(perfil) {
 
 /* ------------------------------------------------------------------ */
 /* Voz de entrada: "Bienvenido a MOTUM"                                  */
-/* La presencia de Ania acompaña la voz mientras se revela el sitio.    */
+/* Las barras de voz de Ania acompañan el audio mientras se revela el sitio. */
 /* ------------------------------------------------------------------ */
 let vozEntrada = null;
 function iniciarVozEntrada() {
@@ -423,34 +424,40 @@ function iniciarVozEntrada() {
   dock.setAttribute('role', 'region');
   dock.setAttribute('aria-label', 'Ania te da la bienvenida a MOTUM');
   dock.innerHTML = `
-    <ania-presencia class="bv-dock__presencia" tamano="58" estado="hablando" nucleo-voz aria-hidden="true"></ania-presencia>
+    <div class="bv-dock__barras"></div>
     <div class="bv-dock__voz"></div>
     <button type="button" class="bv-dock__cerrar" aria-label="Ocultar el reproductor de la bienvenida">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>`;
   document.body.appendChild(dock);
-  const presencia = dock.querySelector('ania-presencia');
+  // V7: barras de voz oficiales en lugar de la esfera; solo «hablan» mientras el audio suena de verdad
+  const barras = crearBarrasVoz({ clase: 'bv-barras--dock' });
+  barras.estado = 'atencion';
+  dock.querySelector('.bv-dock__barras').appendChild(barras.elemento);
   let ocultar = 0;
   const quitar = () => {
     clearTimeout(ocultar);
     dock.classList.add('is-saliendo');
-    setTimeout(() => { vozEntrada?.destruir(); vozEntrada = null; dock.remove(); }, reducido() ? 0 : 420);
+    setTimeout(() => { vozEntrada?.destruir(); vozEntrada = null; barras.destruir(); dock.remove(); }, reducido() ? 0 : 420);
   };
   vozEntrada = montarVozBienvenida(dock.querySelector('.bv-dock__voz'), VOZ_ENTRADA, {
     textos: { nombre: 'la bienvenida de Ania', listo: 'Bienvenido a MOTUM', sub: 'Mensaje de Ania', hablando: 'Bienvenido a MOTUM', fin: 'Bienvenido a MOTUM' },
-    onNivel: (n) => { presencia.nivel = n; },
+    onNivel: (n) => { barras.nivel = n; },
+    onBandas: (b) => { barras.bandas = b; },
     onEstado: (e) => {
       clearTimeout(ocultar);
       dock.dataset.estado = e;
-      if (e === 'reproduciendo' || e === 'cargando') presencia.setAttribute('estado', 'hablando');
-      else if (e === 'fin') { presencia.setAttribute('estado', 'exito'); ocultar = setTimeout(quitar, 5000); }
-      else presencia.setAttribute('estado', 'atencion');
+      if (e === 'reproduciendo') barras.estado = 'hablando';
+      else if (e === 'fin') { barras.estado = 'exito'; setTimeout(() => { if (barras.estado === 'exito') barras.estado = 'reposo'; }, 1400); ocultar = setTimeout(quitar, 5000); }
+      else if (e === 'pausa' || e === 'error') barras.estado = 'reposo';
+      else barras.estado = 'atencion';
       window.dispatchEvent(new CustomEvent('motum:voz-entrada', { detail: { estado: e } }));
     },
   });
   dock.querySelector('.bv-dock__cerrar').addEventListener('click', quitar);
   vozEntrada.reproducir(); // dentro del clic en "Entrar a MOTUM"
   window.__motumVozEntrada = vozEntrada;
+  window.__motumBarrasEntrada = barras;
 }
 
 export async function abrirBienvenida({ origen = 'manual' } = {}) {

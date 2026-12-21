@@ -47,6 +47,10 @@
                     <span class="mega-icon"><i data-lucide="database"></i></span>
                     <span><strong>ERP y TMS</strong><small>Tu información en tus sistemas empresariales.</small></span>
                   </a>
+                  <a class="mega-link" href="soluciones.html#configura">
+                    <span class="mega-icon"><i data-lucide="sliders-horizontal"></i></span>
+                    <span><strong>Configura tu solución</strong><small>Elige equipos y continúa en el cotizador.</small></span>
+                  </a>
                 </div>
                 <a class="mega-feature mega-feature--ania" href="ania.html">
                   <span class="mega-feature__eyebrow">Inteligencia artificial</span>
@@ -113,65 +117,19 @@
             </div>
           </li>
 
-          <!-- INDUSTRIAS: por tipo de operación -->
-          <li class="nav-group" data-nav-group="industrias.html">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-industrias">
-              Industrias
-              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
+          <!-- V7 · INDUSTRIAS: en lugar del menú, Ania pregunta por la operación y guía la recomendación
+               (src/js/industria/conversacion.js). industrias.html sigue disponible desde la conversación,
+               Soluciones, Nosotros y el pie de página. -->
+          <li class="nav-group nav-group--single nav-group--industria" data-nav-group="industrias.html">
+            <button type="button" class="nav-industria" data-ania-industria aria-controls="ania-chat-panel">
+              <span class="nav-industria__punto" aria-hidden="true"></span>Dime qué industria eres
             </button>
-            <div class="mega" id="mega-industrias">
-              <div class="mega-inner">
-                <div class="mega-col">
-                  <p class="mega-label">Por tipo de operación</p>
-                  <a class="mega-link" href="industrias.html#autotransporte-federal">
-                    <span class="mega-icon"><i data-lucide="truck"></i></span>
-                    <span><strong>Autotransporte federal</strong><small>Seguridad patrimonial, telemática y remolques.</small></span>
-                  </a>
-                  <a class="mega-link" href="industrias.html#reparto">
-                    <span class="mega-icon"><i data-lucide="package"></i></span>
-                    <span><strong>Reparto y última milla</strong><small>Rutas, tiempos y control de entregas.</small></span>
-                  </a>
-                  <a class="mega-link" href="industrias.html#refrigerado">
-                    <span class="mega-icon"><i data-lucide="snowflake"></i></span>
-                    <span><strong>Refrigerado</strong><small>Cadena de frío, sensores y temperatura.</small></span>
-                  </a>
-                  <a class="mega-link" href="industrias.html#alto-valor">
-                    <span class="mega-icon"><i data-lucide="shield"></i></span>
-                    <span><strong>Carga de alto valor</strong><small>Satelital, redundancia y protocolos de reacción.</small></span>
-                  </a>
-                </div>
-                <div class="mega-col">
-                  <p class="mega-label mega-label--spacer" aria-hidden="true">&nbsp;</p>
-                  <a class="mega-link" href="industrias.html#flota-mixta">
-                    <span class="mega-icon"><i data-lucide="layers"></i></span>
-                    <span><strong>Flota mixta</strong><small>Proveedores integrados con MotumCloud.</small></span>
-                  </a>
-                  <a class="mega-link" href="industrias.html#construccion">
-                    <span class="mega-icon"><i data-lucide="hard-hat"></i></span>
-                    <span><strong>Construcción</strong><small>Activos localizados y utilización de unidades.</small></span>
-                  </a>
-                  <a class="mega-link" href="industrias.html#pasajeros">
-                    <span class="mega-icon"><i data-lucide="bus"></i></span>
-                    <span><strong>Transporte de pasajeros</strong><small>Localización, seguridad y conducción.</small></span>
-                  </a>
-                  <a class="mega-link mega-link--all" href="industrias.html">
-                    Ver todas las industrias <i data-lucide="arrow-right"></i>
-                  </a>
-                </div>
-                <button type="button" class="mega-feature mega-feature--operacion" data-welcome-open>
-                  <span class="mega-feature__eyebrow">Tu recorrido</span>
-                  <strong class="mega-feature__title">Cambiar mi operación</strong>
-                  <span class="mega-feature__text">El sitio ordena lo que ves según tu tipo de operación.</span>
-                  <span class="mega-feature__cta">Elegir operación <i data-lucide="arrow-right"></i></span>
-                </button>
-              </div>
-            </div>
           </li>
 
-          <!-- EMPRESA: quiénes somos, innovación, recursos y alianzas -->
+          <!-- NOSOTROS (antes «Empresa»): quiénes somos, innovación, recursos y alianzas -->
           <li class="nav-group" data-nav-group="nosotros.html innovacion.html tecnologia.html recursos.html blog.html articulo.html socios.html casos-exito.html">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-empresa">
-              Empresa
+              Nosotros
               <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
             </button>
             <div class="mega mega--compact" id="mega-empresa">
@@ -179,7 +137,7 @@
                 <div class="mega-col">
                   <a class="mega-link" href="nosotros.html">
                     <span class="mega-icon"><i data-lucide="building-2"></i></span>
-                    <span><strong>Nosotros</strong><small>De TECNOMOTUM a MOTUM: quiénes somos y cómo trabajamos.</small></span>
+                    <span><strong>Somos MOTUM</strong><small>De TECNOMOTUM a MOTUM: quiénes somos y cómo trabajamos.</small></span>
                   </a>
                   <a class="mega-link" href="innovacion.html">
                     <span class="mega-icon"><i data-lucide="sparkles"></i></span>
@@ -198,6 +156,10 @@
                   <a class="mega-link" href="socios.html#socios-comerciales">
                     <span class="mega-icon"><i data-lucide="handshake"></i></span>
                     <span><strong>Socios comerciales y alianzas</strong><small>Empresas y organismos del sector.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html">
+                    <span class="mega-icon"><i data-lucide="truck"></i></span>
+                    <span><strong>Industrias</strong><small>Cómo trabaja MOTUM en cada tipo de operación.</small></span>
                   </a>
                   <a class="mega-link" href="casos-exito.html">
                     <span class="mega-icon"><i data-lucide="award"></i></span>

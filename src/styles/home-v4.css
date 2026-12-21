@@ -101,9 +101,12 @@
 .h-chip-operacion svg { width: 15px; height: 15px; }
 .h-portada .s-acciones { margin-top: 2rem; }
 .h-hechos { display: flex; flex-wrap: wrap; gap: clamp(1.25rem, 3vw, 2.75rem); margin-top: clamp(2rem, 6vh, 3.5rem); list-style: none; padding: 0; }
-.h-hechos li { display: grid; gap: 0.2rem; padding-left: 0.9rem; border-left: 1px solid rgba(166, 219, 255, 0.35); }
+.h-hechos li { display: grid; align-content: start; gap: 0.2rem; padding-left: 0.9rem; border-left: 1px solid rgba(166, 219, 255, 0.35); }
 .h-hechos strong { font: 500 1.35rem/1 'Poppins', sans-serif; color: #FFFFFF; letter-spacing: -0.01em; }
 .h-hechos span { font-size: 0.78rem; color: rgba(200, 214, 236, 0.7); }
+/* V7: cuatro datos; la presencia ocupa su propia línea. En móvil, rejilla de dos columnas para que no queden huérfanos */
+.h-hechos__presencia { flex-basis: 100%; }
+@media (max-width: 600px) { .h-hechos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .h-hechos .h-hechos__presencia strong { font-size: 0.95rem; line-height: 1.2; } }
 .h-desliza { position: absolute; left: var(--margen-x); bottom: 5vh; display: inline-flex; align-items: center; gap: 0.75rem; color: rgba(214, 226, 244, 0.7); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 .h-desliza__linea { width: 56px; height: 1px; background: linear-gradient(90deg, var(--h-celeste), transparent); position: relative; overflow: hidden; }
 .h-desliza__linea::after { content: ''; position: absolute; inset: 0; background: #FFFFFF; transform: translateX(-100%); animation: h-desliza 2.4s var(--ease-calma, ease) infinite; }
@@ -441,6 +444,7 @@
 .h-logos { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--v6-linea); border-left: 1px solid var(--v6-linea); }
 .h-logos li { display: grid; place-items: center; min-height: 92px; padding: 1rem; border-right: 1px solid var(--v6-linea); border-bottom: 1px solid var(--v6-linea); }
 .h-logos img { display: block; max-width: 100%; height: 30px; width: auto; object-fit: contain; }
+.h-logos img.h-logos__daimler { height: 40px; } /* V7: marca DAIMLER (Daimler Truck) en dos líneas */
 .h-cierre__mas { flex-basis: 100%; list-style: none; margin: 0.5rem 0 0; padding: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; border-top: 1px solid rgba(255, 255, 255, 0.14); grid-column: 1 / -1; }
 .h-cierre__mas a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(235, 242, 255, 0.82); text-decoration: none; font-size: 0.95rem; }
 .h-cierre__mas a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }

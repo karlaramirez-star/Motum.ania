@@ -134,6 +134,8 @@
     .shelf-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: #D9D9DE; border: none; color: #515154; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease; }
     .shelf-circle-btn:hover:not(:disabled) { background: #C7C7CC; color: #1D1D1F; transform: scale(1.04); }
     .shelf-circle-btn:disabled { opacity: 0.38; cursor: default; }
+    .sol-confirmacion { padding: 1.25rem; border-radius: 14px; background: #E6F1FF; color: var(--deep-blue-motum); font-size: 0.92rem; line-height: 1.55; }
+    .sol-confirmacion p { margin: 0 0 0.6rem; }
     .shelf-circle-btn i { width: 20px; height: 20px; stroke-width: 2.6; }
 
     .secondary-tech-wrapper { padding-bottom: 3.5rem; }
@@ -166,7 +168,7 @@
           <p class="s-lead" data-revelar style="--i:2">Equipos que miden, una plataforma que concentra, Ania que interpreta y aplicaciones que llevan la decisión a cada persona de tu operación.</p>
           <div class="s-acciones" data-revelar style="--i:3">
             <a class="s-btn" href="#recorrido">Ver cómo funciona <span class="flecha" aria-hidden="true">→</span></a>
-            <a href="https://play.google.com/store/search?q=Tecnomotum&c=apps" target="_blank" rel="noopener noreferrer" class="s-btn s-btn--claro"><i data-lucide="smartphone" aria-hidden="true"></i>Ver catálogo en Google Play</a>
+            <a class="s-btn s-btn--claro" href="#configura">Configura tu solución</a>
           </div>
         </div>
       </div>
@@ -250,6 +252,33 @@
         <p class="s-lead" data-revelar style="--i:2">Elige un riesgo y observa qué inteligencia interviene, cómo lo vive tu equipo y qué resultado perseguimos.</p>
       </header>
       <div data-recorrido data-revelar></div>
+    </section>
+
+
+    <!-- V7 · Primer paso del cotizador dentro de Soluciones: mismo catálogo (configurador/catalogo.js) y misma
+         selección en sesión; el visor 3D y la solicitud comercial siguen en cotizador.html (sin iframe ni lógica duplicada). -->
+    <section class="cfg7" id="configura" data-configura aria-labelledby="cfg7-titulo">
+      <div class="cfg7__wrap">
+        <div class="cfg7__cabeza">
+          <p class="cfg7__etiqueta">Cotizador MOTUM</p>
+          <h2 id="cfg7-titulo" class="cfg7__titulo">Configura tu solución.</h2>
+          <p class="cfg7__lead">Elige los equipos para tus unidades y mira qué riesgos atienden. Después continúa en el configurador 3D o solicita tu propuesta con esta selección.</p>
+          <p class="cfg7__nota" data-cfg-nota hidden></p>
+        </div>
+        <div class="cfg7__grid">
+          <ul class="cfg7__lista" data-cfg-lista aria-label="Equipos disponibles"></ul>
+          <aside class="cfg7__panel superficie-oscura" aria-live="polite" aria-labelledby="cfg7-panel-t">
+            <h3 id="cfg7-panel-t">Riesgos que atiende tu selección</h3>
+            <ul class="cfg7__riesgos" data-cfg-riesgos></ul>
+            <p class="cfg7__resumen" data-cfg-resumen></p>
+            <div class="cfg7__acciones">
+              <a class="s-btn s-btn--blanco" data-cfg-continuar href="cotizador.html">Continuar en el configurador 3D <span class="flecha" aria-hidden="true">→</span></a>
+              <a class="s-btn s-btn--fantasma" data-cfg-solicitar href="cotizador.html#solicitar">Solicitar propuesta con esta selección</a>
+            </div>
+            <p class="cfg7__aviso">Sin precios en línea: el equipo comercial prepara la propuesta para tu flota.</p>
+          </aside>
+        </div>
+      </div>
     </section>
 
     <section class="apps-shelf-section" id="apps" aria-labelledby="sol-apps-t">
@@ -366,8 +395,8 @@
       </div>
 
       <div class="motum-container shelf-bottom-controls">
-        <button class="shelf-circle-btn" id="prev-track-apps" onclick="scrollShelf('track-apps', -360)" aria-label="Anterior"><i data-lucide="chevron-left"></i></button>
-        <button class="shelf-circle-btn" id="next-track-apps" onclick="scrollShelf('track-apps', 360)" aria-label="Siguiente"><i data-lucide="chevron-right"></i></button>
+        <button class="shelf-circle-btn" id="prev-track-apps" onclick="scrollShelf('track-apps', -360)" aria-label="Ver aplicaciones anteriores"><i data-lucide="chevron-left"></i></button>
+        <button class="shelf-circle-btn" id="next-track-apps" onclick="scrollShelf('track-apps', 360)" aria-label="Ver más aplicaciones"><i data-lucide="chevron-right"></i></button>
       </div>
     </section>
 
@@ -431,10 +460,12 @@
           <div class="eyebrow-pill">Soporte y Activación</div>
           <h3 style="font-size:1.45rem; color:var(--deep-blue-motum); margin-bottom:0.5rem;">Solicita acceso a nuestras Apps o Web Services</h3>
           <p style="font-size:0.88rem; color:var(--text-body); line-height:1.55; margin-bottom:1rem;">¿Ya descargaste las aplicaciones de Google Play y necesitas credenciales de prueba o activarlas para tu flota? Nuestro equipo te acompaña en la configuración.</p>
-          <p style="font-size:0.82rem; color:var(--text-muted);">¿Buscas cotizar el hardware GPS para tus unidades? <a href="cotizador.html" style="color:var(--azul-motum); font-weight:600;">Ir al Cotizador 3D →</a></p>
+          <p style="font-size:0.82rem; color:var(--text-muted);">¿Buscas cotizar el hardware GPS para tus unidades? <a href="#configura" style="color:var(--blue-motum); font-weight:600;">Configura tu solución →</a></p>
         </div>
 
-        <form onsubmit="event.preventDefault(); alert('Solicitud enviada al equipo de Soluciones MOTUM.');" style="display:grid; gap:0.85rem;">
+        <form data-sol-form style="display:grid; gap:0.85rem;" aria-label="Solicitud de acceso a aplicaciones o integraciones">
+          <!-- PENDIENTE: conectar al CRM. Mientras tanto se confirma en pantalla, igual que el cotizador. -->
+          <label class="visually-hidden" for="ws-type-select">Aplicación o integración</label>
           <select id="ws-type-select" style="padding:0.78rem; border-radius:10px; border:1px solid var(--border-light); font-family:inherit; font-size:0.88rem; color:var(--text-primary); width:100%;">
             <option value="Demo App Motum Manager">App: Motum Manager (Mn)</option>
             <option value="Demo App Motum Monitor">App: Motum Monitor (Mt)</option>
@@ -445,11 +476,15 @@
             <option value="Integración ERP / TMS / 3PL">Integración: ERP / TMS / Torre 3PL</option>
             <option value="Enlace Freightliner OEM">Integración: Enlace Freightliner OEM</option>
           </select>
-          <input type="text" placeholder="Nombre y Empresa" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
-          <input type="email" placeholder="Correo corporativo" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
-          <textarea rows="3" placeholder="Cuéntanos qué aplicación o integración deseas habilitar para tu flota..." style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); font-family:inherit; width:100%;"></textarea>
-          <button type="submit" class="btn-primary" style="justify-content:center;">Solicitar Activación o Demo</button>
+          <input type="text" placeholder="Nombre y Empresa" aria-label="Nombre y empresa" autocomplete="organization" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
+          <input type="email" placeholder="Correo corporativo" aria-label="Correo corporativo" autocomplete="email" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
+          <textarea rows="3" aria-label="Detalles de la solicitud" placeholder="Cuéntanos qué aplicación o integración deseas habilitar para tu flota..." style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); font-family:inherit; width:100%;"></textarea>
+          <button type="submit" class="btn-primary" style="justify-content:center;">Solicitar activación o demo</button>
         </form>
+        <div class="sol-confirmacion" data-sol-confirmacion tabindex="-1" hidden>
+          <p><strong>Recibimos tu solicitud.</strong> El equipo de Soluciones MOTUM te contactará por correo para habilitar el acceso.</p>
+          <button type="button" class="link-subtle" data-sol-otra>Enviar otra solicitud</button>
+        </div>
       </section>
     </div>
   </main>
@@ -457,6 +492,7 @@
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
   <script type="module" src="/src/js/v4/paginas.js"></script>
+  <script type="module" src="/src/js/soluciones/configura.js"></script>
   <script>
     function scrollShelf(trackId, distance) {
       const el = document.getElementById(trackId);
@@ -477,6 +513,9 @@
       if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
     function selectSolutionOption(optionName) {
+      // V7: si ya se envió una solicitud, se vuelve a mostrar el formulario con la nueva opción
+      const formSol = document.querySelector('[data-sol-form]');
+      if (formSol && formSol.hidden) { formSol.reset(); formSol.hidden = false; document.querySelector('[data-sol-confirmacion]').hidden = true; }
       const select = document.getElementById('ws-type-select');
       if (select) {
         for (let opt of select.options) {
@@ -485,6 +524,13 @@
       }
       document.getElementById('solicitar-demo').scrollIntoView({ behavior: 'smooth' });
     }
+    // V7: confirmación en pantalla, sin cuadro de diálogo del navegador
+    (() => {
+      const f = document.querySelector('[data-sol-form]'), c = document.querySelector('[data-sol-confirmacion]');
+      if (!f || !c) return;
+      f.addEventListener('submit', (e) => { e.preventDefault(); f.hidden = true; c.hidden = false; c.focus(); });
+      c.querySelector('[data-sol-otra]').addEventListener('click', () => { f.reset(); c.hidden = true; f.hidden = false; f.querySelector('select').focus(); });
+    })();
     window.addEventListener('DOMContentLoaded', () => updateShelfButtons('track-apps'));
     window.addEventListener('resize', () => updateShelfButtons('track-apps'));
   </script>

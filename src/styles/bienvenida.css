@@ -765,3 +765,16 @@ body.welcome-locked .ania-widget { display: none !important; }
   .bv-dock, .bv-dock.is-saliendo { animation: none; }
   .bv-voz[data-estado='bloqueado'] .bv-voz__punto { animation: none; }
 }
+
+/* =====================================================================
+   V7 · Barras de voz oficiales de Ania (estado «Hablando» del manual) en la bienvenida.
+   Sustituyen a la esfera solo aquí; la pestaña ANIA conserva <ania-presencia>.
+   ===================================================================== */
+.bv-barras { display: block; overflow: visible; }
+.bv-barras rect { transition: fill 0.4s ease; }
+.bv-ancla .bv-barras--escena { width: 52%; max-width: 150px; height: auto; filter: drop-shadow(0 0 18px rgba(116, 137, 242, 0.45)); }
+.bv-dock__barras { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #1b2f74, #0b1a4a 70%); }
+.bv-dock__barras .bv-barras--dock { width: 34px; height: auto; }
+@media (max-width: 760px) {
+  .bv-ancla .bv-barras--escena { width: 58%; }
+}

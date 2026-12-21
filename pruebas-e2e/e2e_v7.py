@@ -1,7 +1,9 @@
-"""Pruebas de aceptación V6 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v6.py
-Conserva la regresión V5 (bienvenida obligatoria, audio, portada, ERP, socios, menú, soporte) y suma V6:
-catálogo editorial de Productos, Industrias fotográfica sin 3D, rediseño del soporte, video remoto con respaldo,
-Inicio depurado y barrido responsive de 18 páginas en 8 resoluciones. Requiere `npx vite preview --port 4173`."""
+"""Pruebas de aceptación V7 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v7.py
+Conserva la regresión V5/V6 (bienvenida obligatoria, audio, portada, ERP, socios, menú, soporte, Productos, Industrias,
+video remoto, barrido responsive) y suma V7: indicadores y presencia geográfica, barras de voz oficiales de Ania
+sincronizadas con el audio real, Impacto en el Inicio, «Configura tu solución» en Soluciones, auditoría de llamados a la
+acción, «Dime qué industria eres» con Ania, «Somos MOTUM», DAIMLER y la protección de la pestaña de Ania.
+Requiere `npx vite preview --port 4173`. SOLO=fn1,fn2 ejecuta solo esas funciones."""
 import asyncio, json, sys, hashlib, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuentes import rutas
@@ -45,9 +47,13 @@ async def lista(pg, timeout=120000):
 
 
 async def avanzar(pg, paso_actual):
-    """Las opciones avanzan solas al elegirlas; solo se pulsa Continuar si el paso no cambió."""
-    await pg.wait_for_timeout(900)
-    if await pg.evaluate("document.querySelector('.bv-form').dataset.paso") == str(paso_actual):
+    """Las opciones avanzan solas al elegirlas; solo se pulsa Continuar si el paso no cambió.
+    V7: se espera el avance automático hasta 3 s (con WebGL por software el temporizador de 420 ms puede
+    retrasarse); antes, un clic tardío en «Continuar» coincidía con el avance y enviaba el paso 3 vacío."""
+    try:
+        await pg.wait_for_function(f"document.querySelector('.bv-form').dataset.paso !== '{paso_actual}'", timeout=3000)
+        await pg.wait_for_timeout(300)
+    except Exception:
         await pg.click('.bv-form .bv-siguiente'); await pg.wait_for_timeout(700)
 
 
@@ -195,8 +201,8 @@ async def audio(b):
     e = await pg.evaluate(ESTADO_VOZ)
     src = await pg.evaluate(SONANDO)
     ok('«Entrar a MOTUM»: suena Bienvenido a MOTUM y el formulario se detiene (una sola voz a la vez)', e[0] != 'reproduciendo' and e[1] == 'reproduciendo' and e[2] == 1 and src == ['bienvenido-a-motum.wav'], [e, src])
-    dock = await pg.evaluate("(() => { const d = document.querySelector('.bv-dock'); return d && [!!d.querySelector('ania-presencia'), !!d.querySelector('[data-voz-volumen]'), !!d.querySelector('.bv-voz__boton')] })()")
-    ok('La presencia de Ania acompaña la voz de entrada con controles de reproducción y volumen', dock == [True, True, True], dock)
+    dock = await pg.evaluate("(() => { const d = document.querySelector('.bv-dock'); return d && [!!d.querySelector('.bv-barras'), !!d.querySelector('[data-voz-volumen]'), !!d.querySelector('.bv-voz__boton'), !d.querySelector('ania-presencia')] })()")
+    ok('V7: las barras de voz de Ania (estado Hablando) acompañan la voz de entrada, con controles de reproducción y volumen', dock == [True, True, True, True], dock)
     await pg.wait_for_function(f"!{abierta}", timeout=15000)
     await pg.screenshot(path=OUT + 'entrada_voz_1440.jpg', type='jpeg', quality=82)
     import hashlib as _h
@@ -587,12 +593,12 @@ async def institucional_v5(b):
     # Menú
     await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
     m = await pg.evaluate("""(() => { const H = document.querySelector('#global-header');
-      const nivel = [...H.querySelectorAll('#main-menu .nav-list > li')].map(li => (li.querySelector(':scope > .nav-trigger, :scope > a')?.textContent || '').replace(/\\s+/g,' ').trim()).filter(Boolean);
+      const nivel = [...H.querySelectorAll('#main-menu .nav-list > li')].map(li => (li.querySelector(':scope > .nav-trigger, :scope > .nav-industria, :scope > a')?.textContent || '').replace(/\\s+/g,' ').trim()).filter(Boolean);
       const emp = [...document.querySelectorAll('#mega-empresa a')].map(a => a.getAttribute('href'));
       const sop = [...document.querySelectorAll('#mega-soporte a')].map(a => a.getAttribute('href'));
       return { nivel, emp, sop, acciones: [...H.querySelectorAll('a, button')].filter(e => e.offsetParent).map(e => e.textContent.trim()).filter(t => /Iniciar sesión|Cotizar/.test(t)), carrito: !!H.querySelector('[data-cart-count]') } })()""")
-    ok('Menú: Soluciones, Productos, Industrias, Empresa, Soporte y Ania en el primer nivel', [x.split(' ')[0] for x in m['nivel']][:6] == ['Soluciones', 'Productos', 'Industrias', 'Empresa', 'Soporte', 'Ania'], m['nivel'])
-    ok('Empresa ▾: Nosotros, Innovación/Orizaba Valley, Recursos y Socios comerciales y alianzas', all(x in m['emp'] for x in ('nosotros.html', 'innovacion.html', 'recursos.html', 'socios.html#socios-comerciales')), m['emp'])
+    ok('V7 · Menú: Soluciones, Productos, «Dime qué industria eres», Nosotros, Soporte y Ania en el primer nivel', m['nivel'][:6] == ['Soluciones', 'Productos', 'Dime qué industria eres', 'Nosotros', 'Soporte', 'Ania'], m['nivel'])
+    ok('Nosotros ▾: Somos MOTUM, Innovación/Orizaba Valley, Recursos, Socios comerciales y alianzas e Industrias', all(x in m['emp'] for x in ('nosotros.html', 'innovacion.html', 'recursos.html', 'socios.html#socios-comerciales', 'industrias.html')), m['emp'])
     ok('Soporte ▾: las cuatro páginas de soporte', all(f'{x}.html' in m['sop'] for x in ('centro-de-soluciones', 'customer-success', 'centro-de-inteligencia', 'servicio-tecnico')), m['sop'])
     ok('Acciones Iniciar sesión y Cotizar, con el carrito disponible', 'Cotizar' in m['acciones'] and any('Iniciar' in x for x in m['acciones']) and m['carrito'], m['acciones'])
     # Teclado: el submenú se abre sin depender del hover
@@ -846,6 +852,311 @@ def ania_intacta():
     ok('inicio.css (lo carga ania.html) sin cambios', True, inicio[:12])
 
 
+# =================================================================== V7
+BARRAS_FORM = "(() => { const e = document.querySelector('.bv-capa .bv-ancla .bv-barras'); return e ? [e.dataset.estado, Number(e.dataset.nivel || 0), e.dataset.senal || '0'] : null })()"
+BARRAS_DOCK = "(() => { const e = document.querySelector('.bv-dock .bv-barras'); return e ? [e.dataset.estado, Number(e.dataset.nivel || 0), e.dataset.senal || '0'] : null })()"
+
+
+async def muestrear(pg, expr, ms=2400, paso=120):
+    """Lecturas repetidas de las barras mientras suena el audio (nivel máximo y si hubo señal real)."""
+    vistos = []
+    for _ in range(ms // paso):
+        v = await pg.evaluate(expr)
+        if v: vistos.append(v)
+        await pg.wait_for_timeout(paso)
+    return vistos
+
+
+async def indicadores_v7(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
+    d = await pg.evaluate("""(() => ({ hechos: [...document.querySelectorAll('.h-hechos li')].map(li => [...li.children].map(c => c.textContent.trim()).join(' ')),
+      meta: document.querySelector('meta[name=description]')?.content || '' }))()""")
+    ok('V7 · Indicadores: +15 años trabajando para el transporte y +100 millones de kilómetros analizados', '+15 años trabajando para el transporte' in d['hechos'] and '+100 millones de kilómetros analizados' in d['hechos'], d['hechos'])
+    ok('V7 · Se conserva el indicador de flotas (+2,000 flotas confían en MOTUM), sin cifras nuevas', any(h.startswith('+2,000') for h in d['hechos']) and len(d['hechos']) == 4, d['hechos'])
+    ok('V7 · Presencia en México, Estados Unidos y Latinoamérica en la portada y en los metadatos', any('México, Estados Unidos y Latinoamérica' in h for h in d['hechos']) and 'México, Estados Unidos y Latinoamérica' in d['meta'], d['meta'])
+    chile = [f for f in os.listdir(REPO + 'dist') if f.endswith('.html') and 'chile' in open(REPO + 'dist/' + f, encoding='utf-8').read().lower()]
+    ok('V7 · Ninguna página publicada menciona Chile', not chile, chile)
+    for w, h in ((1440, 900), (768, 1024), (390, 844), (360, 740)):
+        await pg.set_viewport_size({'width': w, 'height': h}); await pg.wait_for_timeout(400)
+        r = await pg.evaluate("""(() => { const l = document.querySelector('.h-hechos'); const r = l.getBoundingClientRect();
+          return [document.documentElement.scrollWidth - innerWidth, [...l.children].every(li => li.getBoundingClientRect().right <= innerWidth + 1)] })()""")
+        ok(f'[{w}] V7 · Indicadores de la portada sin desbordes', r[0] == 0 and r[1], r)
+        await pg.locator('.h-hechos').scroll_into_view_if_needed()
+        await pg.screenshot(path=OUT + f'v7_indicadores_{w}.jpg', type='jpeg', quality=78)
+    ok('Sin errores de JavaScript (indicadores V7)', not errs, errs)
+    await ctx.close()
+
+
+async def voz_barras_v7(b):
+    """Barras de voz oficiales sincronizadas con la grabación real: inicio, intensidad, pausa, interrupción y fin."""
+    ctx = await contexto(b)
+    await ctx.add_init_script(MEDIOS)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/index.html')
+    await pg.wait_for_function(abierta, timeout=30000)
+    sin_esfera = await pg.evaluate("[!!document.querySelector('.bv-capa .bv-ancla .bv-barras'), document.querySelectorAll('.bv-capa ania-presencia').length]")
+    ok('V7 · Bienvenida: barras «Hablando» del manual en lugar de la esfera (sin <ania-presencia> en el formulario)', sin_esfera == [True, 0], sin_esfera)
+    geo = await pg.evaluate("(() => { const r = [...document.querySelectorAll('.bv-capa .bv-barras rect')]; return [r.length, r.map(x => x.getAttribute('fill'))] })()")
+    ok('V7 · Siete barras redondeadas y simétricas con los colores de la marca (blanco al centro, lavanda/azul a los lados)', geo[0] == 7 and geo[1] == geo[1][::-1] and geo[1][3].upper() == '#FFFFFF', geo)
+    await pg.wait_for_function("window.__motumVozFormulario && window.__motumVozFormulario.estado === 'reproduciendo'", timeout=30000)
+    vistos = await muestrear(pg, BARRAS_FORM, 2400)
+    con_senal = [v for v in vistos if v[2] == '1']
+    pico = max((v[1] for v in vistos), default=0)
+    ok('V7 · Formulario_ANIA: las barras se mueven solo con la señal real del audio (estado hablando, nivel medido)', con_senal and pico > 0.2 and all(v[0] == 'hablando' for v in con_senal), [len(vistos), len(con_senal), round(pico, 2)])
+    await pg.evaluate("window.__motumVozFormulario.pausar()"); await pg.wait_for_timeout(900)
+    pausa = await pg.evaluate(BARRAS_FORM)
+    ok('V7 · Pausa del audio: las barras vuelven a reposo y dejan de simular voz', pausa and pausa[0] != 'hablando' and pausa[2] == '0', pausa)
+    await lista(pg)
+    await completar(pg, 'nuevo', 'refrigerado', 'pue', 'Puebla')
+    await pg.evaluate("window.__motumVozFormulario.reproducir()"); await pg.wait_for_timeout(400)
+    await pg.click('.bv-form .bv-siguiente')
+    await pg.wait_for_function("window.__motumVozEntrada && window.__motumVozEntrada.estado === 'reproduciendo'", timeout=10000)
+    vistos = await muestrear(pg, BARRAS_DOCK, 720)  # pocas lecturas: la grabación dura 11.9 s y debe seguir sonando para probar la pausa
+    sonando = await pg.evaluate(SONANDO)
+    con_senal = [v for v in vistos if v[2] == '1']
+    ok('V7 · «Bienvenido a MOTUM» (grabación oficial) suena tras enviar el formulario, una sola voz a la vez', sonando == ['bienvenido-a-motum.wav'], sonando)
+    ok('V7 · Las barras del reproductor de entrada siguen la intensidad real de la grabación', con_senal and max(v[1] for v in con_senal) > 0.2, [len(vistos), len(con_senal)])
+    # Interrupción: pausar a la mitad detiene las barras; reanudar las vuelve a mover
+    antes = await pg.evaluate("window.__motumVozEntrada.estado")
+    await pg.evaluate("window.__motumVozEntrada.pausar()"); await pg.wait_for_timeout(900)
+    corte = await pg.evaluate(BARRAS_DOCK) + [await pg.evaluate("window.__motumVozEntrada.estado")]
+    ok('V7 · Interrupción: al pausar la bienvenida a mitad de la grabación, las barras dejan de hablar', antes == 'reproduciendo' and corte[0] == 'reposo' and corte[2] == '0' and corte[3] == 'pausa', [antes, corte])
+    # Fin: se adelanta al final de la grabación (sin recortarla) y se espera el evento ended real
+    await pg.evaluate("(() => { const a = [...window.__medios].find(m => m.currentSrc.endsWith('bienvenido-a-motum.wav')); a.currentTime = Math.max(0, a.duration - 0.6); window.__motumVozEntrada.reproducir() })()")
+    await pg.wait_for_function("window.__motumVozEntrada?.estado === 'fin'", timeout=10000)
+    await pg.wait_for_timeout(300)
+    fin = await pg.evaluate(BARRAS_DOCK)
+    ok('V7 · Fin de la grabación: las barras pasan a éxito/reposo, sin movimiento residual', fin and fin[0] in ('exito', 'reposo') and fin[2] == '0', fin)
+    unicos = await pg.evaluate("document.querySelectorAll('.bv-dock').length")
+    ok('V7 · Sin reproductores duplicados de la bienvenida', unicos <= 1, unicos)
+    ok('Sin errores de JavaScript (voz y barras V7)', not errs, errs)
+    await ctx.close()
+    # Movimiento reducido: pose fija, sin animación
+    ctx = await contexto(b, reduced_motion='reduce')
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html'); await pg.wait_for_function(abierta, timeout=30000); await pg.wait_for_timeout(1200)
+    a1 = await pg.evaluate("[...document.querySelectorAll('.bv-capa .bv-barras rect')].map(r => r.getAttribute('height'))")
+    await pg.wait_for_timeout(700)
+    a2 = await pg.evaluate("[...document.querySelectorAll('.bv-capa .bv-barras rect')].map(r => r.getAttribute('height'))")
+    ok('V7 · Movimiento reducido: barras en pose fija (sin animación continua)', a1 and a1 == a2, [a1, a2])
+    await ctx.close()
+
+
+async def impacto_v7(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
+    d = await pg.evaluate("""(() => ({ caps: [...document.querySelectorAll('[data-cap]')].map(c => c.id),
+      cejas: [...document.querySelectorAll('[data-cap]')].map(c => (c.querySelector('.h-eyebrow')?.textContent || '').replace(/\\s+/g, ' ').trim()) }))()""")
+    ok('V7 · Inicio: capítulos 03–06 orientados a resultados bajo «Impacto», sin capítulos nuevos (escena 3D intacta)', d['caps'] == ['inicio', 'conectividad', 'seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema'] and all('Impacto' in c for c in d['cejas'][2:6]), d['cejas'])
+    ok('V7 · Inicio: el cierre conserva «Soluciones» como puente al catálogo', 'Soluciones' in d['cejas'][6], d['cejas'][6])
+    await pg.goto(f'{BASE}/soluciones.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1000)
+    s = await pg.evaluate("[document.title, ['seguridad-patrimonial','eficiencia-operativa','seguridad-vial','apps','web-services','integraciones-erp'].every(i => document.getElementById(i))]")
+    ok('V7 · La página comercial Soluciones conserva su nombre y sus secciones', 'Soluciones' in s[0] and s[1], s)
+    ok('Sin errores de JavaScript (Impacto V7)', not errs, errs)
+    await ctx.close()
+
+
+async def configura_v7(b):
+    ctx = await contexto(b, perfil={'tipo': 'nuevo', 'industria': 'alto-valor', 'estado': 'Puebla', 'fecha': '2026-12-01'})
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    dialogos = []
+    pg.on('dialog', lambda d: (dialogos.append(d.message), asyncio.ensure_future(d.dismiss())))
+    await pg.goto(f'{BASE}/soluciones.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+    hero = await pg.evaluate("[...document.querySelectorAll('main a')].slice(0, 4).map(a => [a.textContent.trim(), a.getAttribute('href')])")
+    ok('V7 · Soluciones: «Configura tu solución» visible desde la portada', ['Configura tu solución', '#configura'] in hero, hero)
+    await pg.click('a[href="#configura"]'); await pg.wait_for_timeout(900)
+    d = await pg.evaluate("""(() => { const r = document.querySelector('[data-configura]');
+      return { sel: r.dataset.seleccion, nota: r.querySelector('[data-cfg-nota]').textContent, equipos: r.querySelectorAll('[data-cfg-id]').length,
+        riesgos: r.querySelectorAll('[data-cfg-riesgos] li').length, cont: r.querySelector('[data-cfg-continuar]').getAttribute('href'),
+        sol: r.querySelector('[data-cfg-solicitar]').getAttribute('href'), iframe: document.querySelectorAll('iframe').length,
+        visible: r.getBoundingClientRect().top < innerHeight } })()""")
+    ok('V7 · Configurador en Soluciones con el catálogo del cotizador (5 equipos) y kit de la operación preseleccionado', d['equipos'] == 5 and d['sel'] == 'hibrido,backup' and 'Carga de alto valor' in d['nota'], d)
+    ok('V7 · Sin iframe: el primer paso vive en la página y enlaza al configurador 3D con la selección', d['iframe'] == 0 and d['cont'] == 'cotizador.html?productos=hibrido,backup' and d['sol'].endswith('#solicitar') and d['riesgos'] > 0, d)
+    await pg.screenshot(path=OUT + 'v7_configura_1440.jpg', type='jpeg', quality=80)
+    # Vaciar la selección: acciones inactivas y sin navegación
+    for i in ('hibrido', 'backup'):
+        await pg.click(f'[data-cfg-id="{i}"]'); await pg.wait_for_timeout(150)
+    v = await pg.evaluate("(() => { const c = document.querySelector('[data-cfg-continuar]'); return [c.getAttribute('aria-disabled'), c.classList.contains('is-inactivo'), document.querySelector('[data-configura]').dataset.seleccion] })()")
+    url0 = pg.url
+    await pg.click('[data-cfg-continuar]', force=True); await pg.wait_for_timeout(500)
+    ok('V7 · Sin equipos elegidos, las acciones quedan inactivas (sin enlace roto)', v[0] == 'true' and v[1] and v[2] == '' and pg.url == url0, [v, pg.url])
+    for i in ('track', 'maxcam'):
+        await pg.click(f'[data-cfg-id="{i}"]'); await pg.wait_for_timeout(150)
+    await pg.click('[data-cfg-continuar]'); await pg.wait_for_load_state('load'); await pg.wait_for_timeout(2500)
+    c = await pg.evaluate("[location.pathname.split('/').pop() + location.search, [...document.querySelectorAll('.product-toggle-card.selected')].map(c => c.dataset.prod)]")
+    ok('V7 · «Continuar en el configurador 3D» abre cotizador.html con los mismos equipos seleccionados', c[0].startswith('cotizador.html?productos=') and sorted(c[1]) == ['maxcam', 'track'], c)
+    # Formulario de solicitud de acceso: confirmación en pantalla, sin alert() y con etiquetas accesibles
+    await pg.goto(f'{BASE}/soluciones.html#solicitar-demo', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+    lab = await pg.evaluate("[...document.querySelectorAll('[data-sol-form] select, [data-sol-form] input, [data-sol-form] textarea')].map(e => !!(e.labels?.length || e.getAttribute('aria-label')))")
+    ok('V7 · Formulario de acceso con nombre accesible en cada campo', lab and all(lab), lab)
+    await pg.evaluate("selectSolutionOption('Enlace Freightliner OEM')"); await pg.wait_for_timeout(400)
+    await pg.fill('[data-sol-form] input[type=text]', 'Prueba Flotas SA'); await pg.fill('[data-sol-form] input[type=email]', 'prueba@ejemplo.com')
+    await pg.click('[data-sol-form] button[type=submit]'); await pg.wait_for_timeout(500)
+    conf = await pg.evaluate("[document.querySelector('[data-sol-form]').hidden, document.querySelector('[data-sol-confirmacion]').hidden, document.activeElement?.hasAttribute('data-sol-confirmacion')]")
+    ok('V7 · Enviar la solicitud muestra una confirmación en pantalla (sin alert del navegador)', conf == [True, False, True] and not dialogos, [conf, dialogos])
+    await pg.evaluate("selectSolutionOption('Web Service Genérico')"); await pg.wait_for_timeout(300)
+    rev = await pg.evaluate("[document.querySelector('[data-sol-form]').hidden, document.getElementById('ws-type-select').value]")
+    ok('V7 · Otro «Solicitar…» vuelve a mostrar el formulario con la opción elegida', rev == [False, 'Web Service Genérico'], rev)
+    ok('Sin errores de JavaScript (configurador en Soluciones V7)', not errs, errs)
+    await ctx.close()
+
+
+async def ctas_v7(b):
+    """Auditoría de llamados a la acción: destino real, sin botones vacíos y estados consistentes."""
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    malos = {}
+    for n in ('soluciones', 'index', 'productos', 'industrias', 'nosotros', 'cotizador'):
+        await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+        r = await pg.evaluate("""(() => {
+          const sinDestino = [...document.querySelectorAll('main a, #global-header a, footer a')].filter(a => { const h = a.getAttribute('href'); return !h || h === '#' || h.startsWith('javascript:') }).map(a => a.textContent.trim().slice(0, 40));
+          const sinNombre = [...document.querySelectorAll('main a, main button')].filter(e => e.offsetParent && !(e.textContent.trim() || e.getAttribute('aria-label') || e.getAttribute('title') || e.querySelector('img[alt]'))).map(e => e.outerHTML.slice(0, 80));
+          const enlaces = [...new Set([...document.querySelectorAll('main a[href], #global-header a[href], footer a[href]')].map(a => a.getAttribute('href')).filter(h => !/^(https?:|mailto:|tel:)/.test(h)))];
+          return { sinDestino, sinNombre, enlaces } })()""")
+        rotos = []
+        for h in r['enlaces']:
+            ruta, _, ancla = h.partition('#'); ruta = ruta.split('?')[0].lstrip('./') or f'{n}.html'
+            if not os.path.exists(REPO + 'dist/' + ruta): rotos.append(h); continue
+            if ancla and ancla not in ('solicitar',) and f'id="{ancla}"' not in open(REPO + 'dist/' + ruta, encoding='utf-8').read(): rotos.append(h)
+        if r['sinDestino'] or r['sinNombre'] or rotos: malos[n] = {'sinDestino': r['sinDestino'], 'sinNombre': r['sinNombre'], 'rotos': rotos}
+    ok('V7 · CTA: enlaces con destino existente (archivo y ancla), sin «#» vacíos ni botones sin nombre en 6 páginas', not malos, malos)
+    await pg.goto(f'{BASE}/soluciones.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
+    acc = await pg.evaluate("[...document.querySelectorAll('main button')].filter(b => !(b.type === 'submit' || b.getAttribute('onclick') || Object.keys(b.dataset).length || b.closest('[data-configura]'))).map(b => b.outerHTML.slice(0, 90))")
+    ok('V7 · Soluciones: cada botón tiene una acción (onclick, envío o comportamiento declarado)', not acc, acc)
+    foco = await pg.evaluate("""(() => { const s = [...document.styleSheets].flatMap(x => { try { return [...x.cssRules] } catch { return [] } }).map(r => r.selectorText || '');
+      return ['.s-btn:focus-visible', '.cfg7-equipo:focus-visible'].map(k => s.some(t => t.includes(k))) })()""")
+    ok('V7 · Estados de foco visibles en los botones del sistema y del configurador', all(foco), foco)
+    ok('Sin errores de JavaScript (CTA V7)', not errs, errs)
+    await ctx.close()
+
+
+async def industria_v7(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/productos.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+    t = await pg.evaluate("[document.querySelector('#global-header [data-ania-industria]')?.textContent.trim(), !!document.querySelector('#mega-industrias')]")
+    ok('V7 · «Dime qué industria eres» sustituye al menú Industrias en el encabezado', t == ['Dime qué industria eres', False], t)
+    await pg.click('#global-header [data-ania-industria]'); await pg.wait_for_timeout(700)
+    d = await pg.evaluate("""(() => ({ abierto: document.getElementById('ania-chat-panel').classList.contains('open'),
+      ultimo: [...document.querySelectorAll('.ania-msgs .ania-m.bot')].pop()?.textContent,
+      opciones: [...document.querySelectorAll('.aiq-opciones:last-of-type .aiq-opcion')].map(b => b.textContent), formularios: document.querySelectorAll('.ania-msgs form').length }))()""")
+    ok('V7 · Ania se abre sola y pregunta por la operación (conversación, no formulario)', d['abierto'] and d['ultimo'].startswith('¡Claro! Cuéntame, ¿en qué tipo de operación trabajas?') and d['formularios'] == 0, d['ultimo'])
+    ok('V7 · Opciones: las 8 industrias publicadas en industrias.html y «Otra operación»', len(d['opciones']) == 9 and 'Carga de alto valor' in d['opciones'] and d['opciones'][-1] == 'Otra operación', d['opciones'])
+    await pg.click('.aiq-opcion[data-valor="reparto"]'); await pg.wait_for_timeout(500)
+    retos = await pg.evaluate("[...document.querySelectorAll('.aiq-opciones:last-of-type .aiq-opcion')].map(b => b.textContent)")
+    ok('V7 · Ania pregunta por el reto principal con los retos de esa operación', retos[:4] == ['Confirmar que se visitó a cada cliente', 'Desvíos y paradas no autorizadas', 'Tiempos muertos en carga y descarga', 'Golpes y manejo brusco en ciudad'], retos)
+    await pg.click('.aiq-opciones:last-of-type .aiq-opcion[data-valor="1"]'); await pg.wait_for_timeout(600)
+    r = await pg.evaluate("""(() => ({ tarjeta: document.querySelector('.aiq-tarjeta')?.innerText || '',
+      acciones: [...document.querySelectorAll('.aiq-opciones--acciones a')].map(a => [a.textContent, a.getAttribute('href')]) }))()""")
+    ok('V7 · Recomendación con soluciones de MOTUM y equipos que existen en el catálogo', 'Rutas y geocercas' in r['tarjeta'] and 'Motum Track' in r['tarjeta'], r['tarjeta'][:200])
+    esperadas = [['Ver la solución para mi industria', './industrias.html#reparto'], ['Equipos para mi operación', './productos.html?operacion=reparto'], ['Configurar y cotizar', './cotizador.html?productos=track,maxcam'], ['Solicitar una demostración', './cotizador.html#solicitar']]
+    ok('V7 · Siguiente acción: solución, equipos, configurar/cotizar y demostración', r['acciones'] == esperadas, r['acciones'])
+    await pg.screenshot(path=OUT + 'v7_industria_chat_1440.jpg', type='jpeg', quality=80)
+    # Texto libre: palabras clave, sin simular un modelo de IA
+    await pg.click('.aiq-opcion--suave'); await pg.wait_for_timeout(300)
+    await pg.fill('.ania-in', 'movemos carga refrigerada'); await pg.press('.ania-in', 'Enter'); await pg.wait_for_timeout(900)
+    lib = await pg.evaluate("[...document.querySelectorAll('.ania-msgs .ania-m.bot')].pop()?.textContent")
+    ok('V7 · Si el visitante escribe, Ania reconoce la industria por palabras clave y sigue el recorrido', lib.startswith('Entendido: Refrigerado.'), lib)
+    await pg.click('#global-header [data-ania-industria]'); await pg.wait_for_timeout(500)
+    await pg.fill('.ania-in', 'xyz'); await pg.press('.ania-in', 'Enter'); await pg.wait_for_timeout(900)
+    nada = await pg.evaluate("[[...document.querySelectorAll('.ania-msgs .ania-m.bot')].pop()?.textContent, document.querySelectorAll('.aiq-opciones:last-of-type .aiq-opcion:enabled').length]")
+    ok('V7 · Respuesta no reconocida: Ania lo dice con claridad y vuelve a ofrecer las industrias (sin inventar)', nada[0].startswith('No identifiqué tu industria') and nada[1] == 9, nada)
+    ok('Sin errores de JavaScript (Dime qué industria eres V7)', not errs, errs)
+    await ctx.close()
+    # Móvil: desde el menú lateral, se cierra el menú y abre el chat
+    ctx = await contexto(b, 390, 844)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1300)
+    await pg.click('#mobile-menu-btn'); await pg.wait_for_timeout(500)
+    await pg.screenshot(path=OUT + 'v7_menu_movil_390.jpg', type='jpeg', quality=80)
+    await pg.click('#nav-drawer [data-ania-industria]'); await pg.wait_for_timeout(800)
+    m = await pg.evaluate("[document.getElementById('nav-drawer').classList.contains('open'), document.getElementById('ania-chat-panel').classList.contains('open'), document.querySelectorAll('.aiq-opcion').length, document.documentElement.scrollWidth - innerWidth]")
+    ok('V7 · Móvil: el acceso cierra el menú y abre la conversación guiada sin desbordes', m == [False, True, 9, 0], m)
+    await pg.screenshot(path=OUT + 'v7_industria_chat_390.jpg', type='jpeg', quality=80)
+    # Industrias sigue disponible por enlaces secundarios
+    sec = await pg.evaluate("[...document.querySelectorAll('footer a[href=\"industrias.html\"], #mega-empresa a[href=\"industrias.html\"]')].length")
+    ok('V7 · industrias.html sigue enlazada (pie de página y menú Nosotros)', sec >= 2, sec)
+    await ctx.close()
+    # En la pestaña de Ania el acceso del encabezado también funciona, sin tocar su contenido
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/ania.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+    await pg.click('#global-header [data-ania-industria]'); await pg.wait_for_timeout(700)
+    a = await pg.evaluate("[document.getElementById('ania-chat-panel')?.classList.contains('open'), document.querySelectorAll('.aiq-opcion').length]")
+    ok('V7 · En ania.html el acceso del encabezado abre el mismo chat guiado', a == [True, 9], a)
+    ok('Sin errores de JavaScript (ania.html con el acceso V7)', not errs, errs)
+    await ctx.close()
+
+
+async def nosotros_v7(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    for w, h in ((1440, 900), (390, 844)):
+        await pg.set_viewport_size({'width': w, 'height': h})
+        await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+        d = await pg.evaluate("[document.querySelectorAll('h1').length, document.querySelector('h1').textContent.trim(), document.querySelector('.about-hero-lema')?.textContent.trim(), location.pathname.split('/').pop(), document.documentElement.scrollWidth - innerWidth]")
+        ok(f'[{w}] V7 · Nosotros: un solo h1 «Somos MOTUM», con el lema institucional y la misma URL', d[:2] == [1, 'Somos MOTUM'] and d[2].startswith('Transformamos cada kilómetro') and d[3] == 'nosotros.html' and d[4] == 0, d)
+        await pg.screenshot(path=OUT + f'v7_nosotros_{w}.jpg', type='jpeg', quality=78)
+    ok('Sin errores de JavaScript (Nosotros V7)', not errs, errs)
+    await ctx.close()
+
+
+async def daimler_v7(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
+    i = await pg.evaluate("(async () => { const im = [...document.querySelectorAll('.h-logos img')].find(x => x.alt === 'DAIMLER'); if (!im) return null; im.loading = 'eager'; try { await im.decode() } catch {} return [im.getAttribute('src'), im.complete && im.naturalWidth > 0] })()")
+    ok('V7 · Inicio: DAIMLER con su logotipo oficial (logo-daimler-truck.png) en Socios y aliados', i and i[0].endswith('logo-daimler-truck.png') and i[1], i)
+    await pg.locator('.h-logos').scroll_into_view_if_needed(); await pg.wait_for_timeout(400)
+    await pg.locator('.h-logos').screenshot(path=OUT + 'v7_daimler_inicio.jpg', type='jpeg', quality=82)
+    await pg.goto(f'{BASE}/socios.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+    await pg.evaluate("Promise.all([...document.querySelectorAll('img')].filter(x => /logo-(daimler|freightliner)/.test(x.src)).map(x => { x.loading = 'eager'; return x.decode().catch(() => {}) }))")
+    s = await pg.evaluate("""(() => ({ logos: [...document.querySelectorAll('img')].filter(x => /logo-(daimler|freightliner)/.test(x.src)).map(x => [x.alt, x.src.split('/').pop(), x.complete && x.naturalWidth > 0]),
+      ids: ['socio-freightliner'].every(i => document.getElementById(i)), efl: document.body.innerText.includes('Enlace Freightliner') }))()""")
+    ok('V7 · Socios: la alianza se presenta como DAIMLER con su logotipo; sin el logotipo de Freightliner', s['logos'] and all(l[0] == 'DAIMLER' and l[1] == 'logo-daimler-truck.png' and l[2] for l in s['logos']), s['logos'])
+    ok('V7 · Se conservan «Enlace Freightliner» (producto) y los identificadores/rutas existentes', s['ids'] and s['efl'], s)
+    await pg.locator('#socio-freightliner').scroll_into_view_if_needed(); await pg.wait_for_timeout(600)
+    await pg.locator('#socio-freightliner').screenshot(path=OUT + 'v7_daimler_socios.jpg', type='jpeg', quality=82)
+    viejos = [f for f in os.listdir(REPO + 'dist') if f.endswith('.html') and 'logo-freightliner' in open(REPO + 'dist/' + f, encoding='utf-8').read()]
+    ok('V7 · Ninguna página usa el logotipo de Freightliner para la alianza', not viejos, viejos)
+    await pg.goto(f'{BASE}/productos.html#enlace-freightliner', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+    p = await pg.evaluate("[!!document.getElementById('enlace-freightliner'), document.querySelector('#enlace-freightliner h2')?.textContent.trim(), !!document.querySelector('#global-header a[href=\"productos.html#enlace-freightliner\"]')]")
+    ok('V7 · Productos: «Enlace Freightliner» intacto (nombre, ruta e identificador)', p == [True, 'Enlace Freightliner', True], p)
+    ok('Sin errores de JavaScript (DAIMLER V7)', not errs, errs)
+    await ctx.close()
+
+
+async def responsive_v7(b):
+    """Encabezado y nuevas piezas en escritorio, laptop, tablet y móvil."""
+    fallos = {}
+    for w, h in ((1920, 1080), (1440, 900), (1366, 768), (1181, 800), (1024, 768), (768, 1024), (390, 844), (360, 740)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page()
+        await pg.goto(f'{BASE}/soluciones.html#configura', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1300)
+        r = await pg.evaluate("""(() => { const els = [...document.querySelectorAll('#main-menu .nav-list > li, .header-actions > *')].filter(e => e.offsetParent && innerWidth > 1180);
+          const rs = els.map(e => e.getBoundingClientRect()); let cruces = 0;
+          for (let i = 1; i < rs.length; i++) if (rs[i].left < rs[i - 1].right - 1 && Math.abs(rs[i].top - rs[i - 1].top) < 5) cruces++;
+          const cfg = document.querySelector('[data-configura]').getBoundingClientRect();
+          return [document.documentElement.scrollWidth - innerWidth, cruces, document.querySelector('header').getBoundingClientRect().height < 100, cfg.right <= innerWidth + 1] })()""")
+        if r != [0, 0, True, True]: fallos[w] = r
+        await pg.screenshot(path=OUT + f'v7_configura_{w}.jpg', type='jpeg', quality=70)
+        await ctx.close()
+    ok('V7 · Encabezado sin cruces y «Configura tu solución» sin desbordes en 8 resoluciones (360–1920)', not fallos, fallos)
+
+
 async def main():
     if not os.environ.get('SOLO'): ania_intacta()
     async with async_playwright() as p:
@@ -853,7 +1164,9 @@ async def main():
         for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (audio, ()),
                      (portada, ()), (portada, (390, 844)), (portada_v5, ()), (sin_webgl, ()), (paginas, ()), (productos_v5, ()), (soporte_v5, ()),
                      (institucional_v5, ()), (nomenclatura, ()), (contenidos, ()), (historia_nosotros, ()),
-                     (industrias_v6, ()), (soporte_v6, ()), (soporte_navegacion_v6, ()), (video_remoto, ()), (inicio_v6, ()), (responsive_v6, ())):
+                     (industrias_v6, ()), (soporte_v6, ()), (soporte_navegacion_v6, ()), (video_remoto, ()), (inicio_v6, ()), (responsive_v6, ()),
+                     (indicadores_v7, ()), (voz_barras_v7, ()), (impacto_v7, ()), (configura_v7, ()), (ctas_v7, ()), (industria_v7, ()),
+                     (nosotros_v7, ()), (daimler_v7, ()), (responsive_v7, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:

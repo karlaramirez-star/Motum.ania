@@ -212,7 +212,7 @@ void main(){
 }`;
 
 /* ----------------------------- Escena ----------------------------- */
-export function crearEscenaBienvenida({ contenedor, ancla, ventana = null, modo = 'completo', onFase = () => {}, nucleoVoz = false } = {}) {
+export function crearEscenaBienvenida({ contenedor, ancla, ventana = null, modo = 'completo', onFase = () => {}, nucleoVoz = false, conPresencia = true } = {}) {
   const movil = () => contenedor.clientWidth < 760;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -263,6 +263,9 @@ export function crearEscenaBienvenida({ contenedor, ancla, ventana = null, modo 
   // ---- Presencia: aura trasera, núcleo, órbita y capa delantera ----
   const presencia = new THREE.Group();
   escena.add(presencia);
+  // V7: la bienvenida muestra las barras de voz oficiales (src/js/bienvenida/barras-voz.js) en lugar de la esfera;
+  // las partículas se conservan. Este módulo solo lo usa la bienvenida (ania.html no lo importa).
+  presencia.visible = conPresencia;
   const ESC_AURA = 3.3; // alcanza el anillo de avance (r = 2.95)
   const uniformesPeso = () => Object.fromEntries(['wR', 'wA', 'wE', 'wP', 'wH', 'wAl', 'wX'].map((k) => [k, { value: 0 }]));
   const uA = { uVoz: { value: nucleoVoz ? 1 : 0 }, uEsc: { value: ESC_AURA }, uT: { value: 0 }, uNivel: { value: 0 }, uResp: { value: 0 }, uLatido: { value: 0 }, uExitoP: { value: 0 }, uOpac: { value: 0 }, ...uniformesPeso() };

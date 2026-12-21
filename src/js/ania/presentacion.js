@@ -338,6 +338,9 @@ export function montarVozBienvenida(raiz, cfg, { onNivel, onBandas, onEspectro, 
       fuente.connect(analizador);
       caja.dataset.analisis = 'si';
       onAnalisis?.(true);
+      // V7: si el audio ya sonaba (reproducción automática o contexto reanudado), la medición empieza aquí;
+      // antes el evento "playing" llegaba sin analizador y la voz no movía la visualización.
+      if (!medio.paused && !medio.ended) medir();
     } catch {
       sinWebAudio = true;
       caja.dataset.analisis = 'no';
