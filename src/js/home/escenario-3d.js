@@ -7,10 +7,14 @@
  * - Efectos conceptuales: geocerca, pulso de alerta (ámbar), señal de comando y carriles ADAS.
  *   Son representaciones visuales: no están conectadas a ninguna unidad real.
  * - Se pausa fuera de pantalla o con la pestaña oculta y libera la memoria de WebGL al destruirse.
+ * - V8: en «02 · Conectividad» se muestra el tractocamión real del modelo entregado por MOTUM
+ *   (tracto-conectividad.js). Se descarga una sola vez en segundo plano y se funde con la composición
+ *   procedural al entrar y salir del capítulo; los demás capítulos conservan sus modelos.
  */
 import * as THREE from 'three';
 import { crearEstudio } from '../3d/estudio.js';
 import { COMPOSICIONES, liberar } from '../3d/vehiculos.js';
+import { crearTractoConectividad } from './tracto-conectividad.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const suave = (t) => t * t * (3 - 2 * t);
@@ -44,12 +48,49 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
   const raizVehiculo = new THREE.Group();
   escena.add(raizVehiculo);
 
+  /* ---------------- V8 · Tractocamión real de «02 · Conectividad» ---------------- */
+  // Defensa delantera en la misma posición que la composición base: la pose del capítulo 2 lo encuadra completo
+  const tracto = crearTractoConectividad({ frente: FRENTE_BASE });
+  raizVehiculo.add(tracto.grupo);
+  const POSE_CONECTIVIDAD = { ...POSES[1], pos: new THREE.Vector3(...POSES[1].pos), mira: new THREE.Vector3(...POSES[1].mira) };
+  let presencia = 0;      // 0 = composición procedural, 1 = tractocamión real
+  let poseReal = 0;       // la pose del capítulo 2 pasa a la del tractocamión real cuando está listo
+  let materialesVehiculo = [];
+  function fundirVehiculo(a) {
+    vehiculo.visible = a > 0.002;
+    for (const x of materialesVehiculo) {
+      if (a >= 0.998) { x.m.transparent = x.transparente; x.m.opacity = x.opacidad; x.m.depthWrite = x.escritura; }
+      else { x.m.transparent = true; x.m.opacity = x.opacidad * a; x.m.depthWrite = x.escritura && a > 0.35; }
+    }
+  }
+  // Presencia objetivo según la posición continua del recorrido (t): entra al acercarse al capítulo 2 y sale
+  // al avanzar al 3, durante el movimiento de cámara (nunca con un corte)
+  const mascaraConectividad = (t) => suave(limitar((t - 0.45) / 0.4)) * (1 - suave(limitar((t - 1.15) / 0.4)));
+  const anclasActivas = () => (presencia > 0.5 ? tracto.anclas : vehiculo.userData.anclas);
+  let fuenteAnclas = null;
+  function marcarAnclas() {
+    const a = anclasActivas();
+    if (fuenteAnclas === a) return;
+    fuenteAnclas = a;
+    // Las anotaciones sin ancla en la composición visible se ocultan (por ejemplo, sin remolque)
+    capa.querySelectorAll('[data-ancla]').forEach((el) => el.classList.toggle('sin-ancla', !a[el.dataset.ancla]));
+    capa.querySelectorAll('[data-linea="remolque"]').forEach((el) => el.classList.toggle('sin-ancla', !a.remolque));
+  }
+
   function componer(clave) {
     if (!COMPOSICIONES[clave] || vehiculo?.userData.clave === clave) return;
-    if (vehiculo) { raizVehiculo.remove(vehiculo); liberar(vehiculo); }
+    if (vehiculo) { fundirVehiculo(1); raizVehiculo.remove(vehiculo); liberar(vehiculo); }
     vehiculo = COMPOSICIONES[clave]();
     vehiculo.userData.clave = clave;
     raizVehiculo.add(vehiculo);
+    materialesVehiculo = [];
+    vehiculo.traverse((o) => {
+      if (!o.isMesh) return;
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+        if (!materialesVehiculo.some((x) => x.m === m)) materialesVehiculo.push({ m, transparente: m.transparent, opacidad: m.opacity, escritura: m.depthWrite });
+      });
+    });
+    fundirVehiculo(1 - presencia);
     const caja = new THREE.Box3().setFromObject(vehiculo);
     info = { frente: caja.max.x, cola: caja.min.x };
     const largo = info.frente - info.cola;
@@ -66,9 +107,8 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
       }
       return { ...k, pos, mira };
     });
-    // Las anotaciones sin ancla en esta composición se ocultan (por ejemplo, sin remolque)
-    capa.querySelectorAll('[data-ancla]').forEach((el) => el.classList.toggle('sin-ancla', !vehiculo.userData.anclas[el.dataset.ancla]));
-    capa.querySelectorAll('[data-linea="remolque"]').forEach((el) => el.classList.toggle('sin-ancla', !vehiculo.userData.anclas.remolque));
+    fuenteAnclas = null;
+    marcarAnclas();
     centro.set((info.frente + info.cola) / 2, 0, 0);
     sucio = true;
   }
@@ -116,11 +156,21 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
   const camPos = new THREE.Vector3(), camMira = new THREE.Vector3();
   let fovBase = 30, off = 0;
 
+  const pose1 = { pos: new THREE.Vector3(), mira: new THREE.Vector3(), fov: 30, off: 0 };
+  const poseDe = (k) => {
+    if (k !== 1 || poseReal <= 0) return poses[k];
+    const p = poses[1], r = POSE_CONECTIVIDAD;
+    pose1.pos.lerpVectors(p.pos, r.pos, poseReal);
+    pose1.mira.lerpVectors(p.mira, r.mira, poseReal);
+    pose1.fov = lerp(p.fov, r.fov, poseReal);
+    pose1.off = lerp(p.off, r.off, poseReal);
+    return pose1;
+  };
   function pose(t) {
     const i = Math.min(poses.length - 1, Math.floor(t));
     const j = Math.min(poses.length - 1, i + 1);
     const f = suave(limitar(t - i));
-    const a = poses[i], b = poses[j];
+    const a = poseDe(i), b = poseDe(j);
     camPos.lerpVectors(a.pos, b.pos, f);
     camMira.lerpVectors(a.mira, b.mira, f);
     fovBase = lerp(a.fov, b.fov, f);
@@ -153,7 +203,7 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
   const pantalla = {};
 
   function proyectar(nombre, W, H) {
-    const a = vehiculo.userData.anclas[nombre];
+    const a = anclasActivas()[nombre];
     if (!a) return null;
     a.getWorldPosition(v);
     v.project(camara);
@@ -206,6 +256,18 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     const avance = velocidad * 11 * dt; // m/s simulados para el movimiento visual
     est.avanzarCamino(avance / 24);
     vehiculo.userData.ruedas.forEach((r) => { r.rotation.z -= avance / r.userData.radio; });
+
+    // V8 · Tractocamión real: se descarga al empezar el recorrido y se funde en «02 · Conectividad»
+    if (tracto.estado === 'pendiente' && (d.t > 0.12 || reloj > 4)) tracto.cargar().then(() => { sucio = true; arrancar(); });
+    const objetivoReal = tracto.listo ? mascaraConectividad(d.t) : 0;
+    const k = reducido ? 1 : 1 - Math.exp(-dt * 5);
+    presencia = Math.abs(objetivoReal - presencia) < 0.002 ? objetivoReal : lerp(presencia, objetivoReal, k);
+    poseReal = tracto.listo ? (reducido ? 1 : lerp(poseReal, 1, 1 - Math.exp(-dt * 2.5))) : 0;
+    if (presencia > 0 && presencia < 1) sucio = true; // sigue dibujando hasta terminar la transición
+    tracto.fundir(presencia);
+    fundirVehiculo(1 - presencia);
+    marcarAnclas();
+    if (presencia > 0) tracto.ruedas.forEach((r) => { r.rotation.z -= avance / r.userData.radio; });
 
     // Efectos
     const conGeocerca = d.cap === 2 || (d.cap === 3 && d.paso >= 5);
@@ -276,6 +338,24 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     actualizar(estado) { destino = { ...estado }; sucio = true; arrancar(); },
     componer(clave) { componer(clave); arrancar(); },
     tiempo: () => reloj,
+    // Diagnóstico (pruebas): estado del tractocamión de Conectividad y qué composición se ve
+    conectividad: () => {
+      const W = capa.clientWidth, H = capa.clientHeight;
+      const enPantalla = (p) => { const q = p.clone().project(camara); return { x: (q.x * 0.5 + 0.5) * W, y: (-q.y * 0.5 + 0.5) * H }; };
+      let caja = null;
+      const anclasPx = {};
+      if (tracto.listo) {
+        const b = new THREE.Box3().setFromObject(tracto.grupo.children[0], true);
+        const esquinas = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => enPantalla(new THREE.Vector3(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z)));
+        caja = { x0: Math.min(...esquinas.map((e) => e.x)), x1: Math.max(...esquinas.map((e) => e.x)), y0: Math.min(...esquinas.map((e) => e.y)), y1: Math.max(...esquinas.map((e) => e.y)) };
+        Object.entries(tracto.anclas).forEach(([n, o]) => { anclasPx[n] = enPantalla(o.getWorldPosition(new THREE.Vector3())); });
+      }
+      return {
+        estado: tracto.estado, presencia, poseReal, procedural: vehiculo.visible, real: tracto.grupo.visible,
+        anclas: Object.keys(tracto.anclas), ruedas: tracto.ruedas.length, giroRueda: tracto.ruedas[0]?.rotation.z ?? null,
+        medidas: tracto.medidas, caja, anclasPx, memoria: { ...renderer.info.memory },
+      };
+    },
     // Para capturas y pruebas: dibuja un cuadro sincrónico
     dibujar(dt = 0.016) { paso(dt); est.render(); actualizarCapa(); },
     destruir() {
@@ -284,6 +364,7 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
       io.disconnect();
       removeEventListener('resize', alRedimensionar);
       if (vehiculo) liberar(vehiculo);
+      tracto.destruir();
       efectos.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
       est.destruir();
     },

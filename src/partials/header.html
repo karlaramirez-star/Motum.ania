@@ -117,13 +117,64 @@
             </div>
           </li>
 
-          <!-- V7 · INDUSTRIAS: en lugar del menú, Ania pregunta por la operación y guía la recomendación
-               (src/js/industria/conversacion.js). industrias.html sigue disponible desde la conversación,
-               Soluciones, Nosotros y el pie de página. -->
-          <li class="nav-group nav-group--single nav-group--industria" data-nav-group="industrias.html">
-            <button type="button" class="nav-industria" data-ania-industria aria-controls="ania-chat-panel">
-              <span class="nav-industria__punto" aria-hidden="true"></span>Dime qué industria eres
+          <!-- INDUSTRIAS (V8: se recupera el menú desplegable previo al PR #9): por tipo de operación -->
+          <li class="nav-group" data-nav-group="industrias.html">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-industrias">
+              Industrias
+              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
             </button>
+            <div class="mega" id="mega-industrias">
+              <div class="mega-inner">
+                <div class="mega-col">
+                  <p class="mega-label">Por tipo de operación</p>
+                  <a class="mega-link" href="industrias.html#autotransporte-federal">
+                    <span class="mega-icon"><i data-lucide="truck"></i></span>
+                    <span><strong>Autotransporte federal</strong><small>Seguridad patrimonial, telemática y remolques.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#reparto">
+                    <span class="mega-icon"><i data-lucide="package"></i></span>
+                    <span><strong>Reparto y última milla</strong><small>Rutas, tiempos y control de entregas.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#refrigerado">
+                    <span class="mega-icon"><i data-lucide="snowflake"></i></span>
+                    <span><strong>Refrigerado</strong><small>Cadena de frío, sensores y temperatura.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#alto-valor">
+                    <span class="mega-icon"><i data-lucide="shield"></i></span>
+                    <span><strong>Carga de alto valor</strong><small>Satelital, redundancia y protocolos de reacción.</small></span>
+                  </a>
+                </div>
+                <div class="mega-col">
+                  <p class="mega-label mega-label--spacer" aria-hidden="true">&nbsp;</p>
+                  <a class="mega-link" href="industrias.html#flota-mixta">
+                    <span class="mega-icon"><i data-lucide="layers"></i></span>
+                    <span><strong>Flota mixta</strong><small>Proveedores integrados con MotumCloud.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#construccion">
+                    <span class="mega-icon"><i data-lucide="hard-hat"></i></span>
+                    <span><strong>Construcción</strong><small>Activos localizados y utilización de unidades.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#pasajeros">
+                    <span class="mega-icon"><i data-lucide="bus"></i></span>
+                    <span><strong>Transporte de pasajeros</strong><small>Localización, seguridad y conducción.</small></span>
+                  </a>
+                  <a class="mega-link" href="industrias.html#utilitarios">
+                    <span class="mega-icon"><i data-lucide="wrench"></i></span>
+                    <span><strong>Utilitarios y servicios</strong><small>Utilización, rutas y mantenimiento.</small></span>
+                  </a>
+                  <a class="mega-link mega-link--all" href="industrias.html">
+                    Ver todas las industrias <i data-lucide="arrow-right"></i>
+                  </a>
+                </div>
+                <!-- Abre la bienvenida existente en el paso de industria, con las demás respuestas precargadas -->
+                <button type="button" class="mega-feature mega-feature--operacion" data-welcome-open="industria">
+                  <span class="mega-feature__eyebrow">Tu recorrido</span>
+                  <strong class="mega-feature__title">Cambiar mi industria</strong>
+                  <span class="mega-feature__text">Actualiza tu industria y personalizamos tu recorrido en MOTUM</span>
+                  <span class="mega-feature__cta">Cambiar mi industria <i data-lucide="arrow-right"></i></span>
+                </button>
+              </div>
+            </div>
           </li>
 
           <!-- NOSOTROS (antes «Empresa»): quiénes somos, innovación, recursos y alianzas -->

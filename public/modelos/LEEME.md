@@ -1,4 +1,52 @@
-# Modelos 3D del Configurador MOTUM
+# Modelos 3D de MOTUM
+
+| Archivo | Dónde se usa | Origen |
+|---|---|---|
+| `tracto-conectividad.glb` | Inicio, capítulo «02 · Conectividad» del recorrido 3D (V8) | ZIP «Modelo_3D_tracto_con_remolque» entregado por MOTUM |
+| `cascadia-provisional.glb` + `modelo.json` | Configurador 3D (`cotizador.html`) | Modelo provisional (ver abajo) |
+
+## `tracto-conectividad.glb` (Inicio · 02 · Conectividad)
+
+Tractocamión con dormitorio y semirremolque refrigerado, del ZIP entregado para la V8. El ZIP trae el mismo
+modelo en tres formatos: `tracto_con_remolque.glb` (5.2 MB), `tracto_con_remolque_OBJ/` (OBJ + MTL) y
+`tracto_con_remolque.stl`. Se usó el GLB, que conserva los 13 objetos y sus 25 materiales.
+
+**Inspección del original:** conjunto completo (tractocamión + remolque), 345,252 triángulos, 23.7 m de largo,
+frente hacia −X, Y arriba, piso en y = 0. Convertido desde FBX: sin normales, sin UV ni texturas, materiales de
+color con metal/rugosidad genéricos (0.2/0.8) y nombres de objeto genéricos (`Base_xx`). Las llantas están en
+una sola malla: 18 ruedas en cinco ejes, una llanta de refacción bajo la caja y dos piezas pequeñas detrás de la cabina.
+
+**Preparación para web** (`scripts/modelo-conectividad/preparar.mjs`), sin reducir triángulos:
+
+- Orientación: frente hacia +X, defensa delantera en x = 0, piso en y = 0 y centro lateral en z = 0.
+- Escala uniforme a 22.5 m de largo, el largo de la composición del recorrido; las proporciones se conservan.
+- Normales con aristas definidas (pliegue de 40°). En los paneles planos de la caja, las normales casi alineadas se enderezan para que la lámina no se vea arrugada.
+- Ruedas separadas por eje (`rueda_eje_1` … `rueda_eje_5`), con pivote en el eje para girar con el movimiento.
+- Materiales PBR conservando el color original de cada material:
+  - pintura con barniz (`KHR_materials_clearcoat`);
+  - cromo y espejo metálicos;
+  - aluminio en rines;
+  - caucho rugoso;
+  - cristal translúcido;
+  - calaveras con leve emisión.
+- Anclas sobre la geometría real, por trazado de rayos: `ancla_motor`, `ancla_antena`, `ancla_cabina`, `ancla_remolque`, `ancla_quintaRueda`, `ancla_puertas` y `ancla_frente`.
+- Compresión Meshopt con cuantización (`EXT_meshopt_compression`, `KHR_mesh_quantization`): 4.8 MB, sin Git LFS.
+
+Para regenerarlo:
+
+```bash
+npm i --no-save @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer
+node scripts/modelo-conectividad/preparar.mjs ruta/tracto_con_remolque.glb public/modelos/tracto-conectividad.glb
+```
+
+**Uso en el sitio:** `src/js/home/tracto-conectividad.js` lo descarga una sola vez, en segundo plano, cuando
+empieza el recorrido. `src/js/home/escenario-3d.js` lo funde con la composición procedural solo alrededor del
+capítulo 2 y conserva los modelos actuales en los demás capítulos. Si el archivo no carga, se queda la composición
+anterior. Los recursos de GPU se liberan al destruir el escenario.
+
+---
+
+# Configurador 3D
 
 ## Estado actual: modelo PROVISIONAL
 

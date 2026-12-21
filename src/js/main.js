@@ -1,7 +1,4 @@
 import { createIcons, icons } from 'lucide';
-import initAniaWidget from './ania-widget.js';
-import { resolverRespuestaAnia } from '../data/ania-preguntas.js';
-import { initConversacionIndustria, responderIndustria } from './industria/conversacion.js';
 import { initCart } from './cart.js';
 import { initParallax } from './parallax.js';
 import { initBienvenida } from './bienvenida.js';
@@ -174,8 +171,8 @@ document.addEventListener('DOMContentLoaded', () => {
     scrim?.classList.remove('visible');
   });
 
-  // Cerrar menús al seguir un enlace a la misma página (anclas)
-  navDrawer?.querySelectorAll('a').forEach((a) => {
+  // Cerrar menús al seguir un enlace a la misma página (anclas) o al abrir la bienvenida («Cambiar mi industria»)
+  navDrawer?.querySelectorAll('a, [data-welcome-open]').forEach((a) => {
     a.addEventListener('click', () => {
       toggleDrawer(false);
       closeAllGroups();
@@ -197,20 +194,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Inicializa el widget de Ania con respuestas locales de prueba
   initCart();
   initParallax();
   initRiesgos();
   initPersonalizacion();
   initBienvenida();
 
-  initAniaWidget({
-    greeting:
-      'Hola, soy Ania de Motum. Pruébame con preguntas como: "¿Dónde está la unidad XF5230?", "¿Hay robos en Celaya?" o "Show me units without position."',
-    // V7: durante «Dime qué industria eres» responde el recorrido guiado; fuera de él, el flujo habitual.
-    onSendMessage: (text, api) => responderIndustria(text) ?? resolverRespuestaAnia(text, api)
-  });
-  initConversacionIndustria();
+  // V8: el chat flotante de Ania (ania-widget.js) ya no se monta en el sitio. Ania vive en su propia página
+  // (ania.html, con su demostración) y en la bienvenida; no hay asistente permanente en pantalla.
 
   initRecorridos();
   refreshIcons();

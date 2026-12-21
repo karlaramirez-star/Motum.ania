@@ -1,9 +1,7 @@
-"""Pruebas de aceptación V7 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v7.py
-Conserva la regresión V5/V6 (bienvenida obligatoria, audio, portada, ERP, socios, menú, soporte, Productos, Industrias,
-video remoto, barrido responsive) y suma V7: indicadores y presencia geográfica, barras de voz oficiales de Ania
-sincronizadas con el audio real, Impacto en el Inicio, «Configura tu solución» en Soluciones, auditoría de llamados a la
-acción, «Dime qué industria eres» con Ania, «Somos MOTUM», DAIMLER y la protección de la pestaña de Ania.
-Requiere `npx vite preview --port 4173`. SOLO=fn1,fn2 ejecuta solo esas funciones."""
+"""Pruebas de aceptación V8 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v8.py
+Conserva la regresión V5/V6/V7 y suma V8: menú desplegable de Industrias con «Cambiar mi industria», tractocamión
+real del ZIP en «02 · Conectividad», estados de Ania en la bienvenida (solo reposo y hablando) y retiro del chat
+flotante. Requiere `npx vite preview --port 4173`. SOLO=fn1,fn2 ejecuta solo esas funciones."""
 import asyncio, json, sys, hashlib, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuentes import rutas
@@ -593,11 +591,11 @@ async def institucional_v5(b):
     # Menú
     await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
     m = await pg.evaluate("""(() => { const H = document.querySelector('#global-header');
-      const nivel = [...H.querySelectorAll('#main-menu .nav-list > li')].map(li => (li.querySelector(':scope > .nav-trigger, :scope > .nav-industria, :scope > a')?.textContent || '').replace(/\\s+/g,' ').trim()).filter(Boolean);
+      const nivel = [...H.querySelectorAll('#main-menu .nav-list > li')].map(li => (li.querySelector(':scope > .nav-trigger, :scope > a')?.textContent || '').replace(/\\s+/g,' ').trim()).filter(Boolean);
       const emp = [...document.querySelectorAll('#mega-empresa a')].map(a => a.getAttribute('href'));
       const sop = [...document.querySelectorAll('#mega-soporte a')].map(a => a.getAttribute('href'));
       return { nivel, emp, sop, acciones: [...H.querySelectorAll('a, button')].filter(e => e.offsetParent).map(e => e.textContent.trim()).filter(t => /Iniciar sesión|Cotizar/.test(t)), carrito: !!H.querySelector('[data-cart-count]') } })()""")
-    ok('V7 · Menú: Soluciones, Productos, «Dime qué industria eres», Nosotros, Soporte y Ania en el primer nivel', m['nivel'][:6] == ['Soluciones', 'Productos', 'Dime qué industria eres', 'Nosotros', 'Soporte', 'Ania'], m['nivel'])
+    ok('V8 · Menú: Soluciones, Productos, Industrias, Nosotros, Soporte y Ania en el primer nivel', m['nivel'][:6] == ['Soluciones', 'Productos', 'Industrias', 'Nosotros', 'Soporte', 'Ania'], m['nivel'])
     ok('Nosotros ▾: Somos MOTUM, Innovación/Orizaba Valley, Recursos, Socios comerciales y alianzas e Industrias', all(x in m['emp'] for x in ('nosotros.html', 'innovacion.html', 'recursos.html', 'socios.html#socios-comerciales', 'industrias.html')), m['emp'])
     ok('Soporte ▾: las cuatro páginas de soporte', all(f'{x}.html' in m['sop'] for x in ('centro-de-soluciones', 'customer-success', 'centro-de-inteligencia', 'servicio-tecnico')), m['sop'])
     ok('Acciones Iniciar sesión y Cotizar, con el carrito disponible', 'Cotizar' in m['acciones'] and any('Iniciar' in x for x in m['acciones']) and m['carrito'], m['acciones'])
@@ -929,7 +927,7 @@ async def voz_barras_v7(b):
     await pg.wait_for_function("window.__motumVozEntrada?.estado === 'fin'", timeout=10000)
     await pg.wait_for_timeout(300)
     fin = await pg.evaluate(BARRAS_DOCK)
-    ok('V7 · Fin de la grabación: las barras pasan a éxito/reposo, sin movimiento residual', fin and fin[0] in ('exito', 'reposo') and fin[2] == '0', fin)
+    ok('V8 · Fin de la grabación: las barras vuelven a reposo de inmediato (sin estado de éxito), sin señal', fin and fin[0] == 'reposo' and fin[2] == '0', fin)
     unicos = await pg.evaluate("document.querySelectorAll('.bv-dock').length")
     ok('V7 · Sin reproductores duplicados de la bienvenida', unicos <= 1, unicos)
     ok('Sin errores de JavaScript (voz y barras V7)', not errs, errs)
@@ -1037,67 +1035,6 @@ async def ctas_v7(b):
     await ctx.close()
 
 
-async def industria_v7(b):
-    ctx = await contexto(b)
-    await ctx.add_init_script(SOLO_PERFIL)
-    pg = await ctx.new_page(); errs = vigilar(pg)
-    await pg.goto(f'{BASE}/productos.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
-    t = await pg.evaluate("[document.querySelector('#global-header [data-ania-industria]')?.textContent.trim(), !!document.querySelector('#mega-industrias')]")
-    ok('V7 · «Dime qué industria eres» sustituye al menú Industrias en el encabezado', t == ['Dime qué industria eres', False], t)
-    await pg.click('#global-header [data-ania-industria]'); await pg.wait_for_timeout(700)
-    d = await pg.evaluate("""(() => ({ abierto: document.getElementById('ania-chat-panel').classList.contains('open'),
-      ultimo: [...document.querySelectorAll('.ania-msgs .ania-m.bot')].pop()?.textContent,
-      opciones: [...document.querySelectorAll('.aiq-opciones:last-of-type .aiq-opcion')].map(b => b.textContent), formularios: document.querySelectorAll('.ania-msgs form').length }))()""")
-    ok('V7 · Ania se abre sola y pregunta por la operación (conversación, no formulario)', d['abierto'] and d['ultimo'].startswith('¡Claro! Cuéntame, ¿en qué tipo de operación trabajas?') and d['formularios'] == 0, d['ultimo'])
-    ok('V7 · Opciones: las 8 industrias publicadas en industrias.html y «Otra operación»', len(d['opciones']) == 9 and 'Carga de alto valor' in d['opciones'] and d['opciones'][-1] == 'Otra operación', d['opciones'])
-    await pg.click('.aiq-opcion[data-valor="reparto"]'); await pg.wait_for_timeout(500)
-    retos = await pg.evaluate("[...document.querySelectorAll('.aiq-opciones:last-of-type .aiq-opcion')].map(b => b.textContent)")
-    ok('V7 · Ania pregunta por el reto principal con los retos de esa operación', retos[:4] == ['Confirmar que se visitó a cada cliente', 'Desvíos y paradas no autorizadas', 'Tiempos muertos en carga y descarga', 'Golpes y manejo brusco en ciudad'], retos)
-    await pg.click('.aiq-opciones:last-of-type .aiq-opcion[data-valor="1"]'); await pg.wait_for_timeout(600)
-    r = await pg.evaluate("""(() => ({ tarjeta: document.querySelector('.aiq-tarjeta')?.innerText || '',
-      acciones: [...document.querySelectorAll('.aiq-opciones--acciones a')].map(a => [a.textContent, a.getAttribute('href')]) }))()""")
-    ok('V7 · Recomendación con soluciones de MOTUM y equipos que existen en el catálogo', 'Rutas y geocercas' in r['tarjeta'] and 'Motum Track' in r['tarjeta'], r['tarjeta'][:200])
-    esperadas = [['Ver la solución para mi industria', './industrias.html#reparto'], ['Equipos para mi operación', './productos.html?operacion=reparto'], ['Configurar y cotizar', './cotizador.html?productos=track,maxcam'], ['Solicitar una demostración', './cotizador.html#solicitar']]
-    ok('V7 · Siguiente acción: solución, equipos, configurar/cotizar y demostración', r['acciones'] == esperadas, r['acciones'])
-    await pg.screenshot(path=OUT + 'v7_industria_chat_1440.jpg', type='jpeg', quality=80)
-    # Texto libre: palabras clave, sin simular un modelo de IA
-    await pg.click('.aiq-opcion--suave'); await pg.wait_for_timeout(300)
-    await pg.fill('.ania-in', 'movemos carga refrigerada'); await pg.press('.ania-in', 'Enter'); await pg.wait_for_timeout(900)
-    lib = await pg.evaluate("[...document.querySelectorAll('.ania-msgs .ania-m.bot')].pop()?.textContent")
-    ok('V7 · Si el visitante escribe, Ania reconoce la industria por palabras clave y sigue el recorrido', lib.startswith('Entendido: Refrigerado.'), lib)
-    await pg.click('#global-header [data-ania-industria]'); await pg.wait_for_timeout(500)
-    await pg.fill('.ania-in', 'xyz'); await pg.press('.ania-in', 'Enter'); await pg.wait_for_timeout(900)
-    nada = await pg.evaluate("[[...document.querySelectorAll('.ania-msgs .ania-m.bot')].pop()?.textContent, document.querySelectorAll('.aiq-opciones:last-of-type .aiq-opcion:enabled').length]")
-    ok('V7 · Respuesta no reconocida: Ania lo dice con claridad y vuelve a ofrecer las industrias (sin inventar)', nada[0].startswith('No identifiqué tu industria') and nada[1] == 9, nada)
-    ok('Sin errores de JavaScript (Dime qué industria eres V7)', not errs, errs)
-    await ctx.close()
-    # Móvil: desde el menú lateral, se cierra el menú y abre el chat
-    ctx = await contexto(b, 390, 844)
-    await ctx.add_init_script(SOLO_PERFIL)
-    pg = await ctx.new_page()
-    await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1300)
-    await pg.click('#mobile-menu-btn'); await pg.wait_for_timeout(500)
-    await pg.screenshot(path=OUT + 'v7_menu_movil_390.jpg', type='jpeg', quality=80)
-    await pg.click('#nav-drawer [data-ania-industria]'); await pg.wait_for_timeout(800)
-    m = await pg.evaluate("[document.getElementById('nav-drawer').classList.contains('open'), document.getElementById('ania-chat-panel').classList.contains('open'), document.querySelectorAll('.aiq-opcion').length, document.documentElement.scrollWidth - innerWidth]")
-    ok('V7 · Móvil: el acceso cierra el menú y abre la conversación guiada sin desbordes', m == [False, True, 9, 0], m)
-    await pg.screenshot(path=OUT + 'v7_industria_chat_390.jpg', type='jpeg', quality=80)
-    # Industrias sigue disponible por enlaces secundarios
-    sec = await pg.evaluate("[...document.querySelectorAll('footer a[href=\"industrias.html\"], #mega-empresa a[href=\"industrias.html\"]')].length")
-    ok('V7 · industrias.html sigue enlazada (pie de página y menú Nosotros)', sec >= 2, sec)
-    await ctx.close()
-    # En la pestaña de Ania el acceso del encabezado también funciona, sin tocar su contenido
-    ctx = await contexto(b)
-    await ctx.add_init_script(SOLO_PERFIL)
-    pg = await ctx.new_page(); errs = vigilar(pg)
-    await pg.goto(f'{BASE}/ania.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
-    await pg.click('#global-header [data-ania-industria]'); await pg.wait_for_timeout(700)
-    a = await pg.evaluate("[document.getElementById('ania-chat-panel')?.classList.contains('open'), document.querySelectorAll('.aiq-opcion').length]")
-    ok('V7 · En ania.html el acceso del encabezado abre el mismo chat guiado', a == [True, 9], a)
-    ok('Sin errores de JavaScript (ania.html con el acceso V7)', not errs, errs)
-    await ctx.close()
-
-
 async def nosotros_v7(b):
     ctx = await contexto(b)
     await ctx.add_init_script(SOLO_PERFIL)
@@ -1157,6 +1094,299 @@ async def responsive_v7(b):
     ok('V7 · Encabezado sin cruces y «Configura tu solución» sin desbordes en 8 resoluciones (360–1920)', not fallos, fallos)
 
 
+# =================================================================== V8
+PERFIL_V8 = {'tipo': 'nuevo', 'industria': 'reparto', 'estado': 'Puebla', 'fecha': '2026-12-01'}
+REG_ESTADOS = """window.__reg = []; setInterval(() => {
+  const f = document.querySelector('.bv-capa .bv-barras'), d = document.querySelector('.bv-dock .bv-barras');
+  window.__reg.push([window.__motumVozFormulario?.estado || '-', f?.dataset.estado || '-', window.__motumVozEntrada?.estado || '-', d?.dataset.estado || '-', document.querySelector('.bv-capa')?.dataset.estado || '-']);
+}, 50)"""
+
+
+async def industrias_menu_v8(b):
+    ids = set(re.findall(r'<section class="ind6-op[^"]*" id="([a-z-]+)"', open(REPO + 'industrias.html', encoding='utf-8').read()))
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h, perfil=PERFIL_V8)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/productos.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+        if w < 600:
+            await pg.click('#mobile-menu-btn'); await pg.wait_for_timeout(400)
+        disparador = pg.locator('#global-header [aria-controls="mega-industrias"]')
+        sin_chat = await pg.evaluate("!document.querySelector('[data-ania-industria]')")
+        await disparador.click(); await pg.wait_for_timeout(500)
+        d = await pg.evaluate("""(() => { const m = document.querySelector('#mega-industrias'); const r = m.getBoundingClientRect();
+          return { texto: document.querySelector('[aria-controls="mega-industrias"]').textContent.trim(), abierto: document.querySelector('[aria-controls="mega-industrias"]').getAttribute('aria-expanded'),
+            enlaces: [...m.querySelectorAll('a')].map(a => [a.querySelector('strong')?.textContent || a.textContent.trim(), a.getAttribute('href')]),
+            iconos: m.querySelectorAll('.mega-link .mega-icon svg').length,
+            caja: [...m.querySelectorAll('[data-welcome-open] > *')].map(e => e.textContent.trim()),
+            dentro: r.right <= innerWidth + 1, scroll: document.documentElement.scrollWidth - innerWidth } })()""")
+        ok(f'[{w}] V8 · «Industrias» vuelve a ser un menú desplegable (no abre el chat)', d['texto'] == 'Industrias' and d['abierto'] == 'true' and sin_chat, d['texto'])
+        esperadas = ['autotransporte-federal', 'reparto', 'refrigerado', 'alto-valor', 'flota-mixta', 'construccion', 'pasajeros', 'utilitarios']
+        hrefs = [x[1] for x in d['enlaces']]
+        ok(f'[{w}] V8 · Las 7 industrias del menú anterior más Utilitarios (existe en industrias.html), con íconos y «Ver todas»', hrefs[:8] == [f'industrias.html#{i}' for i in esperadas] and all(i in ids for i in esperadas) and hrefs[8] == 'industrias.html' and d['iconos'] == 8, d['enlaces'])
+        ok(f'[{w}] V8 · Recuadro azul: «Cambiar mi industria», «Actualiza tu industria y personalizamos tu recorrido en MOTUM» y su llamado a la acción', d['caja'][1:] == ['Cambiar mi industria', 'Actualiza tu industria y personalizamos tu recorrido en MOTUM', 'Cambiar mi industria'], d['caja'])
+        ok(f'[{w}] V8 · El desplegable cabe en la pantalla, sin desbordes', d['dentro'] and d['scroll'] == 0, d)
+        await pg.screenshot(path=OUT + f'v8_menu_industrias_{w}.jpg', type='jpeg', quality=80)
+        await pg.locator('#mega-industrias [data-welcome-open]').scroll_into_view_if_needed()
+        await pg.click('#mega-industrias [data-welcome-open]'); await pg.wait_for_timeout(1500)
+        f = await pg.evaluate("[!!document.querySelector('.bv-capa.is-open'), document.querySelector('.bv-form').dataset.paso, document.querySelector('[name=tipo]:checked')?.value, document.querySelector('[name=industria]:checked')?.value, document.querySelector('[name=estado]:checked')?.value, document.getElementById('nav-drawer').classList.contains('open'), document.querySelectorAll('.bv-capa').length]")
+        ok(f'[{w}] V8 · Abre la bienvenida existente directo en el paso de industria, con las demás respuestas precargadas', f[:5] == [True, '2', 'nuevo', 'reparto', 'Puebla'] and f[6] == 1, f)
+        if w < 600:
+            ok('[390] V8 · Móvil: el menú lateral se cierra al abrir la selección de industria', f[5] is False, f)
+        await pg.screenshot(path=OUT + f'v8_cambiar_industria_{w}.jpg', type='jpeg', quality=80)
+        await pg.click('.bv-form label:has([name=industria][value=refrigerado])')
+        await pg.wait_for_function("document.querySelector('.bv-form').dataset.paso === '3'", timeout=6000); await pg.wait_for_timeout(400)
+        await pg.click('.bv-form .bv-siguiente')
+        await pg.wait_for_function("!document.querySelector('.bv-capa.is-open')", timeout=15000); await pg.wait_for_timeout(500)
+        g = await pg.evaluate("[JSON.parse(localStorage.getItem('motum-visitante')), document.documentElement.dataset.industria, document.querySelector('[data-operacion-actual]')?.textContent.trim(), !!document.querySelector('.bv-dock')]")
+        ok(f'[{w}] V8 · Guarda la nueva industria en motum-visitante y conserva tipo, estado y fecha', g[0]['industria'] == 'refrigerado' and g[0]['tipo'] == 'nuevo' and g[0]['estado'] == 'Puebla' and g[0]['fecha'] == '2026-12-01', g[0])
+        ok(f'[{w}] V8 · La personalización del sitio se actualiza al momento (sin la voz de entrada)', g[1] == 'refrigerado' and g[2] == 'Refrigerado' and not g[3], g[1:])
+        # Visita futura: el cambio persiste y se puede volver a cambiar
+        await pg.goto(f'{BASE}/productos.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)  # nueva visita interna
+        if w < 600:
+            await pg.click('#mobile-menu-btn'); await pg.wait_for_timeout(400)
+        await pg.click('#global-header [aria-controls="mega-industrias"]'); await pg.wait_for_timeout(400)
+        await pg.locator('#mega-industrias [data-welcome-open]').scroll_into_view_if_needed()
+        await pg.click('#mega-industrias [data-welcome-open]'); await pg.wait_for_timeout(1200)
+        v = await pg.evaluate("[document.querySelector('.bv-form').dataset.paso, document.querySelector('[name=industria]:checked')?.value]")
+        ok(f'[{w}] V8 · En otra visita, el menú vuelve a abrir el cambio con la industria actual', v == ['2', 'refrigerado'], v)
+        ok(f'Sin errores de JavaScript (menú Industrias V8, {w})', not errs, errs)
+        await ctx.close()
+    # Inicio: la composición 3D sigue la nueva industria (mecanismo de personalización existente)
+    ctx = await contexto(b, perfil=PERFIL_V8)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
+    await pg.click('#global-header [aria-controls="mega-industrias"]'); await pg.wait_for_timeout(400)
+    await pg.click('#mega-industrias [data-welcome-open]'); await pg.wait_for_timeout(1200)
+    await pg.click('.bv-form label:has([name=industria][value=alto-valor])')
+    await pg.wait_for_function("document.querySelector('.bv-form').dataset.paso === '3'", timeout=6000); await pg.wait_for_timeout(400)
+    await pg.click('.bv-form .bv-siguiente')
+    await pg.wait_for_function("!document.querySelector('.bv-capa.is-open')", timeout=15000); await pg.wait_for_timeout(600)
+    r = await pg.evaluate("[document.documentElement.dataset.industria, [...document.querySelectorAll('[data-p=industria]')].map(e => e.textContent.trim()).filter(Boolean).slice(0, 2)]")
+    ok('V8 · Inicio: las recomendaciones se reordenan para la nueva industria', r[0] == 'alto-valor' and any('alto valor' in t.lower() for t in r[1]), r)
+    await ctx.close()
+
+
+async def _estados_bienvenida(b, w=1440, h=900):
+    ctx = await contexto(b, w, h)
+    await ctx.add_init_script(REG_ESTADOS)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html'); await pg.wait_for_function(abierta, timeout=30000)
+    return ctx, pg
+
+
+async def estados_ania_v8(b):
+    # 1) Reproducción automática bloqueada: Ania en reposo, nunca «hablando»
+    b2 = await b.browser_type.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=[a for a in ARGS if 'autoplay' not in a])
+    ctx, pg = await _estados_bienvenida(b2)
+    await pg.wait_for_timeout(7000)
+    reg = await pg.evaluate("window.__reg")
+    visibles = sorted({(r[0], r[1]) for r in reg if r[1] != '-'})
+    ok('V8 · Audio bloqueado por el navegador: barras en reposo (sin voz simulada)', visibles and all(e == 'reposo' for _, e in visibles) and any(v == 'bloqueado' for v, _ in visibles), visibles)
+    # Interactuar con el formulario sin audio no cambia el reposo (sin escuchando, atención ni pensando)
+    await pg.screenshot(path=OUT + 'v8_bienvenida_reposo_1440.jpg', type='jpeg', quality=82)
+    await ctx.close(); await b2.close()
+    # 2) Con reproducción: cargando → reposo, reproduciendo → hablando, pausa/fin → reposo
+    ctx, pg = await _estados_bienvenida(b)
+    await pg.wait_for_function("window.__motumVozFormulario?.estado === 'fin'", timeout=40000); await pg.wait_for_timeout(300)
+    reg = await pg.evaluate("window.__reg")
+    tabla = sorted({(r[0], r[1]) for r in reg if r[1] != '-'})
+    ok('V8 · Formulario_ANIA: «hablando» solo mientras se reproduce; carga, pausa y fin en reposo', all((e == 'hablando') == (v == 'reproduciendo') for v, e in tabla) and ('reproduciendo', 'hablando') in tabla, tabla)
+    cargando = sorted({r[1] for r in reg if r[0] == 'cargando'})
+    ok('V8 · Mientras el audio carga no hay voz falsa', all(e in ('-', 'reposo') for e in cargando), cargando)
+    await pg.evaluate("window.__reg.length = 0; window.__motumVozFormulario.reproducir()")
+    await pg.wait_for_function("window.__motumVozFormulario.estado === 'reproduciendo'", timeout=8000)
+    await pg.evaluate("window.__motumVozFormulario.pausar()"); await pg.wait_for_timeout(250)
+    pausa = await pg.evaluate("[window.__motumVozFormulario.estado, document.querySelector('.bv-capa .bv-barras').dataset.estado]")
+    ok('V8 · Pausa: vuelve a reposo de inmediato', pausa == ['pausa', 'reposo'], pausa)
+    # Responder el formulario cuando Ania ya no habla (audio en pausa o terminado) no la saca del reposo
+    await lista(pg)
+    await pg.click('.bv-form label:has([name=tipo][value=nuevo])'); await pg.wait_for_timeout(600)
+    est = await pg.evaluate("[window.__motumVozFormulario.estado, document.querySelector('.bv-capa .bv-barras').dataset.estado, document.querySelector('.bv-capa').dataset.estado]")
+    ok('V8 · Al responder el formulario sin audio, Ania sigue en reposo (sin escucha, atención ni pensando)', est[0] != 'reproduciendo' and est[1:] == ['reposo', 'reposo'], est)
+    await pg.click('.bv-form [data-bv-atras]'); await pg.wait_for_timeout(400)
+    # 3) «Bienvenido a MOTUM»: mismo criterio en el reproductor de entrada
+    await lista(pg)
+    await completar(pg, 'nuevo', 'refrigerado', 'pue', 'Puebla')
+    await pg.evaluate("window.__reg.length = 0")
+    await pg.click('.bv-form .bv-siguiente')
+    await pg.wait_for_function("window.__motumVozEntrada?.estado === 'reproduciendo'", timeout=10000)
+    await pg.wait_for_timeout(1500)
+    await pg.evaluate("window.__motumVozEntrada.pausar()")
+    await pg.wait_for_function("window.__reg.at(-1)[2] === 'pausa'", timeout=8000); await pg.wait_for_timeout(150)
+    reg = await pg.evaluate("window.__reg")
+    tabla = sorted({(r[2], r[3]) for r in reg if r[3] != '-'})
+    ok('V8 · Bienvenido a MOTUM: «hablando» solo durante la reproducción; antes y en pausa, reposo', all((e == 'hablando') == (v == 'reproduciendo') for v, e in tabla) and ('reproduciendo', 'hablando') in tabla and ('pausa', 'reposo') in tabla, tabla)
+    sonando = await pg.evaluate(SONANDO)
+    ok('V8 · Nunca suenan dos audios a la vez', len(sonando) == 0, sonando)
+    await ctx.close()
+    # 4) Móvil y movimiento reducido
+    ctx, pg = await _estados_bienvenida(b, 390, 844)
+    await pg.wait_for_function("window.__reg.at(-1)?.[0] === 'fin'", timeout=40000); await pg.wait_for_timeout(150)
+    reg = await pg.evaluate("window.__reg")
+    tabla = sorted({(r[0], r[1]) for r in reg if r[1] != '-'})
+    ok('[390] V8 · Móvil: hablando solo durante la reproducción y reposo al terminar', all((e == 'hablando') == (v == 'reproduciendo') for v, e in tabla) and ('reproduciendo', 'hablando') in tabla and reg[-1][1] == 'reposo', [tabla, reg[-1]])
+    await pg.screenshot(path=OUT + 'v8_bienvenida_390.jpg', type='jpeg', quality=82)
+    await ctx.close()
+    ctx = await contexto(b, reduced_motion='reduce')
+    await ctx.add_init_script(REG_ESTADOS)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html'); await pg.wait_for_function(abierta, timeout=30000)
+    await pg.wait_for_function("window.__motumVozFormulario?.estado === 'reproduciendo'", timeout=30000); await pg.wait_for_timeout(300)
+    a1 = await pg.evaluate("[document.querySelector('.bv-capa .bv-barras').dataset.estado, [...document.querySelectorAll('.bv-capa .bv-barras rect')].map(r => r.getAttribute('height'))]")
+    await pg.wait_for_timeout(500)
+    a2 = await pg.evaluate("[...document.querySelectorAll('.bv-capa .bv-barras rect')].map(r => r.getAttribute('height'))")
+    await pg.wait_for_function("window.__motumVozFormulario?.estado === 'fin'", timeout=30000); await pg.wait_for_timeout(200)
+    a3 = await pg.evaluate("document.querySelector('.bv-capa .bv-barras').dataset.estado")
+    ok('V8 · Movimiento reducido: pose fija de «hablando» durante el audio y reposo al terminar', a1[0] == 'hablando' and a1[1] == a2 and a3 == 'reposo', [a1, a2, a3])
+    await ctx.close()
+
+
+async def sin_chat_v8(b):
+    js = ' '.join(open(os.path.join(REPO, 'dist/assets', f), encoding='utf-8', errors='ignore').read() for f in os.listdir(REPO + 'dist/assets') if f.endswith('.js'))
+    ok('V8 · El chat flotante ya no forma parte del sitio compilado (ni su montaje automático)', 'ania-widget-styles' not in js and '__ANIA_WIDGET_DISABLE_AUTOINIT__' not in js and 'initAniaWidget' not in js)
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    presentes = {}
+    for n in ('index', 'productos', 'soluciones', 'industrias', 'nosotros', 'soporte', 'cotizador', 'ania'):
+        await pg.goto(f'{BASE}/{n}.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(n == 'index' and 7000 or 6000)
+        r = await pg.evaluate("[document.querySelectorAll('[data-ania-widget], .ania-widget, #ania-chat-panel, #ania-widget-styles, .ania-fab, .ania-bubble').length, typeof window.__aniaWidget]")
+        if r != [0, 'undefined']: presentes[n] = r
+        if n == 'index':
+            await pg.screenshot(path=OUT + 'v8_sin_chat_inicio_1440.jpg', type='jpeg', quality=80)
+    ok('V8 · Sin botón flotante, burbuja ni panel de Ania en 8 páginas (también tras el ciclo de atención de 5 s)', not presentes, presentes)
+    await pg.goto(f'{BASE}/soporte.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(800)
+    s = await pg.evaluate("(() => { const a = document.querySelector('.sop-ania a'); return [a?.textContent.trim(), a?.getAttribute('href'), document.querySelectorAll('[data-abrir-ania]').length] })()")
+    ok('V8 · Soporte: el acceso a Ania lleva a su página (ya no abre un chat flotante)', s[1] == 'ania.html#experiencia' and s[2] == 0 and 'Conoce a Ania' in s[0], s)
+    # La pestaña de Ania conserva su demostración conversacional
+    await pg.goto(f'{BASE}/ania.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+    await pg.locator('[data-ania-demo]').scroll_into_view_if_needed()
+    await pg.click('.demo__chip[data-escenario="trafico"]'); await pg.wait_for_timeout(2500)
+    demo = await pg.evaluate("[document.querySelectorAll('[data-demo-dialogo] li:not(.demo__vacio)').length, document.querySelector('.demo__chip[data-escenario=trafico]').getAttribute('aria-pressed'), document.querySelectorAll('ania-presencia').length]")
+    ok('V8 · ania.html: la demostración conversacional responde dentro de su propia página', demo[0] >= 1 and demo[1] == 'true' and demo[2] >= 1, demo)
+    await pg.screenshot(path=OUT + 'v8_ania_demo_1440.jpg', type='jpeg', quality=80)
+    ok('Sin errores de JavaScript (retiro del chat V8)', not errs, errs)
+    await ctx.close()
+
+
+ESTADO_3D = "window.__motumEscenario.conectividad()"
+
+
+async def _ir_capitulo(pg, cap, esperar_real=None, max_s=40):
+    await pg.evaluate(f"document.getElementById('{cap}').scrollIntoView()")
+    c = None
+    for _ in range(max_s):
+        c = await pg.evaluate(ESTADO_3D)
+        if esperar_real is None or (esperar_real and c['presencia'] >= 0.999) or (not esperar_real and c['presencia'] <= 0.001):
+            break
+        await pg.wait_for_timeout(1000)
+    return c
+
+
+async def conectividad_v8(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    descargas = []
+    pg.on('request', lambda r: 'tracto-conectividad.glb' in r.url and descargas.append(r.url))
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+    await pg.wait_for_function("window.__motumEscenario", timeout=120000)
+    c0 = await pg.evaluate(ESTADO_3D)
+    ok('V8 · 01 · Movimiento conserva la composición actual (el tractocamión real aún no se muestra)', c0['procedural'] and not c0['real'], c0['estado'])
+    c = await _ir_capitulo(pg, 'conectividad', True, max_s=150)
+    ok('V8 · 02 · Conectividad muestra el tractocamión del ZIP y oculta la composición procedural', c['real'] and not c['procedural'] and c['presencia'] == 1, {k: c[k] for k in ('estado', 'presencia', 'real', 'procedural')})
+    m = c['medidas']
+    prop = round(m['largo'] / m['alto'], 2)
+    ok('V8 · Proporciones del modelo original conservadas (escala uniforme; largo/alto 5.12)', abs(prop - 5.12) < 0.03 and m['frente'] == '+x', m)
+    ok('V8 · Ruedas separadas por eje (5 ejes) y anclas del modelo: motor, antena, cabina y remolque', c['ruedas'] == 5 and all(a in c['anclas'] for a in ('motor', 'antena', 'cabina', 'remolque')), [c['ruedas'], c['anclas']])
+    await pg.wait_for_timeout(1500)
+    c = await pg.evaluate(ESTADO_3D)
+    caja, px = c['caja'], c['anclasPx']
+    dentro = {n: caja['x0'] - 2 <= px[n]['x'] <= caja['x1'] + 2 and caja['y0'] - 2 <= px[n]['y'] <= caja['y1'] + 2 for n in ('motor', 'antena', 'cabina', 'remolque')}
+    ok('V8 · Las anclas proyectadas caen sobre el tractocamión (dentro de su silueta en pantalla)', all(dentro.values()), [dentro, caja])
+    dom = await pg.evaluate("""(() => { const r = {}; document.querySelectorAll('[data-capa] [data-ancla]').forEach(e => { const m = /translate3d\\(([-\\d.]+)px, ([-\\d.]+)px/.exec(e.style.transform); if (m && getComputedStyle(e).opacity !== '0') r[e.dataset.ancla] = [+m[1], +m[2]] }); return r })()""")
+    coinciden = {n: abs(dom[n][0] - px[n]['x']) < 3 and abs(dom[n][1] - px[n]['y']) < 3 for n in ('motor', 'antena', 'cabina', 'remolque') if n in dom}
+    ok('V8 · Las anotaciones de Conectividad siguen las anclas del modelo nuevo', len(coinciden) == 4 and all(coinciden.values()), [coinciden, dom])
+    lineas = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('[data-capa] [data-linea]')].map(p => [p.dataset.linea, (p.getAttribute('d') || '').length > 10]))")
+    ok('V8 · La red de conexión une motor, remolque, operador, plataforma y centro de monitoreo', all(lineas.get(k) for k in ('motor', 'remolque', 'operador', 'plataforma', 'centro')), lineas)
+    ok('V8 · La cámara encuadra el tractocamión completo en 1440 px', caja['x0'] >= 0 and caja['x1'] <= 1440 and caja['y0'] >= 60 and caja['y1'] <= 900, caja)
+    g1 = c['giroRueda']; await pg.wait_for_timeout(1200); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+    ok('V8 · Las ruedas del modelo giran con el movimiento', g1 is not None and g2 is not None and abs(g2 - g1) > 0.01, [g1, g2])
+    await pg.locator('[data-h-escenario]').screenshot(path=OUT + 'v8_conectividad_1440.jpg', type='jpeg', quality=85)
+    await pg.screenshot(path=OUT + 'v8_conectividad_pagina_1440.jpg', type='jpeg', quality=82)
+    # Transición: en ningún momento quedan los dos modelos ocultos (sin pantalla vacía) y la presencia es continua
+    huecos, muestras = [], []
+    await _ir_capitulo(pg, 'inicio', False); await pg.wait_for_timeout(500)
+    y0 = await pg.evaluate("document.getElementById('inicio').getBoundingClientRect().top + scrollY")
+    y1 = await pg.evaluate("document.getElementById('conectividad').getBoundingClientRect().top + scrollY + innerHeight * 0.3")
+    for k in range(13):
+        await pg.evaluate(f"scrollTo(0, {y0 + (y1 - y0) * k / 12})"); await pg.wait_for_timeout(450)
+        e = await pg.evaluate(ESTADO_3D)
+        muestras.append(round(e['presencia'], 2))
+        if not (e['real'] or e['procedural']): huecos.append(k)
+    ok('V8 · Transición 01 → 02 sin pantalla vacía: siempre hay un modelo visible y el cambio es gradual', not huecos and muestras[0] == 0 and muestras[-1] > 0.5, muestras)
+    # Capítulos siguientes: conservan sus modelos
+    otros = {}
+    for cap in ('seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema', 'inicio'):
+        e = await _ir_capitulo(pg, cap, False)
+        otros[cap] = [e['procedural'], e['real']]
+    ok('V8 · Movimiento, seguridad patrimonial, paro de motor, seguridad vial, eficiencia y ecosistema conservan sus modelos', all(v == [True, False] for v in otros.values()), otros)
+    await _ir_capitulo(pg, 'conectividad', True)
+    ok('V8 · El modelo se descarga una sola vez aunque se vuelva a Conectividad', len(descargas) == 1, descargas)
+    tam = os.path.getsize(REPO + 'public/modelos/tracto-conectividad.glb')
+    ok('V8 · GLB optimizado para GitHub Pages (Meshopt, sin Git LFS, < 8 MB)', tam < 8_000_000 and open(REPO + 'public/modelos/tracto-conectividad.glb', 'rb').read(4) == b'glTF', f'{tam / 1e6:.2f} MB')
+    mem0 = (await pg.evaluate(ESTADO_3D))['memoria']
+    await pg.evaluate("window.__motumEscenario.destruir()")
+    e = await pg.evaluate(ESTADO_3D)
+    ok('V8 · Al destruir el escenario se liberan los recursos del modelo (geometrías de la GPU)', e['estado'] == 'destruido' and e['memoria']['geometries'] < mem0['geometries'], [mem0, e['memoria']])
+    ok('Sin errores de JavaScript (Conectividad V8)', not errs, errs)
+    await ctx.close()
+    # Móvil y movimiento reducido
+    for w, h, kw in ((390, 844, {}), (1440, 900, {'reduced_motion': 'reduce'})):
+        ctx = await contexto(b, w, h, **kw)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+        await pg.wait_for_function("window.__motumEscenario", timeout=120000)
+        await pg.evaluate("document.getElementById('conectividad').scrollIntoView()")
+        c = await _ir_capitulo(pg, 'conectividad', True, max_s=150)
+        await pg.wait_for_timeout(800)
+        c = await pg.evaluate(ESTADO_3D)
+        etiqueta = f'[{w}]' + (' movimiento reducido' if kw else '')
+        if kw:
+            g1 = c['giroRueda']; await pg.evaluate("scrollBy(0, 2)"); await pg.wait_for_timeout(800); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+            ok(f'{etiqueta} · V8 · Cambio directo al modelo real (sin animar) y ruedas quietas', c['presencia'] == 1 and c['real'] and abs((g2 or 0) - (g1 or 0)) < 1e-6, [c['presencia'], g1, g2])
+        else:
+            caja = c['caja']
+            ok(f'{etiqueta} · V8 · Conectividad en móvil: modelo real visible y anclas sobre la unidad', c['real'] and all(caja['x0'] - 2 <= c['anclasPx'][n]['x'] <= caja['x1'] + 2 for n in ('motor', 'antena', 'cabina', 'remolque')), caja)
+            await pg.screenshot(path=OUT + 'v8_conectividad_390.jpg', type='jpeg', quality=82)
+        ok(f'Sin errores de JavaScript (Conectividad {etiqueta})', not errs, errs)
+        await ctx.close()
+
+
+async def responsive_v8(b):
+    fallos = {}
+    for w, h in ((360, 740), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1080)):
+        ctx = await contexto(b, w, h, perfil=PERFIL_V8)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page()
+        await pg.goto(f'{BASE}/soluciones.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+        movil = w <= 1180
+        if movil:
+            await pg.click('#mobile-menu-btn'); await pg.wait_for_timeout(400)
+        await pg.click('#global-header [aria-controls="mega-industrias"]'); await pg.wait_for_timeout(450)
+        await pg.locator('#mega-industrias [data-welcome-open]').scroll_into_view_if_needed(); await pg.wait_for_timeout(200)
+        r = await pg.evaluate("""(() => { const m = document.querySelector('#mega-industrias'); const c = document.querySelector('#mega-industrias [data-welcome-open]').getBoundingClientRect();
+          const enlaces = [...m.querySelectorAll('a')].map(a => a.getBoundingClientRect());
+          return [document.documentElement.scrollWidth - innerWidth, enlaces.every(e => e.right <= innerWidth + 1 && e.left >= -1), c.right <= innerWidth + 1 && c.bottom <= innerHeight + 1 && c.top >= 0, c.height >= 44] })()""")
+        if r != [0, True, True, True]: fallos[w] = r
+        await pg.screenshot(path=OUT + f'v8_menu_{w}.jpg', type='jpeg', quality=72)
+        await ctx.close()
+    ok('V8 · Menú Industrias y «Cambiar mi industria» sin cortes ni desbordes en 360, 390, 768, 1024, 1440 y 1920 px', not fallos, fallos)
+
+
 async def main():
     if not os.environ.get('SOLO'): ania_intacta()
     async with async_playwright() as p:
@@ -1165,8 +1395,9 @@ async def main():
                      (portada, ()), (portada, (390, 844)), (portada_v5, ()), (sin_webgl, ()), (paginas, ()), (productos_v5, ()), (soporte_v5, ()),
                      (institucional_v5, ()), (nomenclatura, ()), (contenidos, ()), (historia_nosotros, ()),
                      (industrias_v6, ()), (soporte_v6, ()), (soporte_navegacion_v6, ()), (video_remoto, ()), (inicio_v6, ()), (responsive_v6, ()),
-                     (indicadores_v7, ()), (voz_barras_v7, ()), (impacto_v7, ()), (configura_v7, ()), (ctas_v7, ()), (industria_v7, ()),
-                     (nosotros_v7, ()), (daimler_v7, ()), (responsive_v7, ())):
+                     (indicadores_v7, ()), (voz_barras_v7, ()), (impacto_v7, ()), (configura_v7, ()), (ctas_v7, ()),
+                     (nosotros_v7, ()), (daimler_v7, ()), (responsive_v7, ()),
+                     (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:
