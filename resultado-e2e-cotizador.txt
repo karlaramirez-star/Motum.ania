@@ -1,0 +1,33 @@
+✔ Modelo GLB cargado y escena lista 5.4 s (WebGL por software)
+✔ Geometría real (no primitivas) {"mallas": 37, "tri": 462799, "largo": "18.29", "alto": "4.08", "ancho": "2.88", "provisional": true}
+✔ Aviso de modelo provisional visible 
+✔ Rotación 360° con arrastre del mouse giro 97°
+✔ Zoom con rueda del mouse distancia 24.1 → 15.2 m
+✔ Desplazamiento (pan) con clic derecho objetivo movido 1.11 m
+✔ Botón de vista original restaura la cámara diferencia 0.01 m
+✔ Activar track: dispositivo visible, punto interactivo y ficha ficha: Equipo de rastreo
+✔ Activar telematics: dispositivo visible, punto interactivo y ficha ficha: Integración con ECM
+✔ Activar hibrido: dispositivo visible, punto interactivo y ficha ficha: Antena celular + satelital
+✔ Activar maxcam: dispositivo visible, punto interactivo y ficha ficha: Cámara dual carretera + cabina
+✔ Activar backup: dispositivo visible, punto interactivo y ficha ficha: Equipo de respaldo oculto
+✔ Desactivar Híbrido oculta antena y punto 
+✔ Clic en punto interactivo abre su ficha 
+✔ Modo técnico: carrocería translúcida y cableado 26 mallas en fantasma
+✔ Modo protección: capas y leyenda capas ['track', 'telematics', 'hibrido', 'maxcam', 'backup']
+✔ Comparación sin / con equipo (división deslizable) división 0.62
+✔ Resumen comercial conserva la selección chips ['Motum Track', 'Motum Híbrido', 'MaxCam Plus', 'BackUp + Remolque']; formulario=track,hibrido,maxcam,backup
+✔ Selección conservada al recargar (URL + sesión) debug3d=&productos=track%2Chibrido%2Cmaxcam%2Cbackup → ['track', 'hibrido', 'maxcam', 'backup']
+✔ Sin errores de JavaScript 
+✔ Sin recursos fallidos del sitio 
+✔ Liberación de memoria al salir de la página {"geometries": 0, "textures": 1}
+✔ Enlaces existentes ?producto= siguen funcionando 
+✔ Móvil: escenario amplio 366×600px
+✔ Móvil: rotación táctil cámara movida 36.2 m
+✔ Móvil: zoom con pellizco 30.0 → 8.6 m
+✔ Móvil: activar desde la lista no abre ficha fuera de pantalla 
+✔ Móvil: ficha como panel inferior 
+✔ Movimiento reducido: sin autorrotación y cambios de vista instantáneos 
+✔ Rotación automática suave en reposo 
+✔ Mensaje de error si el modelo no carga (la página sigue operando) 
+
+31/31 pruebas aprobadas
