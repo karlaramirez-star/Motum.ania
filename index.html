@@ -43,7 +43,7 @@
       <div class="h-recorrido" data-h-recorrido>
         <div class="h-escenario superficie-oscura" data-h-escenario data-capitulo="0">
           <div class="h-lienzo" data-lienzo aria-hidden="true"></div>
-          <img class="h-poster" src="./imagenes/v4/tracto-portada.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+          <img class="h-poster" src="./imagenes/entrega-1/tracto-blanco-escenario-1600.webp" srcset="./imagenes/entrega-1/tracto-blanco-escenario-800.webp 800w, ./imagenes/entrega-1/tracto-blanco-escenario-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" decoding="async" />
           <div class="h-velo" data-velo aria-hidden="true"></div>
 
           <!-- Capa de anotaciones (las posiciona escenario-3d.js proyectando puntos del modelo) -->
@@ -97,9 +97,9 @@
         <div class="h-capitulos">
           <!-- 01 · MOVIMIENTO (portada) -->
           <section class="h-capitulo h-portada" id="inicio" data-cap="0" aria-labelledby="h-portada-titulo">
-            <!-- Fondo cinematográfico: video institucional (public/videos/portada.json) con respaldo estático -->
+            <!-- Fondo cinematográfico: solo el video institucional (public/videos/portada.json); el respaldo es un fotograma del mismo video -->
             <div class="h-portada__fondo" aria-hidden="true">
-              <img class="h-portada__poster" src="./imagenes/v6/autotransporte-federal-1920.webp" srcset="./imagenes/v6/autotransporte-federal-640.webp 640w, ./imagenes/v6/autotransporte-federal-1280.webp 1280w, ./imagenes/v6/autotransporte-federal-1920.webp 1920w, ./imagenes/v6/autotransporte-federal-2332.webp 2332w" sizes="100vw" alt="" width="1920" height="823" decoding="async" fetchpriority="high" />
+              <img class="h-portada__poster" src="./imagenes/entrega-1/portada-video-1920.webp" srcset="./imagenes/entrega-1/portada-video-640.webp 640w, ./imagenes/entrega-1/portada-video-1280.webp 1280w, ./imagenes/entrega-1/portada-video-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
               <video class="h-portada__video" muted loop playsinline preload="none" disablepictureinpicture data-video-portada hidden></video>
               <span class="h-portada__velo"></span>
             </div>
@@ -110,29 +110,13 @@
                 <p class="h-mensaje h-display is-activo" aria-hidden="true">Simplificamos las decisiones de quienes mueven el mundo.</p>
                 <p class="h-mensaje h-display" aria-hidden="true">Cada ruta, cada parada y cada entrega bajo control.</p>
               </div>
-              <div class="h-mensajes__control" data-revelar style="--i:2">
-                <span class="h-mensajes__pistas" aria-hidden="true"><i class="is-activo"></i><i></i></span>
-                <button type="button" class="h-mensajes__pausa" data-mensajes-pausa aria-pressed="false" aria-label="Pausar el cambio de mensajes">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/><path class="i-play" d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg>
-                </button>
-              </div>
               <div class="h-portada__operacion" data-revelar style="--i:3">
                 <p data-p-si-perfil hidden>Tu recorrido está preparado para <strong data-p="industria">tu operación</strong>.</p>
                 <p data-p-sin-perfil>Cuéntanos de tu operación y ordenamos el sitio para ti.</p>
-                <button type="button" class="h-chip-operacion" data-welcome-open>
-                  <i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>Cambiar mi operación</span>
-                </button>
-              </div>
-              <div class="s-acciones" data-revelar style="--i:4">
-                <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar" data-segun-interes
-                   data-nuevo-texto="Solicita una demostración" data-nuevo-href="cotizador.html#solicitar"
-                   data-cliente-texto="Entrar a la plataforma" data-cliente-href="https://telematics.tecnomotum.com/"><span data-texto>Solicita una demostración</span></a>
-                <a class="s-btn s-btn--fantasma" href="#conectividad">Conoce cómo funciona</a>
               </div>
               <ul class="h-hechos" data-revelar style="--i:5" aria-label="MOTUM en cifras verificadas">
                 <li><strong>+15 años</strong><span>trabajando para el transporte</span></li>
                 <li><strong>+100 millones</strong><span>de kilómetros analizados</span></li>
-                <li><strong>+2,000</strong><span>flotas confían en MOTUM</span></li>
                 <li class="h-hechos__presencia"><strong>México, Estados Unidos y Latinoamérica</strong><span>presencia</span></li>
               </ul>
             </div>

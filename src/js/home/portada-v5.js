@@ -146,10 +146,23 @@ function iniciarMensajes() {
 function iniciarIndicadorVoz() {
   const ind = document.querySelector('[data-voz-indicador]');
   if (!ind) return;
+  let hablando = false;
+  // Entrega 1: si el usuario desactiva la voz (silencio o volumen en 0), el indicador no aparece.
+  // Solo se lee el estado visible del reproductor; el motor de voz de Ania no se toca.
+  const vozDesactivada = () => {
+    const dock = document.querySelector('.bv-dock');
+    if (!dock) return false;
+    const sonido = dock.querySelector('.bv-voz__sonido');
+    const rango = dock.querySelector('[data-voz-volumen]');
+    return sonido?.getAttribute('aria-pressed') === 'true' || (rango ? Number(rango.value) === 0 : false);
+  };
+  const pintar = () => { ind.hidden = !hablando || vozDesactivada(); };
   addEventListener('motum:voz-entrada', (e) => {
-    const hablando = ['reproduciendo', 'cargando'].includes(e.detail?.estado);
-    ind.hidden = !hablando;
+    hablando = ['reproduciendo', 'cargando'].includes(e.detail?.estado);
+    pintar();
   });
+  document.addEventListener('input', (e) => { if (e.target.closest?.('.bv-dock')) pintar(); });
+  new MutationObserver(pintar).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
 }
 
 iniciarMensajes();

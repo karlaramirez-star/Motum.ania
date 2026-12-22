@@ -242,3 +242,24 @@
 
 /* V6 · ERP en pantallas angostas: una columna de claves y menos relleno */
 @media (max-width: 420px) { .v5-erp { padding: 1.4rem 1.15rem; border-radius: 20px; } .v5-erp__claves { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Entrega 1 · Soluciones ---------- */
+/* Encabezado con la imagen de alertas: la imagen ya trae espacio limpio a la izquierda para el texto; un velo
+   blanco desde la izquierda garantiza la lectura cuando el ancho reduce ese espacio. */
+.s-portada-pagina--alertas { background: #fff; isolation: isolate; }
+.s-portada-pagina--alertas .sol-portada__fondo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.s-portada-pagina--alertas::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.94) 34%, rgba(255, 255, 255, 0.55) 52%, rgba(255, 255, 255, 0) 68%); }
+@media (max-width: 1023px) {
+  .s-portada-pagina--alertas::before { background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.95) 46%, rgba(255, 255, 255, 0.6) 72%, rgba(255, 255, 255, 0.25) 100%); }
+}
+@media (max-width: 760px) {
+  /* En móvil las alertas pasan a una franja bajo el texto, sin cubrirlo */
+  .s-portada-pagina--alertas { padding-bottom: calc(1.5rem + 70vw); }
+  .s-portada-pagina--alertas .sol-portada__fondo { top: auto; height: 74vw; object-fit: cover; object-position: 100% center; }
+  .s-portada-pagina--alertas::before { background: linear-gradient(180deg, #fff 0%, #fff calc(100% - 76vw), rgba(255, 255, 255, 0) calc(100% - 62vw)); }
+}
+.sol-figura { margin: 0; border-radius: 20px; overflow: hidden; }
+.sol-figura img, .sol-figura video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.sol-figura--ahorros { box-shadow: 0 1px 2px rgba(8, 30, 67, 0.06), 0 24px 48px -24px rgba(8, 30, 67, 0.4); background: #0B1628; }
+.sol-figura--ahorros img { aspect-ratio: 1671 / 941; }
+.sol-figura--video { border: 1px solid rgba(166, 219, 255, 0.2); background: #0B1628; }

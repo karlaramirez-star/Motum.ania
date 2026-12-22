@@ -65,7 +65,9 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     { pos: [10, 24, 26], mira: [-4, 0, 0], fov: 30, off: 0.28 },          // 7 Ecosistema
   ].map((k) => k && { ...k, pos: new THREE.Vector3(...k.pos), mira: new THREE.Vector3(...k.mira) });
   const INFO_REAL = { frente: FRENTE_BASE, cola: FRENTE_BASE - 22.5 };
-  let presencia = 0;      // 0 = composición procedural, 1 = tractocamión real
+  // Entrega 1: el camión azul provisional (composición procedural) ya no se dibuja nunca. Solo se conserva como
+  // referencia invisible para la pose de cámara del capítulo 1; el único vehículo visible es el tractocamión blanco.
+  let presencia = 0;      // aparición del tractocamión blanco al terminar de cargarse (0 → 1)
   let poseReal = 0;       // las poses 2–7 pasan a las del tractocamión real cuando está listo
   let materialesVehiculo = [];
   function fundirVehiculo(a) {
@@ -75,12 +77,12 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
       else { x.m.transparent = true; x.m.opacity = x.opacidad * a; x.m.depthWrite = x.escritura && a > 0.35; }
     }
   }
-  // Presencia objetivo según la posición continua del recorrido (t): entra durante el paso del capítulo 1 al 2 y
-  // V9: se queda en 100 % en los capítulos 2 a 7. Solo al regresar al capítulo 1 vuelve la composición de la portada.
-  const mascaraReal = (t) => suave(limitar((t - 0.45) / 0.4));
-  const anclasActivas = () => (presencia > 0.5 ? tracto.anclas : vehiculo.userData.anclas);
+  // Entrega 1: sin camión azul, las anclas y medidas son siempre las del tractocamión blanco. Mientras se descarga
+  // no hay anclas: las anotaciones esperan ocultas en lugar de señalar un vehículo que no se ve.
+  const SIN_ANCLAS = {};
+  const anclasActivas = () => (tracto.listo ? tracto.anclas : SIN_ANCLAS);
   // Medidas del vehículo visible (para efectos: geocerca, pulso, carriles y luz)
-  const infoActiva = () => (presencia > 0.5 ? INFO_REAL : info);
+  const infoActiva = () => INFO_REAL;
   const centroActivo = new THREE.Vector3();
   let fuenteAnclas = null;
   function marcarAnclas() {
@@ -105,7 +107,7 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
         if (!materialesVehiculo.some((x) => x.m === m)) materialesVehiculo.push({ m, transparente: m.transparent, opacidad: m.opacity, escritura: m.depthWrite });
       });
     });
-    fundirVehiculo(1 - presencia);
+    fundirVehiculo(0);
     const caja = new THREE.Box3().setFromObject(vehiculo);
     info = { frente: caja.max.x, cola: caja.min.x };
     const largo = info.frente - info.cola;
@@ -274,15 +276,15 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     est.avanzarCamino(avance / 24);
     vehiculo.userData.ruedas.forEach((r) => { r.rotation.z -= avance / r.userData.radio; });
 
-    // V8 · Tractocamión real: se descarga al empezar el recorrido y se funde en «02 · Conectividad»
-    if (tracto.estado === 'pendiente' && (d.t > 0.12 || reloj > 4)) tracto.cargar().then(() => { sucio = true; arrancar(); });
-    const objetivoReal = tracto.listo ? mascaraReal(d.t) : 0;
+    // Tractocamión blanco: se descarga en cuanto arranca el escenario (Entrega 1: es el único vehículo del recorrido)
+    if (tracto.estado === 'pendiente') tracto.cargar().then(() => { sucio = true; arrancar(); });
+    const objetivoReal = tracto.listo ? 1 : 0;
     const k = reducido ? 1 : 1 - Math.exp(-dt * 5);
     presencia = Math.abs(objetivoReal - presencia) < 0.002 ? objetivoReal : lerp(presencia, objetivoReal, k);
     poseReal = tracto.listo ? (reducido ? 1 : lerp(poseReal, 1, 1 - Math.exp(-dt * 2.5))) : 0;
     if (presencia > 0 && presencia < 1) sucio = true; // sigue dibujando hasta terminar la transición
     tracto.fundir(presencia);
-    fundirVehiculo(1 - presencia);
+    fundirVehiculo(0);
     marcarAnclas();
     if (presencia > 0) tracto.ruedas.forEach((r) => { r.rotation.z -= avance / r.userData.radio; });
 
