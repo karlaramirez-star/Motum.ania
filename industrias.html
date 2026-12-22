@@ -24,7 +24,7 @@
       <section class="ind6-portada superficie-oscura" aria-labelledby="ind-titulo">
         <div class="v6-wrap ind6-portada__grid">
           <div class="ind6-portada__texto">
-            <ol class="v4-migas"><li><a href="index.html">Inicio</a></li><li>Industrias</li></ol>
+            <ol class="v4-migas"><li>Inicio</li><li>Industrias</li></ol>
             <h1 id="ind-titulo" class="v6-titulo v6-titulo--xl">Cada operación mueve algo distinto.</h1>
             <p class="v6-lead">Las mismas capacidades de MOTUM, combinadas según lo que más importa en tu tipo de flota.</p>
             <div class="ind6-portada__acciones">
@@ -213,13 +213,58 @@
       <section class="ind6-cierre" aria-labelledby="ind-cierre">
         <div class="v6-wrap">
           <h2 id="ind-cierre" class="v6-titulo v6-titulo--m">¿Tu operación no aparece aquí?</h2>
-          <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar">Cuéntanos de tu flota <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="s-btn s-btn--blanco" href="cotizador.html#solicitar" data-abrir-operacion aria-haspopup="dialog">Cuéntanos de tu flota <span class="flecha" aria-hidden="true">→</span></a>
         </div>
       </section>
+      <!-- Entrega 1: formulario independiente de «¿Tu operación no aparece aquí?». Sin JavaScript, el enlace lleva a la solicitud comercial. -->
+      <dialog class="ind-form" id="ind-form-operacion" aria-labelledby="ind-form-titulo" aria-describedby="ind-form-intro">
+        <div class="ind-form__caja">
+          <button type="button" class="ind-form__cerrar" data-cerrar-operacion aria-label="Cerrar el formulario">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <form class="ind-form__form" novalidate data-form-operacion>
+            <h2 id="ind-form-titulo" class="ind-form__titulo">Cuéntanos de tu operación</h2>
+            <p id="ind-form-intro" class="ind-form__intro">Todos los campos son obligatorios.</p>
+            <div class="ind-form__campos">
+              <div class="ind-form__campo">
+                <label for="ind-f-nombre">Nombre</label>
+                <input id="ind-f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="ind-f-nombre-error" />
+                <p class="ind-form__error" id="ind-f-nombre-error" hidden></p>
+              </div>
+              <div class="ind-form__campo">
+                <label for="ind-f-empresa">Empresa</label>
+                <input id="ind-f-empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="ind-f-empresa-error" />
+                <p class="ind-form__error" id="ind-f-empresa-error" hidden></p>
+              </div>
+              <div class="ind-form__campo">
+                <label for="ind-f-correo">Correo electrónico</label>
+                <input id="ind-f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required aria-describedby="ind-f-correo-error" />
+                <p class="ind-form__error" id="ind-f-correo-error" hidden></p>
+              </div>
+              <div class="ind-form__campo">
+                <label for="ind-f-unidades">Cantidad aproximada de unidades</label>
+                <input id="ind-f-unidades" name="unidades" type="number" min="1" step="1" inputmode="numeric" required aria-describedby="ind-f-unidades-error" />
+                <p class="ind-form__error" id="ind-f-unidades-error" hidden></p>
+              </div>
+              <div class="ind-form__campo ind-form__campo--ancho">
+                <label for="ind-f-necesidades">Industrias o necesidades</label>
+                <textarea id="ind-f-necesidades" name="necesidades" rows="4" required aria-describedby="ind-f-necesidades-error"></textarea>
+                <p class="ind-form__error" id="ind-f-necesidades-error" hidden></p>
+              </div>
+            </div>
+            <div class="ind-form__acciones">
+              <button type="submit" class="s-btn">Enviar</button>
+              <button type="button" class="s-btn s-btn--fantasma" data-cerrar-operacion>Cancelar</button>
+            </div>
+            <p class="ind-form__estado" role="status" data-estado-operacion hidden></p>
+          </form>
+        </div>
+      </dialog>
     </main>
     <load src="/src/partials/footer.html" />
     <script type="module" src="/src/js/main.js"></script>
     <script type="module" src="/src/js/v4/paginas.js"></script>
     <script type="module" src="/src/js/v6/efectos.js"></script>
+    <script type="module" src="/src/js/industrias/formulario-operacion.js"></script>
   </body>
 </html>

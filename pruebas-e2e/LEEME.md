@@ -13,20 +13,30 @@ Las pruebas no forman parte del sitio publicado: esta carpeta no está en `vite.
 ```bash
 npm run build
 npx vite preview --port 4173 &
-python3 pruebas-e2e/e2e_v9.py              # V9: regresión V5–V8 + tractocamión blanco en los puntos 2–7 y video institucional del capítulo 01
-SOLO=persistencia_v9,video_portada_v9 python3 pruebas-e2e/e2e_v9.py   # ejecutar solo algunas pruebas
+python3 pruebas-e2e/e2e_e1.py              # Entrega 1: regresión V5–V9 + ajustes por pantallas y secciones
+SOLO=home_e1,soluciones_e1 python3 pruebas-e2e/e2e_e1.py   # ejecutar solo algunas pruebas
 python3 pruebas-e2e/e2e.py http://localhost:4173   # regresión del cotizador y configurador 3D
 ```
 
 - Las capturas se guardan en `pruebas-e2e/evidencia/`, o en la carpeta que indique `MOTUM_EVIDENCIA`.
 - `ania_huellas_antes.txt` guarda el SHA-256 de los archivos protegidos de ANIA antes de la V4. La suite comprueba que no cambien.
 - Las pruebas usan WebGL por software (SwiftShader), así que la portada 3D es lenta. La suite completa tarda alrededor de una hora.
-- `e2e_v9.py` sustituye a `e2e_v8.py` (y este a `e2e_v7.py` … `e2e_v4.py`; renombrados con su historial).
+- `e2e_e1.py` sustituye a `e2e_v9.py` (y este a `e2e_v8.py` … `e2e_v4.py`; renombrados con su historial).
+- La Entrega 1 compara los archivos de ANIA y de su bienvenida con `origin/main` byte a byte (variable `MOTUM_BASE` para otra referencia). Si `main` se sirve en el puerto 4174, también compara el fondo de «Garantías» de Servicio Técnico.
 - La prueba V6 `video_remoto` simulaba con `video-prueba.mp4` la respuesta de Drive. Se sustituyó por `video_portada_v9`, que reproduce el video real del sitio y comprueba contra Google Drive el bloqueo de peticiones entre sitios (necesita red hacia `drive.usercontent.google.com`).
 - `video-prueba.mp4` es un clip H.264 de 4 s generado para probar el video remoto interceptando la URL de Drive; no forma parte del sitio. La bienvenida V5 se abre en cualquier entrada externa, así que las pruebas que no la evalúan navegan con un `referer` del propio sitio.
 - `resultado-e2e_v4.txt` se conserva como registro de la entrega V4.
 
 ## Últimos resultados
+
+Entrega 1 · ajustes por pantallas y secciones (rama `feat/motum-ajustes-pantallas-entrega-1`):
+
+- [`resultado-e2e_e1.txt`](resultado-e2e_e1.txt): **405/405** en la corrida completa, con 81 pruebas nuevas de la Entrega 1 (portada, tractocamión blanco único, voz desactivada, Industrias, Soluciones, Customer Success, Centro de Inteligencia, Servicio Técnico, multimedia e integridad de ANIA frente a `main`).
+- Corrección de sincronización (revisión del PR #12), solo en las pruebas; ANIA no cambió:
+  - «Control de voz: pausa y reanuda»: la grabación dura 5.66 s y la captura de pantalla iba entre «reproduciendo» y el clic, así que el clic podía llegar con la voz ya terminada y el botón la volvía a reproducir («cargando»). Además el evento `pause` tardó hasta 964 ms y la prueba leía el estado a los 300 ms. Ahora espera audio disponible de verdad (`readyState ≥ 3`, sonando, avanzando y con más de 2 s por delante), hace un clic real en el centro del botón, espera los estados «pausa» y «reproduciendo» (con el reloj avanzando) y toma la captura al final.
+  - «Las barras del reproductor de entrada siguen la intensidad real de la grabación» (falló en una corrida de validación): en Chrome sin salida de audio real el analizador entrega datos a ráfagas y una ventana fija de 720 ms podía caer en un hueco. Ahora espera que el audio avance y muestrea hasta ver señal real (mínimo 720 ms, máximo 4 s). La barra de Formulario_ANIA usa la misma espera (mínimo 2.4 s, máximo 4.8 s). Las condiciones que se comprueban no cambiaron.
+- [`resultado-e2e-cotizador.txt`](resultado-e2e-cotizador.txt): **31/31**.
+- Registro anterior: [`v9`](resultado-e2e_v9.txt) (333/333).
 
 Entrega V9 (rama `feat/motum-home-video-tracto-continuo-v9`):
 

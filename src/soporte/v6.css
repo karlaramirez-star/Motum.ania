@@ -153,3 +153,40 @@ html.sin-js .motum-support-page .sp-nav__list { display: flex; }
 .motum-support-page .cs6-banda:not(.csm-oculto) img { transform: none; }
 @media (max-width: 760px) { .motum-support-page .cs6-banda { aspect-ratio: 4 / 3; } }
 @media (prefers-reduced-motion: reduce) { .motum-support-page .cs6-banda img { transform: none; transition: none; } }
+
+/* ---------- Entrega 1 · Customer Success ---------- */
+/* 4.1 La imagen bajo el titular sube con el desplazamiento junto al texto (variables calculadas en js/cs-entrega1.js).
+   El recorte deja libre la caja real de las líneas de texto, así que ninguna letra queda cubierta. */
+.motum-support-page--cs .csm-hero.cs-sube::after {
+  position: relative; z-index: 1;
+  transform: translate3d(0, calc(var(--cs-subida, 0px) * -1), 0);
+  margin-bottom: calc(var(--cs-max, 0px) * -1);
+  clip-path: polygon(var(--cs-hx, 0px) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cs-hy, 0px), var(--cs-hx, 0px) var(--cs-hy, 0px));
+  box-shadow: 0 30px 60px -30px rgba(8, 30, 67, 0.45);
+  will-change: transform;
+}
+/* 4.2 Indicadores del recuadro azul: entrada escalonada, cifras de ancho fijo mientras cuentan y un brillo lento */
+.motum-support-page .cs-figures.cs-cuenta { position: relative; overflow: hidden; isolation: isolate; }
+.motum-support-page .cs-figures.cs-cuenta::before {
+  content: ''; position: absolute; inset: -40%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(166, 219, 255, 0.22), rgba(166, 219, 255, 0) 70%) no-repeat;
+  background-size: 55% 55%; background-position: 0% 0%; opacity: 0; transition: opacity 1.2s ease;
+}
+.motum-support-page .cs-figures.cs-cuenta.is-contando::before { opacity: 1; animation: cs-brillo 14s ease-in-out infinite alternate; }
+@keyframes cs-brillo { 0% { background-position: 10% 15%; } 50% { background-position: 85% 40%; } 100% { background-position: 30% 90%; } }
+.motum-support-page .cs-figures.cs-cuenta dd { font-variant-numeric: tabular-nums; }
+.motum-support-page .cs-figures.cs-cuenta > div { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease-calma, ease), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.motum-support-page .cs-figures.cs-cuenta.is-contando > div { opacity: 1; transform: none; }
+.motum-support-page .cs-figures.cs-cuenta.is-contando > div:nth-child(2) { transition-delay: 0.14s; }
+.motum-support-page .cs-figures.cs-cuenta.is-contando > div:nth-child(3) { transition-delay: 0.28s; }
+.motum-support-page .cs-figures.cs-cuenta.is-contando > div:nth-child(4) { transition-delay: 0.42s; }
+@media (prefers-reduced-motion: reduce) {
+  .motum-support-page .cs-figures.cs-cuenta::before { animation: none; }
+}
+/* 4.3 Imagen de Motum Academy (Drive 1tEz6J1ToQ18_UIELncp7AzEsTlZi3NnS): computadora y celular, sin ampliarla de más */
+.motum-support-page .cs-academy__tel--equipos { max-width: 461px; }
+@media (max-width: 900px) { .motum-support-page .cs-academy__tel--equipos { max-width: 340px; } }
+
+/* ---------- Entrega 1 · Servicio Técnico ---------- */
+/* 6.2 Título «Garantías claras, procesos confiables» en blanco (el fondo no cambia) */
+.motum-support-page .csm-section.cim-fases .st-garantias h2 { color: #FFFFFF; }

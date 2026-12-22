@@ -1,5 +1,5 @@
 {
-  "LEEME": "Video institucional del capítulo 01 de la portada. Origen: VPB-ESP.mp4 en Google Drive (ID 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4, público con el enlace). Drive rechaza con 403 las peticiones de otro sitio (Sec-Fetch-Site: cross-site), así que un <video> en GitHub Pages no puede reproducirlo directamente; se sirven dos copias web generadas desde ese original (H.264, sin audio, inicio rápido). Ver docs/v9/README.md.",
+  "LEEME": "Video institucional del capítulo 01 de la portada. Origen: VPB-ESP.mp4 en Google Drive (ID 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4, público con el enlace). Drive rechaza con 403 las peticiones de otro sitio (Sec-Fetch-Site: cross-site), así que un <video> en GitHub Pages no puede reproducirlo directamente; se sirven dos copias web generadas desde ese original (H.264, sin audio, inicio rápido). Ver docs/v9/README.md. Entrega 1: el respaldo estático es un fotograma del propio video (0.95 s); ya no se usa la fotografía del camión azul.",
   "src": "videos/vpb-esp-1080.mp4",
   "srcMovil": "videos/vpb-esp-720.mp4",
   "origen": {
@@ -16,5 +16,5 @@
       "videos/vpb-esp-720.mp4": "H.264 High 1280×720, 30 fps, sin audio, faststart, 8.1 MB"
     }
   },
-  "poster": "imagenes/v6/autotransporte-federal-1920.webp"
+  "poster": "imagenes/entrega-1/portada-video-1920.webp"
 }

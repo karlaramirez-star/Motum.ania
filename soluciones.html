@@ -159,8 +159,9 @@
   <load src="src/partials/header.html" />
 
   <main id="contenido">
-    <section class="s-portada-pagina" aria-labelledby="sol-t">
-      <span class="s-arco" aria-hidden="true"></span>
+    <section class="s-portada-pagina s-portada-pagina--alertas" aria-labelledby="sol-t">
+      <!-- Entrega 1: fondo de encabezado (Drive 1JMYBlNs04HxzydgJDNEvPzZMeCJbiz4K, Soluciones-Alertas.png) -->
+      <img class="sol-portada__fondo" src="./imagenes/entrega-1/soluciones-alertas-2400.webp" srcset="./imagenes/entrega-1/soluciones-alertas-1200.webp 1200w, ./imagenes/entrega-1/soluciones-alertas-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="800" decoding="async" fetchpriority="high" aria-hidden="true">
       <div class="s-wrap s-portada-pagina__grid">
         <div>
           <p class="s-eyebrow" data-revelar>Soluciones MOTUM</p>
@@ -215,13 +216,10 @@
           </div>
           <p class="v4-nota">Los resultados dependen de cada operación: medimos la tuya en lugar de prometer porcentajes genéricos.</p>
         </div>
-        <div class="v4-tablero" aria-hidden="true">
-          <div class="v4-medidor v4-medidor--ancho"><b>Combustible por unidad</b><svg viewBox="0 0 200 56" preserveAspectRatio="none"><path class="base" d="M0 50 H200"/><path d="M0 40 C30 36 40 18 70 22 S120 38 150 20 S190 14 200 16"/></svg><span>Tendencia ilustrativa</span></div>
-          <div class="v4-medidor"><b>Ralentí</b><svg viewBox="0 0 100 56"><path class="base" d="M10 50 A40 40 0 0 1 90 50"/><path d="M10 50 A40 40 0 0 1 62 13"/></svg><span>Por unidad y operador</span></div>
-          <div class="v4-medidor"><b>RPM</b><svg viewBox="0 0 100 56"><path class="base" d="M10 50 A40 40 0 0 1 90 50"/><path d="M10 50 A40 40 0 0 1 40 12"/></svg><span>Alertas de RPM altas</span></div>
-          <div class="v4-medidor"><b>Fallas</b><svg viewBox="0 0 100 56"><path class="base" d="M0 46 H100"/><path d="M10 46 V30 M30 46 V18 M50 46 V36 M70 46 V24 M90 46 V40" stroke-width="6"/></svg><span>Por severidad</span></div>
-          <div class="v4-medidor"><b>Aprovechamiento</b><svg viewBox="0 0 100 56"><path class="base" d="M0 28 H100"/><path d="M0 28 H64" stroke-width="8"/></svg><span>Uso real de cada unidad</span></div>
-        </div>
+        <!-- Entrega 1: imagen de Drive 1DL7-qTteSK0og5UPB1tw7b_GJHI_n3eZ en lugar de las gráficas -->
+        <figure class="sol-figura sol-figura--ahorros">
+          <img src="./imagenes/entrega-1/maximiza-ahorros-1671.webp" srcset="./imagenes/entrega-1/maximiza-ahorros-640.webp 640w, ./imagenes/entrega-1/maximiza-ahorros-1024.webp 1024w, ./imagenes/entrega-1/maximiza-ahorros-1671.webp 1671w" sizes="(max-width: 1023px) 92vw, 46vw" alt="Tablero de una unidad con indicadores de combustible y ralentí" width="1671" height="941" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
     <section class="v4 v4-oscura v4-resultado v4-resultado--c" id="seguridad-vial" aria-labelledby="res-c">
@@ -238,10 +236,10 @@
           </div>
           <div class="s-acciones" style="margin-top:1.75rem"><a class="s-btn s-btn--blanco" href="productos.html#motumcam">Conoce MotumCam <span class="flecha" aria-hidden="true">→</span></a></div>
         </div>
-        <div class="v4-cams" aria-hidden="true">
-          <figure><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#10233F"/><path d="M0 128 H320 V200 H0Z" fill="#141B26"/><path d="M150 128 L46 200 M170 128 L274 200" stroke="#A6DBFF" stroke-width="2" opacity=".75"/><rect x="134" y="102" width="52" height="32" rx="4" fill="#2A3B55"/><rect class="deteccion" x="126" y="94" width="68" height="46" rx="3" fill="none" stroke="#F5A524" stroke-width="2"/></svg><figcaption>Camino · ilustración</figcaption></figure>
-          <figure><svg viewBox="0 0 240 200"><rect width="240" height="200" fill="#0E1828"/><path d="M70 200 C70 150 92 130 120 130 C148 130 170 150 170 200Z" fill="#22324A"/><circle cx="120" cy="96" r="28" fill="#22324A"/><rect class="deteccion" x="86" y="60" width="68" height="74" rx="3" fill="none" stroke="#A6DBFF" stroke-width="2"/></svg><figcaption>Cabina · ilustración</figcaption></figure>
-        </div>
+        <!-- Entrega 1: video de Drive 1Szyu5pIC39W9nZcNO53rRxNOc6U26dVy (CAMARAS.mp4) servido como copia web local -->
+        <figure class="sol-figura sol-figura--video">
+          <video class="sol-video" muted loop playsinline preload="none" disablepictureinpicture width="1920" height="1080" poster="./imagenes/entrega-1/camaras-poster-1280.webp" data-video-seccion data-src="./videos/camaras-1080.mp4" data-src-movil="./videos/camaras-720.mp4" aria-label="Video de una cámara de cabina MotumCam durante un recorrido"></video>
+        </figure>
       </div>
     </section>
 
@@ -493,6 +491,7 @@
   <script type="module" src="/src/js/main.js"></script>
   <script type="module" src="/src/js/v4/paginas.js"></script>
   <script type="module" src="/src/js/soluciones/configura.js"></script>
+  <script type="module" src="/src/js/soluciones/video-seccion.js"></script>
   <script>
     function scrollShelf(trackId, distance) {
       const el = document.getElementById(trackId);
