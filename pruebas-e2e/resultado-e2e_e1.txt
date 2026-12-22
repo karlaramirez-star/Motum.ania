@@ -10,7 +10,7 @@
 ✔ Validación: sin respuesta no avanza y muestra el aviso ['1', True]
 ✔ Catálogo de estados conserva "Fuera de México" ['Fuera de México']
 ✔ Último paso: el botón final dice «Entrar a MOTUM» Entrar a MOTUM
-✔ Perfil guardado en "motum-visitante" (estructura compatible) y la página no cambia {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-22T07:09:55.581Z', 'confirmado': '2026-12-22T07:09:55.581Z'}
+✔ Perfil guardado en "motum-visitante" (estructura compatible) y la página no cambia {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Veracruz', 'fecha': '2026-12-22T11:21:54.136Z', 'confirmado': '2026-12-22T11:21:54.136Z'}
 ✔ Al entrar se personaliza el sitio y la página vuelve a ser usable ['refrigerado', 'Refrigerado', False, False]
 ✔ Navegación interna (Productos): no se reabre http://localhost:4173/productos.html
 ✔ Regreso al inicio por navegación interna: no se reabre 
@@ -18,7 +18,7 @@
 ✔ Con perfil guardado: el formulario aparece precargado y se confirma de nuevo desde el paso 1 ['1', 'nuevo', 'refrigerado', 'Veracruz']
 ✔ Sin errores de JavaScript (visitante nuevo) []
 ✔ Apertura 1 · Primera entrada al sitio: aparece la bienvenida 
-✔ Apertura 2 · Entrar a MOTUM conserva el perfil en "motum-visitante" {'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-22T07:11:50.819Z', 'confirmado': '2026-12-22T07:11:50.819Z'}
+✔ Apertura 2 · Entrar a MOTUM conserva el perfil en "motum-visitante" {'tipo': 'nuevo', 'industria': 'construccion', 'estado': 'Oaxaca', 'fecha': '2026-12-22T11:24:08.870Z', 'confirmado': '2026-12-22T11:24:08.870Z'}
 ✔ Apertura 3 · Navegar a Soluciones: no se abre http://localhost:4173/soluciones.html
 ✔ Apertura 4 · Recargar otra página institucional: se muestra también 
 ✔ Apertura 5 · Volver desde un sitio externo: vuelve a aparecer 
@@ -52,7 +52,7 @@
 ✔ Sin errores de JavaScript (cambio de operación) []
 ✔ Autoplay bloqueado: el audio queda en «bloqueado» con un control visible (sin silenciar para forzarlo) [['bloqueado', None, 0], ['bloqueado', True, True]]
 ✔ Primera interacción válida: Formulario_ANIA empieza a sonar ['formulario-ania.wav']
-✘ Control de voz: pausa y reanuda cargando
+✔ Control de voz: pausa y reanuda [['pausa', 0.848], ['reproduciendo', 2.154397]]
 ✔ Sin errores de JavaScript (autoplay bloqueado) []
 ✔ Autoplay permitido: Formulario_ANIA se reproduce al abrir ['reproduciendo', None, 1]
 ✔ «Entrar a MOTUM»: suena Bienvenido a MOTUM y el formulario se detiene (una sola voz a la vez) [['pausa', 'reproduciendo', 1], ['bienvenido-a-motum.wav']]
@@ -73,7 +73,7 @@
 ✔ [390] Aviso de representación conceptual visible 
 ✔ [390] Diagrama del ecosistema interactivo MotumCloud
 ✔ [390] Sin scroll-jacking: la rueda desplaza la página libremente 600
-✔ [390] CLS acumulado bajo 0.0136
+✔ [390] CLS acumulado bajo 0.0283
 ✔ [390] Sin errores de JavaScript en la portada []
 ✔ [1440] Video de portada: MP4 silencioso en bucle, sobre el póster {'atributos': True, 'estado': 'local-reproduciendo', 'oculto': False, 'src': 'http://localhost:4173/videos/vpb-esp-1080.mp4', 'poster': True, 'iframe': 0, 'pistaAudio': 0}
 ✔ [1440] Identidad fija «MOTUM · La evolución de TECNOMOTUM» MOTUMLa evolución de TECNOMOTUMAnia te da la bienvenida
@@ -203,12 +203,12 @@
 ✔ Sin errores de JavaScript (indicadores V7) []
 ✔ V7 · Bienvenida: barras «Hablando» del manual en lugar de la esfera (sin <ania-presencia> en el formulario) [True, 0]
 ✔ V7 · Siete barras redondeadas y simétricas con los colores de la marca (blanco al centro, lavanda/azul a los lados) [7, ['#7489F2', '#A9B6FF', '#D9DFFF', '#FFFFFF', '#D9DFFF', '#A9B6FF', '#7489F2']]
-✔ V7 · Formulario_ANIA: las barras se mueven solo con la señal real del audio (estado hablando, nivel medido) [20, 15, 0.92]
-✔ V7 · Pausa del audio: las barras vuelven a reposo y dejan de simular voz ['reposo', 0.518, '0']
+✔ V7 · Formulario_ANIA: las barras se mueven solo con la señal real del audio (estado hablando, nivel medido) [21, 11, 0.84]
+✔ V7 · Pausa del audio: las barras vuelven a reposo y dejan de simular voz ['reposo', 0.356, '0']
 ✔ V7 · «Bienvenido a MOTUM» (grabación oficial) suena tras enviar el formulario, una sola voz a la vez ['bienvenido-a-motum.wav']
-✔ V7 · Las barras del reproductor de entrada siguen la intensidad real de la grabación [6, 5]
-✔ V7 · Interrupción: al pausar la bienvenida a mitad de la grabación, las barras dejan de hablar ['reproduciendo', ['reposo', 0.758, '0', 'pausa']]
-✔ V8 · Fin de la grabación: las barras vuelven a reposo de inmediato (sin estado de éxito), sin señal ['reposo', 0.609, '0']
+✔ V7 · Las barras del reproductor de entrada siguen la intensidad real de la grabación [7, 5, 1.65]
+✔ V7 · Interrupción: al pausar la bienvenida a mitad de la grabación, las barras dejan de hablar ['reproduciendo', ['reposo', 0.6, '0', 'pausa']]
+✔ V8 · Fin de la grabación: las barras vuelven a reposo de inmediato (sin estado de éxito), sin señal ['reposo', 0.349, '0']
 ✔ V7 · Sin reproductores duplicados de la bienvenida 1
 ✔ Sin errores de JavaScript (voz y barras V7) []
 ✔ V7 · Movimiento reducido: barras en pose fija (sin animación continua) [['28.9', '46.8', '68.0', '85.0', '68.0', '46.8', '28.9'], ['28.9', '46.8', '68.0', '85.0', '68.0', '46.8', '28.9']]
@@ -244,7 +244,7 @@
 ✔ [1440] V8 · Recuadro azul: «Cambiar mi industria», «Actualiza tu industria y personalizamos tu recorrido en MOTUM» y su llamado a la acción ['Tu recorrido', 'Cambiar mi industria', 'Actualiza tu industria y personalizamos tu recorrido en MOTUM', 'Cambiar mi industria']
 ✔ [1440] V8 · El desplegable cabe en la pantalla, sin desbordes {'texto': 'Industrias', 'abierto': 'true', 'enlaces': [['Autotransporte federal', 'industrias.html#autotransporte-federal'], ['Reparto y última milla', 'industrias.html#reparto'], ['Refrigerado', 'industrias.html#refrige
 ✔ [1440] V8 · Abre la bienvenida existente directo en el paso de industria, con las demás respuestas precargadas [True, '2', 'nuevo', 'reparto', 'Puebla', False, 1]
-✔ [1440] V8 · Guarda la nueva industria en motum-visitante y conserva tipo, estado y fecha {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Puebla', 'fecha': '2026-12-01', 'confirmado': '2026-12-22T07:28:56.885Z'}
+✔ [1440] V8 · Guarda la nueva industria en motum-visitante y conserva tipo, estado y fecha {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Puebla', 'fecha': '2026-12-01', 'confirmado': '2026-12-22T11:42:31.745Z'}
 ✔ [1440] V8 · La personalización del sitio se actualiza al momento (sin la voz de entrada) ['refrigerado', 'Refrigerado', False]
 ✔ [1440] V8 · En otra visita, el menú vuelve a abrir el cambio con la industria actual ['2', 'refrigerado']
 ✔ Sin errores de JavaScript (menú Industrias V8, 1440) []
@@ -254,7 +254,7 @@
 ✔ [390] V8 · El desplegable cabe en la pantalla, sin desbordes {'texto': 'Industrias', 'abierto': 'true', 'enlaces': [['Autotransporte federal', 'industrias.html#autotransporte-federal'], ['Reparto y última milla', 'industrias.html#reparto'], ['Refrigerado', 'industrias.html#refrige
 ✔ [390] V8 · Abre la bienvenida existente directo en el paso de industria, con las demás respuestas precargadas [True, '2', 'nuevo', 'reparto', 'Puebla', False, 1]
 ✔ [390] V8 · Móvil: el menú lateral se cierra al abrir la selección de industria [True, '2', 'nuevo', 'reparto', 'Puebla', False, 1]
-✔ [390] V8 · Guarda la nueva industria en motum-visitante y conserva tipo, estado y fecha {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Puebla', 'fecha': '2026-12-01', 'confirmado': '2026-12-22T07:29:08.329Z'}
+✔ [390] V8 · Guarda la nueva industria en motum-visitante y conserva tipo, estado y fecha {'tipo': 'nuevo', 'industria': 'refrigerado', 'estado': 'Puebla', 'fecha': '2026-12-01', 'confirmado': '2026-12-22T11:42:43.297Z'}
 ✔ [390] V8 · La personalización del sitio se actualiza al momento (sin la voz de entrada) ['refrigerado', 'Refrigerado', False]
 ✔ [390] V8 · En otra visita, el menú vuelve a abrir el cambio con la industria actual ['2', 'refrigerado']
 ✔ Sin errores de JavaScript (menú Industrias V8, 390) []
@@ -266,7 +266,7 @@
 ✔ V8 · Al responder el formulario sin audio, Ania sigue en reposo (sin escucha, atención ni pensando) ['pausa', 'reposo', 'reposo']
 ✔ V8 · Bienvenido a MOTUM: «hablando» solo durante la reproducción; antes y en pausa, reposo [('cargando', 'reposo'), ('pausa', 'reposo'), ('reproduciendo', 'hablando')]
 ✔ V8 · Nunca suenan dos audios a la vez []
-✔ [390] V8 · Móvil: hablando solo durante la reproducción y reposo al terminar [[('fin', 'reposo'), ('reproduciendo', 'hablando')], ['fin', 'reposo', '-', '-', 'reposo']]
+✔ [390] V8 · Móvil: hablando solo durante la reproducción y reposo al terminar [[('cargando', 'reposo'), ('fin', 'reposo'), ('reproduciendo', 'hablando')], ['fin', 'reposo', '-', '-', 'reposo']]
 ✔ V8 · Movimiento reducido: pose fija de «hablando» durante el audio y reposo al terminar [['hablando', ['28.9', '46.8', '68.0', '85.0', '68.0', '46.8', '28.9']], ['28.9', '46.8', '68.0', '85.0', '68.0', '46.8', '28.9'], 'reposo']
 ✔ V8 · El chat flotante ya no forma parte del sitio compilado (ni su montaje automático) 
 ✔ V8 · Sin botón flotante, burbuja ni panel de Ania en 8 páginas (también tras el ciclo de atención de 5 s) {}
@@ -277,18 +277,18 @@
 ✔ V8 · 02 · Conectividad muestra el tractocamión del ZIP y oculta la composición procedural {'estado': 'listo', 'presencia': 1, 'real': True, 'procedural': False}
 ✔ V8 · Proporciones del modelo original conservadas (escala uniforme; largo/alto 5.12) {'name': 'tracto_con_remolque', 'fuente': 'Modelo_3D_tracto_con_remolque.zip · tracto_con_remolque.glb', 'largo': 22.5, 'alto': 4.393, 'ancho': 3.216, 'frente': '+x', 'escala': 0.94881, 'triangulos': 345252}
 ✔ V8 · Ruedas separadas por eje (5 ejes) y anclas del modelo: motor, antena, cabina y remolque [5, ['parabrisas', 'tablero', 'equipo', 'tanque', 'motor', 'antena', 'cabina', 'remolque', 'quintaRueda', 'puertas', 'frente']]
-✔ V8 · Las anclas proyectadas caen sobre el tractocamión (dentro de su silueta en pantalla) [{'motor': True, 'antena': True, 'cabina': True, 'remolque': True}, {'x0': 571.626246826219, 'x1': 1398.796929432594, 'y0': 371.50301283677067, 'y1': 569.598381177942}]
+✔ V8 · Las anclas proyectadas caen sobre el tractocamión (dentro de su silueta en pantalla) [{'motor': True, 'antena': True, 'cabina': True, 'remolque': True}, {'x0': 571.5683115157151, 'x1': 1398.816716111401, 'y0': 371.4961276997377, 'y1': 553.1127759821267}]
 ✔ V8 · Las anotaciones de Conectividad siguen las anclas del modelo nuevo [{'motor': True, 'antena': True, 'cabina': True, 'remolque': True}, {'motor': [1347, 457], 'antena': [1298.7, 415.5], 'remolque': [886.7, 378.3], 'cabina': [1292.4, 441.2]}]
 ✔ V8 · La red de conexión une motor, remolque, operador, plataforma y centro de monitoreo {'motor': True, 'remolque': True, 'operador': True, 'plataforma': True, 'centro': True}
-✔ V8 · La cámara encuadra el tractocamión completo en 1440 px {'x0': 571.626246826219, 'x1': 1398.796929432594, 'y0': 371.50301283677067, 'y1': 569.598381177942}
-✔ V8 · Las ruedas del modelo giran con el movimiento [-28.91633806861882, -34.699605682342586]
+✔ V8 · La cámara encuadra el tractocamión completo en 1440 px {'x0': 571.5683115157151, 'x1': 1398.816716111401, 'y0': 371.4961276997377, 'y1': 553.1127759821267}
+✔ V8 · Las ruedas del modelo giran con el movimiento [-29.880216004239447, -32.771849811101326]
 ✔ Entrega 1 · Transición 01 → 02: solo el tractocamión blanco, sin superposición ni fundido con el azul y sin pantalla vacía [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [], []]
 ✔ Entrega 1 · Seguridad patrimonial, paro de motor, seguridad vial, eficiencia y ecosistema siguen con el blanco; al volver a Movimiento no reaparece el azul {'seguridad-patrimonial': [False, True], 'paro-de-motor': [False, True], 'seguridad-vial': [False, True], 'eficiencia': [False, True], 'ecosistema': [False, True], 'inicio': [False, True]}
 ✔ V8 · El modelo se descarga una sola vez aunque se vuelva a Conectividad ['http://localhost:4173/modelos/tracto-conectividad.glb']
 ✔ V8 · GLB optimizado para GitHub Pages (Meshopt, sin Git LFS, < 8 MB) 4.83 MB
 ✔ V8 · Al destruir el escenario se liberan los recursos del modelo (geometrías de la GPU) [{'geometries': 62, 'textures': 4}, {'geometries': 1, 'textures': 2}]
 ✔ Sin errores de JavaScript (Conectividad V8) []
-✔ [390] · V8 · Conectividad en móvil: modelo real visible y anclas sobre la unidad {'x0': 48.99342173266825, 'x1': 335.1601312827411, 'y0': 394.87670119213095, 'y1': 463.0416319785277}
+✔ [390] · V8 · Conectividad en móvil: modelo real visible y anclas sobre la unidad {'x0': 48.99354086669126, 'x1': 335.1600170375626, 'y0': 394.8796113315814, 'y1': 463.04464103069165}
 ✔ Sin errores de JavaScript (Conectividad [390]) []
 ✔ [1440] movimiento reducido · V8 · Cambio directo al modelo real (sin animar) y ruedas quietas [1, 0, 0]
 ✔ Sin errores de JavaScript (Conectividad [1440] movimiento reducido) []
@@ -297,11 +297,11 @@
 ✔ Entrega 1 · Regreso 7 → 1: el blanco permanece en todos los puntos y el azul no vuelve {'ecosistema': 'blanco', 'eficiencia': 'blanco', 'seguridad-vial': 'blanco', 'paro-de-motor': 'blanco', 'seguridad-patrimonial': 'blanco', 'conectividad': 'blanco', 'inicio': 'blanco'}
 ✔ Entrega 1 · Entrada directa a cada capítulo desde la navegación: blanco en 1–7 {'eficiencia': 'blanco', 'seguridad-patrimonial': 'blanco', 'ecosistema': 'blanco', 'inicio': 'blanco', 'paro-de-motor': 'blanco', 'conectividad': 'blanco', 'seguridad-vial': 'blanco'}
 ✔ Entrega 1 · Recorrido continuo 1 → 7: el azul no aparece en ningún momento y nunca queda la escena vacía [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [], []]
-✔ V9 · Encuadre: el tractocamión blanco ocupa la escena (≥ 40 % de su silueta en pantalla) y la cabina queda a la vista en los puntos 2–6 (en 7 queda de fondo) {'conectividad': [1.0, True], 'seguridad-patrimonial': [1.0, True], 'paro-de-motor': [0.78, True], 'seguridad-vial': [0.73, True], 'eficiencia': [1.0, True], 'ecosistema': [0.8, True]}
+✔ V9 · Encuadre: el tractocamión blanco ocupa la escena (≥ 40 % de su silueta en pantalla) y la cabina queda a la vista en los puntos 2–6 (en 7 queda de fondo) {'conectividad': [1.0, True], 'seguridad-patrimonial': [1.0, True], 'paro-de-motor': [0.78, True], 'seguridad-vial': [0.72, True], 'eficiencia': [1.0, True], 'ecosistema': [0.8, True]}
 ✔ V9 · Anclas de los puntos 2–7 (motor, antena, remolque, cabina, puertas, quinta rueda, equipo, tablero, parabrisas, tanque y frente) sobre la geometría blanca [{}, {'conectividad': ['antena', 'cabina', 'motor', 'remolque'], 'seguridad-patrimonial': ['antena', 'cabina', 'equipo', 'motor', 'puertas', 'quintaRueda', 'tablero'], 'paro-de-motor': ['antena'], 'seguridad-vial': ['par
 ✔ V9 · Todas las anclas que usa index.html existen en el modelo blanco (creadas sobre su geometría, no copiadas del azul) [[], ['parabrisas', 'tablero', 'equipo', 'tanque', 'motor', 'antena', 'cabina', 'remolque', 'quintaRueda', 'puertas', 'frente']]
 ✔ V9 · Efectos: el haz de comando del paro de motor sale de la antena del tractocamión blanco y la geocerca se centra en él {'haz': [4.2166, 0], 'antena': [4.2166, 0], 'geocerca': -4.629999999999999, 'centro': -4.629999999999999}
-✔ V9 · Ruedas del tractocamión blanco: giran en ruta y quedan quietas cuando la unidad se detiene [-1.992, -0.00252, 'Unidad localizada']
+✔ V9 · Ruedas del tractocamión blanco: giran en ruta y quedan quietas cuando la unidad se detiene [-1.261, -0.00154, 'Unidad localizada']
 ✔ Sin errores de JavaScript (persistencia del tractocamión V9) []
 ✔ [390] Entrega 1 · Punto por punto: blanco en 1–7, nunca el azul [{'inicio': 'blanco', 'conectividad': 'blanco', 'seguridad-patrimonial': 'blanco', 'paro-de-motor': 'blanco', 'seguridad-vial': 'blanco', 'eficiencia': 'blanco', 'ecosistema': 'blanco'}, '']
 ✔ Sin errores de JavaScript (persistencia [390]) []
@@ -310,19 +310,19 @@
 ✔ V9 · Video: el origen configurado es el nuevo archivo de Drive (ID 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4) y el ID anterior ya no aparece https://drive.usercontent.google.com/download?id=1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4&export=download
 ✔ V9 · Video: sin la página /view ni iframes como fuente; copias web MP4 (1080p y 720p) del original ['videos/vpb-esp-1080.mp4', 'videos/vpb-esp-720.mp4']
 ✔ V9 · Drive entrega el archivo nuevo (206 video/mp4 con Range) pero lo rechaza con 403 cuando lo pide otro sitio, como lo hace un <video> en GitHub Pages [206, 'video/mp4', 'bytes 0-1023/95281405', 403, 'text/html; charset=utf-8']
-✔ [1440] V9 · Video del capítulo 01: evento playing real, vpb-esp-1080.mp4 a 1920×1080, avanzando y sin errores de carga o decodificación {'estado': 'local-reproduciendo', 'src': 'vpb-esp-1080.mp4', 'wh': [1920, 1080], 't': 2.8689, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster
-✔ [1440] V9 · Silenciado, en bucle, playsinline, sin controles, object-fit: cover y nítido {'estado': 'local-reproduciendo', 'src': 'vpb-esp-1080.mp4', 'wh': [1920, 1080], 't': 2.8689, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster
+✔ [1440] V9 · Video del capítulo 01: evento playing real, vpb-esp-1080.mp4 a 1920×1080, avanzando y sin errores de carga o decodificación {'estado': 'local-reproduciendo', 'src': 'vpb-esp-1080.mp4', 'wh': [1920, 1080], 't': 3.0599, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster
+✔ [1440] V9 · Silenciado, en bucle, playsinline, sin controles, object-fit: cover y nítido {'estado': 'local-reproduciendo', 'src': 'vpb-esp-1080.mp4', 'wh': [1920, 1080], 't': 3.0599, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster
 ✔ [1440] V9 · Al confirmarse la reproducción el video ocupa el fondo y el respaldo (fotograma del mismo video) ya no se ve; antes había respaldo (sin pantalla negra) [['0.92', 'rgb(8, 30, 67)'], '1', '0']
 ✔ [1440] V9 · El video se sirve con peticiones parciales (Range → 206) [[206, 'bytes=0-']]
-✔ [1440] Titulares legibles sobre el video (velo oscuro conservado); sin los dos botones retirados y con «Desliza» visible [0.3, [0, True]]
-✔ V9 · Bucle: al terminar vuelve a empezar sin quedarse en negro [0.8264, False, False]
+✔ [1440] Titulares legibles sobre el video (velo oscuro conservado); sin los dos botones retirados y con «Desliza» visible [0.35, [0, True]]
+✔ V9 · Bucle: al terminar vuelve a empezar sin quedarse en negro [1.2989, False, False]
 ✔ V9 · Se pausa al salir de la portada o al ocultar la pestaña y se reanuda al volver [True, True, True, True]
 ✔ Sin errores de JavaScript (video V9, 1440) []
-✔ [390] V9 · Video del capítulo 01: evento playing real, vpb-esp-720.mp4 a 1280×720, avanzando y sin errores de carga o decodificación {'estado': 'local-reproduciendo', 'src': 'vpb-esp-720.mp4', 'wh': [1280, 720], 't': 3.3879, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster':
-✔ [390] V9 · Silenciado, en bucle, playsinline, sin controles, object-fit: cover y nítido {'estado': 'local-reproduciendo', 'src': 'vpb-esp-720.mp4', 'wh': [1280, 720], 't': 3.3879, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster':
+✔ [390] V9 · Video del capítulo 01: evento playing real, vpb-esp-720.mp4 a 1280×720, avanzando y sin errores de carga o decodificación {'estado': 'local-reproduciendo', 'src': 'vpb-esp-720.mp4', 'wh': [1280, 720], 't': 2.6528, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster':
+✔ [390] V9 · Silenciado, en bucle, playsinline, sin controles, object-fit: cover y nítido {'estado': 'local-reproduciendo', 'src': 'vpb-esp-720.mp4', 'wh': [1280, 720], 't': 2.6528, 'muted': True, 'loop': True, 'inline': True, 'controles': False, 'opacidad': '1', 'ajuste': 'cover', 'filtro': 'none', 'poster':
 ✔ [390] V9 · Al confirmarse la reproducción el video ocupa el fondo y el respaldo (fotograma del mismo video) ya no se ve; antes había respaldo (sin pantalla negra) [['0.92', 'rgb(8, 30, 67)'], '1', '0']
 ✔ [390] V9 · El video se sirve con peticiones parciales (Range → 206) [[206, 'bytes=0-']]
-✔ [390] Titulares legibles sobre el video (velo oscuro conservado); sin los dos botones retirados y con «Desliza» visible [0.36, [0, True]]
+✔ [390] Titulares legibles sobre el video (velo oscuro conservado); sin los dos botones retirados y con «Desliza» visible [0.32, [0, True]]
 ✔ Sin errores de JavaScript (video V9, 390) []
 ✔ V9 · Respaldo estático con movimiento reducido: queda el fotograma del video institucional, sin video ni pantalla negra ['respaldo', True, '0.92', True]
 ✔ Sin errores de JavaScript (respaldo · movimiento reducido) []
@@ -340,7 +340,7 @@
 ✔ [1440] Entrega 1 · Sin el reproductor sobre «Tu recorrido está preparado para…»; el texto se conserva [0, 'Tu recorrido está preparado para Carga de alto valor.']
 ✔ [1440] Entrega 1 · Ninguna imagen del camión azul en la página: respaldo = fotograma del video y escenario = tractocamión blanco [[], './imagenes/entrega-1/portada-video-1920.webp', './imagenes/entrega-1/tracto-blanco-escenario-1600.webp']
 ✔ [1440] Entrega 1 · Se conservan los controles para recorrer la experiencia (navegación de capítulos y «Desliza») [7, '#conectividad']
-✔ [1440] Entrega 1 · «Desliza» sigue llevando a «02 · Conectividad» [993, 88]
+✔ [1440] Entrega 1 · «Desliza» sigue llevando a «02 · Conectividad» [977, 88]
 ✔ [1440] Entrega 1 · La navegación de capítulos sigue funcionando (salto a «Seguridad vial») 
 ✔ Sin errores de JavaScript (portada Entrega 1, 1440) []
 ✔ [390] Entrega 1 · Portada sin «+2,000 flotas confían en MOTUM», sin «Solicita una demostración», sin «Conoce cómo funciona» y sin «Cambiar mi operación» {'flotas': False, 'demo': False, 'conoce': False, 'cambiar': False, 'reproductor': 0, 'recorrido': 'Tu recorrido está preparado para Carga de alto valor.', 'azules': [], 'poster': './imagenes/entrega-1/portada-video-1920
@@ -373,17 +373,17 @@
 ✔ Entrega 1 · Con un servicio de contacto declarado, la respuesta 200 muestra «exito» (nunca una confirmación sin respuesta real) exito
 ✔ Entrega 1 · Con un servicio de contacto declarado, la respuesta 500 muestra «error» (nunca una confirmación sin respuesta real) error
 ✔ [1440] Entrega 1 · Encabezado «Soluciones MOTUM — Cada riesgo tiene una respuesta inteligente» con el mismo texto y jerarquía, sobre la imagen de Drive {'eyebrow': 'Soluciones MOTUM', 'h1': 'Cada riesgo tiene una respuesta inteligente.', 'h1tag': 'H1', 'fondo': 'soluciones-alertas-2400.webp', 'cargado': True, 'arco': 0, 'color': 'rgb(16, 42, 80)', 'desborde': 0}
-/home/claude/motum.ania/pruebas-e2e/e2e_e1.py:1732: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+/home/claude/motum.ania/pruebas-e2e/e2e_e1.py:1766: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
   claro = sorted(zona.getdata())[int(len(zona.getdata()) * 0.5)] / 255
 ✔ [1440] Entrega 1 · Encabezado legible: fondo claro detrás del titular oscuro (mediana de luminancia alta) [1.0, 'rgb(16, 42, 80)']
 ✔ [1440] Entrega 1 · «B · Maximiza ahorros»: sin las gráficas; imagen de Drive con su proporción original (1671 × 941) y mismos título y texto {'graficas': 0, 'num': 'B · Maximiza ahorros', 'h2': 'Eficiencia operativa', 'lead': 'Lo que consume y produce cada unidad, medido desde la computadora del motor.', 'cargada': True, 'src': 'maximiza-ahorros-1024.webp', '
-✔ [1440] Entrega 1 · «C · Minimiza accidentes»: sin las dos imágenes; el video de Drive (copia web camaras-1080.mp4) se reproduce de verdad, sin deformarse ni desbordar {'imagenes': 0, 'num': 'C · Minimiza accidentes', 'h2': 'Seguridad vial', 'src': 'camaras-1080.mp4', 'wh': [1920, 1080], 'muted': True, 'loop': True, 'inline': True, 't': 0.3155, 'error': None, 'proporcion': 1.78, 'dentr
+✔ [1440] Entrega 1 · «C · Minimiza accidentes»: sin las dos imágenes; el video de Drive (copia web camaras-1080.mp4) se reproduce de verdad, sin deformarse ni desbordar {'imagenes': 0, 'num': 'C · Minimiza accidentes', 'h2': 'Seguridad vial', 'src': 'camaras-1080.mp4', 'wh': [1920, 1080], 'muted': True, 'loop': True, 'inline': True, 't': 0.3204, 'error': None, 'proporcion': 1.78, 'dentr
 ✔ [1440] Entrega 1 · El video se detiene al salir de la vista 
 ✔ Sin errores de JavaScript (Soluciones Entrega 1, 1440) []
 ✔ [390] Entrega 1 · Encabezado «Soluciones MOTUM — Cada riesgo tiene una respuesta inteligente» con el mismo texto y jerarquía, sobre la imagen de Drive {'eyebrow': 'Soluciones MOTUM', 'h1': 'Cada riesgo tiene una respuesta inteligente.', 'h1tag': 'H1', 'fondo': 'soluciones-alertas-1200.webp', 'cargado': True, 'arco': 0, 'color': 'rgb(16, 42, 80)', 'desborde': 0}
 ✔ [390] Entrega 1 · Encabezado legible: fondo claro detrás del titular oscuro (mediana de luminancia alta) [1.0, 'rgb(16, 42, 80)']
 ✔ [390] Entrega 1 · «B · Maximiza ahorros»: sin las gráficas; imagen de Drive con su proporción original (1671 × 941) y mismos título y texto {'graficas': 0, 'num': 'B · Maximiza ahorros', 'h2': 'Eficiencia operativa', 'lead': 'Lo que consume y produce cada unidad, medido desde la computadora del motor.', 'cargada': True, 'src': 'maximiza-ahorros-640.webp', 'p
-✔ [390] Entrega 1 · «C · Minimiza accidentes»: sin las dos imágenes; el video de Drive (copia web camaras-720.mp4) se reproduce de verdad, sin deformarse ni desbordar {'imagenes': 0, 'num': 'C · Minimiza accidentes', 'h2': 'Seguridad vial', 'src': 'camaras-720.mp4', 'wh': [1280, 720], 'muted': True, 'loop': True, 'inline': True, 't': 0.3106, 'error': None, 'proporcion': 1.78, 'dentro'
+✔ [390] Entrega 1 · «C · Minimiza accidentes»: sin las dos imágenes; el video de Drive (copia web camaras-720.mp4) se reproduce de verdad, sin deformarse ni desbordar {'imagenes': 0, 'num': 'C · Minimiza accidentes', 'h2': 'Seguridad vial', 'src': 'camaras-720.mp4', 'wh': [1280, 720], 'muted': True, 'loop': True, 'inline': True, 't': 0.3078, 'error': None, 'proporcion': 1.78, 'dentro'
 ✔ [390] Entrega 1 · El video se detiene al salir de la vista 
 ✔ Sin errores de JavaScript (Soluciones Entrega 1, 390) []
 ✔ Entrega 1 · Con movimiento reducido el video no arranca solo: fotograma con controles [True, True, True]
@@ -394,7 +394,7 @@
 ✔ Sin errores de JavaScript (Customer Success 1024) []
 ✔ [390] Entrega 1 · Customer Success: la imagen bajo el titular sube con el desplazamiento y nunca cubre una letra [[17, 18, 18, 18, 18], [0, 0, 0, 0, 0]]
 ✔ Sin errores de JavaScript (Customer Success 390) []
-✔ Entrega 1 · Indicadores del recuadro azul: contador progresivo al entrar a la vista [['< 30 h', '43%', '28%', '4%'], ['< 48 h', '92%', '100%', '99%']]
+✔ Entrega 1 · Indicadores del recuadro azul: contador progresivo al entrar a la vista [['< 30 h', '43%', '28%', '5%'], ['< 48 h', '92%', '100%', '99%']]
 ✔ Entrega 1 · Los valores finales son exactamente < 48 h, 92%, 100% y 99% (también para lectores de pantalla) [['< 48 h', '92%', '100%', '99%'], ['< 48 h', '92%', '100%', '99%'], True]
 ✔ Entrega 1 · Motum Academy: nueva imagen de Drive (computadora y celular) sin deformar; textos y botón se conservan [['imagenes/entrega-1/motum-academy-461.webp', 'Plataforma de aprendizaje Motum Academy en una computadora y un celular'], [True, 1.03, 'Capacita a tu equipo, fortalece tu operación.', 'https://academy.tecnomotum.com/']]
 ✔ Sin errores de JavaScript (indicadores y Academy) []
@@ -406,4 +406,4 @@
 ✔ Sin errores de JavaScript (Centro de Inteligencia y Servicio Técnico) []
 ✔ Entrega 1 · El fondo de «Garantías» es idéntico al de main ['rgba(0, 0, 0, 0)|linear-gradient(rgb(0, 60, 130) 0%, rgb(8, 30, 67) 100%)', 'rgba(0, 0, 0, 0)|linear-gradient(rgb(0, 60, 130) 0%, rgb(8, 30, 67) 100%)']
 
-404/405 pruebas correctas
+405/405 pruebas correctas

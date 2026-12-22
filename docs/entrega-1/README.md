@@ -46,7 +46,7 @@ El video de Soluciones se pide solo cuando la sección se acerca a la pantalla. 
 ## Pruebas
 
 - Build: `npm run build` sin errores.
-- E2E: `pruebas-e2e/e2e_e1.py` (renombrado desde `e2e_v9.py` con su historial). Corrida completa: **404/405**, con 81 pruebas nuevas de esta entrega. La única falla fue una prueba de tiempos de la bienvenida de ANIA («Control de voz: pausa y reanuda»), cuyos archivos son idénticos a `main`. Pasó en la corrida completa anterior y en dos repeticiones aisladas (9/9). Detalle en `pruebas-e2e/LEEME.md`.
+- E2E: `pruebas-e2e/e2e_e1.py` (renombrado desde `e2e_v9.py` con su historial). Corrida completa: **405/405**, con 81 pruebas nuevas de esta entrega. En la revisión del PR se corrigió la sincronización de dos pruebas de la voz de bienvenida; el origen y la corrección están en `pruebas-e2e/LEEME.md`. ANIA no se modificó.
 - Cotizador y configurador 3D: `pruebas-e2e/e2e.py`, **31/31**.
 - Integridad de ANIA: 15 archivos (los de ANIA y los de su bienvenida) son idénticos byte a byte a `origin/main`. Las huellas SHA-256 de `ania_huellas_antes.txt` coinciden. Además, la página `ania.html` renderizada en `main` y en esta rama no tiene diferencias en 1440 y 390 px (MAIN, encabezado, pie y resto).
 - Enlaces internos de `dist/`: 1675 revisados, ninguno roto.

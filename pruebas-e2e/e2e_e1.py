@@ -156,6 +156,11 @@ MEDIOS = "window.__medios = new Set(); const _play = HTMLMediaElement.prototype.
 # Medios que suenan: el video de portada va silenciado y sin pista de audio (V9), así que no cuenta como voz
 SONANDO = "[...(window.__medios || [])].filter(a => !a.paused && !a.ended && !a.muted).map(a => a.currentSrc.split('/').pop())"
 ESTADO_VOZ = f"[window.__motumVozFormulario?.estado, window.__motumVozEntrada?.estado ?? null, ({SONANDO}).length]"
+# Elemento de audio de Formulario_ANIA (registrado por MEDIOS al llamar a play)
+MEDIO_FORMULARIO = "[...(window.__medios || [])].find(a => /formulario-ania/.test(a.currentSrc))"
+# Audio disponible de verdad: datos para seguir sonando, en reproducción, avanzando y con al menos 2 s por delante
+AUDIO_DISPONIBLE = f"""(() => {{ const m = {MEDIO_FORMULARIO}; return !!m && window.__motumVozFormulario.estado === 'reproduciendo'
+  && m.readyState >= 3 && !m.paused && !m.ended && m.currentTime > 0 && (m.duration - m.currentTime) > 2 }})()"""
 
 
 async def audio(b):
@@ -176,10 +181,26 @@ async def audio(b):
         await pg.wait_for_function("window.__motumVozFormulario.estado === 'reproduciendo'", timeout=10000)
         src = await pg.evaluate(SONANDO)
         ok('Primera interacción válida: Formulario_ANIA empieza a sonar', 'formulario-ania.wav' in src, src)
+        # Sincronización (corrección PR #12): la grabación dura 5.66 s. Antes se tomaba la captura entre «reproduciendo» y el
+        # clic de pausa; con la máquina cargada el clic llegaba cuando la voz ya había terminado y el botón, correctamente,
+        # la volvía a reproducir («cargando»). Además el evento «pause» puede tardar más de 300 ms. Ahora se espera a que el
+        # audio esté disponible de verdad (datos para seguir, sonando y avanzando, con tiempo restante), se actúa enseguida y
+        # se espera cada estado real en lugar de un tiempo fijo. La captura se toma al final, con la voz sonando de nuevo.
+        # Clic real del ratón en el centro del botón (medido antes y comprobado con elementFromPoint): evita la espera de
+        # estabilidad de Playwright mientras las barras se animan, que con la máquina cargada consumía casi toda la grabación.
+        caja = await pg.locator('.bv-voz__boton').bounding_box()
+        cx, cy = caja['x'] + caja['width'] / 2, caja['y'] + caja['height'] / 2
+        objetivo = f"!!document.elementFromPoint({cx}, {cy})?.closest('.bv-voz__boton')"
+        await pg.wait_for_function(f"({AUDIO_DISPONIBLE}) && {objetivo}", timeout=15000)
+        await pg.mouse.click(cx, cy)
+        await pg.wait_for_function(f"window.__motumVozFormulario.estado === 'pausa' && ({MEDIO_FORMULARIO})?.paused === true", timeout=10000)
+        pausa = await pg.evaluate(f"[window.__motumVozFormulario.estado, ({MEDIO_FORMULARIO}).currentTime]")
+        await pg.wait_for_function(objetivo, timeout=5000)
+        await pg.mouse.click(cx, cy)
+        await pg.wait_for_function(f"window.__motumVozFormulario.estado === 'reproduciendo' && ({MEDIO_FORMULARIO}).currentTime > {pausa[1]} + 0.05", timeout=15000)
+        reanuda = await pg.evaluate(f"[window.__motumVozFormulario.estado, ({MEDIO_FORMULARIO}).currentTime]")
+        ok('Control de voz: pausa y reanuda', pausa[0] == 'pausa' and reanuda[0] == 'reproduciendo' and reanuda[1] > pausa[1], [pausa, reanuda])
         await pg.screenshot(path=OUT + 'bienvenida_audio_bloqueado_1440.jpg', type='jpeg', quality=82)
-        await pg.click('.bv-voz__boton'); await pg.wait_for_timeout(300)
-        pausa = await pg.evaluate("window.__motumVozFormulario.estado")
-        ok('Control de voz: pausa y reanuda', pausa == 'pausa', pausa)
         ok('Sin errores de JavaScript (autoplay bloqueado)', not errs, errs)
         await ctx.close()
     finally:
@@ -811,13 +832,23 @@ BARRAS_FORM = "(() => { const e = document.querySelector('.bv-capa .bv-ancla .bv
 BARRAS_DOCK = "(() => { const e = document.querySelector('.bv-dock .bv-barras'); return e ? [e.dataset.estado, Number(e.dataset.nivel || 0), e.dataset.senal || '0'] : null })()"
 
 
-async def muestrear(pg, expr, ms=2400, paso=120):
-    """Lecturas repetidas de las barras mientras suena el audio (nivel máximo y si hubo señal real)."""
-    vistos = []
-    for _ in range(ms // paso):
+def audio_avanzando(archivo):
+    """Grabación disponible de verdad: con datos para seguir, sonando y con el reloj de audio ya avanzando.
+    El estado «reproduciendo» llega con el evento playing; con la máquina cargada el audio puede tardar en arrancar
+    (reloj en 0:00) y en ese intervalo el analizador aún no recibe señal (corrección PR #12)."""
+    return f"(() => {{ const m = [...(window.__medios || [])].find(a => a.currentSrc.endsWith('{archivo}')); return !!m && m.readyState >= 3 && !m.paused && !m.ended && m.currentTime > 0.05 }})()"
+
+
+async def muestrear_hasta_senal(pg, expr, minimo_ms, maximo_ms, paso=120):
+    """Lecturas de las barras durante al menos `minimo_ms`, que siguen hasta ver señal real (nivel > 0.2) o hasta `maximo_ms`.
+    En Chrome sin salida de audio real el analizador entrega datos a ráfagas: con sonido en la grabación puede marcar 0
+    durante ~2 s y luego medir bien. Una ventana fija corta podía caer entera en ese hueco (corrección PR #12)."""
+    vistos, t = [], 0
+    while t < maximo_ms:
         v = await pg.evaluate(expr)
         if v: vistos.append(v)
-        await pg.wait_for_timeout(paso)
+        if t >= minimo_ms and any(x[2] == '1' and x[1] > 0.2 for x in vistos): break
+        await pg.wait_for_timeout(paso); t += paso
     return vistos
 
 
@@ -856,7 +887,8 @@ async def voz_barras_v7(b):
     geo = await pg.evaluate("(() => { const r = [...document.querySelectorAll('.bv-capa .bv-barras rect')]; return [r.length, r.map(x => x.getAttribute('fill'))] })()")
     ok('V7 · Siete barras redondeadas y simétricas con los colores de la marca (blanco al centro, lavanda/azul a los lados)', geo[0] == 7 and geo[1] == geo[1][::-1] and geo[1][3].upper() == '#FFFFFF', geo)
     await pg.wait_for_function("window.__motumVozFormulario && window.__motumVozFormulario.estado === 'reproduciendo'", timeout=30000)
-    vistos = await muestrear(pg, BARRAS_FORM, 2400)
+    await pg.wait_for_function(audio_avanzando('formulario-ania.wav'), timeout=10000)
+    vistos = await muestrear_hasta_senal(pg, BARRAS_FORM, 2400, 4800)
     con_senal = [v for v in vistos if v[2] == '1']
     pico = max((v[1] for v in vistos), default=0)
     ok('V7 · Formulario_ANIA: las barras se mueven solo con la señal real del audio (estado hablando, nivel medido)', con_senal and pico > 0.2 and all(v[0] == 'hablando' for v in con_senal), [len(vistos), len(con_senal), round(pico, 2)])
@@ -868,11 +900,13 @@ async def voz_barras_v7(b):
     await pg.evaluate("window.__motumVozFormulario.reproducir()"); await pg.wait_for_timeout(400)
     await pg.click('.bv-form .bv-siguiente')
     await pg.wait_for_function("window.__motumVozEntrada && window.__motumVozEntrada.estado === 'reproduciendo'", timeout=10000)
-    vistos = await muestrear(pg, BARRAS_DOCK, 720)  # pocas lecturas: la grabación dura 11.9 s y debe seguir sonando para probar la pausa
+    await pg.wait_for_function(audio_avanzando('bienvenido-a-motum.wav'), timeout=10000)
+    reloj = await pg.evaluate("[...window.__medios].find(m => m.currentSrc.endsWith('bienvenido-a-motum.wav')).currentTime")
+    vistos = await muestrear_hasta_senal(pg, BARRAS_DOCK, 720, 4000)  # la grabación dura 11.9 s y debe seguir sonando para probar la pausa
     sonando = await pg.evaluate(SONANDO)
     con_senal = [v for v in vistos if v[2] == '1']
     ok('V7 · «Bienvenido a MOTUM» (grabación oficial) suena tras enviar el formulario, una sola voz a la vez', sonando == ['bienvenido-a-motum.wav'], sonando)
-    ok('V7 · Las barras del reproductor de entrada siguen la intensidad real de la grabación', con_senal and max(v[1] for v in con_senal) > 0.2, [len(vistos), len(con_senal)])
+    ok('V7 · Las barras del reproductor de entrada siguen la intensidad real de la grabación', con_senal and max(v[1] for v in con_senal) > 0.2, [len(vistos), len(con_senal), round(reloj, 2)])
     # Interrupción: pausar a la mitad detiene las barras; reanudar las vuelve a mover
     antes = await pg.evaluate("window.__motumVozEntrada.estado")
     await pg.evaluate("window.__motumVozEntrada.pausar()"); await pg.wait_for_timeout(900)
