@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html lang="es" class="sin-js">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
-    <script>document.documentElement.classList.remove('sin-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Somos MOTUM | Nosotros</title>
+  <title>MOTUM | Nosotros</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
-  <link rel="stylesheet" href="/src/styles/sistema.css">
-  <link rel="stylesheet" href="/src/styles/v4-paginas.css">
+  <link rel="stylesheet" href="/src/styles/nosotros-respaldo.css">
   <style>
     html { scroll-behavior: smooth; }
     body { overflow-x: clip !important; }
@@ -48,8 +46,8 @@
 
     .morph-stage {
       position: absolute;
-      top: 43%;
-      left: 52%;
+      top: 47%;
+      left: 50%;
       transform: translate(-50%, -50%);
       width: min(860px, 84vw);
       display: flex;
@@ -88,8 +86,8 @@
 
     .official-logo-stage {
       position: absolute;
-      top: 43%;
-      left: 52%;
+      top: 47%;
+      left: 50%;
       transform: translate(-50%, -50%) scale(0.90);
       width: min(560px, 66vw);
       z-index: 2;
@@ -104,7 +102,7 @@
     .about-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(246, 249, 253, 0.65) 22%, rgba(255, 255, 255, 0) 45%);
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(246, 249, 253, 0.5) 12%, rgba(255, 255, 255, 0) 22%);
       z-index: 3;
       pointer-events: none;
     }
@@ -119,14 +117,8 @@
       flex-wrap: wrap;
     }
 
-    .about-hero-content { max-width: 470px; will-change: transform, opacity; }
-    .about-hero .eyebrow-pill { background: rgba(0, 91, 187, 0.12); color: var(--azul-motum); margin-bottom: 0.75rem; }
-    .about-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--deep-blue-motum); margin-bottom: 0.5rem; }
-    /* V7: el lema institucional queda bajo «Somos MOTUM», con la jerarquía del titular anterior */
-    .about-hero .about-hero-lema { font-family: 'Poppins', sans-serif; font-size: clamp(1.1rem, 1.8vw, 1.55rem); line-height: 1.25; font-weight: 600; color: var(--deep-blue-motum); margin: 0 0 0.65rem; max-width: 30ch; }
-    .about-hero p { font-size: 0.9rem; line-height: 1.5; color: var(--text-body); font-weight: 400; }
 
-    .hero-right-controls { display: flex; align-items: center; gap: 1.25rem; }
+    .hero-right-controls { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; width: 100%; }
     .replay-btn {
       display: inline-flex;
       align-items: center;
@@ -186,6 +178,9 @@
     .fleet-units-overlay { opacity: 0; transition: opacity 0.4s ease; }
     .scene-timeline.fleet-active .fleet-units-overlay { opacity: 1; }
     .fleet-unit-node { opacity: 0; transition: opacity 0.45s ease; }
+    .fleet-silueta { fill: #0066CC; }
+    .fleet-label { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 500; fill: #475569; }
+    @media (max-width: 620px) { .fleet-label { font-size: 21px; } }
     .scene-timeline.fleet-step-1 .fleet-unit-1,
     .scene-timeline.fleet-step-2 .fleet-unit-2,
     .scene-timeline.fleet-step-3 .fleet-unit-3,
@@ -201,7 +196,7 @@
     .caption-2011 { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.35s ease; }
     .scene-timeline.focus-2011 .caption-2011 { opacity: 1; transform: translateY(0); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
     .expand-2011 { transform-origin: center; transform-box: fill-box; transform: scale(0); opacity: 0.25; transition: transform 1.25s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, opacity 0.6s ease 0.3s; }
-    .scene-timeline.focus-2011 .expand-2011 { transform: scale(18); opacity: 0.14; }
+    .scene-timeline.focus-2011 .expand-2011 { transform: scale(26); opacity: 0.14; }
 
     .trio-word { opacity: 0; transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .scene-3a.active .trio-center { opacity: 1; transform: translateY(0); }
@@ -211,18 +206,50 @@
     .scene-3a.active .trio-right { opacity: 1; transform: translateX(0); transition-delay: 0.5s; }
     .scene-3a:not(.active) .trio-right { transform: translateX(-40px); }
 
-    .curtain-sheet { position: relative; z-index: 10; margin-top: -18vh; background: var(--bg-page); border-top: 1px solid var(--border-light); box-shadow: 0 -20px 50px rgba(0, 47, 95, 0.12); }
-    .manifesto-band { padding-block: 5rem 5.25rem; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 3.5rem; align-items: center; }
-    .manifesto-band h2 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); margin-bottom: 1rem; }
+    /* Misión, visión y valores dentro de la animación */
+    .mvv-scene { position: absolute; top: 47%; left: 50%; width: min(760px, 86vw); transform: translate(-50%, calc(-50% + 18px)); opacity: 0; visibility: hidden; transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.55s; }
+    .mvv-scene.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%); transition-delay: 0s; }
+    .mvv-title { margin-bottom: 0.6rem; font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.2; color: #0066CC; }
+    .mvv-text { font-family: 'Poppins', sans-serif; font-size: clamp(1.3rem, 2.5vw, 2.15rem); line-height: 1.4; color: #475569; }
+    .mvv-scene strong { font-weight: 700; color: #0066CC; }
+    .mvv-text .por-escribir { opacity: 0; }
+    .mvv-scene--valores { width: min(1120px, 88vw); text-align: center; }
+    .mvv-values { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .mvv-values li { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding: 0 1rem; font-family: 'Poppins', sans-serif; font-size: clamp(1.05rem, 2vw, 1.75rem); line-height: 1.3; color: #475569; opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mvv-values li + li { border-left: 1px solid #CBD5E1; }
+    .mvv-values svg { width: clamp(38px, 4.6vw, 66px); height: clamp(38px, 4.6vw, 66px); stroke-width: 1.4; color: #0066CC; }
+    .mvv-scene.active .mvv-values li { opacity: 1; transform: none; }
+    .mvv-scene.active .mvv-values li:nth-child(1) { transition-delay: 0.3s; }
+    .mvv-scene.active .mvv-values li:nth-child(2) { transition-delay: 0.75s; }
+    .mvv-scene.active .mvv-values li:nth-child(3) { transition-delay: 1.2s; }
+    @media (max-width: 620px) {
+      .mvv-values { grid-template-columns: 1fr; gap: 0.8rem; width: max-content; margin-inline: auto; }
+      .mvv-values li { flex-direction: row; gap: 0.8rem; padding: 0; text-align: left; }
+      .mvv-values li + li { border-left: 0; }
+      .mvv-values svg { width: 30px; height: 30px; flex: none; }
+    }
 
-    .dna-micro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border-light); }
+    /* Presentación: sección propia, después de la animación */
+    .intro-band { background: var(--azul-motum); color: #FFFFFF; }
+    .intro-band__in { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: end; padding-block: clamp(3.25rem, 6vw, 5.5rem); }
+    .intro-band__ceja { margin-bottom: 0.9rem; font-size: 0.85rem; font-weight: 600; color: #A6DBFF; }
+    .intro-band h1 { font-size: clamp(1.85rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #FFFFFF; }
+    .intro-band__texto { font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; color: rgba(242, 246, 251, 0.92); }
+    @media (max-width: 860px) { .intro-band__in { grid-template-columns: 1fr; } }
+
+    .curtain-sheet { position: relative; z-index: 10; margin-top: -18vh; background: var(--bg-page); border-top: 1px solid var(--border-light); box-shadow: 0 -20px 50px rgba(0, 47, 95, 0.12); }
+    .manifesto-band { background: #FFFFFF; }
+    .manifesto-band__in { padding-block: clamp(3.75rem, 7vw, 6.5rem); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+    .manifesto-band h2 { font-size: clamp(1.65rem, 2.9vw, 2.4rem); line-height: 1.2; margin-bottom: 1rem; }
+
+    .dna-micro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border-light); }
     .dna-item { display: flex; align-items: flex-start; gap: 0.75rem; }
     .dna-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(0, 91, 187, 0.08); color: var(--azul-motum); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .dna-item strong { display: block; font-size: 0.9rem; color: var(--deep-blue-motum); line-height: 1.25; margin-bottom: 0.2rem; }
     .dna-item span { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; }
 
-    .manifesto-quote { background: var(--bg-soft); border-left: 4px solid var(--azul-motum); padding: 2.35rem; border-radius: 0 20px 20px 0; box-shadow: var(--shadow-card); }
-    .manifesto-quote blockquote { font-size: clamp(1.08rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--deep-blue-motum); line-height: 1.45; margin-bottom: 0.75rem; }
+    .manifesto-quote blockquote { margin: 0 0 1.1rem; font-family: 'Poppins', sans-serif; font-size: clamp(1.5rem, 2.7vw, 2.3rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--azul-motum); }
+    .manifesto-quote p { font-size: 0.92rem; font-weight: 500; color: var(--text-muted); }
 
     .panoramic-showcase-band { padding-top: 0; padding-bottom: 5rem; background: var(--bg-soft); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
     .full-bleed-banner { position: relative; width: 100%; height: clamp(460px, 78vh, 860px); background: var(--deep-blue-motum); overflow: hidden; display: flex; align-items: flex-end; padding-block: 3rem; color: #FFFFFF; }
@@ -240,54 +267,69 @@
     .pillar-item h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-primary); }
     .pillar-item p { font-size: 0.92rem; color: var(--text-body); }
 
-    .editorial-rows { padding-block: 5.5rem; display: flex; flex-direction: column; gap: 5.5rem; }
-    .editorial-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-    .editorial-row.reverse .editorial-media { order: 2; }
-    .editorial-media { width: 100%; height: 410px; border-radius: 24px; background: var(--bg-soft); overflow: hidden; box-shadow: var(--shadow-card); }
-    .editorial-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-    .editorial-row:hover .editorial-media img { transform: scale(1.03); }
-    .editorial-copy h2 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.25; margin-bottom: 1rem; }
-    .editorial-copy p { color: var(--text-body); font-size: 0.98rem; margin-bottom: 1.25rem; }
+    /* Foto a media pantalla, de orilla a orilla */
+    .split { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .split--celeste { background: #E6EFF9; }
+    .split--blanco { background: #FFFFFF; }
+    .split__foto { position: relative; min-height: clamp(460px, 42vw, 720px); overflow: hidden; }
+    .split__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+    .split--blanco .split__foto { order: 2; }
+    .split__texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(3rem, 6vw, 5.5rem) var(--gutter-x) clamp(3rem, 6vw, 5.5rem) clamp(1.75rem, 5vw, 5.5rem); }
+    .split--blanco .split__texto { padding-left: var(--gutter-x); padding-right: clamp(1.75rem, 5vw, 5.5rem); }
+    .split__texto h2 { font-size: clamp(1.65rem, 2.9vw, 2.4rem); line-height: 1.2; margin-bottom: 1.1rem; }
+    .split__texto > p { color: var(--text-body); font-size: clamp(1rem, 1.15vw, 1.08rem); line-height: 1.65; margin-bottom: 1.5rem; }
 
     .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
     .check-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; font-weight: 500; color: var(--text-primary); }
     .check-list i { color: var(--azul-motum); flex-shrink: 0; margin-top: 2px; }
 
-    .about-cta-wrapper { padding-bottom: 5rem; }
-    .about-cta-band { padding: 3.5rem; border-radius: 28px; background: linear-gradient(120deg, var(--deep-blue-motum) 0%, var(--azul-motum) 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-    .about-cta-band h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 0.4rem; }
-    .about-cta-band p { color: rgba(255, 255, 255, 0.85); max-width: 580px; }
+    /* Cierre a todo el ancho */
+    .about-cta-band { background: var(--azul-motum); color: #FFFFFF; }
+    .about-cta-band__in { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; padding-block: clamp(3.25rem, 6vw, 5.5rem); }
+    .about-cta-band h2 { max-width: 20ch; font-size: clamp(1.75rem, 3.4vw, 2.8rem); line-height: 1.15; margin-bottom: 0.8rem; color: #FFFFFF; }
+    .about-cta-band p { max-width: 52ch; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.6; color: rgba(255, 255, 255, 0.92); }
 
-    .reveal-on-scroll { opacity: 0; transform: translateY(32px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    /* Efectos al bajar: cada sección entra a su manera */
+    .reveal-on-scroll { opacity: 0; transform: translateY(36px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-on-scroll.entra-izq { transform: translateX(-56px); }
+    .reveal-on-scroll.entra-der { transform: translateX(56px); }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
     .reveal-delay-1 { transition-delay: 0.12s; }
     .reveal-delay-2 { transition-delay: 0.24s; }
+    /* El recorte va en la imagen: si va en el contenedor, el navegador nunca lo da por visible */
+    .revela-foto img { clip-path: inset(0 100% 0 0); transform: scale(1.12); transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.2, 1), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .revela-foto.desde-der img { clip-path: inset(0 0 0 100%); }
+    .revela-foto.is-visible img { clip-path: inset(0); transform: none; }
+    .split .check-list li { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .split .is-visible .check-list li { opacity: 1; transform: none; }
+    .split .is-visible .check-list li:nth-child(1) { transition-delay: 0.35s; }
+    .split .is-visible .check-list li:nth-child(2) { transition-delay: 0.5s; }
+    .split .is-visible .check-list li:nth-child(3) { transition-delay: 0.65s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll, .revela-foto, .revela-foto img, .split .check-list li, .full-bleed-content, .full-bleed-banner img { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+    }
 
     @media (max-width: 960px) {
       .about-hero-wrapper { height: auto; }
-      .about-hero { position: relative; top: 0; height: auto; min-height: 82vh; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding-block: 2rem 2.25rem; gap: 1.15rem; }
-      .motum-stage-container { position: relative; inset: auto; width: 100%; height: 44vh; min-height: 280px; max-height: 380px; margin-bottom: 0.25rem; }
-      .motum-stage-svg { transform: scale(1.22); transform-origin: center center; }
-      .morph-stage { top: 24%; left: 50%; width: 86vw; }
-      .official-logo-stage { top: 24%; left: 50%; width: min(360px, 74vw); }
-      .about-hero-content { max-width: 100%; }
+      .about-hero { position: relative; top: 0; height: clamp(440px, 66vh, 620px); min-height: 0; padding-block: 1.75rem; }
+      .motum-stage-svg { transform: scale(1.34); transform-origin: center center; }
+      .morph-stage { left: 50%; width: 86vw; }
+      .official-logo-stage { left: 50%; width: min(400px, 78vw); }
       .curtain-sheet { margin-top: 0; }
       .hero-scroll-cue { display: none; }
       .full-bleed-banner { height: 480px; padding-block: 2rem; }
-      .manifesto-band { padding-block: 3.5rem; grid-template-columns: 1fr; gap: 2rem; }
-      .editorial-rows { padding-block: 3.75rem; gap: 3.5rem; }
-      .editorial-row, .pillars-strip, .dna-micro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-      .editorial-row.reverse .editorial-media { order: 0; }
-      .editorial-media { height: 290px; }
-      .about-cta-band { padding: 2.25rem 1.75rem; border-radius: 22px; }
-      .about-cta-wrapper { padding-bottom: 3.5rem; }
+      .manifesto-band__in, .split { grid-template-columns: 1fr; }
+      .pillars-strip, .dna-micro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .split--blanco .split__foto { order: 0; }
+      .split__foto { min-height: clamp(300px, 68vw, 520px); }
+      .split .split__texto { padding: 2.75rem var(--gutter-x) 3.25rem; }
     }
   </style>
 </head>
 <body>
   <load src="src/partials/header.html" />
 
-  <main id="contenido">
+  <main>
     <div class="about-hero-wrapper" id="heroWrapper">
       <section class="about-hero" id="aboutHero">
         <div class="motum-stage-container" id="motumStage">
@@ -302,99 +344,58 @@
 
             <g class="scene-layer scene-timeline" id="sceneTimeline" transform="translate(0, -35)">
               <g class="fleet-units-overlay">
-                <g class="fleet-unit-node fleet-unit-1" transform="translate(335, 198)">
-                  <g transform="translate(-52, -32)">
-                    <g class="fleet-bounce-1">
-                      <rect x="2" y="34" width="28" height="5" rx="2" fill="#002F5F"/>
-                      <path d="M 6 34 L 10 29 L 22 29 L 24 34 Z" fill="#38BDF8"/>
-                      <rect x="27" y="4" width="3.5" height="28" rx="1.5" fill="#94A3B8"/>
-                      <path d="M 27 4 Q 27 0 31 0" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
-                      <path d="M 30 34 L 30 9 C 30 5 33 3 38 3 L 58 3 L 67 16 L 94 20 C 99 21 102 24 102 29 L 102 34 Z" fill="#0066CC"/>
-                      <path d="M 38 3 L 58 3 L 55 -2 C 46 -2 40 0 38 3 Z" fill="#38BDF8"/>
-                      <path d="M 66 17 L 88 20 C 92 21 94 23 95 26 L 66 26 Z" fill="#FFFFFF"/>
-                      <rect x="47" y="10" width="14" height="12" rx="2.5" fill="#FFFFFF" opacity="0.92"/>
-                      <line x1="101" y1="23" x2="101" y2="32" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
-                      <rect x="46" y="31" width="24" height="8" rx="4" fill="#38BDF8"/>
-                      <circle cx="12" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
-                      <circle cx="12" cy="40" r="2.6" fill="#0066CC"/>
-                      <circle cx="30" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
-                      <circle cx="30" cy="40" r="2.6" fill="#0066CC"/>
-                      <circle cx="86" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
-                      <circle cx="86" cy="40" r="2.6" fill="#0066CC"/>
+                <g class="fleet-unit-node fleet-unit-1" transform="translate(282, 198)">
+                  <g class="fleet-bounce-1">
+                    <g class="fleet-silueta" transform="translate(-45.68, -75.86) scale(0.07)">
+                          <path fill-rule="evenodd" d="M480 442Q480 403 518 403H600C720 405 830 450 920 520C975 563 1035 615 1088 674L1062 690L1135 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226V1250H496C492 1150 462 1086 404 1046H480ZM636 552Q640 536 660 537L722 543Q740 546 746 566L754 596Q756 612 738 612H642Q626 612 628 594ZM876 712Q878 696 896 696H1000Q1015 698 1024 714L1076 828H925Q893 818 886 780ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M1012 752Q1012 736 1028 736H1048Q1062 736 1062 750V826Q1062 838 1048 838H1028Q1012 838 1012 826Z"/>
+                          <path d="M-100 1058H420V1096H-100Z"/><path d="M432 470H462V1040H432Z"/>
+                          <path fill-rule="evenodd" d="M-75 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-25 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM11 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM220 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM306 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Tractocamión</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Tractocamión</text>
                 </g>
 
-                <g class="fleet-unit-node fleet-unit-2" transform="translate(575, 198)">
-                  <g transform="translate(-74, -32)">
-                    <g class="fleet-bounce-2">
-                      <rect x="2" y="8" width="94" height="25" rx="12.5" fill="rgba(0, 102, 204, 0.10)" stroke="#0066CC" stroke-width="2.8"/>
-                      <line x1="28" y1="8" x2="28" y2="33" stroke="#38BDF8" stroke-width="2"/>
-                      <line x1="54" y1="8" x2="54" y2="33" stroke="#38BDF8" stroke-width="2"/>
-                      <line x1="78" y1="8" x2="78" y2="33" stroke="#38BDF8" stroke-width="2"/>
-                      <rect x="22" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
-                      <rect x="48" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
-                      <rect x="72" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
-                      <rect x="6" y="34" width="96" height="4.5" rx="2" fill="#002F5F"/>
-                      <path d="M 100 12 L 124 12 C 129 12 133 15 135 20 L 143 29 C 145 31 146 34 146 37 L 100 37 Z" fill="#0066CC"/>
-                      <path d="M 117 17 L 125 17 C 128 17 130 19 131 21 L 136 27 L 117 27 Z" fill="#FFFFFF"/>
-                      <circle cx="18" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="18" cy="40" r="2.4" fill="#0066CC"/>
-                      <circle cx="35" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="35" cy="40" r="2.4" fill="#0066CC"/>
-                      <circle cx="130" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="130" cy="40" r="2.4" fill="#0066CC"/>
+                <g class="fleet-unit-node fleet-unit-2" transform="translate(531, 198)">
+                  <g class="fleet-bounce-2">
+                    <g class="fleet-silueta" transform="translate(3.33, -75.86) scale(0.07)">
+                          <path fill-rule="evenodd" d="M-1290 470H168A200 235 0 0 1 168 940H-1290A200 235 0 0 1 -1290 470ZM-960 470V940H-940V470ZM-580 470V940H-560V470ZM-200 470V940H-180V470Z"/>
+                          <path d="M-1235 432Q-1235 418 -1221 418H-1089Q-1075 418 -1075 432V476H-1235ZM-840 432Q-840 418 -826 418H-714Q-700 418 -700 432V476H-840ZM-460 432Q-460 418 -446 418H-334Q-320 418 -320 432V476H-460ZM-80 432Q-80 418 -66 418H46Q60 418 60 432V476H-80Z"/>
+                          <path d="M-1480 968H300V1022H-1480Z"/><path d="M-330 1022H-290V1240H-330Z"/><path d="M-1500 1000H-1470V1180H-1500Z"/>
+                          <path fill-rule="evenodd" d="M-1420 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-1370 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-1334 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-1150 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-1100 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-1064 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/><path fill-rule="evenodd" d="M480 442Q480 403 518 403H600C720 405 830 450 920 520C975 563 1035 615 1088 674L1062 690L1135 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226V1250H496C492 1150 462 1086 404 1046H480ZM636 552Q640 536 660 537L722 543Q740 546 746 566L754 596Q756 612 738 612H642Q626 612 628 594ZM876 712Q878 696 896 696H1000Q1015 698 1024 714L1076 828H925Q893 818 886 780ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M1012 752Q1012 736 1028 736H1048Q1062 736 1062 750V826Q1062 838 1048 838H1028Q1012 838 1012 826Z"/>
+                          <path d="M-100 1058H420V1096H-100Z"/><path d="M432 470H462V1040H432Z"/>
+                          <path fill-rule="evenodd" d="M-75 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-25 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM11 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM220 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM306 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Pipa / Autotanque</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Pipa / Autotanque</text>
                 </g>
 
-                <g class="fleet-unit-node fleet-unit-3" transform="translate(865, 198)">
-                  <g transform="translate(-98, -32)">
-                    <g class="fleet-bounce-3">
-                      <rect x="0" y="6" width="64" height="29" rx="3.5" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.6"/>
-                      <line x1="12" y1="16" x2="52" y2="16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="12" y1="24" x2="38" y2="24" stroke="#0066CC" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-                      <line x1="64" y1="33" x2="78" y2="33" stroke="#002F5F" stroke-width="3"/>
-                      <rect x="78" y="6" width="66" height="29" rx="3.5" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.6"/>
-                      <line x1="90" y1="16" x2="132" y2="16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="90" y1="24" x2="118" y2="24" stroke="#0066CC" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-                      <path d="M 148 12 L 170 12 C 175 12 179 15 181 20 L 189 29 C 191 31 192 34 192 37 L 148 37 Z" fill="#0066CC"/>
-                      <path d="M 164 17 L 172 17 C 175 17 177 19 178 21 L 183 27 L 164 27 Z" fill="#FFFFFF"/>
-                      <circle cx="14" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="14" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="50" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="50" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="71" cy="40" r="6.5" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.6"/>
-                      <circle cx="71" cy="40" r="2.2" fill="#38BDF8"/>
-                      <circle cx="92" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="92" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="132" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="132" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="176" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="176" cy="40" r="2.2" fill="#0066CC"/>
+                <g class="fleet-unit-node fleet-unit-3" transform="translate(862, 198)">
+                  <g class="fleet-bounce-3">
+                    <g class="fleet-silueta" transform="translate(31.40, -75.86) scale(0.07)">
+                          <path d="M-902 430Q-902 412 -884 412H370Q388 412 388 430V1022H-902Z"/><path d="M-370 1044H-110V1190H-300Z"/><path fill-rule="evenodd" d="M-900 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-850 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-814 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-630 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-580 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-544 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
+                          <path d="M-2302 430Q-2302 412 -2284 412H-1030Q-1012 412 -1012 430V1022H-2302Z"/><path d="M-1790 1044H-1180V1190H-1720Z"/><path fill-rule="evenodd" d="M-2320 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-2270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-2234 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-2050 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-2000 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-1964 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
+                          <path d="M-1032 1062H-882V1092H-1032Z"/><path fill-rule="evenodd" d="M480 442Q480 403 518 403H600C720 405 830 450 920 520C975 563 1035 615 1088 674L1062 690L1135 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226V1250H496C492 1150 462 1086 404 1046H480ZM636 552Q640 536 660 537L722 543Q740 546 746 566L754 596Q756 612 738 612H642Q626 612 628 594ZM876 712Q878 696 896 696H1000Q1015 698 1024 714L1076 828H925Q893 818 886 780ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M1012 752Q1012 736 1028 736H1048Q1062 736 1062 750V826Q1062 838 1048 838H1028Q1012 838 1012 826Z"/>
+                          <path d="M-100 1058H420V1096H-100Z"/><path d="M432 470H462V1040H432Z"/>
+                          <path fill-rule="evenodd" d="M-75 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-25 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM11 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM220 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM306 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Full Doble Remolque</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Full doble remolque</text>
                 </g>
 
-                <g class="fleet-unit-node fleet-unit-4" transform="translate(1135, 198)">
-                  <g transform="translate(-52, -32)">
-                    <g class="fleet-bounce-4">
-                      <rect x="4" y="6" width="60" height="30" rx="4" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.8"/>
-                      <line x1="14" y1="16" x2="54" y2="16" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
-                      <line x1="14" y1="24" x2="40" y2="24" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
-                      <path d="M 64 7 L 80 14 L 64 14 Z" fill="#38BDF8"/>
-                      <path d="M 64 14 L 87 14 C 92 14 96 17 98 22 L 101 30 L 101 36 L 64 36 Z" fill="#0066CC"/>
-                      <path d="M 78 18 L 87 18 C 90 18 92 20 93 22 L 96 27 L 78 27 Z" fill="#FFFFFF"/>
-                      <circle cx="22" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="22" cy="40" r="2.4" fill="#0066CC"/>
-                      <circle cx="85" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="85" cy="40" r="2.4" fill="#0066CC"/>
+                <g class="fleet-unit-node fleet-unit-4" transform="translate(1146, 198)">
+                  <g class="fleet-bounce-4">
+                    <g class="fleet-silueta" transform="translate(-49.18, -75.86) scale(0.07)">
+                          <path d="M0 448Q0 430 18 430H858Q876 430 876 448V1030H0Z"/>
+                          <path d="M898 664V505C990 520 1050 575 1086 690Z"/>
+                          <path fill-rule="evenodd" d="M898 662H1050Q1072 664 1082 684L1150 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226H898ZM940 712H1028Q1042 713 1049 727L1096 828H940ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M0 1052H900V1096H0Z"/>
+                          <path fill-rule="evenodd" d="M130 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM180 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM216 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Unidad de Reparto</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Unidad de reparto</text>
                 </g>
 
                 <text x="720" y="450" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
@@ -408,15 +409,19 @@
                 <g class="other-year-node" transform="translate(200, 360)">
                   <circle cx="0" cy="0" r="22" fill="rgba(0, 102, 204, 0.16)"/>
                   <circle cx="0" cy="0" r="11" fill="#0066CC"/>
+                  <text x="0" y="-36" text-anchor="middle" font-family="Poppins, sans-serif" font-size="28" font-weight="700" fill="#475569">2000</text>
                 </g>
                 <g class="other-year-node" transform="translate(520, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-32" text-anchor="middle" font-family="Poppins, sans-serif" font-size="23" font-weight="600" fill="#475569">2001</text>
                 </g>
                 <g class="other-year-node" transform="translate(840, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-32" text-anchor="middle" font-family="Poppins, sans-serif" font-size="23" font-weight="600" fill="#475569">2002</text>
                 </g>
                 <g class="other-year-node" transform="translate(1160, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-32" text-anchor="middle" font-family="Poppins, sans-serif" font-size="23" font-weight="600" fill="#475569">2003</text>
                 </g>
 
                 <g transform="translate(1480, 360)">
@@ -431,10 +436,9 @@
                   </g>
                   <g transform="translate(0, -68)">
                     <g class="pill-2004">
-                      <!-- Hito sin fecha mientras no exista una cronología corporativa aprobada (ver docs/v4/02-contenidos-verificados.md) -->
-                      <rect x="-80" y="-30" width="160" height="52" rx="26" fill="#0066CC"/>
+                      <rect x="-68" y="-30" width="136" height="52" rx="26" fill="#0066CC"/>
                       <polygon points="-11,21 11,21 0,34" fill="#0066CC"/>
-                      <text x="0" y="6" text-anchor="middle" font-family="Poppins, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">El origen</text>
+                      <text x="0" y="6" text-anchor="middle" font-family="Poppins, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">2004</text>
                     </g>
                   </g>
                   <text class="caption-2004" x="0" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
@@ -444,48 +448,55 @@
 
                 <g class="other-year-node" transform="translate(1780, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
-                  <text x="0" y="-50" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569"><tspan x="0">Primeros desarrollos </tspan><tspan x="0" dy="26">tecnológicos</tspan></text>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2005</text>
                 </g>
                 <g class="other-year-node" transform="translate(2080, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2006</text>
                 </g>
                 <g class="other-year-node" transform="translate(2380, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2007</text>
                 </g>
                 <g class="other-year-node" transform="translate(2680, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2008</text>
                 </g>
                 <g class="other-year-node" transform="translate(2980, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2009</text>
                 </g>
                 <g class="other-year-node" transform="translate(3280, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2010</text>
                 </g>
 
                 <g transform="translate(3580, 360)">
                   <circle class="expand-2011" cx="0" cy="0" r="45" fill="#0066CC"/>
                   <circle cx="0" cy="0" r="22" fill="rgba(0, 102, 204, 0.22)"/>
                   <circle cx="0" cy="0" r="11" fill="#0066CC"/>
-                  <g class="pill-2011" transform="translate(0, -64)">
+                  <g transform="translate(0, -64)"><g class="pill-2011">
                     <rect x="-62" y="-28" width="124" height="48" rx="24" fill="#0066CC"/>
                     <polygon points="-10,19 10,19 0,31" fill="#0066CC"/>
                     <text x="0" y="6" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">2011</text>
-                  </g>
+                  </g></g>
                   <text class="caption-2011" x="0" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
-                    Constitución de <tspan font-weight="700" fill="#0066CC">TECNOMOTUM</tspan>
+                    Nace <tspan font-weight="700" fill="#0066CC">Motum</tspan>
                   </text>
                 </g>
 
                 <g class="other-year-node" transform="translate(3880, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2012</text>
                 </g>
                 <g class="other-year-node" transform="translate(4180, 360)">
                   <circle cx="0" cy="0" r="11" fill="#FFFFFF" stroke="#0066CC" stroke-width="3.5"/>
+                  <text x="0" y="-28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="600" fill="#475569">2013</text>
                 </g>
               </g>
             </g>
 
-            <g class="scene-layer scene-3a" id="scene3a" transform="translate(30, -45)">
+            <g class="scene-layer scene-3a" id="scene3a" transform="translate(0, -15)">
               <text class="trio-word trio-left" x="425" y="345" text-anchor="middle" font-family="Poppins, sans-serif" font-size="24" font-weight="300" fill="#475569">Crecimos</text>
               <line x1="530" y1="322" x2="530" y2="352" stroke="#CBD5E1" stroke-width="1.5"/>
               <text class="trio-word trio-center" x="720" y="348" text-anchor="middle" font-family="Poppins, sans-serif" font-size="40" font-weight="600" fill="#475569">Evolucionamos</text>
@@ -495,13 +506,24 @@
                 <tspan font-weight="700" fill="#0066CC">Nuestra manera</tspan> de hacer las cosas.
               </text>
             </g>
-
-            <g class="scene-layer scene-3b" id="scene3b" transform="translate(30, -45)">
-              <text x="415" y="295" text-anchor="start" font-family="Poppins, sans-serif" font-size="40" font-weight="700" fill="#0066CC">Misión</text>
-              <text id="missionLine1" x="415" y="352" text-anchor="start" font-family="Poppins, sans-serif" font-size="31" font-weight="400" fill="#475569"></text>
-              <text id="missionLine2" x="415" y="396" text-anchor="start" font-family="Poppins, sans-serif" font-size="31" font-weight="700" fill="#0066CC"></text>
-            </g>
           </svg>
+
+          <div class="mvv-scene" id="sceneMision">
+            <p class="mvv-title">Misión</p>
+            <p class="mvv-text" data-escribir>Conectamos decisiones <strong>con inteligencia.</strong></p>
+          </div>
+          <div class="mvv-scene" id="sceneVision">
+            <p class="mvv-title">Visión</p>
+            <p class="mvv-text" data-escribir>Ser líderes en <strong>soluciones en telemática.</strong></p>
+          </div>
+          <div class="mvv-scene mvv-scene--valores" id="sceneValores">
+            <p class="mvv-title">Valores</p>
+            <ul class="mvv-values">
+              <li><i data-lucide="shield-check" aria-hidden="true"></i><span>Confianza <strong>360</strong></span></li>
+              <li><i data-lucide="sparkles" aria-hidden="true"></i><span>Pasión por el <strong>wow</strong></span></li>
+              <li><i data-lucide="dna" aria-hidden="true"></i><span>Innovación en el <strong>ADN</strong></span></li>
+            </ul>
+          </div>
         </div>
 
         <div class="morph-stage" id="scene4" aria-hidden="true">
@@ -526,15 +548,6 @@
         <div class="about-hero-overlay"></div>
 
         <div class="motum-container about-hero-footer">
-          <div class="about-hero-content" id="heroContent">
-            <div class="eyebrow-pill">Inteligencia Aplicada al Autotransporte</div>
-            <h1>Somos MOTUM</h1>
-            <p class="about-hero-lema">Transformamos cada kilómetro en decisiones rentables y seguras.</p>
-            <p>
-              Conectamos telemetría avanzada, videovigilancia y analítica en tiempo real para proteger a tus operadores, optimizar el consumo de combustible y maximizar la rentabilidad de tu flota.
-            </p>
-          </div>
-
           <div class="hero-right-controls" id="heroCue">
             <button type="button" class="replay-btn" id="replayStoryBtn" title="Volver a ver la animación desde 2000">
               <i data-lucide="rotate-ccw" style="width:14px; height:14px;"></i>
@@ -550,73 +563,14 @@
     </div>
 
     <div class="curtain-sheet">
-      <!-- V4 · De TECNOMOTUM a Motum: evolución, no ruptura (hechos documentados) -->
-      <section class="v4 v4-oscura s-seccion" id="historia" aria-labelledby="historia-titulo" style="padding-inline:var(--margen-x)">
-        <p class="v4-eyebrow">De TECNOMOTUM a MOTUM</p>
-        <h2 id="historia-titulo" class="v4-h2">Una evolución, no una ruptura.</h2>
-        <p class="v4-lead">El mismo equipo, la misma experiencia en carretera y un nombre que refleja hacia dónde vamos.</p>
-        <ol class="v4-tiempo">
-          <li><b>Origen</b><span>Un proyecto tecnológico dentro de una empresa transportista de Orizaba, Veracruz.</span></li>
-          <li><b>2011</b><span>Constitución de TECNOMOTUM como empresa de tecnología para flotas.</span></li>
-          <li><b>Telemetría</b><span>Diagnóstico del motor y rastreo para el autotransporte.</span></li>
-          <li><b>Conectividad</b><span>Videotelemática, plataforma y alianzas con Cummins y Daimler Truck México.</span></li>
-          <li><b>Inteligencia artificial</b><span>Visión por computadora y Ania, el Agente Neuronal de Inteligencia Artificial de MOTUM.</span></li>
-          <li class="es-hoy"><b>2026</b><span>XV aniversario, celebrado el 26 de noviembre: la marca evoluciona a MOTUM y lanza Orizaba Valley.</span></li>
-        </ol>
-        <div class="v4-enlaces"><a href="innovacion.html">Orizaba Valley</a><a href="tecnologia.html">Tecnología</a><a href="socios.html">Socios</a></div>
-      </section>
-      <section class="motum-container manifesto-band">
-        <div class="reveal-on-scroll">
-          <div class="eyebrow-pill">Nuestro Propósito</div>
-          <h2>De resolver retos propios en carretera a impulsar flotas en Latinoamérica</h2>
-          <p style="color:var(--text-body); margin-bottom:1rem;">
-            No desarrollamos tecnología desde un escritorio aislado. Entendemos la presión de mantener unidades en ruta, controlar el consumo de combustible, prevenir siniestros y tomar decisiones en tiempo real cuando cada minuto cuenta.
-          </p>
-          <p style="color:var(--text-body);">
-            Por eso diseñamos soluciones integrales que conectan directamente con el corazón electrónico del vehículo y el factor humano al volante.
-          </p>
-
-          <div class="dna-micro-grid">
-            <div class="dna-item">
-              <div class="dna-icon"><i data-lucide="truck" style="width:19px; height:19px;"></i></div>
-              <div>
-                <strong>Origen Transportista</strong>
-                <span>Soluciones probadas en ruta real</span>
-              </div>
-            </div>
-            <div class="dna-item">
-              <div class="dna-icon"><i data-lucide="cpu" style="width:19px; height:19px;"></i></div>
-              <div>
-                <strong>Ingeniería Propia</strong>
-                <span>Hardware y analítica especializada</span>
-              </div>
-            </div>
-            <div class="dna-item">
-              <div class="dna-icon"><i data-lucide="globe" style="width:19px; height:19px;"></i></div>
-              <div>
-                <strong>Alcance LATAM</strong>
-                <span>Soporte técnico en México y región</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="manifesto-quote reveal-on-scroll reveal-delay-1">
-          <blockquote>
-            “Creemos que si la tecnología no sirve para ganar más dinero y proteger vidas, no sirve.”
-          </blockquote>
-          <span style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">— Filosofía de Innovación Continua MOTUM</span>
-        </div>
-      </section>
-
-      <section class="panoramic-showcase-band">
+      <section class="panoramic-showcase-band" id="como-transformamos">
         <div class="full-bleed-banner" id="panoramicBanner">
-          <img src="imagenes/nosotros-hero.webp" alt="Equipo e instalaciones completas de MOTUM">
+          <img src="imagenes/nosotros-hero.webp" alt="Equipo e instalaciones completas de Motum">
           <div class="full-bleed-overlay"></div>
 
           <div class="motum-container">
             <div class="full-bleed-content">
-              <div class="eyebrow-pill">Centro de Inteligencia MOTUM</div>
+              <div class="eyebrow-pill">Centro de Inteligencia Motum</div>
               <h2>Así transformamos datos en decisiones rentables</h2>
               <p>
                 Conoce nuestro ecosistema de ingeniería, monitoreo e inteligencia aplicada al transporte pesado.
@@ -644,13 +598,72 @@
         </div>
       </section>
 
-      <section class="motum-container editorial-rows">
-        <div class="editorial-row reveal-on-scroll">
-          <div class="editorial-media">
-            <img src="imagenes/nosotros-equipo.webp" alt="Ingenieros e instaladores MOTUM">
+      <section class="premio" id="reconocimiento" aria-labelledby="premio-titulo">
+        <div class="premio__texto">
+          <p class="premio__uno" aria-hidden="true">#1</p>
+          <div class="reveal-on-scroll reveal-delay-1">
+            <h2 id="premio-titulo"><span class="premio__oculto">#1 </span>empresa en México en recibir el reconocimiento “Transformational Innovation Leadership 2026” de <span style="white-space:nowrap;">Frost &amp; Sullivan</span></h2>
+            <p>Un reconocimiento por el liderazgo en innovación tecnológica y el desarrollo de soluciones de inteligencia artificial orientadas a <strong>minimizar robos, minimizar accidentes y maximizar ahorros</strong> en el transporte de carga.</p>
           </div>
-          <div class="editorial-copy">
-            <div class="eyebrow-pill">El Lado Humano de MOTUM</div>
+        </div>
+        <div class="premio__sello">
+          <img class="reveal-on-scroll" src="imagenes/certificaciones/frost-sullivan.webp" width="1071" height="982" loading="lazy" alt="Frost &amp; Sullivan 2026 Best Practices Recognition: Mexican Connected Truck Telematics, Transformational Innovation Leadership">
+        </div>
+      </section>
+
+      <section class="intro-band" id="inteligencia" aria-labelledby="intro-titulo">
+        <div class="motum-container intro-band__in">
+          <div class="reveal-on-scroll entra-izq">
+            <p class="intro-band__ceja">Inteligencia Aplicada al Autotransporte</p>
+            <h1 id="intro-titulo">Transformamos cada kilómetro en decisiones rentables y seguras</h1>
+          </div>
+          <p class="intro-band__texto reveal-on-scroll entra-der reveal-delay-1">Conectamos telemetría avanzada, videovigilancia y analítica en tiempo real para proteger a tus operadores, optimizar el consumo de combustible y maximizar la rentabilidad de tu flota.</p>
+        </div>
+      </section>
+
+      <section class="manifesto-band" id="proposito">
+        <div class="motum-container manifesto-band__in">
+        <div class="reveal-on-scroll">
+          <div class="eyebrow-pill">Nuestro Propósito</div>
+          <h2>De resolver retos propios en carretera a impulsar flotas en Latinoamérica</h2>
+          <p style="color:var(--text-body); margin-bottom:1rem;">
+            No desarrollamos tecnología desde un escritorio aislado. Entendemos la presión de mantener unidades en ruta, controlar el consumo de combustible, prevenir siniestros y tomar decisiones en tiempo real cuando cada minuto cuenta.
+          </p>
+          <p style="color:var(--text-body);">
+            Por eso diseñamos soluciones integrales que conectan directamente con el corazón electrónico del vehículo y el factor humano al volante.
+          </p>
+
+          <div class="dna-micro-grid">
+            <div class="dna-item">
+              <div class="dna-icon"><i data-lucide="truck" style="width:19px; height:19px;"></i></div>
+              <div>
+                <strong>Origen Transportista</strong>
+                <span>Soluciones probadas en ruta real</span>
+              </div>
+            </div>
+            <div class="dna-item">
+              <div class="dna-icon"><i data-lucide="cpu" style="width:19px; height:19px;"></i></div>
+              <div>
+                <strong>Ingeniería Propia</strong>
+                <span>Hardware y analítica especializada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="manifesto-quote reveal-on-scroll reveal-delay-1">
+          <blockquote>“Para nosotros, la tecnología vale cuando eleva la productividad y salvaguarda a las personas.”</blockquote>
+          <figcaption><p>Filosofía de Innovación Continua Motum</p></figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section class="split split--celeste" id="especialistas">
+          <div class="split__foto revela-foto">
+            <img src="imagenes/nosotros/equipo.webp" srcset="imagenes/nosotros/equipo-960.webp 960w, imagenes/nosotros/equipo.webp 1418w" sizes="(max-width: 860px) 100vw, 50vw" width="1418" height="945" alt="Ingenieros e instaladores Motum">
+          </div>
+          <div class="split__texto reveal-on-scroll entra-der">
+            <div class="eyebrow-pill">El Lado Humano de Motum</div>
             <h2>Especialistas comprometidos con cada kilómetro y cada operador</h2>
             <p>
               Detrás de cada dispositivo instalado hay un equipo multidisciplinario de ingenieros de desarrollo, especialistas en telemetría y técnicos certificados en campo que acompañan tu operación de principio a fin.
@@ -661,13 +674,55 @@
               <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Acompañamiento cercano en implementación y adopción</li>
             </ul>
           </div>
-        </div>
+      </section>
 
-        <div class="editorial-row reverse reveal-on-scroll">
-          <div class="editorial-media">
-            <img src="imagenes/nosotros-cultura.webp" alt="Cultura y capacitación MOTUM">
+      <section class="respaldo respaldo--celeste certificaciones" id="certificaciones" aria-labelledby="certificaciones-titulo">
+        <div class="motum-container respaldo__cabeza reveal-on-scroll">
+          <div>
+            <div class="eyebrow-pill">Tecnología respaldada por estándares oficiales</div>
+            <h2 id="certificaciones-titulo">Certificaciones</h2>
           </div>
-          <div class="editorial-copy">
+          <p>Nuestra tecnología está <strong>certificada y autorizada por organismos oficiales</strong>, garantizando seguridad operativa, cumplimiento normativo y confiabilidad en el transporte de carga en México.</p>
+        </div>
+        <div class="certificaciones__mosaico">
+          <article class="certificado reveal-on-scroll">
+            <div class="certificado__logo"><img src="imagenes/certificaciones/sspc.webp" alt="Secretaría de Seguridad y Protección Ciudadana" style="width:230px;" loading="lazy"></div>
+            <h3>Autorización de la Secretaría de Seguridad Pública</h3>
+            <p>Reconocimiento oficial para operar y colaborar en esquemas de seguridad vinculados al transporte.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-1">
+            <div class="certificado__logo"><img src="imagenes/certificaciones/cesvi.webp" alt="CESVI México" style="width:156px;" loading="lazy"></div>
+            <h3>Certificación CESVI para sistemas contra el robo de vehículos</h3>
+            <p>Aval a nuestros sistemas tecnológicos para la <strong>prevención y atención del robo de vehículos</strong>.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-2">
+            <div class="certificado__logo"><img src="imagenes/certificaciones/iso-9001.webp" alt="ISO 9001" style="width:74px;" loading="lazy"></div>
+            <h3>Certificación ISO 9001</h3>
+            <p>Nuestros procesos y manejo de información cumplen con estándares internacionales de <strong>gestión de calidad y mejora continua</strong>.</p>
+          </article>
+          <article class="certificado reveal-on-scroll">
+            <div class="certificado__logo"><img src="imagenes/certificaciones/sspc.webp" alt="Secretaría de Seguridad y Protección Ciudadana" style="width:230px;" loading="lazy"></div>
+            <h3>Personal acreditado ante la Secretaría de Seguridad y Protección Ciudadana</h3>
+            <p>Contamos con personal capacitado y validado para la coordinación y atención de eventos de seguridad.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-1">
+            <div class="certificado__logo"><img src="imagenes/certificaciones/gobierno-mexico.webp" alt="Gobierno de México" style="width:140px;" loading="lazy"></div>
+            <h3>Dirección General de Autotransporte Federal</h3>
+            <p>Soluciones autorizadas para operaciones con permiso de <strong>Doble Articulado</strong>, bajo regulación federal.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-2">
+            <div class="certificado__logo"><img src="imagenes/certificaciones/aseguradoras.webp" alt="Círculo de Proveedores Oro" style="width:76px;" loading="lazy"></div>
+            <h3>Proveedor acreditado por aseguradoras</h3>
+            <p>Dispositivo de rastreo recomendado por aseguradoras para la <strong>protección de flotas</strong>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="split split--blanco" id="cultura">
+          <div class="split__foto revela-foto desde-der">
+            <img src="imagenes/nosotros/cultura.webp" srcset="imagenes/nosotros/cultura-960.webp 960w, imagenes/nosotros/cultura.webp 1662w" sizes="(max-width: 860px) 100vw, 50vw" width="1662" height="946" alt="Cultura y capacitación Motum">
+          </div>
+          <div class="split__texto reveal-on-scroll entra-izq">
             <div class="eyebrow-pill">Cultura y Mejora Continua</div>
             <h2>Evolucionamos al ritmo de los desafíos del autotransporte</h2>
             <p>
@@ -679,20 +734,91 @@
               <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Enfoque total en seguridad patrimonial y prevención de accidentes</li>
             </ul>
           </div>
+      </section>
+
+      <section class="respaldo respaldo--marino" id="normativas" aria-labelledby="normativas-titulo">
+        <div class="motum-container">
+          <h2 id="normativas-titulo" class="reveal-on-scroll entra-izq">Cumplimiento de normativas federales</h2>
+          <div class="normas">
+            <article class="norma reveal-on-scroll">
+              <h3>Operación y seguridad del vehículo</h3>
+              <p>Riesgo de accidentes derivados de fallas mecánicas, sobrepeso o inestabilidad estructural.</p>
+              <ul><li><strong>NOM-012-SCT-2-2017</strong><span>Peso y dimensiones</span></li><li><strong>NOM-068-SCT-2-2014</strong><span>Condiciones físico-mecánicas</span></li><li><strong>NOM-035-SCT-2-2022</strong><span>Remolques y semirremolques</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Factor humano y cuidado al conductor</h3>
+              <p>Fatiga, estrés y disminución del desempeño psicofísico del operador.</p>
+              <ul><li><strong>NOM-087-SCT-2-2017</strong><span>Tiempos de conducción y descanso</span></li><li><strong>NOM-035-STPS-2018</strong><span>Factores de riesgo psicosocial</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Combustibles, hidrocarburos y emisiones</h3>
+              <p>Riesgos ambientales y operativos asociados al manejo y transporte de hidrocarburos.</p>
+              <ul><li><strong>NOM-005/006</strong><span>Transporte y distribución de hidrocarburos</span></li><li><strong>NOM-044-SEMARNAT-2017</strong><span>Emisiones diésel</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Normativas complementarias</h3>
+              <p>Brechas regulatorias en seguridad operativa integral.</p>
+              <ul><li><strong>NOM-001-SCT-2-2016</strong><span>Placas, engomados y calcomanías</span></li><li><strong>ISO/SAE 21434</strong><span>Ciberseguridad vehicular</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Seguridad perimetral y visibilidad</h3>
+              <p>Severidad de impactos y problemas de identificación vehicular.</p>
+              <ul><li><strong>NOM-014-SCT-2-2021</strong><span>Defensas traseras</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Carga y logística</h3>
+              <p>Inestabilidad vehicular por mala estiba o sujeción deficiente.</p>
+              <ul><li><strong>NOM-015-SCT-2-2022</strong><span>Estiba y sujeción de carga</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Posicionamiento global e interoperabilidad (CNE)</h3>
+              <p>Vulnerabilidades en rastreo, monitoreo y sistemas electrónicos.</p>
+              <ul><li><strong>Lineamientos CNE (antes CRE)</strong><span>Balizado y GPS para petrolíferos y GLP</span></li></ul>
+            </article>
+          </div>
         </div>
       </section>
 
-      <div class="motum-container about-cta-wrapper">
-        <section class="about-cta-band reveal-on-scroll">
-          <div>
+      <section class="respaldo respaldo--celeste" id="blindaje" aria-labelledby="blindaje-titulo">
+        <div class="motum-container respaldo__cabeza reveal-on-scroll">
+          <h2 id="blindaje-titulo">Blindaje regulatorio con impacto financiero directo</h2>
+          <p>Blindamos tu operación, reducimos riesgos legales y evitamos sanciones económicas que impactan directamente en la rentabilidad.</p>
+        </div>
+        <div class="motum-container blindaje">
+          <div class="reveal-on-scroll entra-izq">
+            <h3>Respaldamos la operación diaria bajo las disposiciones vigentes aplicables a:</h3>
+            <ul class="blindaje__lista">
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Conductores del Autotransporte Federal</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Ley de Caminos, Puentes y Autotransporte Federal</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Normativas complementarias de seguridad, operación y control vehicular</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Cumplimiento automático de lineamientos federales</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Evidencia digital verificable ante auditoría</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Reducción del riesgo de multas e interrupciones operativas</span></li>
+            </ul>
+          </div>
+          <div class="reveal-on-scroll entra-der">
+            <h3>Nuestra tecnología ayuda a cumplir con los lineamientos operativos y de control exigidos por:</h3>
+            <ul class="blindaje__lista">
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría de Energía</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría de Infraestructura, Comunicaciones y Transportes</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría del Trabajo y Previsión Social</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría de Medio Ambiente y Recursos Naturales</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Comisión Nacional de Energía (antes CRE)</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Organismos internacionales de estandarización</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-cta-band" id="contacto">
+        <div class="motum-container about-cta-band__in">
+          <div class="reveal-on-scroll entra-izq">
             <h2>¿Listo para llevar tu flota al siguiente nivel?</h2>
             <p>Conversemos sobre los retos actuales de tu operación y cómo nuestra tecnología puede ayudarte a resolverlos.</p>
           </div>
-          <div style="display:flex; gap:0.85rem; flex-wrap:wrap; width:auto;">
-            <a href="cotizador.html" class="btn-secondary" style="border:none;">Configurar mi flota en 3D</a>
-          </div>
-        </section>
-      </div>
+          <a href="cotizador.html" class="btn-secondary reveal-on-scroll entra-der reveal-delay-1" style="border:none;">Configurar mi flota en 3D</a>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -703,11 +829,11 @@
       const timeline = document.getElementById('sceneTimeline');
       const trackA = document.getElementById('timelineTrackA');
       const s3a = document.getElementById('scene3a');
-      const s3b = document.getElementById('scene3b');
+      const mision = document.getElementById('sceneMision');
+      const vision = document.getElementById('sceneVision');
+      const valores = document.getElementById('sceneValores');
       const s4 = document.getElementById('scene4');
       const officialLogo = document.getElementById('officialLogoStage');
-      const line1El = document.getElementById('missionLine1');
-      const line2El = document.getElementById('missionLine2');
       const replayBtn = document.getElementById('replayStoryBtn');
 
       let timers = [];
@@ -732,37 +858,44 @@
         );
         trackA.style.transform = '';
 
-        [s3a, s3b, s4].forEach(el => el.classList.remove('active'));
+        [s3a, mision, vision, valores, s4].forEach(el => el.classList.remove('active'));
         s4.classList.remove('fused');
         officialLogo.classList.remove('active');
-        line1El.textContent = '';
-        line2El.textContent = '';
 
         void timeline.offsetHeight;
         timeline.style.transition = '';
         trackA.style.transition = '';
       }
 
-      function typeMissionText() {
-        const text1 = 'Simplificar las decisiones de quienes';
-        const text2 = 'mueven al mundo.';
-        let idx = 0;
-        const total = text1.length + text2.length;
+      // Cada letra va en su propio span: el texto ocupa su lugar desde el inicio y no brinca al escribirse.
+      document.querySelectorAll('[data-escribir]').forEach((p) => {
+        p.setAttribute('aria-label', p.textContent);
+        const partir = (nodo) => [...nodo.childNodes].forEach((hijo) => {
+          if (hijo.nodeType !== Node.TEXT_NODE) return partir(hijo);
+          const piezas = document.createDocumentFragment();
+          [...hijo.textContent].forEach((letra) => {
+            const s = document.createElement('span');
+            s.className = 'letra';
+            s.textContent = letra;
+            piezas.append(s);
+          });
+          hijo.replaceWith(piezas);
+        });
+        partir(p);
+      });
 
+      function escribir(escena) {
+        if (typeInterval) clearInterval(typeInterval);
+        const letras = [...escena.querySelectorAll('.letra')];
+        letras.forEach((l) => l.classList.add('por-escribir'));
+        let i = 0;
         typeInterval = setInterval(() => {
-          idx++;
-          if (idx <= text1.length) {
-            line1El.textContent = text1.slice(0, idx) + '_';
-          } else {
-            line1El.textContent = text1;
-            const subIdx = idx - text1.length;
-            line2El.textContent = text2.slice(0, subIdx) + (subIdx < text2.length ? '_' : '');
-          }
-          if (idx >= total) {
+          letras[i++].classList.remove('por-escribir');
+          if (i >= letras.length) {
             clearInterval(typeInterval);
             typeInterval = null;
           }
-        }, 42);
+        }, 38);
       }
 
       function runAnimation() {
@@ -794,22 +927,33 @@
         timers.push(setTimeout(() => s3a.classList.add('active'), 14600));
         timers.push(setTimeout(() => {
           s3a.classList.remove('active');
-          s3b.classList.add('active');
-          typeMissionText();
+          mision.classList.add('active');
+          escribir(mision);
         }, 17400));
 
-        timers.push(setTimeout(() => s3b.classList.remove('active'), 21000));
+        timers.push(setTimeout(() => {
+          mision.classList.remove('active');
+          vision.classList.add('active');
+          escribir(vision);
+        }, 21900));
+
+        timers.push(setTimeout(() => {
+          vision.classList.remove('active');
+          valores.classList.add('active');
+        }, 26400));
+
+        timers.push(setTimeout(() => valores.classList.remove('active'), 31400));
         timers.push(setTimeout(() => {
           s4.classList.add('active');
           timers.push(setTimeout(() => s4.classList.add('fused'), 1350));
-        }, 21400));
+        }, 31800));
 
         timers.push(setTimeout(() => {
           s4.classList.remove('active');
           officialLogo.classList.add('active');
-        }, 23600));
+        }, 34000));
 
-        timers.push(setTimeout(() => runAnimation(), 28100));
+        timers.push(setTimeout(() => runAnimation(), 38500));
       }
 
       if (replayBtn) replayBtn.addEventListener('click', runAnimation);
@@ -821,7 +965,6 @@
       const motumStage = document.getElementById('motumStage');
       const morphStage = document.getElementById('scene4');
       const officialLogo = document.getElementById('officialLogoStage');
-      const heroContent = document.getElementById('heroContent');
       const heroCue = document.getElementById('heroCue');
 
       function updateHeroParallax() {
@@ -831,8 +974,6 @@
           motumStage.style.opacity = '';
           morphStage.style.transform = '';
           officialLogo.style.transform = '';
-          heroContent.style.transform = '';
-          heroContent.style.opacity = '';
           if (heroCue) heroCue.style.opacity = '';
           return;
         }
@@ -855,8 +996,6 @@
           officialLogo.style.transform = `translate(-50%, calc(-50% - ${progress * 55}px)) scale(${1 + progress * 0.04})`;
         }
 
-        heroContent.style.transform = `translateY(${-progress * 75}px)`;
-        heroContent.style.opacity = `${Math.max(1 - progress * 1.5, 0)}`;
         if (heroCue) heroCue.style.opacity = `${Math.max(1 - progress * 2.5, 0)}`;
       }
 
@@ -866,7 +1005,7 @@
     })();
 
     (function () {
-      const targets = document.querySelectorAll('.reveal-on-scroll, #panoramicBanner');
+      const targets = document.querySelectorAll('.reveal-on-scroll, .revela-foto, .premio__uno, #panoramicBanner');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {

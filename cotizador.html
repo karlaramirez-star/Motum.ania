@@ -23,12 +23,13 @@
         <p class="cfg-lead">Elige las soluciones de MOTUM y observa en 3D dónde se integra cada equipo y qué riesgos ayuda a atender.</p>
       </div>
       <div class="sub-tabs" role="tablist" aria-label="Secciones del configurador">
-        <button class="sub-tab active" role="tab" aria-selected="true" onclick="switchSolutionTab('cotizador', this)">1. Configura tu unidad</button>
-        <button class="sub-tab" role="tab" aria-selected="false" onclick="switchSolutionTab('comercial', this)">2. Solicitar propuesta</button>
+        <!-- Entrega 2: primero la solicitud de propuesta y después la configuración 3D -->
+        <button class="sub-tab active" role="tab" aria-selected="true" data-tab="comercial" aria-controls="sol-tab-comercial" onclick="switchSolutionTab('comercial', this)">1. Solicitar propuesta</button>
+        <button class="sub-tab" role="tab" aria-selected="false" data-tab="cotizador" aria-controls="sol-tab-cotizador" onclick="switchSolutionTab('cotizador', this)">2. Configura tu unidad</button>
       </div>
     </header>
 
-    <section id="sol-tab-cotizador" class="cfg-layout">
+    <section id="sol-tab-cotizador" class="cfg-layout" style="display:none;">
       <!-- ESCENARIO 3D -->
       <div class="cfg-stage" id="configurador-3d-viewport" data-modo="exterior">
         <div class="cfg-hotspots" id="cfg-hotspots" aria-label="Puntos interactivos de los equipos"></div>
@@ -195,7 +196,7 @@
       </aside>
     </section>
 
-    <section id="sol-tab-comercial" class="cfg-comercial" style="display:none;">
+    <section id="sol-tab-comercial" class="cfg-comercial">
       <div class="card-light cfg-comercial-card">
         <h3>Asesoría comercial personalizada</h3>
         <p class="cfg-comercial-lead">Diseñamos esquemas de compra de contado o licenciamiento a 24 y 36 meses adaptados al tamaño y operación de tu flota.</p>
@@ -208,7 +209,7 @@
           <input type="email" name="correo" placeholder="Correo corporativo" required autocomplete="email">
           <input type="number" name="unidades" placeholder="Cantidad aproximada de unidades" min="1" required>
           <button type="submit" class="btn-primary">Solicitar cotización formal</button>
-          <button type="button" class="btn-secondary" onclick="switchSolutionTab('cotizador', document.querySelector('.sub-tab'))">Volver a la configuración 3D</button>
+          <button type="button" class="btn-secondary" onclick="continuarAConfigurar()">Continuar a configurar tu unidad</button>
         </form>
         <div id="cfg-form-confirmacion" class="cfg-confirmacion" hidden tabindex="-1" role="status" data-marca="ania">
           <ania-presencia tamano="96" estado="reposo" aria-hidden="true"></ania-presencia>

@@ -168,6 +168,8 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
   /* ---------------- Estado y cámara ---------------- */
   let destino = { t: 0, cap: 0, p: 0, entrada: 0, paso: -1 };
   let velocidad = reducido ? 0 : 1, sucio = true, reloj = 0;
+  const VEL_MAX_UNIDAD = 22; // m/s: tope de desplazamiento de la unidad en la portada (≈ 80 km/h)
+  let arrancoX = false, recorridoTotal = 0;
   const hacia = (a, b, f) => (reducido ? b : lerp(a, b, f));
   componer(composicion);
   const camPos = new THREE.Vector3(), camMira = new THREE.Vector3();
@@ -261,9 +263,19 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
   function paso(dt) {
     reloj += dt;
     const d = destino;
-    // Entrada del vehículo en la portada (aparece con el scroll)
+    // Entrada del vehículo en la portada (aparece con el scroll).
+    // Entrega 2: la unidad se desplaza hacia su posición con inercia y velocidad máxima de vehículo (no salta con
+    // un scroll rápido ni con la navegación directa), y ese desplazamiento real también hace girar las ruedas.
     const llegada = d.cap === 0 ? suave(limitar(0.3 + d.entrada * 0.7)) : 1;
-    raizVehiculo.position.x = lerp(-16, 0, llegada);
+    const xDestino = lerp(-16, 0, llegada);
+    const xAntes = raizVehiculo.position.x;
+    if (reducido || !arrancoX) { raizVehiculo.position.x = xDestino; arrancoX = true; }
+    else {
+      const falta = xDestino - xAntes;
+      const tramo = Math.sign(falta) * Math.min(Math.abs(falta) * (1 - Math.exp(-dt * 4)), VEL_MAX_UNIDAD * dt);
+      raizVehiculo.position.x = Math.abs(falta) < 0.001 ? xDestino : xAntes + tramo;
+    }
+    const desplazamiento = raizVehiculo.position.x - xAntes; // m que la unidad avanzó (+) o retrocedió (−) en este cuadro
 
     // Velocidad según el capítulo (el paro de motor detiene la unidad a partir del paso 5)
     let objetivo = 1;
@@ -273,8 +285,7 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     if (reducido) objetivo = 0;
     velocidad = lerp(velocidad, objetivo, 1 - Math.exp(-dt * (objetivo < velocidad ? 1.6 : 2.4)));
     const avance = velocidad * 11 * dt; // m/s simulados para el movimiento visual
-    est.avanzarCamino(avance / 24);
-    vehiculo.userData.ruedas.forEach((r) => { r.rotation.z -= avance / r.userData.radio; });
+    est.avanzarCamino(avance / 24); // el asfalto (mosaico de 24 m) corre `avance` metros hacia −X
 
     // Tractocamión blanco: se descarga en cuanto arranca el escenario (Entrega 1: es el único vehículo del recorrido)
     if (tracto.estado === 'pendiente') tracto.cargar().then(() => { sucio = true; arrancar(); });
@@ -286,7 +297,14 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     tracto.fundir(presencia);
     fundirVehiculo(0);
     marcarAnclas();
-    if (presencia > 0) tracto.ruedas.forEach((r) => { r.rotation.z -= avance / r.userData.radio; });
+    // Ruedas (Entrega 2): giran exactamente lo que la unidad recorre sobre el asfalto, avance del camino más su propio
+    // desplazamiento, con el radio medido de cada llanta (extras del GLB). Sentido: frente hacia +X, giro sobre −Z.
+    // Con movimiento reducido no giran. El ángulo se mantiene en [0, 2π) para no acumular error.
+    const recorrido = reducido ? 0 : avance + desplazamiento;
+    if (presencia > 0 && recorrido !== 0) tracto.ruedas.forEach((r) => {
+      r.rotation.z = (r.rotation.z - recorrido / r.userData.radio) % (Math.PI * 2);
+    });
+    recorridoTotal += recorrido;
 
     // Efectos
     const conGeocerca = d.cap === 2 || (d.cap === 3 && d.paso >= 5);
@@ -374,6 +392,15 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
       return {
         estado: tracto.estado, presencia, poseReal, procedural: vehiculo.visible, real: tracto.grupo.visible,
         anclas: Object.keys(tracto.anclas), ruedas: tracto.ruedas.length, giroRueda: tracto.ruedas[0]?.rotation.z ?? null,
+        // Entrega 2: mecánica de ruedas para las pruebas (pivote en mundo, radio, giro y recorrido sobre el asfalto)
+        mecanica: {
+          x: raizVehiculo.position.x, recorrido: recorridoTotal, camino: est.suelo.material.map.offset.x,
+          ruedas: tracto.ruedas.map((r) => {
+            const p = r.getWorldPosition(new THREE.Vector3());
+            const b = new THREE.Box3().setFromObject(r, true); const c = b.getCenter(new THREE.Vector3());
+            return { nombre: r.name, radio: r.userData.radio, giro: r.rotation.z, pivote: [p.x, p.y, p.z], centro: [c.x, c.y, c.z], piso: b.min.y };
+          }),
+        },
         medidas: tracto.medidas, caja, anclasPx, memoria: { ...renderer.info.memory },
         // V9: los efectos siguen al vehículo visible (haz de comando sobre su antena, geocerca en su centro)
         efectos: (() => { const an = anclasActivas().antena?.getWorldPosition(new THREE.Vector3()); return { haz: [haz.position.x, haz.position.z], antena: an ? [an.x, an.z] : null, geocerca: geocerca.position.x, centro: centroActivo.x + raizVehiculo.position.x }; })(),

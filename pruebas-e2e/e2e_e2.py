@@ -1302,7 +1302,7 @@ async def conectividad_v8(b):
     lineas = await pg.evaluate("Object.fromEntries([...document.querySelectorAll('[data-capa] [data-linea]')].map(p => [p.dataset.linea, (p.getAttribute('d') || '').length > 10]))")
     ok('V8 · La red de conexión une motor, remolque, operador, plataforma y centro de monitoreo', all(lineas.get(k) for k in ('motor', 'remolque', 'operador', 'plataforma', 'centro')), lineas)
     ok('V8 · La cámara encuadra el tractocamión completo en 1440 px', caja['x0'] >= 0 and caja['x1'] <= 1440 and caja['y0'] >= 60 and caja['y1'] <= 900, caja)
-    g1 = c['giroRueda']; await pg.wait_for_timeout(1200); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+    g1 = c['mecanica']['recorrido']; await pg.wait_for_timeout(1200); g2 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']
     ok('V8 · Las ruedas del modelo giran con el movimiento', g1 is not None and g2 is not None and abs(g2 - g1) > 0.01, [g1, g2])
     await pg.locator('[data-h-escenario]').screenshot(path=OUT + 'v8_conectividad_1440.jpg', type='jpeg', quality=85)
     await pg.screenshot(path=OUT + 'v8_conectividad_pagina_1440.jpg', type='jpeg', quality=82)
@@ -1347,7 +1347,7 @@ async def conectividad_v8(b):
         c = await pg.evaluate(ESTADO_3D)
         etiqueta = f'[{w}]' + (' movimiento reducido' if kw else '')
         if kw:
-            g1 = c['giroRueda']; await pg.evaluate("scrollBy(0, 2)"); await pg.wait_for_timeout(800); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+            g1 = c['mecanica']['recorrido']; await pg.evaluate("scrollBy(0, 2)"); await pg.wait_for_timeout(800); g2 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']
             ok(f'{etiqueta} · V8 · Cambio directo al modelo real (sin animar) y ruedas quietas', c['presencia'] == 1 and c['real'] and abs((g2 or 0) - (g1 or 0)) < 1e-6, [c['presencia'], g1, g2])
         else:
             caja = c['caja']
@@ -1473,12 +1473,12 @@ async def persistencia_v9(b):
     ok('V9 · Efectos: el haz de comando del paro de motor sale de la antena del tractocamión blanco y la geocerca se centra en él', ef['antena'] and abs(ef['haz'][0] - ef['antena'][0]) < 0.01 and abs(ef['haz'][1] - ef['antena'][1]) < 0.01 and abs(ef['geocerca'] - ef['centro']) < 0.01, ef)
     # A8 · Ruedas: giran en ruta y se detienen con la unidad (paro de motor, pasos 5–6)
     await _asentar(pg, 'eficiencia', True)
-    g1 = (await pg.evaluate(ESTADO_3D))['giroRueda']; await pg.wait_for_timeout(1500); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+    g1 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']; await pg.wait_for_timeout(1500); g2 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']
     await pg.evaluate("(() => { const e = document.getElementById('paro-de-motor'); scrollTo(0, e.getBoundingClientRect().top + scrollY + e.offsetHeight * 0.78 - innerHeight * 0.5) })()")
     for _ in range(60):
         await pg.wait_for_timeout(1000)
         if (await pg.evaluate(ESTADO_3D))['velocidad'] < 0.001: break
-    g3 = (await pg.evaluate(ESTADO_3D))['giroRueda']; await pg.wait_for_timeout(1500); g4 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+    g3 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']; await pg.wait_for_timeout(1500); g4 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']
     paso = await pg.evaluate("document.querySelector('[data-estado-unidad]')?.textContent")
     ok('V9 · Ruedas del tractocamión blanco: giran en ruta y quedan quietas cuando la unidad se detiene', abs(g2 - g1) > 0.1 and abs(g4 - g3) < 0.02 and paso in ('Unidad detenida', 'Unidad localizada'), [round(g2 - g1, 3), round(g4 - g3, 5), paso])
     ok('Sin errores de JavaScript (persistencia del tractocamión V9)', not errs, errs)
@@ -1498,7 +1498,7 @@ async def persistencia_v9(b):
             if w < 600: await pg.screenshot(path=OUT + f'v9_punto{k + 1}_{cap}_390.jpg', type='jpeg', quality=78)
         extra = ''
         if kw:
-            g1 = (await pg.evaluate(ESTADO_3D))['giroRueda']; await pg.evaluate("scrollBy(0, 3)"); await pg.wait_for_timeout(800); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+            g1 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']; await pg.evaluate("scrollBy(0, 3)"); await pg.wait_for_timeout(800); g2 = (await pg.evaluate(ESTADO_3D))['mecanica']['recorrido']
             extra = abs((g2 or 0) - (g1 or 0)) < 1e-6
         ok(f'{etiqueta} Entrega 1 · Punto por punto: blanco en 1–7, nunca el azul' + (' (ruedas quietas)' if kw else ''), r == esperado and (extra is True or not kw), [dict(zip(CAPS_V9, r)), extra])
         ok(f'Sin errores de JavaScript (persistencia {etiqueta})', not errs, errs)

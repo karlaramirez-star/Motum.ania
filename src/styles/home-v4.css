@@ -457,3 +457,15 @@
   .h-cierre6__grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) { .h-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Entrega 2 · 04 · Pasos seleccionables (clic, teclado y toque) ---------- */
+.h-pasos li.es-seleccionable { cursor: pointer; }
+.h-pasos .h-paso { all: unset; display: block; cursor: pointer; border-radius: 6px; }
+.h-pasos .h-paso b { display: block; }
+.h-pasos li.es-seleccionable:hover:not([aria-current="step"]) { color: rgba(226, 236, 250, 0.92); }
+.h-pasos li.es-seleccionable:hover:not([aria-current="step"])::before { border-color: rgba(166, 219, 255, 0.7); }
+.h-pasos .h-paso:focus-visible { outline: 2px solid var(--h-celeste); outline-offset: 4px; }
+.h-pasos li.es-seleccionable:has(.h-paso:focus-visible)::before { box-shadow: 0 0 0 3px var(--h-celeste); }
+
+/* ---------- Entrega 2 · 05 · Videos de las cámaras (proporción original 16:9, sin deformar) ---------- */
+.h-camara__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0B1628; }
