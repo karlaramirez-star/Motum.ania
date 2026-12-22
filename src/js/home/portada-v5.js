@@ -19,12 +19,16 @@ const INTERVALO = 6500;
 
 /* ---------------- Video de fondo ---------------- */
 // V6: la fuente puede ser remota (Google Drive) sin descargar el archivo al repositorio.
-// Solo se muestra si el navegador confirma reproducción real (evento "playing"); si Drive responde con
+// Solo se muestra si el navegador confirma reproducción real (evento "playing"); si la fuente responde con
 // error, con una página en lugar del video o tarda demasiado, se aborta y queda la fotografía de respaldo.
-// En pantallas chicas, con ahorro de datos, conexión lenta o movimiento reducido no se descarga.
+// V9: video institucional VPB-ESP.mp4 (Drive 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4). Drive rechaza las peticiones de
+// otro sitio, así que se sirven copias web del original ("src" 1080p y "srcMovil" 720p). También en móviles
+// compatibles; con ahorro de datos, conexión lenta (2G/3G) o movimiento reducido queda la fotografía de respaldo.
 const ESPERA_MAX = 12000;
+const esMovil = () => innerWidth < 900;
 function fuenteDe(cfg) {
-  const local = typeof cfg?.src === 'string' ? cfg.src.trim() : '';
+  const movil = typeof cfg?.srcMovil === 'string' && esMovil() ? cfg.srcMovil.trim() : '';
+  const local = movil || (typeof cfg?.src === 'string' ? cfg.src.trim() : '');
   if (local && /\.(mp4|webm)(\?.*)?$/i.test(local)) return { url: /^(https?:)?\/\//.test(local) ? local : BASE + local.replace(/^\.?\//, ''), origen: 'local' };
   const r = cfg?.remoto;
   if (r && typeof r.url === 'string' && /^https:\/\//.test(r.url) && /^video\/(mp4|webm)$/.test(r.tipo || '')) return { url: r.url, origen: 'remoto' };
@@ -36,7 +40,7 @@ async function iniciarVideo() {
   const estado = (e) => { if (portada) portada.dataset.videoEstado = e; };
   if (!video) return;
   const conexion = navigator.connection;
-  if (conexion?.saveData || /(^|-)(2g|3g)$/.test(conexion?.effectiveType || '') || reducido() || innerWidth < 900) { estado('respaldo'); return; }
+  if (conexion?.saveData || /(^|-)(2g|3g)$/.test(conexion?.effectiveType || '') || reducido()) { estado('respaldo'); return; }
   let cfg;
   try {
     const r = await fetch(`${BASE}videos/portada.json`, { cache: 'no-cache' });
@@ -66,15 +70,23 @@ async function iniciarVideo() {
     estado(`${fuente.origen}-reproduciendo`);
   }, { once: true });
   video.src = fuente.url;
+  if (portada) portada.dataset.videoFuente = fuente.url.split('/').pop();
   // NotAllowedError: el navegador impide la reproducción; cualquier otro motivo (p. ej. Drive devuelve una página) es un error
   video.play().catch((e) => abortar(e && e.name === 'NotAllowedError' ? 'bloqueado' : 'error'));
   // Fuera de pantalla o con la pestaña oculta, el video se detiene
+  let enPantalla = true;
+  // Se considera fuera de la portada cuando queda menos del 15 % a la vista (p. ej. una franja bajo el encabezado)
   const io = new IntersectionObserver(([e]) => {
+    enPantalla = e.isIntersecting && e.intersectionRatio >= 0.15;
     if (!listo) return;
-    if (e.isIntersecting && !document.hidden) video.play().catch(() => {}); else video.pause();
-  });
+    if (enPantalla && !document.hidden) video.play().catch(() => {}); else video.pause();
+  }, { threshold: [0, 0.15, 0.3] });
   io.observe(video);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+  // Pestaña oculta: se detiene; al volver, se reanuda solo si la portada sigue a la vista
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) video.pause();
+    else if (listo && enPantalla) video.play().catch(() => {});
+  });
 }
 
 /* ---------------- Titulares cinéticos ---------------- */

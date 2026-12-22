@@ -2,10 +2,10 @@
 
 | Archivo | Dónde se usa | Origen |
 |---|---|---|
-| `tracto-conectividad.glb` | Inicio, capítulo «02 · Conectividad» del recorrido 3D (V8) | ZIP «Modelo_3D_tracto_con_remolque» entregado por MOTUM |
+| `tracto-conectividad.glb` | Inicio, recorrido 3D: vehículo protagonista de los capítulos 2 a 7 (V8; persistente desde V9) | ZIP «Modelo_3D_tracto_con_remolque» entregado por MOTUM |
 | `cascadia-provisional.glb` + `modelo.json` | Configurador 3D (`cotizador.html`) | Modelo provisional (ver abajo) |
 
-## `tracto-conectividad.glb` (Inicio · 02 · Conectividad)
+## `tracto-conectividad.glb` (Inicio · capítulos 2 a 7)
 
 Tractocamión con dormitorio y semirremolque refrigerado, del ZIP entregado para la V8. El ZIP trae el mismo
 modelo en tres formatos: `tracto_con_remolque.glb` (5.2 MB), `tracto_con_remolque_OBJ/` (OBJ + MTL) y
@@ -30,6 +30,7 @@ una sola malla: 18 ruedas en cinco ejes, una llanta de refacción bajo la caja y
   - cristal translúcido;
   - calaveras con leve emisión.
 - Anclas sobre la geometría real, por trazado de rayos: `ancla_motor`, `ancla_antena`, `ancla_cabina`, `ancla_remolque`, `ancla_quintaRueda`, `ancla_puertas` y `ancla_frente`.
+- V9: se añadieron `ancla_parabrisas`, `ancla_tablero`, `ancla_equipo` y `ancla_tanque`, que usan los capítulos 3 a 7. El parabrisas se mide sobre el cristal frontal real, y el tanque, en el costado visible entre los ejes. También se corrigió la medición de los asientos y la cabina: en V8 se leía sobre geometría ya transformada, así que antena, cabina y remolque se recolocaron sobre su ubicación real.
 - Compresión Meshopt con cuantización (`EXT_meshopt_compression`, `KHR_mesh_quantization`): 4.8 MB, sin Git LFS.
 
 Para regenerarlo:
@@ -40,8 +41,9 @@ node scripts/modelo-conectividad/preparar.mjs ruta/tracto_con_remolque.glb publi
 ```
 
 **Uso en el sitio:** `src/js/home/tracto-conectividad.js` lo descarga una sola vez, en segundo plano, cuando
-empieza el recorrido. `src/js/home/escenario-3d.js` lo funde con la composición procedural solo alrededor del
-capítulo 2 y conserva los modelos actuales en los demás capítulos. Si el archivo no carga, se queda la composición
+empieza el recorrido. `src/js/home/escenario-3d.js` lo hace entrar con una transición al llegar al capítulo 2 y,
+desde V9, lo mantiene como único vehículo en los capítulos 2 a 7, con cámaras, anclas y efectos adaptados. Solo el
+capítulo 1 vuelve a la composición de la portada. Si el archivo no carga, se queda la composición
 anterior. Los recursos de GPU se liberan al destruir el escenario.
 
 ---

@@ -433,6 +433,11 @@
    ===================================================================== */
 .h-portada__poster { opacity: 0.92; filter: blur(1.5px) saturate(96%); object-position: 94% 62%; }
 .h-portada__video { object-position: 50% 50%; }
+/* V9: el video institucional se ve nítido (sin el desenfoque del render V5) y, cuando se confirma su reproducción,
+   la fotografía de respaldo se desvanece: el visitante ve el video a pantalla completa, bajo el mismo velo. */
+.h-portada__video { filter: none; }
+.h-portada__poster { transition: opacity 1.2s var(--ease-calma, ease); }
+.h-portada[data-video-estado$='-reproduciendo'] .h-portada__poster { opacity: 0; }
 
 .h-cierre6 { background: #fff; }
 .h-cierre6__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }

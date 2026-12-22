@@ -7,9 +7,10 @@
  * - Efectos conceptuales: geocerca, pulso de alerta (ámbar), señal de comando y carriles ADAS.
  *   Son representaciones visuales: no están conectadas a ninguna unidad real.
  * - Se pausa fuera de pantalla o con la pestaña oculta y libera la memoria de WebGL al destruirse.
- * - V8: en «02 · Conectividad» se muestra el tractocamión real del modelo entregado por MOTUM
- *   (tracto-conectividad.js). Se descarga una sola vez en segundo plano y se funde con la composición
- *   procedural al entrar y salir del capítulo; los demás capítulos conservan sus modelos.
+ * - V8/V9: a partir de «02 · Conectividad» el vehículo protagonista es el tractocamión real del modelo entregado
+ *   por MOTUM (tracto-conectividad.js). Se descarga una sola vez en segundo plano, entra con una transición al
+ *   llegar al capítulo 2 y permanece en los capítulos 2 a 7 (cámaras, anclas y efectos adaptados a su geometría).
+ *   Solo al volver al capítulo 1 regresa la composición de la portada.
  */
 import * as THREE from 'three';
 import { crearEstudio } from '../3d/estudio.js';
@@ -52,9 +53,20 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
   // Defensa delantera en la misma posición que la composición base: la pose del capítulo 2 lo encuadra completo
   const tracto = crearTractoConectividad({ frente: FRENTE_BASE });
   raizVehiculo.add(tracto.grupo);
-  const POSE_CONECTIVIDAD = { ...POSES[1], pos: new THREE.Vector3(...POSES[1].pos), mira: new THREE.Vector3(...POSES[1].mira) };
+  // V9: poses de los capítulos 2–7 adaptadas al tractocamión real (defensa en x = 6.62, 22.5 m de largo, 4.39 m de
+  // alto; cabina más alta y parabrisas en x ≈ 4.85). El capítulo 1 conserva la pose de la composición de la portada.
+  const POSES_REALES = [
+    null,
+    { pos: [-4.5, 9.5, 47], mira: [-4.4, 2.3, 0], fov: 30, off: 0.19 },   // 2 Conectividad (pose V8, encuadre completo)
+    { pos: [-11, 9.5, 33], mira: [-2.6, 2.0, 0], fov: 32, off: 0.12 },    // 3 Seguridad patrimonial
+    { pos: [16, 2.3, -12], mira: [0.6, 2.0, 0], fov: 30, off: 0.25 },     // 4 Paro de motor
+    { pos: [13.4, 3.4, 3.0], mira: [4.6, 2.75, 0.2], fov: 34, off: 0.16 }, // 5 Seguridad vial (parabrisas)
+    { pos: [12.5, 3.1, 15.5], mira: [1.6, 1.7, 0], fov: 32, off: 0.15 },  // 6 Eficiencia
+    { pos: [10, 24, 26], mira: [-4, 0, 0], fov: 30, off: 0.28 },          // 7 Ecosistema
+  ].map((k) => k && { ...k, pos: new THREE.Vector3(...k.pos), mira: new THREE.Vector3(...k.mira) });
+  const INFO_REAL = { frente: FRENTE_BASE, cola: FRENTE_BASE - 22.5 };
   let presencia = 0;      // 0 = composición procedural, 1 = tractocamión real
-  let poseReal = 0;       // la pose del capítulo 2 pasa a la del tractocamión real cuando está listo
+  let poseReal = 0;       // las poses 2–7 pasan a las del tractocamión real cuando está listo
   let materialesVehiculo = [];
   function fundirVehiculo(a) {
     vehiculo.visible = a > 0.002;
@@ -63,10 +75,13 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
       else { x.m.transparent = true; x.m.opacity = x.opacidad * a; x.m.depthWrite = x.escritura && a > 0.35; }
     }
   }
-  // Presencia objetivo según la posición continua del recorrido (t): entra al acercarse al capítulo 2 y sale
-  // al avanzar al 3, durante el movimiento de cámara (nunca con un corte)
-  const mascaraConectividad = (t) => suave(limitar((t - 0.45) / 0.4)) * (1 - suave(limitar((t - 1.15) / 0.4)));
+  // Presencia objetivo según la posición continua del recorrido (t): entra durante el paso del capítulo 1 al 2 y
+  // V9: se queda en 100 % en los capítulos 2 a 7. Solo al regresar al capítulo 1 vuelve la composición de la portada.
+  const mascaraReal = (t) => suave(limitar((t - 0.45) / 0.4));
   const anclasActivas = () => (presencia > 0.5 ? tracto.anclas : vehiculo.userData.anclas);
+  // Medidas del vehículo visible (para efectos: geocerca, pulso, carriles y luz)
+  const infoActiva = () => (presencia > 0.5 ? INFO_REAL : info);
+  const centroActivo = new THREE.Vector3();
   let fuenteAnclas = null;
   function marcarAnclas() {
     const a = anclasActivas();
@@ -156,15 +171,17 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
   const camPos = new THREE.Vector3(), camMira = new THREE.Vector3();
   let fovBase = 30, off = 0;
 
-  const pose1 = { pos: new THREE.Vector3(), mira: new THREE.Vector3(), fov: 30, off: 0 };
+  // Un objeto por capítulo: pose() mezcla dos capítulos a la vez y no deben compartir memoria
+  const mezclas = POSES.map(() => ({ pos: new THREE.Vector3(), mira: new THREE.Vector3(), fov: 30, off: 0 }));
   const poseDe = (k) => {
-    if (k !== 1 || poseReal <= 0) return poses[k];
-    const p = poses[1], r = POSE_CONECTIVIDAD;
-    pose1.pos.lerpVectors(p.pos, r.pos, poseReal);
-    pose1.mira.lerpVectors(p.mira, r.mira, poseReal);
-    pose1.fov = lerp(p.fov, r.fov, poseReal);
-    pose1.off = lerp(p.off, r.off, poseReal);
-    return pose1;
+    if (k < 1 || poseReal <= 0) return poses[k];
+    const p = poses[k], r = POSES_REALES[k];
+    const m = mezclas[k];
+    m.pos.lerpVectors(p.pos, r.pos, poseReal);
+    m.mira.lerpVectors(p.mira, r.mira, poseReal);
+    m.fov = lerp(p.fov, r.fov, poseReal);
+    m.off = lerp(p.off, r.off, poseReal);
+    return m;
   };
   function pose(t) {
     const i = Math.min(poses.length - 1, Math.floor(t));
@@ -259,7 +276,7 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
 
     // V8 · Tractocamión real: se descarga al empezar el recorrido y se funde en «02 · Conectividad»
     if (tracto.estado === 'pendiente' && (d.t > 0.12 || reloj > 4)) tracto.cargar().then(() => { sucio = true; arrancar(); });
-    const objetivoReal = tracto.listo ? mascaraConectividad(d.t) : 0;
+    const objetivoReal = tracto.listo ? mascaraReal(d.t) : 0;
     const k = reducido ? 1 : 1 - Math.exp(-dt * 5);
     presencia = Math.abs(objetivoReal - presencia) < 0.002 ? objetivoReal : lerp(presencia, objetivoReal, k);
     poseReal = tracto.listo ? (reducido ? 1 : lerp(poseReal, 1, 1 - Math.exp(-dt * 2.5))) : 0;
@@ -274,24 +291,26 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     const alfaGeo = conGeocerca && destino.sostiene !== false ? 1 : 0;
     anilloGeo.material.opacity = hacia(anilloGeo.material.opacity, alfaGeo * (0.55 + (reducido ? 0.2 : 0.25 * Math.sin(reloj * 2.2))), 0.12);
     rellenoGeo.material.opacity = hacia(rellenoGeo.material.opacity, alfaGeo * 0.08, 0.12);
-    geocerca.position.x = centro.x + raizVehiculo.position.x;
+    const ia = infoActiva();
+    centroActivo.set((ia.frente + ia.cola) / 2, 0, 0);
+    geocerca.position.x = centroActivo.x + raizVehiculo.position.x;
 
     const alerta = d.cap === 3 && d.paso >= 0 && d.paso < 4;
     pulsos.forEach((m, k) => {
       const fase = reducido ? 0.4 + k * 0.2 : ((reloj * 0.45 + k / 3) % 1);
       const radio = 4 + fase * 12;
       m.scale.setScalar(radio);
-      m.position.x = info.frente - 3 + raizVehiculo.position.x;
+      m.position.x = ia.frente - 3 + raizVehiculo.position.x;
       m.material.opacity = hacia(m.material.opacity, alerta ? (1 - fase) * 0.85 : 0, 0.15);
     });
-    const antena = vehiculo.userData.anclas.antena;
+    const antena = anclasActivas().antena;
     if (antena) {
       antena.getWorldPosition(v);
       haz.position.set(v.x, v.y + 20, v.z);
       const conHaz = d.cap === 3 && d.paso === 3;
       haz.material.opacity = hacia(haz.material.opacity, conHaz ? 0.35 + (reducido ? 0 : 0.15 * Math.sin(reloj * 9)) : 0, 0.15);
     }
-    carriles.position.x = info.frente - 6.6 + raizVehiculo.position.x;
+    carriles.position.x = ia.frente - 6.6 + raizVehiculo.position.x;
     const conCarriles = d.cap === 4;
     carriles.children.forEach((m, k) => { m.material.opacity = hacia(m.material.opacity, conCarriles ? (k < 2 ? 0.75 : 0.16) : 0, 0.12); });
 
@@ -302,7 +321,7 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
     if (!reducido) camara.position.y += Math.sin(reloj * 0.4) * 0.05;
 
     // Luz principal siguiendo el centro de la unidad para sombras nítidas
-    est.clave.target.position.set(centro.x + raizVehiculo.position.x, 0, 0);
+    est.clave.target.position.set(centroActivo.x + raizVehiculo.position.x, 0, 0);
     est.clave.position.set(est.clave.target.position.x + 12, 18, 10);
   }
 
@@ -354,6 +373,9 @@ export function crearEscenario({ escenario, contenedor, capa, composicion = 'dor
         estado: tracto.estado, presencia, poseReal, procedural: vehiculo.visible, real: tracto.grupo.visible,
         anclas: Object.keys(tracto.anclas), ruedas: tracto.ruedas.length, giroRueda: tracto.ruedas[0]?.rotation.z ?? null,
         medidas: tracto.medidas, caja, anclasPx, memoria: { ...renderer.info.memory },
+        // V9: los efectos siguen al vehículo visible (haz de comando sobre su antena, geocerca en su centro)
+        efectos: (() => { const an = anclasActivas().antena?.getWorldPosition(new THREE.Vector3()); return { haz: [haz.position.x, haz.position.z], antena: an ? [an.x, an.z] : null, geocerca: geocerca.position.x, centro: centroActivo.x + raizVehiculo.position.x }; })(),
+        velocidad,
       };
     },
     // Para capturas y pruebas: dibuja un cuadro sincrónico

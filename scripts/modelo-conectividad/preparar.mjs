@@ -17,7 +17,8 @@
  *  4. Asigna materiales PBR según el tipo de material original, conservando su color base:
  *     pintura con barniz (clearcoat), cromo, aluminio de rines, caucho, cristal y espejo.
  *  5. Agrega anclas (nodos vacíos «ancla_*») sobre la geometría real, por trazado de rayos: motor, antena,
- *     cabina, remolque, quinta rueda, puertas y frente.
+ *     cabina, remolque, quinta rueda, puertas y frente; y (V9) parabrisas, tablero, equipo y tanque, que usan los
+ *     capítulos 3–7 del recorrido.
  *  6. Comprime con Meshopt (cuantización + EXT_meshopt_compression); el sitio ya incluye el decodificador.
  *
  * Uso (desde la raíz del repositorio):
@@ -121,7 +122,8 @@ function enderezar(g) {
 }
 function preparar(posiciones, matriz = T, { plano = false } = {}) {
   let g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(posiciones instanceof Float32Array ? posiciones : new Float32Array(posiciones), 3));
+  // Copia: la geometría original se conserva intacta para medir anclas después (V9)
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(posiciones), 3));
   g.applyMatrix4(matriz);
   g = toCreasedNormals(g, PLIEGUE);
   if (plano) enderezar(g);
@@ -228,7 +230,26 @@ const ejeT1 = transformar(new THREE.Vector3(EJES_ORIGINAL[1].x, 0, zc)).x, ejeT2
 const xQuinta = (ejeT1 + ejeT2) / 2;
 const xFinTracto = pintura.min.x;             // parte trasera de la cabina
 const largoCaja = xFinTracto - caja.min.x;
+// Parabrisas: cristales (Glass_01) por delante de los asientos; su centro de altura define dónde pegar el rayo
+const vidrioFrontal = new THREE.Box3();
+resto.filter((p) => p.material.getName() === 'Glass_01').forEach((p) => {
+  const g = p.geo.clone().applyMatrix4(T); const a = g.getAttribute('position');
+  // Solo el cristal por encima del cofre y a menos de 1.8 m por delante de los asientos (no faros ni calaveras)
+  for (let i = 0; i < a.count; i++) {
+    const x = a.getX(i), y = a.getY(i), z = a.getZ(i);
+    if (x > asientos.max.x && x < asientos.max.x + 1.8 && y > pintura.max.y * 0.5 && Math.abs(z) < 0.9) vidrioFrontal.expandByPoint(new THREE.Vector3(x, y, z));
+  }
+});
+const yParabrisas = (vidrioFrontal.min.y + vidrioFrontal.max.y) / 2;
+console.log('Parabrisas (cristal):', vidrioFrontal.min.toArray().map((v) => v.toFixed(2)), vidrioFrontal.max.toArray().map((v) => v.toFixed(2)), 'asientos', asientos.min.x.toFixed(2), asientos.max.x.toFixed(2));
+const parabrisas = impacto(new THREE.Vector3(20, yParabrisas, 0), new THREE.Vector3(-1, 0, 0));
+const ejeD = transformar(new THREE.Vector3(EJES_ORIGINAL[0].x, 0, zc)).x;
 const anclas = {
+  // V9: anclas que usan los capítulos 3–7 (seguridad patrimonial, paro de motor, seguridad vial y eficiencia)
+  parabrisas,
+  tablero: parabrisas && new THREE.Vector3(parabrisas.x - 0.45, parabrisas.y - 0.5, 0.25),   // tablero, detrás del cristal
+  equipo: parabrisas && new THREE.Vector3(parabrisas.x - 0.75, parabrisas.y - 0.95, -0.25),  // equipo MOTUM bajo el tablero
+  tanque: impacto(new THREE.Vector3((ejeD + ejeT1) / 2, 0.75 * escala, 20), new THREE.Vector3(0, 0, -1)), // tanque de combustible (costado visible)
   motor: impacto(new THREE.Vector3(-1.0, 20, 0), new THREE.Vector3(0, -1, 0)),
   antena: impacto(new THREE.Vector3(xAsiento + 0.35, 20, 0), new THREE.Vector3(0, -1, 0)),
   cabina: impacto(new THREE.Vector3(xAsiento, asientos.max.y - 0.05, 20), new THREE.Vector3(0, 0, -1)),

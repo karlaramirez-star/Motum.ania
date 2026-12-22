@@ -1,7 +1,7 @@
-"""Pruebas de aceptación V8 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v8.py
-Conserva la regresión V5/V6/V7 y suma V8: menú desplegable de Industrias con «Cambiar mi industria», tractocamión
-real del ZIP en «02 · Conectividad», estados de Ania en la bienvenida (solo reposo y hablando) y retiro del chat
-flotante. Requiere `npx vite preview --port 4173`. SOLO=fn1,fn2 ejecuta solo esas funciones."""
+"""Pruebas de aceptación V9 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_v9.py
+Conserva la regresión V5–V8 y suma V9: tractocamión blanco como protagonista de los puntos 2 a 7 (persistencia,
+cámaras, anclas, efectos y ruedas, punto por punto) y video institucional VPB-ESP en el capítulo 01 (origen en Drive
+1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4). Requiere `npx vite preview --port 4173`. SOLO=fn1,fn2 ejecuta solo esas funciones."""
 import asyncio, json, sys, hashlib, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuentes import rutas
@@ -152,7 +152,8 @@ async def cambio_operacion(b):
 
 # Las voces usan objetos Audio() fuera del DOM: se registran todos los medios que llaman a play()
 MEDIOS = "window.__medios = new Set(); const _play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function (...a) { window.__medios.add(this); return _play.apply(this, a) }"
-SONANDO = "[...(window.__medios || [])].filter(a => !a.paused && !a.ended).map(a => a.currentSrc.split('/').pop())"
+# Medios que suenan: el video de portada va silenciado y sin pista de audio (V9), así que no cuenta como voz
+SONANDO = "[...(window.__medios || [])].filter(a => !a.paused && !a.ended && !a.muted).map(a => a.currentSrc.split('/').pop())"
 ESTADO_VOZ = f"[window.__motumVozFormulario?.estado, window.__motumVozEntrada?.estado ?? null, ({SONANDO}).length]"
 
 
@@ -464,7 +465,8 @@ async def portada_v5(b):
         ctx = await contexto(b, w, h, perfil={'tipo': 'nuevo', 'industria': 'reparto', 'estado': 'Puebla', 'fecha': '2026-12-01'})
         await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
         pg = await ctx.new_page(); errs = vigilar(pg)
-        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(3000)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+        await pg.wait_for_function("(document.querySelector('.h-portada').dataset.videoEstado || '').match(/reproduciendo|error|bloqueado|sin-respuesta|respaldo/)", timeout=40000); await pg.wait_for_timeout(500)
         v = await pg.evaluate("""(() => { const vid = document.querySelector('[data-video-portada]'); const po = document.querySelector('.h-portada__poster');
           return { atributos: ['muted', 'loop', 'playsInline'].every(a => vid[a]), estado: document.querySelector('.h-portada').dataset.videoEstado, oculto: vid.hidden, src: vid.currentSrc,
                    poster: !!po && po.complete && po.naturalWidth > 0, iframe: document.querySelectorAll('.h-portada iframe').length,
@@ -716,47 +718,6 @@ async def soporte_v6(b):
     sueltas = [r for r in reglas if not all('motum-support-page' in p for p in partes(r))]
     ok('Capa V6 del soporte encapsulada: todas sus reglas empiezan en .motum-support-page', not sueltas, sueltas[:5])
     ok('Sin errores de JavaScript (soporte V6)', not errs, errs)
-    await ctx.close()
-
-
-async def video_remoto(b):
-    """El video de Drive solo se muestra si el navegador confirma la reproducción; si no, queda la fotografía."""
-    import json as _j
-    conf = _j.load(open(REPO + 'public/videos/portada.json', encoding='utf-8'))
-    remoto = conf.get('remoto', {})
-    ok('Video institucional configurado en Google Drive (sin archivo en el repositorio), video/mp4, sin vista previa ni iframe',
-       remoto.get('id') == '1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i' and remoto.get('tipo') == 'video/mp4' and '/view' not in remoto.get('url', '') and 'preview' not in remoto.get('url', '') and not conf.get('src'), remoto.get('url'))
-    clip = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'video-prueba.mp4'), 'rb').read()
-    async def servir(route):  # simula una respuesta de Drive correcta (video/mp4 con peticiones Range)
-        rango = route.request.headers.get('range')
-        if rango:
-            ini = int(rango.split('=')[1].split('-')[0]); parte = clip[ini:]
-            await route.fulfill(status=206, body=parte, headers={'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Content-Range': f'bytes {ini}-{len(clip) - 1}/{len(clip)}', 'Content-Length': str(len(parte))})
-        else:
-            await route.fulfill(status=200, body=clip, headers={'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes'})
-    async def pagina_html(route):  # Drive responde con una página (cuota o permiso) en lugar del video
-        await route.fulfill(status=200, content_type='text/html', body='<html><body>Google Drive</body></html>')
-    for nombre, manejador, esperado in (('reproducción confirmada', servir, 'remoto-reproduciendo'), ('Drive responde con una página', pagina_html, 'remoto-error')):
-        ctx = await contexto(b)
-        await ctx.add_init_script(SOLO_PERFIL)
-        await ctx.route('https://drive.usercontent.google.com/**', manejador)
-        pg = await ctx.new_page(); errs = vigilar(pg)
-        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
-        await pg.wait_for_function("['remoto-reproduciendo','remoto-error','remoto-sin-respuesta','remoto-bloqueado','respaldo'].includes(document.querySelector('.h-portada').dataset.videoEstado)", timeout=40000)
-        r = await pg.evaluate("(() => { const v = document.querySelector('[data-video-portada]'); return [document.querySelector('.h-portada').dataset.videoEstado, v.hidden, v.muted, v.loop, v.playsInline, document.querySelector('.h-portada__poster').naturalWidth > 0] })()")
-        if esperado == 'remoto-reproduciendo':
-            ok('Video remoto: con respuesta video/mp4 y Range, se reproduce silenciado, en bucle y en línea sobre la fotografía', r[0] == esperado and r[1] is False and r[2] and r[3] and r[4], r)
-        else:
-            ok('Video remoto: si Drive no entrega el video, se aborta y queda la fotografía de respaldo', r[0] == esperado and r[1] is True and r[5], r)
-        ok(f'Sin errores de JavaScript (video remoto · {nombre})', not [e for e in errs if 'drive' not in e.lower()], errs)
-        await ctx.close()
-    ctx = await contexto(b, 390, 844)
-    await ctx.add_init_script(SOLO_PERFIL)
-    pedidos = []
-    ctx.on('request', lambda r: 'drive.usercontent.google.com' in r.url and pedidos.append(r.url))
-    pg = await ctx.new_page()
-    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(4000)
-    ok('Video remoto: en celular no se descarga (respaldo fotográfico, rendimiento móvil)', not pedidos and await pg.evaluate("document.querySelector('.h-portada').dataset.videoEstado") == 'respaldo', pedidos)
     await ctx.close()
 
 
@@ -1327,12 +1288,12 @@ async def conectividad_v8(b):
         muestras.append(round(e['presencia'], 2))
         if not (e['real'] or e['procedural']): huecos.append(k)
     ok('V8 · Transición 01 → 02 sin pantalla vacía: siempre hay un modelo visible y el cambio es gradual', not huecos and muestras[0] == 0 and muestras[-1] > 0.5, muestras)
-    # Capítulos siguientes: conservan sus modelos
+    # V9: los capítulos 3–7 conservan el tractocamión blanco; solo el 1 vuelve a la composición (detalle en persistencia_v9)
     otros = {}
     for cap in ('seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema', 'inicio'):
-        e = await _ir_capitulo(pg, cap, False)
+        e = await _ir_capitulo(pg, cap, cap != 'inicio', max_s=60)
         otros[cap] = [e['procedural'], e['real']]
-    ok('V8 · Movimiento, seguridad patrimonial, paro de motor, seguridad vial, eficiencia y ecosistema conservan sus modelos', all(v == [True, False] for v in otros.values()), otros)
+    ok('V9 · Seguridad patrimonial, paro de motor, seguridad vial, eficiencia y ecosistema siguen con el blanco; Movimiento vuelve a la composición', all(v == ([True, False] if c == 'inicio' else [False, True]) for c, v in otros.items()), otros)
     await _ir_capitulo(pg, 'conectividad', True)
     ok('V8 · El modelo se descarga una sola vez aunque se vuelva a Conectividad', len(descargas) == 1, descargas)
     tam = os.path.getsize(REPO + 'public/modelos/tracto-conectividad.glb')
@@ -1387,6 +1348,217 @@ async def responsive_v8(b):
     ok('V8 · Menú Industrias y «Cambiar mi industria» sin cortes ni desbordes en 360, 390, 768, 1024, 1440 y 1920 px', not fallos, fallos)
 
 
+# =================================================================== V9
+CAPS_V9 = ['inicio', 'conectividad', 'seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema']
+ID_VIDEO = '1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4'
+ID_VIDEO_ANTERIOR = '1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i'
+
+
+async def _asentar(pg, cap, espera_real, max_s=60):
+    """Lleva el recorrido a un capítulo y espera a que la mezcla termine (presencia 0 o 1)."""
+    await pg.evaluate(f"(() => {{ const e = document.getElementById('{cap}'); scrollTo(0, e.getBoundingClientRect().top + scrollY + innerHeight * 0.12) }})()")
+    c = None
+    for _ in range(max_s):
+        await pg.wait_for_timeout(1000)
+        c = await pg.evaluate(ESTADO_3D)
+        if (espera_real and c['presencia'] >= 0.999) or (not espera_real and c['presencia'] <= 0.001):
+            break
+    return c
+
+
+def _modelo(c):
+    return 'blanco' if c['real'] and not c['procedural'] else ('composicion' if c['procedural'] and not c['real'] else ('ambos' if c['real'] else 'ninguno'))
+
+
+async def persistencia_v9(b):
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page(); errs = vigilar(pg)
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+    await pg.wait_for_function("window.__motumEscenario", timeout=120000)
+    await _ir_capitulo(pg, 'conectividad', True, max_s=150)
+    esperado = ['composicion'] + ['blanco'] * 6
+    # A1 · Avance capítulo por capítulo (1 → 7)
+    ida = []
+    for k, cap in enumerate(CAPS_V9):
+        c = await _asentar(pg, cap, k > 0)
+        ida.append(_modelo(c))
+    ok('V9 · Avance 1 → 7: composición en el punto 1 y tractocamión blanco en los puntos 2, 3, 4, 5, 6 y 7', ida == esperado, dict(zip(CAPS_V9, ida)))
+    # A2 · Regreso 7 → 1
+    vuelta = []
+    for k, cap in reversed(list(enumerate(CAPS_V9))):
+        c = await _asentar(pg, cap, k > 0)
+        vuelta.append(_modelo(c))
+    ok('V9 · Regreso 7 → 1: el blanco permanece hasta el punto 2 y solo el punto 1 vuelve a la composición', vuelta == list(reversed(esperado)), dict(zip(reversed(CAPS_V9), vuelta)))
+    # A3 · Entrada directa desde la navegación de capítulos (orden salteado)
+    directo = {}
+    for k in (5, 2, 6, 0, 3, 1, 4):
+        await pg.evaluate(f"document.querySelectorAll('[data-ir]')[{k}].click()")
+        c = None
+        for _ in range(60):
+            await pg.wait_for_timeout(1000)
+            c = await pg.evaluate(ESTADO_3D)
+            if (k > 0 and c['presencia'] >= 0.999) or (k == 0 and c['presencia'] <= 0.001): break
+        directo[CAPS_V9[k]] = _modelo(c)
+    ok('V9 · Entrada directa a cada capítulo desde la navegación: blanco en 2–7, composición en 1', all(directo[CAPS_V9[k]] == esperado[k] for k in range(7)), directo)
+    # A4/A5 · Recorrido continuo 1 → 7 sin detenerse: una vez que el blanco está completo no vuelve el azul, nunca hay pantalla vacía
+    await _asentar(pg, 'inicio', False)
+    y0 = await pg.evaluate("document.getElementById('inicio').getBoundingClientRect().top + scrollY")
+    y1 = await pg.evaluate("document.getElementById('ecosistema').getBoundingClientRect().top + scrollY + innerHeight * 0.3")
+    muestras, regreso_azul, huecos, lleno = [], [], [], False
+    for k in range(41):
+        await pg.evaluate(f"scrollTo(0, {y0 + (y1 - y0) * k / 40})"); await pg.wait_for_timeout(300)
+        c = await pg.evaluate(ESTADO_3D)
+        muestras.append(round(c['presencia'], 2))
+        if not (c['real'] or c['procedural']): huecos.append(k)
+        if c['presencia'] >= 0.999: lleno = True
+        elif lleno and c['procedural']: regreso_azul.append(k)
+    ok('V9 · Recorrido continuo 1 → 7: tras entrar el blanco no reaparece el azul y nunca queda la escena vacía', lleno and not regreso_azul and not huecos, [muestras[::4], regreso_azul, huecos])
+    # A6/A7 · Encuadre y anclas de cada capítulo sobre la geometría blanca
+    encuadre, anclas_ok, sueltas = {}, {}, {}
+    for k, cap in enumerate(CAPS_V9[1:], start=1):
+        c = await _asentar(pg, cap, True)
+        await pg.wait_for_timeout(1200)
+        c = await pg.evaluate(ESTADO_3D)
+        caja = c['caja']
+        visible = max(0, min(caja['x1'], 1440) - max(caja['x0'], 0)) * max(0, min(caja['y1'], 900) - max(caja['y0'], 72))
+        area = (caja['x1'] - caja['x0']) * (caja['y1'] - caja['y0'])
+        # En Ecosistema el vehículo queda de fondo, detrás del diagrama (como antes): basta con la silueta
+        cabina_en_pantalla = cap == 'ecosistema' or all(0 <= c['anclasPx'][n]['x'] <= 1440 and 72 <= c['anclasPx'][n]['y'] <= 900 for n in ('parabrisas', 'cabina'))
+        encuadre[cap] = [round(visible / area, 2), cabina_en_pantalla]
+        dom = await pg.evaluate(f"""(() => {{ const r = {{}}; document.querySelectorAll('[data-capa] [data-capitulo="{k}"][data-ancla]').forEach(e => {{ const m = /translate3d\\(([-\\d.]+)px, ([-\\d.]+)px/.exec(e.style.transform); r[e.dataset.ancla] = m ? [+m[1], +m[2]] : null }}); return r }})()""")
+        malos = [n for n, q in dom.items() if q is None or n not in c['anclasPx'] or abs(q[0] - c['anclasPx'][n]['x']) > 3 or abs(q[1] - c['anclasPx'][n]['y']) > 3
+                 or not (caja['x0'] - 3 <= q[0] <= caja['x1'] + 3 and caja['y0'] - 3 <= q[1] <= caja['y1'] + 3)]
+        anclas_ok[cap] = sorted(dom)
+        if malos: sueltas[cap] = malos
+        await pg.screenshot(path=OUT + f'v9_punto{k + 1}_{cap}_1440.jpg', type='jpeg', quality=80)
+    ok('V9 · Encuadre: el tractocamión blanco ocupa la escena (≥ 40 % de su silueta en pantalla) y la cabina queda a la vista en los puntos 2–6 (en 7 queda de fondo)', all(v[0] >= 0.4 and v[1] for v in encuadre.values()), encuadre)
+    ok('V9 · Anclas de los puntos 2–7 (motor, antena, remolque, cabina, puertas, quinta rueda, equipo, tablero, parabrisas, tanque y frente) sobre la geometría blanca', not sueltas and set().union(*map(set, anclas_ok.values())) >= {'motor', 'antena', 'remolque', 'cabina', 'puertas', 'quintaRueda', 'equipo', 'tablero', 'parabrisas', 'tanque', 'frente'}, [sueltas, anclas_ok])
+    faltan = [n for n in ('motor', 'antena', 'remolque', 'cabina', 'puertas', 'quintaRueda', 'equipo', 'tablero', 'parabrisas', 'tanque', 'frente') if n not in c['anclas']]
+    ok('V9 · Todas las anclas que usa index.html existen en el modelo blanco (creadas sobre su geometría, no copiadas del azul)', not faltan, [faltan, c['anclas']])
+    # Efectos con el vehículo visible: haz de comando sobre su antena (paro de motor, paso 4) y geocerca en su centro
+    await pg.evaluate("(() => { const e = document.getElementById('paro-de-motor'); scrollTo(0, e.getBoundingClientRect().top + scrollY + e.offsetHeight * (0.04 + 0.76 * 3.5 / 6) - innerHeight * 0.5) })()")
+    await pg.wait_for_timeout(2500)
+    ef = (await pg.evaluate(ESTADO_3D))['efectos']
+    ok('V9 · Efectos: el haz de comando del paro de motor sale de la antena del tractocamión blanco y la geocerca se centra en él', ef['antena'] and abs(ef['haz'][0] - ef['antena'][0]) < 0.01 and abs(ef['haz'][1] - ef['antena'][1]) < 0.01 and abs(ef['geocerca'] - ef['centro']) < 0.01, ef)
+    # A8 · Ruedas: giran en ruta y se detienen con la unidad (paro de motor, pasos 5–6)
+    await _asentar(pg, 'eficiencia', True)
+    g1 = (await pg.evaluate(ESTADO_3D))['giroRueda']; await pg.wait_for_timeout(1500); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+    await pg.evaluate("(() => { const e = document.getElementById('paro-de-motor'); scrollTo(0, e.getBoundingClientRect().top + scrollY + e.offsetHeight * 0.78 - innerHeight * 0.5) })()")
+    for _ in range(60):
+        await pg.wait_for_timeout(1000)
+        if (await pg.evaluate(ESTADO_3D))['velocidad'] < 0.001: break
+    g3 = (await pg.evaluate(ESTADO_3D))['giroRueda']; await pg.wait_for_timeout(1500); g4 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+    paso = await pg.evaluate("document.querySelector('[data-estado-unidad]')?.textContent")
+    ok('V9 · Ruedas del tractocamión blanco: giran en ruta y quedan quietas cuando la unidad se detiene', abs(g2 - g1) > 0.1 and abs(g4 - g3) < 0.02 and paso in ('Unidad detenida', 'Unidad localizada'), [round(g2 - g1, 3), round(g4 - g3, 5), paso])
+    ok('Sin errores de JavaScript (persistencia del tractocamión V9)', not errs, errs)
+    await ctx.close()
+    # Móvil y movimiento reducido: mismo modelo en cada punto
+    for w, h, kw, etiqueta in ((390, 844, {}, '[390]'), (1440, 900, {'reduced_motion': 'reduce'}, '[movimiento reducido]')):
+        ctx = await contexto(b, w, h, **kw)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+        await pg.wait_for_function("window.__motumEscenario", timeout=120000)
+        await _ir_capitulo(pg, 'conectividad', True, max_s=150)
+        r = []
+        for k, cap in enumerate(CAPS_V9):
+            c = await _asentar(pg, cap, k > 0)
+            r.append(_modelo(c))
+            if w < 600: await pg.screenshot(path=OUT + f'v9_punto{k + 1}_{cap}_390.jpg', type='jpeg', quality=78)
+        extra = ''
+        if kw:
+            g1 = (await pg.evaluate(ESTADO_3D))['giroRueda']; await pg.evaluate("scrollBy(0, 3)"); await pg.wait_for_timeout(800); g2 = (await pg.evaluate(ESTADO_3D))['giroRueda']
+            extra = abs((g2 or 0) - (g1 or 0)) < 1e-6
+        ok(f'{etiqueta} V9 · Punto por punto: composición en 1 y blanco en 2–7' + (' (ruedas quietas)' if kw else ''), r == esperado and (extra is True or not kw), [dict(zip(CAPS_V9, r)), extra])
+        ok(f'Sin errores de JavaScript (persistencia {etiqueta})', not errs, errs)
+        await ctx.close()
+
+
+async def video_portada_v9(b):
+    import json as _j
+    conf = _j.load(open(REPO + 'public/videos/portada.json', encoding='utf-8'))
+    origen = conf.get('origen', {})
+    textos = ' '.join(open(os.path.join(REPO, d, f), encoding='utf-8', errors='ignore').read() for d in ('dist', 'dist/videos', 'src/js/home', 'public/videos') for f in os.listdir(REPO + d) if f.endswith(('.html', '.json', '.js')))
+    ok('V9 · Video: el origen configurado es el nuevo archivo de Drive (ID 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4) y el ID anterior ya no aparece', origen.get('id') == ID_VIDEO and ID_VIDEO in origen.get('url', '') and ID_VIDEO_ANTERIOR not in textos and 'remoto' not in conf, origen.get('url'))
+    ok('V9 · Video: sin la página /view ni iframes como fuente; copias web MP4 (1080p y 720p) del original', conf['src'].endswith('vpb-esp-1080.mp4') and conf['srcMovil'].endswith('vpb-esp-720.mp4') and '/view' not in conf['src'] and 'iframe' not in open(REPO + 'index.html', encoding='utf-8').read().split('h-portada__fondo')[1][:600], [conf['src'], conf['srcMovil']])
+    # Comprobación real contra Google Drive (evidencia del bloqueo entre sitios)
+    req = await b.new_context()
+    url = origen['url']
+    directo = await req.request.get(url, headers={'Range': 'bytes=0-1023'})
+    cruzado = await req.request.get(url, headers={'Range': 'bytes=0-1023', 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Mode': 'no-cors', 'Sec-Fetch-Dest': 'video'})
+    d = [directo.status, directo.headers.get('content-type'), directo.headers.get('content-range'), cruzado.status, cruzado.headers.get('content-type')]
+    ok('V9 · Drive entrega el archivo nuevo (206 video/mp4 con Range) pero lo rechaza con 403 cuando lo pide otro sitio, como lo hace un <video> en GitHub Pages', d[0] == 206 and d[1] == 'video/mp4' and (d[2] or '').endswith('/95281405') and d[3] == 403 and 'text/html' in (d[4] or ''), d)
+    await req.close()
+    # Reproducción real en escritorio y móvil
+    for w, h, archivo, resolucion in ((1440, 900, 'vpb-esp-1080.mp4', [1920, 1080]), (390, 844, 'vpb-esp-720.mp4', [1280, 720])):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL + "; window.__ev = []; ['playing','error','ended'].forEach(t => document.addEventListener(t, e => { if (e.target.tagName === 'VIDEO') window.__ev.push([t, e.target.currentSrc.split('/').pop()]) }, true))")
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        pg_rangos = []
+        pg.on('response', lambda r: 'videos/vpb-esp' in r.url and pg_rangos.append([r.status, r.request.headers.get('range')]))
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+        antes = await pg.evaluate("[getComputedStyle(document.querySelector('.h-portada__poster')).opacity, getComputedStyle(document.querySelector('.h-portada__fondo')).backgroundColor]")
+        await pg.wait_for_function("(document.querySelector('.h-portada').dataset.videoEstado || '').match(/reproduciendo|error|bloqueado|sin-respuesta|respaldo/)", timeout=40000)
+        await pg.wait_for_timeout(2500)
+        v = await pg.evaluate("""(() => { const v = document.querySelector('[data-video-portada]'); const cs = getComputedStyle(v);
+          return { estado: document.querySelector('.h-portada').dataset.videoEstado, src: v.currentSrc.split('/').pop(), wh: [v.videoWidth, v.videoHeight], t: v.currentTime,
+            muted: v.muted, loop: v.loop, inline: v.playsInline, controles: v.controls, opacidad: cs.opacity, ajuste: cs.objectFit, filtro: cs.filter,
+            poster: getComputedStyle(document.querySelector('.h-portada__poster')).opacity, error: v.error && v.error.code, ev: window.__ev } })()""")
+        t1 = v['t']; await pg.wait_for_timeout(1500); t2 = await pg.evaluate("document.querySelector('[data-video-portada]').currentTime")
+        ok(f'[{w}] V9 · Video del capítulo 01: evento playing real, {archivo} a {resolucion[0]}×{resolucion[1]}, avanzando y sin errores de carga o decodificación', v['estado'] == 'local-reproduciendo' and v['src'] == archivo and v['wh'] == resolucion and ['playing', archivo] in v['ev'] and not v['error'] and t2 > t1 and not any(e[0] == 'error' for e in v['ev']), v)
+        ok(f'[{w}] V9 · Silenciado, en bucle, playsinline, sin controles, object-fit: cover y nítido', v['muted'] and v['loop'] and v['inline'] and not v['controles'] and v['ajuste'] == 'cover' and v['filtro'] == 'none', v)
+        ok(f'[{w}] V9 · Al confirmarse la reproducción el video ocupa el fondo y la fotografía de respaldo ya no se ve; antes había respaldo (sin pantalla negra)', v['opacidad'] == '1' and v['poster'] == '0' and float(antes[0]) > 0.5 and antes[1] != 'rgb(0, 0, 0)', [antes, v['opacidad'], v['poster']])
+        ok(f'[{w}] V9 · El video se sirve con peticiones parciales (Range → 206)', any(r[0] == 206 for r in pg_rangos), pg_rangos[:3])
+        # Legibilidad: zona del titular oscura bajo el velo; titulares y botones visibles
+        await pg.screenshot(path=OUT + f'v9_video_portada_{w}.jpg', type='jpeg', quality=82)
+        caja = await pg.evaluate("(() => { const r = document.querySelector('.h-mensaje.is-activo, .h-display').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom] })()")
+        from PIL import Image, ImageStat
+        img = Image.open(OUT + f'v9_video_portada_{w}.jpg').convert('L').crop(tuple(int(max(0, x)) for x in caja))
+        lum = ImageStat.Stat(img).mean[0] / 255
+        botones = await pg.evaluate("[...document.querySelectorAll('.h-portada .s-acciones a, .h-portada .s-acciones button')].filter(e => e.offsetParent && e.getBoundingClientRect().bottom <= innerHeight * 1.3).length")
+        ok(f'[{w}] V9 · Titulares y botones legibles sobre el video (velo oscuro conservado)', lum < 0.55 and botones >= 2, [round(lum, 2), botones])
+        if w == 1440:
+            # Bucle: al llegar al final vuelve al inicio sin detenerse
+            await pg.evaluate("(() => { const v = document.querySelector('[data-video-portada]'); v.currentTime = v.duration - 0.4 })()")
+            await pg.wait_for_timeout(2500)
+            bucle = await pg.evaluate("(() => { const v = document.querySelector('[data-video-portada]'); return [v.currentTime, v.paused, v.ended] })()")
+            ok('V9 · Bucle: al terminar vuelve a empezar sin quedarse en negro', bucle[0] < 3 and not bucle[1] and not bucle[2], bucle)
+            # Pausa al salir de la portada y al ocultar la pestaña; se reanuda al volver
+            await pg.evaluate("document.getElementById('conectividad').scrollIntoView()"); await pg.wait_for_timeout(1500)
+            fuera = await pg.evaluate("document.querySelector('[data-video-portada]').paused")
+            await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(1500)
+            vuelve = await pg.evaluate("!document.querySelector('[data-video-portada]').paused")
+            await pg.evaluate("Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange'))"); await pg.wait_for_timeout(600)
+            oculta = await pg.evaluate("document.querySelector('[data-video-portada]').paused")
+            await pg.evaluate("Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange'))"); await pg.wait_for_timeout(1200)
+            visible = await pg.evaluate("!document.querySelector('[data-video-portada]').paused")
+            ok('V9 · Se pausa al salir de la portada o al ocultar la pestaña y se reanuda al volver', fuera and vuelve and oculta and visible, [fuera, vuelve, oculta, visible])
+        ok(f'Sin errores de JavaScript (video V9, {w})', not errs, errs)
+        await ctx.close()
+    # Respaldo estático: movimiento reducido, ahorro de datos, conexión lenta o error del archivo
+    casos = (
+        ('movimiento reducido', {'reduced_motion': 'reduce'}, '', None, 'respaldo'),
+        ('ahorro de datos', {}, "Object.defineProperty(navigator, 'connection', { get: () => ({ saveData: true, effectiveType: '4g' }) })", None, 'respaldo'),
+        ('conexión 3G', {}, "Object.defineProperty(navigator, 'connection', { get: () => ({ saveData: false, effectiveType: '3g' }) })", None, 'respaldo'),
+        ('archivo no disponible', {}, '', 'html', 'local-error'),
+    )
+    for nombre, kw, guion, ruta, esperado in casos:
+        ctx = await contexto(b, **kw)
+        await ctx.add_init_script(SOLO_PERFIL)
+        if guion: await ctx.add_init_script(guion)
+        if ruta:
+            await ctx.route('**/videos/vpb-esp-*.mp4', lambda r: r.fulfill(status=200, content_type='text/html', body='<html><body>no disponible</body></html>'))
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+        await pg.wait_for_function("(document.querySelector('.h-portada').dataset.videoEstado || '').match(/reproduciendo|error|bloqueado|sin-respuesta|respaldo/)", timeout=40000)
+        await pg.wait_for_timeout(800)
+        r = await pg.evaluate("[document.querySelector('.h-portada').dataset.videoEstado, document.querySelector('[data-video-portada]').hidden, getComputedStyle(document.querySelector('.h-portada__poster')).opacity, document.querySelector('.h-portada__poster').naturalWidth > 0]")
+        ok(f'V9 · Respaldo estático con {nombre}: queda la fotografía, sin video ni pantalla negra', r[0] == esperado and r[1] is True and float(r[2]) > 0.5 and r[3], r)
+        ok(f'Sin errores de JavaScript (respaldo · {nombre})', not [e for e in errs if 'vpb-esp' not in e and 'Failed to load' not in e], errs)
+        await ctx.close()
+
+
 async def main():
     if not os.environ.get('SOLO'): ania_intacta()
     async with async_playwright() as p:
@@ -1394,10 +1566,11 @@ async def main():
         for f, a in ((visitante_nuevo, ()), (apertura_recurrente, ()), (bienvenida_responsive, ()), (cambio_operacion, ()), (audio, ()),
                      (portada, ()), (portada, (390, 844)), (portada_v5, ()), (sin_webgl, ()), (paginas, ()), (productos_v5, ()), (soporte_v5, ()),
                      (institucional_v5, ()), (nomenclatura, ()), (contenidos, ()), (historia_nosotros, ()),
-                     (industrias_v6, ()), (soporte_v6, ()), (soporte_navegacion_v6, ()), (video_remoto, ()), (inicio_v6, ()), (responsive_v6, ()),
+                     (industrias_v6, ()), (soporte_v6, ()), (soporte_navegacion_v6, ()), (inicio_v6, ()), (responsive_v6, ()),
                      (indicadores_v7, ()), (voz_barras_v7, ()), (impacto_v7, ()), (configura_v7, ()), (ctas_v7, ()),
                      (nosotros_v7, ()), (daimler_v7, ()), (responsive_v7, ()),
-                     (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ())):
+                     (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ()),
+                     (persistencia_v9, ()), (video_portada_v9, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:
