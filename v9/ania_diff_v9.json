@@ -1,0 +1,70 @@
+{
+ "1440": {
+  "MAIN": {
+   "elementos": [
+    177,
+    177
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "HEADER": {
+   "elementos": [
+    250,
+    250
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "FOOTER": {
+   "elementos": [
+    97,
+    97
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "OTRO": {
+   "elementos": [
+    1,
+    1
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  }
+ },
+ "390": {
+  "MAIN": {
+   "elementos": [
+    177,
+    177
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "HEADER": {
+   "elementos": [
+    250,
+    250
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "FOOTER": {
+   "elementos": [
+    97,
+    97
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  },
+  "OTRO": {
+   "elementos": [
+    1,
+    1
+   ],
+   "diferencias": 0,
+   "ejemplos": []
+  }
+ }
+}
