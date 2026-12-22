@@ -92,6 +92,17 @@ El ZIP `MOTUM_Nosotros_Descarga_Selectiva` no trae los archivos: trae un script 
 
 Rutas absolutas `/imagenes/…` pasadas a relativas para GitHub Pages.
 
+**Hojas compartidas.** La página conserva `sistema.css`, la hoja compartida del sitio que ya cargaba antes. Sin ella pasaban dos cosas:
+1. El encabezado y el pie de Somos MOTUM perdían parte de su estilo compartido.
+2. Vite separaba `sistema.css` en otro archivo y lo cargaba después de la hoja propia de cada página. Eso alteraba la cascada en las demás páginas; por ejemplo, el titular de «Esencia» en ANIA crecía de 70 a 89 px.
+
+Con ella:
+- Las demás páginas reciben exactamente los mismos CSS que en `main`, con los mismos nombres y huellas.
+- El encabezado y el pie de Somos MOTUM son idénticos a los de `main`.
+- La única diferencia visible en el contenido del material son dos ajustes globales del sitio: las etiquetas «pill» van en Poppins y los títulos llevan −0.015 em de interletrado.
+
+Otros ajustes: `<main id="contenido">`, destino del enlace «Saltar al contenido» del encabezado compartido, y `main { overflow-x: clip }`. Esta regla recorta los párrafos que entran desde la derecha, igual que ya hacía la regla del `body` del material.
+
 **Decisión de contenido.** El material nuevo contradice el contenido anterior. Trae los años 2000–2013 y «2011 · Nace Motum», y ya no trae «De TECNOMOTUM a MOTUM» ni el XV aniversario. Entregas anteriores habían retirado esos años por no estar confirmados. Siguiendo la indicación de usar solo el material nuevo, se publicó tal cual, y las pruebas que exigían la versión anterior se actualizaron al contenido nuevo.
 
 ## Cotizar → Configura tu unidad
