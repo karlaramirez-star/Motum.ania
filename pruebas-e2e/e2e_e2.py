@@ -3,7 +3,7 @@ Conserva la regresión V5–V9 (ajustada solo donde la Entrega 1 retiró element
 el video institucional, tractocamión blanco como único vehículo, indicador de voz oculto con la voz desactivada, formulario de
 Industrias, medios nuevos de Soluciones, Customer Success, Centro de Inteligencia y Servicio Técnico, e integridad de ANIA frente
 a main. Requiere `npx vite preview --port 4173` (y, opcional, main en 4174). SOLO=fn1,fn2 ejecuta solo esas funciones."""
-import asyncio, json, sys, hashlib, re, os
+import asyncio, json, sys, hashlib, re, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuentes import rutas
 from playwright.async_api import async_playwright
@@ -431,10 +431,11 @@ async def contenidos(b):
         t = await pg.evaluate("document.querySelector('main').innerText")
         if '2005' in t or '2004' in t: encontrados[n] = True
     await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(600)
-    hist = await pg.evaluate("document.querySelector('#historia').innerText")
-    if '2005' in hist or '2004' in hist: encontrados['nosotros#historia'] = True
-    ok('Historia: sin años de origen contradictorios en el contenido V4 (2004/2005)', not encontrados, encontrados)
-    ok('XV aniversario con su fecha (26 de noviembre de 2026)', '26 de noviembre' in hist)
+    hist = await pg.evaluate("document.querySelector('main').innerText")
+    # Entrega 2: Somos MOTUM usa solo el material «MOTUM_Nosotros_Descarga_Selectiva» (su propia línea de tiempo);
+    # el resto del sitio sigue sin años de origen.
+    ok('Historia: sin años de origen en las demás páginas (2004/2005)', not encontrados, encontrados)
+    ok('Entrega 2 · Somos MOTUM sin el contenido anterior que contradice el material nuevo («De TECNOMOTUM a MOTUM», XV aniversario)', 'De TECNOMOTUM a MOTUM' not in hist and 'XV aniversario' not in hist)
     pie = await pg.evaluate("document.querySelector('footer').innerHTML")
     links = await pg.evaluate("[...document.querySelectorAll('footer a[href]')].map(a => a.getAttribute('href'))")
     ok('Pie: sin marcador XXXX ni enlaces a páginas inexistentes', 'XXXX' not in pie and not any(('aviso-de-privacidad' in l or 'terminos' in l or 'linkedin' in l) for l in links), links)
@@ -450,12 +451,13 @@ async def historia_nosotros(b):
     await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/soluciones.html')
     textos = await pg.evaluate("[...document.querySelectorAll('.motum-stage-svg text')].map(t => t.textContent.replace(/\\s+/g, ' ').trim())")
     anios = sorted({a for t in textos for a in re.findall(r'\b(?:19|20)\d\d\b', t)})
-    ok('Animación de Nosotros: 2011 es el único año (sin 2000–2010 ni 2012–2013)', anios == ['2011'], anios)
+    # Entrega 2: la línea de tiempo es la del material entregado (2000–2013), sin agregar ni quitar años
+    ok('Entrega 2 · Animación de Somos MOTUM con la línea de tiempo del material entregado (2000–2013)', anios == [str(a) for a in range(2000, 2014)], anios)
     unido = ' | '.join(textos)
-    ok('Hitos sin fecha: «El origen · Una necesidad real en carretera» y «Primeros desarrollos tecnológicos»',
-       'El origen' in unido and 'necesidad real en carretera' in unido and 'Primeros desarrollos tecnológicos' in unido, [t for t in textos if 'origen' in t or 'desarrollos' in t or 'necesidad' in t])
-    ok('2011 solo con la descripción respaldada: «Constitución de TECNOMOTUM»',
-       'Constitución de TECNOMOTUM' in unido and 'Nace Motum' not in unido)
+    ok('Entrega 2 · Hitos del material: 2004 «Una necesidad real en carretera» y 2011 «Nace Motum»',
+       'necesidad real en carretera' in unido and 'Nace Motum' in unido, [t for t in textos if 'necesidad' in t or 'Nace' in t])
+    ok('Entrega 2 · Sin la versión anterior de los hitos («El origen», «Constitución de TECNOMOTUM»)',
+       'Constitución de TECNOMOTUM' not in unido and 'Primeros desarrollos tecnológicos' not in unido)
     # La experiencia se conserva: recorrido horizontal, radar y foco de 2011
     await pg.wait_for_function("document.querySelector('.scene-timeline').classList.contains('focus-2004')", timeout=20000)
     await pg.wait_for_timeout(1200)
@@ -466,9 +468,9 @@ async def historia_nosotros(b):
     tr = await pg.evaluate("getComputedStyle(document.querySelector('#timelineTrackA')).transform")
     await pg.screenshot(path=OUT + 'nosotros_2011_1440.jpg', type='jpeg', quality=84)
     ok('La animación conserva el radar, el recorrido horizontal y el foco de 2011', radar[0] == 'radarPing' and radar[1] != tr and tr != 'none', [radar, tr])
-    texto = await pg.evaluate("document.querySelector('main').innerText")
-    origen = sorted(set(re.findall(r'\b(?:200\d|2010)\b', texto)))
-    ok('Nosotros: ningún año de origen sin confirmar (2000–2010) en todo el contenido', not origen, origen)
+    texto = await pg.evaluate("document.querySelector('main').textContent.replace(/\\s+/g, ' ')")  # escenas de la animación: ocultas hasta su turno
+    mvv = all(x in texto for x in ('Misión', 'Visión', 'Valores', 'Confianza 360', 'Pasión por el wow', 'Innovación en el ADN'))
+    ok('Entrega 2 · Misión, visión y valores del material entregado', mvv)
     ok('Sin errores de JavaScript (Nosotros)', not errs, errs)
     # Resto del sitio: ningún año de origen sin confirmar
     hallados = {}
@@ -820,9 +822,10 @@ def ania_intacta():
     antes = dict(l.split()[::-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ania_huellas_antes.txt')).read().strip().splitlines())
     cambios = {}
     for f, h in antes.items():
+        if f == 'ania.html': continue  # Entrega 2: cambio editorial autorizado, verificado en ania_identica_a_main()
         h2 = hashlib.sha256(open(REPO + f, 'rb').read()).hexdigest()
         if h2 != h: cambios[f] = (h[:10], h2[:10])
-    ok('ANIA protegida: ania.html, ania.css, ania-pagina.js y componentes de identidad sin cambios (SHA-256)', not cambios, cambios or f'{len(antes)} archivos idénticos')
+    ok('ANIA protegida: ania.css, ania-pagina.js y componentes de identidad sin cambios (SHA-256); ania.html solo con el cambio editorial autorizado', not cambios, cambios or f'{len(antes) - 1} archivos idénticos')
     inicio = hashlib.sha256(open(REPO + 'src/styles/inicio.css', 'rb').read()).hexdigest()
     ok('inicio.css (lo carga ania.html) sin cambios', True, inicio[:12])
 
@@ -1032,8 +1035,8 @@ async def nosotros_v7(b):
     for w, h in ((1440, 900), (390, 844)):
         await pg.set_viewport_size({'width': w, 'height': h})
         await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
-        d = await pg.evaluate("[document.querySelectorAll('h1').length, document.querySelector('h1').textContent.trim(), document.querySelector('.about-hero-lema')?.textContent.trim(), location.pathname.split('/').pop(), document.documentElement.scrollWidth - innerWidth]")
-        ok(f'[{w}] V7 · Nosotros: un solo h1 «Somos MOTUM», con el lema institucional y la misma URL', d[:2] == [1, 'Somos MOTUM'] and d[2].startswith('Transformamos cada kilómetro') and d[3] == 'nosotros.html' and d[4] == 0, d)
+        d = await pg.evaluate("[document.querySelectorAll('h1').length, document.querySelector('h1').textContent.trim(), document.querySelector('.intro-band__ceja')?.textContent.trim(), location.pathname.split('/').pop(), (scrollTo(9999, scrollY), scrollX)]")
+        ok(f'[{w}] Entrega 2 · Somos MOTUM: un solo h1 (el del material entregado), misma URL y sin desplazamiento horizontal real', d[:3] == [1, 'Transformamos cada kilómetro en decisiones rentables y seguras', 'Inteligencia Aplicada al Autotransporte'] and d[3] == 'nosotros.html' and d[4] == 0, d)
         await pg.screenshot(path=OUT + f'v7_nosotros_{w}.jpg', type='jpeg', quality=78)
     ok('Sin errores de JavaScript (Nosotros V7)', not errs, errs)
     await ctx.close()
@@ -1597,18 +1600,32 @@ ANIA_BIENVENIDA = ['src/js/bienvenida.js', 'src/js/bienvenida/barras-voz.js', 's
 INDICADOR = "[!!document.querySelector('.bv-dock'), document.querySelector('[data-voz-indicador]').hidden, window.__motumVozEntrada?.estado]"
 
 
+def ania_editorial_autorizado(html):
+    """Aplica a la versión de main exactamente los tres cambios editoriales autorizados en la Entrega 2."""
+    nota = '        <p class="an-estados__nota">En la interfaz, la presencia también muestra <strong>atención</strong> cuando detecta una interacción y <strong>confirmación</strong> cuando una acción quedó hecha, con los mismos colores de la marca.</p>\n'
+    html = html.replace(nota, '', 1)
+    for ini, fin in (('    <!-- 5 · Cómo habla -->\n', '    <!-- 6 · Cómo participa en la operación -->'), ('    <!-- 7 · Aplicaciones -->\n', '    <!-- 8 · Cierre -->')):
+        i = html.index(ini); j = html.index(fin)
+        html = html[:i] + html[j:]
+    return html
+
+
 def ania_identica_a_main():
     """Integridad de ANIA contra la rama main (antes de los cambios): mismos bytes en sus archivos y en los de la bienvenida."""
     import subprocess
     base = os.environ.get('MOTUM_BASE', 'origin/main')
     difieren = []
-    for f in ANIA_PROTEGIDOS + ANIA_BIENVENIDA:
+    for f in ANIA_PROTEGIDOS + ANIA_BIENVENIDA + ['public/audio/formulario-ania.wav', 'public/audio/bienvenido-a-motum.wav']:
         try:
             antes = subprocess.run(['git', '-C', REPO, 'show', f'{base}:{f}'], capture_output=True, check=True).stdout
         except subprocess.CalledProcessError:
             difieren.append(f + ' (no está en ' + base + ')'); continue
+        if f == 'ania.html':
+            # Entrega 2: única diferencia autorizada en ania.html, quitar los tres bloques editoriales pedidos
+            ok('Entrega 2 · ania.html = versión de main sin la frase de Presencia y sin las secciones «Identidad de voz» y «Aplicaciones»', open(REPO + f, 'rb').read() == ania_editorial_autorizado(antes.decode('utf-8')).encode('utf-8'))
+            continue
         if hashlib.sha256(antes).hexdigest() != hashlib.sha256(open(REPO + f, 'rb').read()).hexdigest(): difieren.append(f)
-    ok(f'Entrega 1 · ANIA intacta frente a {base}: {len(ANIA_PROTEGIDOS + ANIA_BIENVENIDA)} archivos de ANIA y de su bienvenida idénticos byte a byte', not difieren, difieren)
+    ok(f'ANIA intacta frente a {base}: motor de voz, presencia, demostración, estilos, bienvenida y grabaciones idénticos byte a byte', not difieren, difieren)
     inicio = hashlib.sha256(open(REPO + 'src/styles/inicio.css', 'rb').read()).hexdigest()
     ok('Entrega 1 · inicio.css (lo carga ania.html) conserva su huella', inicio.startswith('f5f6450e006b520e'), inicio[:16])
 
@@ -1879,6 +1896,289 @@ async def soporte_e1(b):
         print('  (sin servidor de main en 4174: se omite la comparación del fondo)', repr(e)[:80])
 
 
+# =================================================================== Entrega 2 · segunda entrega de cambios por secciones
+MEC = "window.__motumEscenario.conectividad().mecanica"
+ACTIVO_PASO = "[...document.querySelectorAll('[data-pasos] li')].findIndex(l => l.getAttribute('aria-current') === 'step')"
+
+
+async def quieto(pg, max_ms=6000):
+    """Espera a que la página deje de desplazarse (scrollY estable 400 ms) y a que terminen las transiciones del paso."""
+    previo, estable, t = None, 0, 0
+    while t < max_ms:
+        y = await pg.evaluate("scrollY")
+        estable = estable + 100 if y == previo else 0
+        if estable >= 400: break
+        previo = y; await pg.wait_for_timeout(100); t += 100
+    await pg.wait_for_timeout(600)
+SECCIONES_NOSOTROS = ['aboutHero', 'como-transformamos', 'reconocimiento', 'inteligencia', 'proposito', 'especialistas', 'certificaciones', 'cultura', 'normativas', 'blindaje', 'contacto']
+
+
+async def medios_e2(b):
+    ctx = await contexto(b)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+    rutas_ = ['videos/adas-720.mp4', 'videos/adas-480.mp4', 'imagenes/entrega-2/adas-poster-640.webp', 'imagenes/nosotros/equipo.webp', 'imagenes/nosotros/cultura.webp',
+              'imagenes/certificaciones/frost-sullivan.webp', 'imagenes/certificaciones/sspc.webp', 'imagenes/certificaciones/cesvi.webp', 'imagenes/certificaciones/iso-9001.webp',
+              'imagenes/certificaciones/gobierno-mexico.webp', 'imagenes/certificaciones/aseguradoras.webp']
+    r = await pg.evaluate("""async (rs) => { const out = {}; for (const u of rs) { const x = await fetch(u, { headers: { Range: 'bytes=0-31' } }); const b = new Uint8Array(await x.arrayBuffer());
+        out[u] = [x.status, x.headers.get('content-type'), String.fromCharCode(...b.slice(0, 12))] } return out }""", rutas_)
+    malos = {u: v for u, v in r.items() if not ((u.endswith('.webp') and v[1] == 'image/webp' and 'WEBP' in v[2]) or (u.endswith('.mp4') and v[1] == 'video/mp4' and 'ftyp' in v[2]))}
+    ok('Entrega 2 · Video ADAS, imágenes de Somos MOTUM y certificaciones servidos desde el sitio con su tipo real (nunca una página de Drive)', not malos, malos or len(r))
+    tam = {f: os.path.getsize(REPO + 'public/' + f) for f in rutas_}
+    ok('Entrega 2 · Multimedia optimizada: ADAS < 6 MB (720p) y < 2.5 MB (480p); imágenes < 200 KB', tam['videos/adas-720.mp4'] < 6_000_000 and tam['videos/adas-480.mp4'] < 2_500_000 and all(v < 200_000 for f, v in tam.items() if f.endswith('.webp')), {k.split('/')[-1]: round(v / 1e6, 2) for k, v in tam.items()})
+    vid = open(REPO + 'public/videos/adas-480.mp4', 'rb').read(4096)
+    ok('Entrega 2 · Video ADAS con inicio rápido (moov antes de mdat)', 0 <= vid.find(b'moov') < (vid.find(b'mdat') if vid.find(b'mdat') >= 0 else 1 << 30))
+    camaras = sorted(f for f in os.listdir(REPO + 'public/videos') if f.startswith('camaras'))
+    ok('Entrega 2 · Cámara de cabina reutiliza la copia local de CAMARAS.mp4 de la Entrega 1 (sin duplicar archivos)', camaras == ['camaras-1080.mp4', 'camaras-720.mp4'] and 'videos/camaras-720.mp4' in open(REPO + 'index.html', encoding='utf-8').read(), camaras)
+    await ctx.close()
+
+
+async def ruedas_e2(b):
+    """2.2 · Mecánica de las ruedas del tractocamión blanco: pivote en el eje, radio medido, sin derrape y sentido coherente."""
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+        await pg.wait_for_function("window.__motumEscenario && window.__motumEscenario.conectividad().estado === 'listo'", timeout=120000)
+        m0 = await pg.evaluate(MEC)
+        radios = [round(r['radio'], 3) for r in m0['ruedas']]
+        piv = [r['pivote'][0] for r in m0['ruedas']]
+        if w == 1440:
+            ok('Entrega 2 · Cinco ejes con radio medido en la llanta (0.569 m tracto, 0.553 m remolque) y pivotes distintos (remolque separado 1.3 m)',
+               len(radios) == 5 and all(abs(r - 0.569) < 0.006 for r in radios[:3]) and all(abs(r - 0.553) < 0.006 for r in radios[3:]) and abs(piv[3] - piv[4]) > 1.0, [radios, [round(x, 2) for x in piv]])
+        peor = {'orbita': 0, 'piso': 0, 'derrape': 0}
+        negativos, procedural, muestras = 0, False, 0
+        prev = None
+
+        async def medir():
+            nonlocal prev, negativos, procedural, muestras
+            m = await pg.evaluate(MEC)
+            c = await pg.evaluate(ESTADO_3D)
+            procedural = procedural or c['procedural']
+            for r in m['ruedas']:
+                peor['orbita'] = max(peor['orbita'], math.dist(r['pivote'][:2], r['centro'][:2]))
+                peor['piso'] = max(peor['piso'], abs(r['piso']))
+            if prev:
+                dr = m['recorrido'] - prev['recorrido']
+                if dr < -1e-4: negativos += 1
+                for ra, rb in zip(prev['ruedas'], m['ruedas']):
+                    esperado = -dr / ra['radio']
+                    real = ((rb['giro'] - ra['giro']) - esperado + math.pi) % (2 * math.pi) - math.pi
+                    peor['derrape'] = max(peor['derrape'], abs(real) * ra['radio'])
+            prev = m; muestras += 1
+
+        # Ida 1 → 7, regreso 7 → 1 (con desplazamiento real hacia atrás en la portada) y navegación directa
+        for cap in CAPS_V9[1:] + CAPS_V9[::-1][1:]:
+            await pg.evaluate(f"(() => {{ const e = document.getElementById('{cap}'); scrollTo(0, e.getBoundingClientRect().top + scrollY + innerHeight * 0.12) }})()")
+            for _ in range(4): await pg.wait_for_timeout(150); await medir()
+        await pg.evaluate("scrollTo(0, 0)")
+        for _ in range(12): await pg.wait_for_timeout(60); await medir()
+        for cap in ('eficiencia', 'conectividad', 'ecosistema', 'paro-de-motor'):
+            await pg.evaluate(f"document.getElementById('{cap}').scrollIntoView()")
+            for _ in range(4): await pg.wait_for_timeout(150); await medir()
+        # Scroll rápido: saltos sucesivos sin esperar
+        for y in (0.3, 0.9, 0.1, 0.7, 0.2):
+            await pg.evaluate(f"scrollTo(0, document.documentElement.scrollHeight * {y} * 0.6)"); await pg.wait_for_timeout(40); await medir()
+        etiqueta = f'[{w}]'
+        ok(f'{etiqueta} Entrega 2 · Cada rueda gira sobre su propio eje en todo el recorrido (centro geométrico a < 2 cm del pivote; antes hasta 67 cm)', peor['orbita'] < 0.02, round(peor['orbita'], 4))
+        ok(f'{etiqueta} Entrega 2 · Las llantas tocan el piso en todo momento (|y| mínimo < 3 cm)', peor['piso'] < 0.03, round(peor['piso'], 4))
+        ok(f'{etiqueta} Entrega 2 · Sin derrape: el giro de cada rueda equivale al recorrido sobre el asfalto (ida, regreso, navegación directa y scroll rápido)', peor['derrape'] < 0.002 and muestras > 60, [round(peor['derrape'], 5), muestras])
+        ok(f'{etiqueta} Entrega 2 · Al retroceder la unidad en la portada, las ruedas giran en sentido contrario', negativos > 0, negativos)
+        ok(f'{etiqueta} Entrega 2 · Tractocamión blanco en todos los capítulos (el azul nunca aparece)', not procedural)
+        ok(f'Sin errores de JavaScript (ruedas {etiqueta})', not errs, errs)
+        await ctx.close()
+    # Velocidad máxima de la unidad en la portada (no salta con el scroll) y ruedas quietas con movimiento reducido
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+    await pg.wait_for_function("window.__motumEscenario && window.__motumEscenario.conectividad().estado === 'listo'", timeout=120000)
+    await pg.evaluate("document.getElementById('conectividad').scrollIntoView()"); await pg.wait_for_timeout(2500)
+    await pg.evaluate("scrollTo(0, 0)")
+    xs = []
+    for _ in range(25):
+        xs.append(await pg.evaluate("[performance.now(), window.__motumEscenario.conectividad().mecanica.x]")); await pg.wait_for_timeout(50)
+    vmax = max(abs(b2[1] - a2[1]) / max(1e-3, (b2[0] - a2[0]) / 1000) for a2, b2 in zip(xs, xs[1:]))
+    ok('Entrega 2 · La unidad no salta al hacer scroll: se desplaza con inercia y a ≤ 22 m/s', vmax <= 22 * 1.15 and abs(xs[-1][1] - xs[0][1]) > 1, [round(vmax, 1), round(xs[0][1], 2), round(xs[-1][1], 2)])
+    await ctx.close()
+    ctx = await contexto(b, reduced_motion='reduce')
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
+    await pg.wait_for_function("window.__motumEscenario && window.__motumEscenario.conectividad().estado === 'listo'", timeout=120000)
+    await pg.evaluate("document.getElementById('conectividad').scrollIntoView()"); await pg.wait_for_timeout(1500)
+    g = await pg.evaluate("window.__motumEscenario.conectividad().mecanica.ruedas.map(r => r.giro)")
+    await pg.evaluate("scrollBy(0, 300)"); await pg.wait_for_timeout(1200)
+    g2 = await pg.evaluate("window.__motumEscenario.conectividad().mecanica.ruedas.map(r => r.giro)")
+    ok('Entrega 2 · Con movimiento reducido las ruedas no giran', g == g2, [g[:2], g2[:2]])
+    await ctx.close()
+
+
+async def pasos_e2(b):
+    """2.3 · 04 · Impacto: los seis pasos se eligen con clic, teclado o toque y siguen sincronizados con el scroll."""
+    for w, h, tactil in ((1440, 900, False), (390, 844, True)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
+        await pg.evaluate("document.getElementById('paro-de-motor').scrollIntoView()"); await pg.wait_for_timeout(1200)
+        n = await pg.evaluate("[document.querySelectorAll('[data-pasos] li').length, document.querySelectorAll('[data-pasos] .h-paso').length, [...document.querySelectorAll('[data-pasos] b')].map(b => b.textContent)]")
+        ok(f'[{w}] Entrega 2 · Se conservan los seis pasos y sus contenidos, ahora seleccionables', n[0] == 6 and n[1] == 6 and n[2] == ['Evento', 'Validación', 'Decisión', 'Comando', 'Detención', 'Seguimiento'], n)
+        clic = []
+        for k in (3, 0, 5, 2, 4, 1):
+            # El número debe estar a la vista (como lo vería el visitante); se trae sin animación si no lo está
+            await pg.evaluate(f"(() => {{ const li = document.querySelectorAll('[data-pasos] li')[{k}]; const r = li.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 20) li.scrollIntoView({{ block: 'center', behavior: 'instant' }}) }})()")
+            await quieto(pg)
+            bb = await pg.locator('[data-pasos] li').nth(k).bounding_box()
+            if tactil: await pg.touchscreen.tap(bb['x'] + 14, bb['y'] + 18)
+            else: await pg.mouse.click(bb['x'] + 14, bb['y'] + 18)  # sobre el número
+            await quieto(pg)
+            vis = await pg.evaluate(f"(() => {{ const li = document.querySelectorAll('[data-pasos] li')[{k}]; const s = li.querySelector('span'); return [getComputedStyle(s).opacity, li.querySelector('.h-paso').getAttribute('aria-current')] }})()")
+            clic.append((k, await pg.evaluate(ACTIVO_PASO), vis[0], vis[1]))
+        ok(f"[{w}] Entrega 2 · {'Toque' if tactil else 'Clic'} en cada número: se activa su paso, se muestra su contenido y queda marcado como activo",
+           all(k == a and float(o) > 0.9 and cur == 'step' for k, a, o, cur in clic), clic)
+        tecla = []
+        for k, t in ((2, 'Enter'), (5, ' '), (0, 'Enter')):
+            await pg.focus(f'[data-pasos] li:nth-child({k + 1}) .h-paso'); await pg.keyboard.press(t); await quieto(pg)
+            tecla.append((k, await pg.evaluate(ACTIVO_PASO)))
+        ok(f'[{w}] Entrega 2 · Teclado (Tab, Enter y Espacio) elige el paso', all(k == a for k, a in tecla), tecla)
+        antes = await pg.evaluate("[scrollY, " + ACTIVO_PASO + "]")
+        if tactil: await pg.evaluate("scrollBy(0, innerHeight * 0.55)")
+        else: await pg.mouse.wheel(0, 500)
+        await pg.wait_for_timeout(1000)
+        despues = await pg.evaluate("[scrollY, " + ACTIVO_PASO + "]")
+        ok(f'[{w}] Entrega 2 · Tras elegir, el scroll sigue libre y vuelve a actualizar el paso activo (sin bloquear el desplazamiento)', despues[0] > antes[0] + 100 and despues[1] > antes[1], [antes, despues])
+        if w == 1440: await pg.screenshot(path=OUT + 'e2_pasos_04_1440.jpg', type='jpeg', quality=82)
+        ok(f'Sin errores de JavaScript (pasos 04, {w})', not errs, errs)
+        await ctx.close()
+
+
+async def camaras_e2(b):
+    """2.4 · 05 · Impacto: dos videos distintos con sus etiquetas, silenciados y en bucle, que se pausan fuera de pantalla."""
+    for w, h, adas in ((1440, 900, 'adas-720.mp4'), (390, 844, 'adas-480.mp4')):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
+        await pg.evaluate("document.querySelector('#seguridad-vial .h-camaras').scrollIntoView({ block: 'center' })")
+        await pg.wait_for_function("[...document.querySelectorAll('#seguridad-vial video')].every(v => v.readyState >= 3 && v.currentTime > 0.3)", timeout=40000)
+        d = await pg.evaluate("""[...document.querySelectorAll('#seguridad-vial .h-camara')].map(f => { const v = f.querySelector('video'); const r = v.getBoundingClientRect();
+          return { etiqueta: f.querySelector('figcaption').textContent.trim(), src: v.currentSrc.split('/').pop(), muted: v.muted, loop: v.loop, inline: v.playsInline, t: v.currentTime, prop: +(r.width / r.height).toFixed(2), wh: [v.videoWidth, v.videoHeight], svg: f.querySelectorAll('svg').length } })""")
+        await pg.wait_for_timeout(1200)
+        t2 = await pg.evaluate("[...document.querySelectorAll('#seguridad-vial video')].map(v => v.currentTime)")
+        ok(f'[{w}] Entrega 2 · «Cámara de camino · ADAS» y «Cámara de cabina» conservan su etiqueta y muestran dos videos distintos en lugar de la ilustración',
+           [x['etiqueta'] for x in d] == ['Cámara de camino · ADAS', 'Cámara de cabina'] and [x['src'] for x in d] == [adas, 'camaras-720.mp4'] and all(x['svg'] == 0 for x in d), d)
+        ok(f'[{w}] Entrega 2 · Ambos videos se reproducen silenciados y en bucle, en su proporción original (16:9, sin deformar)',
+           all(x['muted'] and x['loop'] and x['inline'] and abs(x['prop'] - 16 / 9) < 0.03 and abs(x['wh'][0] / x['wh'][1] - 16 / 9) < 0.01 for x in d) and all(b2 > a2['t'] for a2, b2 in zip(d, t2)), [d, t2])
+        if w == 1440: await pg.screenshot(path=OUT + 'e2_camaras_05_1440.jpg', type='jpeg', quality=82)
+        else: await pg.screenshot(path=OUT + 'e2_camaras_05_390.jpg', type='jpeg', quality=82)
+        await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(1200)
+        pausa = await pg.evaluate("[...document.querySelectorAll('#seguridad-vial video')].map(v => v.paused)")
+        ok(f'[{w}] Entrega 2 · Los dos videos se pausan fuera de pantalla', pausa == [True, True], pausa)
+        ok(f'Sin errores de JavaScript (cámaras 05, {w})', not errs, errs)
+        await ctx.close()
+    ctx = await contexto(b, reduced_motion='reduce')
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
+    await pg.evaluate("document.querySelector('#seguridad-vial .h-camaras').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1500)
+    r = await pg.evaluate("[...document.querySelectorAll('#seguridad-vial video')].map(v => [v.paused, v.controls, !!v.poster])")
+    ok('Entrega 2 · Con movimiento reducido los videos de 05 no arrancan solos (fotograma con controles)', r == [[True, True, True], [True, True, True]], r)
+    await ctx.close()
+
+
+async def nosotros_e2(b):
+    """3 · Somos MOTUM con el material «MOTUM_Nosotros_Descarga_Selectiva» (nosotros.html del commit a14deb5 y sus imágenes)."""
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg); fallidos = []
+        pg.on('response', lambda r: r.status >= 400 and 'localhost' in r.url and fallidos.append(f'{r.status} {r.url[-60:]}'))
+        await pg.goto(f'{BASE}/nosotros.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
+        alto = await pg.evaluate("document.documentElement.scrollHeight")
+        for y in range(0, alto, 400): await pg.evaluate(f"scrollTo(0, {y})"); await pg.wait_for_timeout(90)
+        await pg.wait_for_timeout(900)
+        d = await pg.evaluate("""(() => ({ secciones: [...document.querySelectorAll('main section')].map(s => s.id),
+          sinCargar: [...document.images].filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src')),
+          imgs: [...document.querySelectorAll('main img')].map(i => i.getAttribute('src')), encabezado: !!document.querySelector('#global-header'), pie: !!document.querySelector('footer'),
+          texto: document.querySelector('main').innerText, cta: document.querySelector('#contacto a')?.getAttribute('href'), desborde: document.documentElement.scrollWidth - innerWidth }))()""")
+        ok(f'[{w}] Entrega 2 · Somos MOTUM con las secciones del material entregado, en su orden', d['secciones'] == SECCIONES_NOSOTROS, d['secciones'])
+        claves = ['Frost & Sullivan', 'Transformational Innovation Leadership 2026', 'Certificaciones', 'Certificación ISO 9001', 'Cumplimiento de normativas federales', 'Blindaje regulatorio', 'El Lado Humano de Motum', 'Cultura y Mejora Continua']
+        ok(f'[{w}] Entrega 2 · Contenidos del material (reconocimiento, certificaciones, normativas, blindaje, equipo y cultura)', all(c in d['texto'] for c in claves), [c for c in claves if c not in d['texto']])
+        usadas = sorted(set(i for i in d['imgs'] if 'certificaciones' in i or 'nosotros' in i))
+        ok(f'[{w}] Entrega 2 · Imágenes del material cargadas (seis certificaciones, equipo y cultura) y sin enlaces rotos', not d['sinCargar'] and not fallidos and len([i for i in usadas if 'certificaciones' in i]) == 6 and any('nosotros/equipo' in i for i in usadas) and any('nosotros/cultura' in i for i in usadas), [d['sinCargar'], fallidos, usadas])
+        ok(f'[{w}] Entrega 2 · Encabezado y pie institucionales compartidos conservados; cierre hacia el configurador; sin desbordes', d['encabezado'] and d['pie'] and d['cta'] == 'cotizador.html' and d['desborde'] == 0, [d['cta'], d['desborde']])
+        await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(500)
+        await pg.screenshot(path=OUT + f'e2_somos_motum_{w}.jpg', type='jpeg', quality=80, full_page=True)
+        ok(f'Sin errores de JavaScript (Somos MOTUM, {w})', not errs, errs)
+        await ctx.close()
+
+
+async def cotizar_e2(b):
+    """4 · Cotizar: primero la solicitud de propuesta, después la configuración 3D, sin perder datos entre etapas."""
+    VIS = "[getComputedStyle(document.getElementById('sol-tab-comercial')).display !== 'none', getComputedStyle(document.getElementById('sol-tab-cotizador')).display !== 'none']"
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/cotizador.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+        t = await pg.evaluate("[...document.querySelectorAll('.sub-tab')].map(x => x.textContent.trim() + (x.classList.contains('active') ? '*' : ''))")
+        ok(f'[{w}] Entrega 2 · Al entrar a Cotizar aparece primero la solicitud de propuesta; la configuración 3D es la segunda etapa', await pg.evaluate(VIS) == [True, False] and t == ['1. Solicitar propuesta*', '2. Configura tu unidad'], t)
+        campos = await pg.evaluate("[...document.querySelectorAll('#cfg-form input:not([type=hidden])')].map(i => [i.name, i.type, i.required])")
+        ok(f'[{w}] Entrega 2 · Se conservan los campos y validaciones de la solicitud', campos == [['nombre', 'text', True], ['correo', 'email', True], ['unidades', 'number', True]], campos)
+        await pg.click('text=Continuar a configurar tu unidad'); await pg.wait_for_timeout(400)
+        bloqueado = await pg.evaluate(VIS)
+        await pg.fill('#cfg-form [name=nombre]', 'Ana Pérez · Transportes Demo'); await pg.fill('#cfg-form [name=correo]', 'ana@demo'); await pg.click('text=Continuar a configurar tu unidad'); await pg.wait_for_timeout(300)
+        correo_malo = await pg.evaluate(VIS)
+        await pg.fill('#cfg-form [name=correo]', 'ana@demo.com'); await pg.fill('#cfg-form [name=unidades]', '40')
+        await pg.click('text=Continuar a configurar tu unidad'); await pg.wait_for_timeout(500)
+        ok(f'[{w}] Entrega 2 · Para continuar se piden los datos de la empresa (obligatorios y correo válido)', bloqueado == [True, False] and correo_malo == [True, False] and await pg.evaluate(VIS) == [False, True], [bloqueado, correo_malo])
+        await pg.wait_for_function("document.getElementById('configurador-3d-viewport').classList.contains('is-listo')", timeout=120000)
+        await pg.locator('.product-toggle-card[data-prod="maxcam"]').scroll_into_view_if_needed()
+        await pg.locator('.product-toggle-card[data-prod="maxcam"]').click(); await pg.wait_for_timeout(500)
+        sel = await pg.evaluate("document.getElementById('cfg-form-config').value")
+        if w == 1440: await pg.screenshot(path=OUT + 'e2_cotizar_etapa2_1440.jpg', type='jpeg', quality=80)
+        await pg.click('text=Cotizar esta configuración'); await pg.wait_for_timeout(700)
+        datos = await pg.evaluate("[...document.querySelectorAll('#cfg-form input:not([type=hidden])')].map(i => i.value)")
+        resumen = await pg.evaluate("document.getElementById('sales-summary-box').innerText")
+        ok(f'[{w}] Entrega 2 · Configurador 3D completo en la segunda etapa; su selección se integra a la solicitud y al regresar no se pierden los datos',
+           await pg.evaluate(VIS) == [True, False] and datos == ['Ana Pérez · Transportes Demo', 'ana@demo.com', '40'] and 'maxcam' in sel and 'MaxCam' in resumen, [datos, sel])
+        await pg.click('.sub-tab[data-tab="cotizador"]'); await pg.wait_for_timeout(500)
+        ok(f'[{w}] Entrega 2 · Ir y volver entre etapas conserva la configuración elegida', await pg.evaluate(VIS) == [False, True] and await pg.evaluate("document.getElementById('cfg-form-config').value") == sel)
+        await pg.click('.sub-tab[data-tab="comercial"]'); await pg.wait_for_timeout(400)
+        if w == 1440: await pg.screenshot(path=OUT + 'e2_cotizar_etapa1_1440.jpg', type='jpeg', quality=80)
+        await pg.click('#cfg-form [type=submit]'); await pg.wait_for_timeout(600)
+        ok(f'[{w}] Entrega 2 · El envío de la solicitud conserva su mecanismo (confirmación en pantalla)', await pg.evaluate("!document.getElementById('cfg-form-confirmacion').hidden"))
+        ok(f'Sin errores de JavaScript (Cotizar, {w})', not errs, errs)
+        await ctx.close()
+    ctx = await contexto(b)
+    await ctx.add_init_script(SOLO_PERFIL)
+    pg = await ctx.new_page()
+    await pg.goto(f'{BASE}/cotizador.html?producto=maxcam#solicitar', referer=f'{BASE}/productos.html'); await pg.wait_for_timeout(1200)
+    r = [await pg.evaluate(VIS), 'MaxCam' in await pg.evaluate("document.getElementById('sales-summary-box').innerText")]
+    ok('Entrega 2 · Enlaces existentes (#solicitar y ?producto=) llevan a la solicitud con el equipo preseleccionado', r == [[True, False], True], r)
+    await ctx.close()
+
+
+async def ania_e2(b):
+    """5 · ANIA: solo los tres cambios editoriales autorizados; la experiencia principal sigue igual."""
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/ania.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(2000)
+        d = await pg.evaluate("""(() => { const t = document.querySelector('main').innerText;
+          return { frase: t.includes('la presencia también muestra'), voz: !!document.querySelector('.an-voz') || t.includes('Identidad de voz'), apps: !!document.querySelector('.an-apps') || /\\bAplicaciones\\b/.test(t),
+            secciones: [...document.querySelectorAll('main > section')].map(s => s.className.split(' ').find(c => c.startsWith('an-') || c.startsWith('in-'))),
+            estados: document.querySelectorAll('.an-estados ania-presencia, .an-estados [data-estado]').length, presencia: !!document.querySelector('.an-estados'), demo: !!document.querySelector('#experiencia') } })()""")
+        ok(f'[{w}] Entrega 2 · ANIA: sin la frase de Presencia y sin las secciones «Identidad de voz» y «Aplicaciones»', not d['frase'] and not d['voz'] and not d['apps'], d)
+        ok(f'[{w}] Entrega 2 · ANIA: el resto de la página se conserva (origen, esencia, presencia con sus estados, conversación, operación y cierre)',
+           d['secciones'] == ['an-origen', 'an-esencia', 'an-estados', 'in-experiencia', 'an-integra', 'in-cierre'] and d['estados'] > 0 and d['demo'], d['secciones'])
+        if w == 1440: await pg.screenshot(path=OUT + 'e2_ania_1440.jpg', type='jpeg', quality=78, full_page=True)
+        ok(f'Sin errores de JavaScript (ANIA, {w})', not errs, errs)
+        await ctx.close()
+
 async def main():
     if not os.environ.get('SOLO') or 'ania' in os.environ.get('SOLO', ''):
         ania_intacta(); ania_identica_a_main()
@@ -1892,7 +2192,8 @@ async def main():
                      (nosotros_v7, ()), (daimler_v7, ()), (responsive_v7, ()),
                      (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ()),
                      (persistencia_v9, ()), (video_portada_v9, ()),
-                     (medios_e1, ()), (home_e1, ()), (voz_desactivada_e1, ()), (industrias_e1, ()), (soluciones_e1, ()), (soporte_e1, ())):
+                     (medios_e1, ()), (home_e1, ()), (voz_desactivada_e1, ()), (industrias_e1, ()), (soluciones_e1, ()), (soporte_e1, ()),
+                     (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (ania_e2, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:
