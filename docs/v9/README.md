@@ -105,7 +105,48 @@ El configurador 3D no cambia: `src/js/3d/` y `src/js/configurador/` quedan sin m
   - la navegación móvil;
   - DAIMLER.
 
-## 4. Archivos
+## 4. Pruebas ejecutadas
+
+Todas se ejecutaron en esta rama, sobre el sitio compilado (`npm run build` + `vite preview`), con Chrome y WebGL por software:
+
+| Prueba | Resultado |
+|---|---|
+| `npm run build` | Correcto |
+| `pruebas-e2e/e2e_v9.py`: regresión V5–V8 más las pruebas V9 | **333/333** ([registro](../../pruebas-e2e/resultado-e2e_v9.txt)) |
+| `pruebas-e2e/e2e.py`: cotizador y configurador 3D | **31/31** ([registro](../../pruebas-e2e/resultado-e2e-cotizador.txt)) |
+| Enlaces del sitio compilado | 1,678 revisados, 0 rotos |
+| Regresión visual de `ania.html` frente a `main` | 0 diferencias (contenido, encabezado y pie; 1440 y 390 px) |
+| SHA-256 de los archivos protegidos de Ania | Idénticos |
+
+**Tractocamión** (`persistencia_v9`, más la prueba V8 de Conectividad adaptada):
+
+- Modelo visible registrado en cada uno de los 7 puntos al avanzar de 1 a 7, al regresar de 7 a 1 y al entrar directo desde la navegación en orden salteado.
+- Recorrido continuo de 1 a 7 en 41 muestras, sin regreso al azul ni escena vacía.
+- Encuadre de los puntos 2–7.
+- Las 11 anclas de `index.html` sobre la silueta blanca, y las anotaciones sobre ellas.
+- Haz de comando y geocerca sobre el vehículo visible.
+- Ruedas que giran y se detienen con la unidad.
+- Repetido en 390 px y con movimiento reducido.
+
+**Video** (`video_portada_v9` y `portada_v5`):
+
+- ID nuevo configurado y ausencia del ID anterior en el sitio.
+- Prueba real contra Drive: 206 directo y 403 entre sitios.
+- Evento `playing` con la resolución detectada: 1920×1080 en escritorio y 1280×720 en móvil, sin errores.
+- Silenciado, en bucle, `playsinline`, sin controles, `object-fit: cover` y sin desenfoque.
+- El respaldo se oculta al reproducir, y no hay pantalla negra antes.
+- Peticiones `Range` respondidas con 206.
+- Legibilidad del titular: luminancia de 0.31 a 0.34 bajo el velo.
+- Bucle, pausa fuera de la portada o con la pestaña oculta, y reanudación al volver.
+- Respaldo estático con movimiento reducido, ahorro de datos, 3G y archivo no disponible.
+
+**Cobertura:**
+
+- Se retiró la prueba V6 `video_remoto` (6 comprobaciones), que simulaba la respuesta de Drive, y se sustituyó por las comprobaciones reales de arriba.
+- La regla de «una sola voz» excluye ahora el video silenciado de la portada, que no tiene audio.
+- No se quitó ninguna otra prueba.
+
+## 5. Archivos
 
 **Nuevos**
 
@@ -123,3 +164,9 @@ El configurador 3D no cambia: `src/js/3d/` y `src/js/configurador/` quedan sin m
 - `public/modelos/LEEME.md`
 - `pruebas-e2e/e2e_v8.py` → `pruebas-e2e/e2e_v9.py` (renombrado con su historial)
 - `pruebas-e2e/LEEME.md`
+
+## 6. Pendientes y observaciones
+
+- **Drive como fuente directa.** No es posible mientras Google mantenga el bloqueo de peticiones entre sitios en `drive.usercontent.google.com`. Si se quiere servir el video desde fuera del repositorio, hace falta un alojamiento que permita la reproducción desde otro dominio (CDN propio, almacenamiento con CORS o una plataforma de video). Para cambiarlo basta con apuntar `src`/`srcMovil` de `public/videos/portada.json` a esa URL.
+- **Contenido del video.** Empieza en un cuadro blanco y trae textos propios («Cada día, el transporte mantiene…», «Un accidente», «En tiempo real»). Bajo el velo, los titulares de MOTUM siguen siendo legibles, aunque en algunos momentos ambos textos coinciden en pantalla.
+- **Caja del remolque.** Las líneas en los paneles que vienen de la malla original, ya descritas en la V8, se ven más en los acercamientos de Paro de motor y Seguridad vial.
