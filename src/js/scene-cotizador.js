@@ -61,6 +61,9 @@ window.toggleProduct = function (card) {
   else if (fichaActual?.producto === card.dataset.prod) actualizarBotonFicha();
 };
 
+// Configuración incluida en la última solicitud enviada (null mientras no haya una solicitud vigente)
+let configEnviada = null;
+
 function actualizar(cambiado) {
   const ids = seleccion();
   let sec = 0, road = 0, save = 0;
@@ -88,6 +91,9 @@ function actualizar(cambiado) {
     ? `<strong>Configuración preseleccionada (${sec}% blindaje, indicador ilustrativo):</strong><ul>${nombres.map((n) => `<li>${n}</li>`).join('')}</ul>`
     : '<strong>Configuración preseleccionada:</strong> Ninguna solución seleccionada. Puedes regresar al configurador o describir tu necesidad al equipo Comercial.';
   $('#cfg-form-config').value = ids.join(',');
+  // Si la configuración cambia después de enviar una solicitud, el formulario vuelve a estar disponible con los
+  // mismos datos capturados y se retira la confirmación anterior (ya no corresponde a la configuración actual).
+  if (configEnviada !== null && ids.join(',') !== configEnviada) reabrirSolicitud();
 
   guardarSeleccion(ids);
   actualizarLeyenda();
@@ -120,6 +126,17 @@ window.switchSolutionTab = function (tabName, btn) {
   if (comEl) comEl.style.display = tabName === 'comercial' ? 'block' : 'none';
   return true;
 };
+
+function reabrirSolicitud() {
+  configEnviada = null;
+  const form = $('#cfg-form');
+  const conf = $('#cfg-form-confirmacion');
+  if (conf) {
+    conf.hidden = true;
+    conf.querySelector('ania-presencia')?.setAttribute('estado', 'reposo');
+  }
+  if (form) form.hidden = false; // sin form.reset(): nombre, correo y unidades se conservan
+}
 
 window.continuarAConfigurar = function () {
   if (window.switchSolutionTab('cotizador')) subirAlInicio();
@@ -392,6 +409,7 @@ function iniciar() {
     // (confirmación en pantalla), ahora con la presencia de Ania en estado de confirmación.
     const form = e.currentTarget;
     const conf = $('#cfg-form-confirmacion');
+    configEnviada = $('#cfg-form-config').value;
     if (conf) {
       form.hidden = true;
       conf.hidden = false;

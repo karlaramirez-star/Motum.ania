@@ -2076,6 +2076,9 @@ async def camaras_e2(b):
         await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(1200)
         pausa = await pg.evaluate("[...document.querySelectorAll('#seguridad-vial video')].map(v => v.paused)")
         ok(f'[{w}] Entrega 2 · Los dos videos se pausan fuera de pantalla', pausa == [True, True], pausa)
+        nota = await pg.evaluate("[...document.querySelectorAll('#cap-05 .h-nota, section .h-nota')].map(n => n.textContent.trim()).filter(t => /cámara/i.test(t))")
+        ok(f'[{w}] Corrección PR #13 · Leyenda de 05 con imágenes reales («Imágenes captadas por las cámaras de MOTUM…») y sin la nota de ilustración',
+           nota == ['Imágenes captadas por las cámaras de MOTUM para ejemplificar la detección de riesgos en carretera y cabina.'] and 'Ilustración del concepto' not in await pg.evaluate("document.body.innerText"), nota)
         ok(f'Sin errores de JavaScript (cámaras 05, {w})', not errs, errs)
         await ctx.close()
     ctx = await contexto(b, reduced_motion='reduce')
@@ -2161,6 +2164,60 @@ async def cotizar_e2(b):
     await ctx.close()
 
 
+async def cotizar_envio_e2(b):
+    """Corrección PR #13 · Envío comercial y modificación posterior de la configuración (escritorio y móvil)."""
+    EST = """(() => { const f = document.getElementById('cfg-form'), c = document.getElementById('cfg-form-confirmacion');
+      return { form: !f.hidden && getComputedStyle(f).display !== 'none', conf: !c.hidden, presencia: c.querySelector('ania-presencia')?.getAttribute('estado'),
+        datos: [...f.querySelectorAll('input:not([type=hidden])')].map(i => i.value), config: document.getElementById('cfg-form-config').value,
+        resumen: document.getElementById('sales-summary-box').innerText } })()"""
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h)
+        await ctx.add_init_script(SOLO_PERFIL)
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        envios = []
+        await pg.expose_function('__registrarEnvio', lambda v: envios.append(v))
+        await pg.goto(f'{BASE}/cotizador.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+        await pg.evaluate("document.getElementById('cfg-form').addEventListener('submit', e => __registrarEnvio(new FormData(e.currentTarget).get('configuracion')))")
+        # Envío sin datos: las validaciones lo detienen
+        await pg.click('#cfg-form [type=submit]'); await pg.wait_for_timeout(300)
+        vacio = await pg.evaluate(EST)
+        ok(f'[{w}] Envío comercial · Sin datos obligatorios no se envía (validaciones del formulario)', vacio['form'] and not vacio['conf'] and envios == [], [vacio['form'], vacio['conf'], envios])
+        await pg.fill('#cfg-form [name=nombre]', 'Luis Gómez · Fletes Norte'); await pg.fill('#cfg-form [name=correo]', 'luis@fletes.mx'); await pg.fill('#cfg-form [name=unidades]', '25')
+        await pg.click('text=Continuar a configurar tu unidad'); await pg.wait_for_timeout(500)
+        await pg.wait_for_function("document.getElementById('configurador-3d-viewport').classList.contains('is-listo')", timeout=120000)
+        await pg.locator('.product-toggle-card[data-prod="maxcam"]').scroll_into_view_if_needed()
+        await pg.locator('.product-toggle-card[data-prod="maxcam"]').click(); await pg.wait_for_timeout(400)
+        await pg.click('text=Cotizar esta configuración'); await pg.wait_for_timeout(600)
+        await pg.click('#cfg-form [type=submit]'); await pg.wait_for_timeout(600)
+        e1 = await pg.evaluate(EST)
+        ok(f'[{w}] Envío comercial · La solicitud se envía con la configuración elegida y aparece la confirmación',
+           not e1['form'] and e1['conf'] and e1['presencia'] == 'exito' and len(envios) == 1 and 'maxcam' in envios[0], [e1['form'], e1['conf'], e1['presencia'], envios])
+        if w == 1440: await pg.screenshot(path=OUT + 'e2_cotizar_enviado_1440.jpg', type='jpeg', quality=80)
+        # Ir a la configuración y volver sin cambiar nada: la confirmación sigue vigente
+        await pg.click('.sub-tab[data-tab="cotizador"]'); await pg.wait_for_timeout(500)
+        await pg.click('.sub-tab[data-tab="comercial"]'); await pg.wait_for_timeout(400)
+        e2 = await pg.evaluate(EST)
+        ok(f'[{w}] Envío comercial · Ir y volver sin cambiar la configuración conserva la confirmación', e2['conf'] and not e2['form'], [e2['form'], e2['conf']])
+        # Modificar la configuración después del envío
+        await pg.click('.sub-tab[data-tab="cotizador"]'); await pg.wait_for_timeout(500)
+        await pg.locator('.product-toggle-card[data-prod="maxcam"]').scroll_into_view_if_needed()
+        await pg.locator('.product-toggle-card[data-prod="maxcam"]').click(); await pg.wait_for_timeout(400)
+        await pg.click('text=Cotizar esta configuración'); await pg.wait_for_timeout(600)
+        e3 = await pg.evaluate(EST)
+        ok(f'[{w}] Modificación posterior · El formulario vuelve a estar disponible, sin la confirmación anterior',
+           e3['form'] and not e3['conf'] and e3['presencia'] == 'reposo', [e3['form'], e3['conf'], e3['presencia']])
+        ok(f'[{w}] Modificación posterior · Se conservan los datos capturados', e3['datos'] == ['Luis Gómez · Fletes Norte', 'luis@fletes.mx', '25'], e3['datos'])
+        ok(f'[{w}] Modificación posterior · El resumen y la configuración de la solicitud reflejan el cambio', 'maxcam' not in e3['config'] and 'MaxCam' not in e3['resumen'], [e3['config']])
+        if w == 1440: await pg.screenshot(path=OUT + 'e2_cotizar_modificado_1440.jpg', type='jpeg', quality=80)
+        await pg.click('#cfg-form [type=submit]'); await pg.wait_for_timeout(600)
+        e4 = await pg.evaluate(EST)
+        ok(f'[{w}] Modificación posterior · Se puede enviar de nuevo con la configuración actual',
+           e4['conf'] and not e4['form'] and len(envios) == 2 and 'maxcam' not in envios[1], [e4['conf'], envios])
+        if w == 390: await pg.screenshot(path=OUT + 'e2_cotizar_reenvio_390.jpg', type='jpeg', quality=80, full_page=True)
+        ok(f'Sin errores de JavaScript (envío comercial, {w})', not errs, errs)
+        await ctx.close()
+
+
 async def ania_e2(b):
     """5 · ANIA: solo los tres cambios editoriales autorizados; la experiencia principal sigue igual."""
     for w, h in ((1440, 900), (390, 844)):
@@ -2193,7 +2250,7 @@ async def main():
                      (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ()),
                      (persistencia_v9, ()), (video_portada_v9, ()),
                      (medios_e1, ()), (home_e1, ()), (voz_desactivada_e1, ()), (industrias_e1, ()), (soluciones_e1, ()), (soporte_e1, ()),
-                     (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (ania_e2, ())):
+                     (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (cotizar_envio_e2, ()), (ania_e2, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:
