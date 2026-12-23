@@ -2229,13 +2229,15 @@ async def identidad_e2(b):
     """6 · Favicon institucional, vista previa al compartir y metadescripción, en las páginas publicadas."""
     import struct, re, subprocess
     def png(f): return struct.unpack('>II', open(REPO + 'dist/' + f, 'rb').read()[16:24])
-    ok('Bloque 6 · Imagen para compartir: PNG de 1200 × 630', png('imagenes/social/motum-og-1200x630.png') == (1200, 630))
+    from PIL import Image
+    img = Image.open(REPO + 'dist/imagenes/social/motum-compartir-v2-1200x630.jpg')
+    ok('Bloque 6 · Imagen para compartir: JPG de 1200 × 630, RGB y no progresivo', (img.format, img.size, img.mode, bool(img.info.get('progressive'))) == ('JPEG', (1200, 630), 'RGB', False))
     ok('Bloque 6 · Favicon en 32, 192 y 180 px (Apple)', [png(f'favicon/motum-{n}.png') for n in ('32', '192', 'apple-180')] == [(32, 32), (192, 192), (180, 180)])
     paginas = sorted(f for f in os.listdir(REPO + 'dist') if f.endswith('.html'))
     JS = """(() => { const m = {}; for (const e of document.querySelectorAll('meta[property],meta[name]')) { const k = e.getAttribute('property') || e.name; (m[k] = m[k] || []).push(e.content) }
       return { m, titulos: document.head.querySelectorAll('title').length, iconos: [...document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')].map(l => [l.rel, l.href]), enHead: [...document.querySelectorAll('meta[property^="og:"],link[rel~=icon]')].every(e => e.closest('head')) } })()"""
-    IMG = 'https://karlaramirez-star.github.io/Motum.ania/imagenes/social/motum-og-1200x630.png'
-    esperado = {'og:image': IMG, 'og:image:secure_url': IMG, 'twitter:image': IMG, 'og:image:type': 'image/png', 'og:image:width': '1200', 'og:image:height': '630', 'twitter:card': 'summary_large_image'}
+    IMG = 'https://karlaramirez-star.github.io/Motum.ania/imagenes/social/motum-compartir-v2-1200x630.jpg'
+    esperado = {'og:image': IMG, 'og:image:secure_url': IMG, 'twitter:image': IMG, 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'twitter:card': 'summary_large_image'}
     for w, h in ((1440, 900), (390, 844)):
         ctx = await contexto(b, w, h); await ctx.add_init_script(SOLO_PERFIL)
         malas, dup, icon, desc = [], [], set(), []
@@ -2262,9 +2264,9 @@ async def identidad_e2(b):
     # Lo que lee WhatsApp: el HTML inicial, sin ejecutar JavaScript, y sus límites para la tarjeta con imagen grande
     crudo = open(REPO + 'dist/index.html', encoding='utf-8').read()
     og = dict(re.findall(r'<meta property="(og:[a-z:_]+)" content="([^"]*)"', crudo))
-    peso = os.path.getsize(REPO + 'dist/imagenes/social/motum-og-1200x630.png')
+    peso = os.path.getsize(REPO + 'dist/imagenes/social/motum-compartir-v2-1200x630.jpg')
     ok('Vista previa · og:title, og:description, og:url y og:image están una sola vez en el HTML inicial, con direcciones absolutas del mismo sitio',
-       all(crudo.count(f'property="{k}"') == 1 for k in ('og:title', 'og:description', 'og:url', 'og:image')) and og['og:image'] == og['og:url'] + 'imagenes/social/motum-og-1200x630.png' and og['og:url'].startswith('https://'), og)
+       all(crudo.count(f'property="{k}"') == 1 for k in ('og:title', 'og:description', 'og:url', 'og:image')) and og['og:image'] == og['og:url'] + 'imagenes/social/motum-compartir-v2-1200x630.jpg' and og['og:url'].startswith('https://'), og)
     ok('Vista previa · Etiquetas en los primeros 300 KB del HTML e imagen de menos de 300 KB', crudo.encode().index(b'og:image:height') < 300_000 and peso < 300_000, peso)
     ok('Bloque 6 · Ningún HTML publicado conserva la imagen del tractocamión azul como vista previa', not [f for f in paginas if 'tracto-portada' in open(REPO + 'dist/' + f, encoding='utf-8').read()])
 
