@@ -39,6 +39,7 @@ Entrega 2 · segunda entrega por secciones (rama `feat/motum-segunda-entrega`):
   - `cotizar_e2`: primero la propuesta y después el 3D, sin perder datos al ir y volver.
   - `ania_e2`: solo los tres cambios editoriales autorizados.
   - `medios_e2`.
+  - `identidad_e2`: favicon, vista previa al compartir, metadescripción y etiquetas sin duplicar en las 19 páginas.
 - Pruebas existentes ajustadas por cambios pedidos:
   - Somos MOTUM pasa al contenido del material.
   - ANIA se compara contra `main` admitiendo solo los tres recortes autorizados.

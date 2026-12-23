@@ -161,3 +161,23 @@ Resultados: ver `pruebas-e2e/LEEME.md` y el PR.
    - sin errores de JavaScript.
 
    `camaras_e2` comprueba la leyenda nueva.
+
+## 6 · Identidad digital, SEO y metadatos
+
+Se integró después de que el PR #13 se fusionara (`b6c1557`), sobre la misma rama.
+
+| Recurso de Drive | Archivo original | SHA-256 | Copias del sitio |
+|---|---|---|---|
+| `1s27VFvXmGTRzQ-H9TyZkeJLl4tWOpaka` | «Logotipo MOTUM azul marino sobre franja blanca.png», 2170 × 725, 702,681 bytes | `592b854a…60e6` | `public/imagenes/social/motum-og-1200x630.png` (1200 × 630, 113 KB) |
+| `1zXj3NLxGh8aU4_TytgEUN_33SxaTL8BW` | «Favicons.png», 3424 × 1599, 57,234 bytes | `eebb5ea0…e82e` | `public/favicon.ico` (16, 32 y 48), `public/favicon/motum-32.png`, `motum-192.png` y `motum-apple-180.png` |
+
+Nombre y tamaño coinciden con los que informa Drive.
+
+- **Imagen para compartir.** Escala uniforme y contenido centrado sobre blanco; no se deformó ni se recortó ningún elemento.
+- **Favicon.** El original es azul marino con fondo transparente y casi no se ve en pestañas oscuras: se colocó sobre un fondo blanco. El isotipo conserva forma, color y proporción.
+- **`src/partials/identidad.html`.** Única fuente del favicon, `og:image*` y Twitter Card; lo cargan las 19 páginas. La dirección de la imagen es absoluta, como exigen las redes: si cambia el dominio del sitio, se actualiza ahí.
+- **Home.** Texto institucional exacto (en dos líneas) en `description`, `og:description` y `twitter:description`.
+- **Páginas internas.** Conservan su descripción. Se agregaron `og:title` y `og:description` con su mismo título y descripción. No tenían descripción, y no se inventó: `articulo`, `blog`, `cotizador`, `nosotros`, `socios` y `soluciones`.
+- **ANIA.** En `ania.html` solo cambió la línea del icono de pestaña, por el bloque compartido. Su icono de marca sigue en `public/marca/`.
+- **Manifiesto.** El sitio no tiene; no se creó uno.
+- **Pruebas.** `identidad_e2`. La integridad de ANIA se compara ahora con `043d7f5` (antes de la entrega), porque `main` ya incluye el PR #13. La prueba V7 que buscaba la cobertura geográfica en la metadescripción comprueba ahora el texto institucional.

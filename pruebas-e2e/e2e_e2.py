@@ -864,7 +864,7 @@ async def indicadores_v7(b):
       meta: document.querySelector('meta[name=description]')?.content || '' }))()""")
     ok('V7 · Indicadores: +15 años trabajando para el transporte y +100 millones de kilómetros analizados', '+15 años trabajando para el transporte' in d['hechos'] and '+100 millones de kilómetros analizados' in d['hechos'], d['hechos'])
     ok('Entrega 1 · Se retiró a pedido «+2,000 flotas confían en MOTUM»; quedan los otros tres indicadores, sin cifras nuevas', not any('2,000' in h or 'flotas confían' in h for h in d['hechos']) and len(d['hechos']) == 3, d['hechos'])
-    ok('V7 · Presencia en México, Estados Unidos y Latinoamérica en la portada y en los metadatos', any('México, Estados Unidos y Latinoamérica' in h for h in d['hechos']) and 'México, Estados Unidos y Latinoamérica' in d['meta'], d['meta'])
+    ok('V7 · Presencia en México, Estados Unidos y Latinoamérica en la portada (la metadescripción es la institucional desde el bloque 6)', any('México, Estados Unidos y Latinoamérica' in h for h in d['hechos']) and d['meta'] == DESCRIPCION_MOTUM, d['meta'])
     chile = [f for f in os.listdir(REPO + 'dist') if f.endswith('.html') and 'chile' in open(REPO + 'dist/' + f, encoding='utf-8').read().lower()]
     ok('V7 · Ninguna página publicada menciona Chile', not chile, chile)
     for w, h in ((1440, 900), (768, 1024), (390, 844), (360, 740)):
@@ -1607,13 +1607,14 @@ def ania_editorial_autorizado(html):
     for ini, fin in (('    <!-- 5 · Cómo habla -->\n', '    <!-- 6 · Cómo participa en la operación -->'), ('    <!-- 7 · Aplicaciones -->\n', '    <!-- 8 · Cierre -->')):
         i = html.index(ini); j = html.index(fin)
         html = html[:i] + html[j:]
-    return html
+    # 6 · Identidad digital: el icono de pestaña pasa al bloque compartido (favicon institucional y vista previa); nada más
+    return html.replace('<link rel="icon" type="image/svg+xml" href="./marca/ania-icono-pequeno.svg" />', '<load src="/src/partials/identidad.html" />', 1)
 
 
 def ania_identica_a_main():
     """Integridad de ANIA contra la rama main (antes de los cambios): mismos bytes en sus archivos y en los de la bienvenida."""
     import subprocess
-    base = os.environ.get('MOTUM_BASE', 'origin/main')
+    base = os.environ.get('MOTUM_BASE', '043d7f5')  # main antes de la segunda entrega (el PR #13 ya está fusionado)
     difieren = []
     for f in ANIA_PROTEGIDOS + ANIA_BIENVENIDA + ['public/audio/formulario-ania.wav', 'public/audio/bienvenido-a-motum.wav']:
         try:
@@ -1622,7 +1623,7 @@ def ania_identica_a_main():
             difieren.append(f + ' (no está en ' + base + ')'); continue
         if f == 'ania.html':
             # Entrega 2: única diferencia autorizada en ania.html, quitar los tres bloques editoriales pedidos
-            ok('Entrega 2 · ania.html = versión de main sin la frase de Presencia y sin las secciones «Identidad de voz» y «Aplicaciones»', open(REPO + f, 'rb').read() == ania_editorial_autorizado(antes.decode('utf-8')).encode('utf-8'))
+            ok('Entrega 2 · ania.html = versión anterior sin la frase de Presencia ni las secciones «Identidad de voz» y «Aplicaciones», con el favicon y la vista previa compartidos', open(REPO + f, 'rb').read() == ania_editorial_autorizado(antes.decode('utf-8')).encode('utf-8'))
             continue
         if hashlib.sha256(antes).hexdigest() != hashlib.sha256(open(REPO + f, 'rb').read()).hexdigest(): difieren.append(f)
     ok(f'ANIA intacta frente a {base}: motor de voz, presencia, demostración, estilos, bienvenida y grabaciones idénticos byte a byte', not difieren, difieren)
@@ -2218,6 +2219,46 @@ async def cotizar_envio_e2(b):
         await ctx.close()
 
 
+DESCRIPCION_MOTUM = 'MOTUM | Inteligencia para el transporte\nSimplificamos las decisiones de quienes mueven el mundo con inteligencia, telemática y videotelematica.'
+
+
+async def identidad_e2(b):
+    """6 · Favicon institucional, vista previa al compartir y metadescripción, en las páginas publicadas."""
+    import struct, re, subprocess
+    def png(f): return struct.unpack('>II', open(REPO + 'dist/' + f, 'rb').read()[16:24])
+    ok('Bloque 6 · Imagen para compartir: PNG de 1200 × 630', png('imagenes/social/motum-og-1200x630.png') == (1200, 630))
+    ok('Bloque 6 · Favicon en 32, 192 y 180 px (Apple)', [png(f'favicon/motum-{n}.png') for n in ('32', '192', 'apple-180')] == [(32, 32), (192, 192), (180, 180)])
+    paginas = sorted(f for f in os.listdir(REPO + 'dist') if f.endswith('.html'))
+    JS = """(() => { const m = {}; for (const e of document.querySelectorAll('meta[property],meta[name]')) { const k = e.getAttribute('property') || e.name; (m[k] = m[k] || []).push(e.content) }
+      return { m, titulos: document.head.querySelectorAll('title').length, iconos: [...document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')].map(l => [l.rel, l.href]), enHead: [...document.querySelectorAll('meta[property^="og:"],link[rel~=icon]')].every(e => e.closest('head')) } })()"""
+    IMG = 'https://karlaramirez-star.github.io/Motum.ania/imagenes/social/motum-og-1200x630.png'
+    esperado = {'og:image': IMG, 'og:image:secure_url': IMG, 'twitter:image': IMG, 'og:image:type': 'image/png', 'og:image:width': '1200', 'og:image:height': '630', 'twitter:card': 'summary_large_image'}
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h); await ctx.add_init_script(SOLO_PERFIL)
+        malas, dup, icon, desc = [], [], set(), []
+        for f in paginas:
+            pg = await ctx.new_page(); await pg.goto(f'{BASE}/{f}', referer=f'{BASE}/index.html', wait_until='domcontentloaded')
+            d = await pg.evaluate(JS); m = d['m']
+            if any(m.get(k) != [v] for k, v in esperado.items()) or not d['enHead'] or not m.get('og:title'): malas.append(f)
+            if d['titulos'] != 1 or any(len(v) > 1 for k, v in m.items() if k == 'description' or k.startswith(('og:', 'twitter:'))): dup.append(f)
+            icon.add(json.dumps(d['iconos']))
+            if f == 'index.html': ok(f'[{w}] Bloque 6 · Home: descripción exacta en description, og:description y twitter:description', [m[k] for k in ('description', 'og:description', 'twitter:description')] == [[DESCRIPCION_MOTUM]] * 3)
+            else:
+                r = subprocess.run(['git', '-C', REPO, 'show', f'81d8eef:{f}'], capture_output=True).stdout.decode()
+                antes = re.findall(r'<meta name="description" content="([^"]*)"', r)
+                if m.get('description', []) != antes: desc.append(f)
+            await pg.close()
+        ok(f'[{w}] Bloque 6 · Open Graph y Twitter Card completos en las {len(paginas)} páginas', not malas, malas)
+        ok(f'[{w}] Bloque 6 · Sin etiquetas SEO duplicadas', not dup, dup)
+        ok(f'[{w}] Bloque 6 · Las páginas internas conservan su propia descripción', not desc, desc)
+        ok(f'[{w}] Bloque 6 · Mismo favicon institucional en todas las páginas, sin el anterior', len(icon) == 1 and 'ania-icono' not in ''.join(icon), list(icon)[:2])
+        for rel, url in json.loads(next(iter(icon))):
+            r = await ctx.request.get(url)
+            ok(f'[{w}] Bloque 6 · Carga {url.split("/")[-1]} ({rel})', r.status == 200 and r.headers['content-type'].startswith('image/'), r.headers.get('content-type'))
+        await ctx.close()
+    ok('Bloque 6 · Ningún HTML publicado conserva la imagen del tractocamión azul como vista previa', not [f for f in paginas if 'tracto-portada' in open(REPO + 'dist/' + f, encoding='utf-8').read()])
+
+
 async def ania_e2(b):
     """5 · ANIA: solo los tres cambios editoriales autorizados; la experiencia principal sigue igual."""
     for w, h in ((1440, 900), (390, 844)):
@@ -2250,7 +2291,7 @@ async def main():
                      (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ()),
                      (persistencia_v9, ()), (video_portada_v9, ()),
                      (medios_e1, ()), (home_e1, ()), (voz_desactivada_e1, ()), (industrias_e1, ()), (soluciones_e1, ()), (soporte_e1, ()),
-                     (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (cotizar_envio_e2, ()), (ania_e2, ())):
+                     (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (cotizar_envio_e2, ()), (ania_e2, ()), (identidad_e2, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:
