@@ -29,3 +29,19 @@ La causa exacta no se puede confirmar desde el código. Lo que se sabe:
 - `og:url`, obligatoria según esa guía, faltó hasta el PR #15. Las vistas previas creadas antes pudieron guardarse en formato pequeño.
 - Medida aplicada: la misma imagen en JPG y con nombre nuevo, para que WhatsApp no reutilice la copia anterior. El PNG se conserva para los enlaces ya compartidos.
 - Para cambiar la imagen en el futuro, usa siempre un nombre de archivo nuevo.
+
+## Dirección para compartir: `inicio.html`
+
+`https://karlaramirez-star.github.io/Motum.ania/inicio.html` muestra la misma portada en una dirección que WhatsApp no tenía guardada. Se genera al compilar desde la portada (`vite.config.js`); solo cambian `og:url` y la imagen, así que no hay que mantener dos páginas. La portada original no cambia.
+
+**Imagen** `motum-compartir-v3-1200x630.jpg`. Se compararon tres composiciones:
+
+| Opción | Como tarjeta grande | Como miniatura |
+|---|---|---|
+| Horizontal anterior (logotipo y lema lado a lado) | Bien | Corta el logotipo y el lema |
+| **Horizontal con el contenido centrado (elegida)** | Bien | Se ve completa |
+| Cuadrada 1200 × 1200 | El lema queda al borde si se recorta a lo ancho | Se ve completa, con el logotipo más chico |
+
+Además, [una guía de terceros](https://strabber.com/tools/whatsapp-link-preview) indica que las imágenes cuadradas llevan a la miniatura lateral.
+
+**Lo que el sitio no controla.** Open Graph no tiene ninguna etiqueta para elegir entre tarjeta grande y miniatura: lo decide WhatsApp. Tampoco se pueden actualizar los mensajes ya enviados ni las copias guardadas en otros equipos.
