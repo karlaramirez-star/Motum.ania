@@ -1676,7 +1676,10 @@ async def home_e1(b):
         y = await pg.evaluate("[scrollY, document.getElementById('conectividad').getBoundingClientRect().top]")
         ok(f'[{w}] Entrega 1 · «Desliza» sigue llevando a «02 · Conectividad»', y[0] > 300 and abs(y[1]) < h * 0.6, y)
         if w >= 900:
-            await pg.evaluate("document.querySelectorAll('[data-ir]')[4].click()"); await pg.wait_for_timeout(1800)
+            await pg.evaluate("document.querySelectorAll('[data-ir]')[4].click()")
+            for _ in range(40):  # el desplazamiento suave tarda 2–4 s con render por software: se espera la llegada, máximo 8 s
+                await pg.wait_for_timeout(200)
+                if await pg.evaluate("Math.abs(document.getElementById('seguridad-vial').getBoundingClientRect().top) < innerHeight"): break
             ir = await pg.evaluate("Math.abs(document.getElementById('seguridad-vial').getBoundingClientRect().top) < innerHeight")
             ok(f'[{w}] Entrega 1 · La navegación de capítulos sigue funcionando (salto a «Seguridad vial»)', ir)
         await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(1200)
