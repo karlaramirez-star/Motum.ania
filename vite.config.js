@@ -4,21 +4,17 @@ import { readFileSync, writeFileSync } from 'fs';
 import injectHTML from 'vite-plugin-html-inject';
 
 // inicio.html: la misma portada publicada en otra dirección, para compartir con una vista previa que WhatsApp no tenga
-// guardada. Se genera desde dist/index.html al compilar; solo cambian og:url y la imagen para compartir.
-const SITIO = 'https://karlaramirez-star.github.io/Motum.ania/';
+// guardada. Se genera desde dist/index.html al compilar; solo cambian las etiquetas de compartir, que se toman de
+// src/partials/compartir-inicio.html.
 const paginaParaCompartir = () => ({
   name: 'motum-pagina-para-compartir',
   apply: 'build',
   closeBundle() {
-    const cambios = [
-      [`property="og:url" content="${SITIO}"`, `property="og:url" content="${SITIO}inicio.html"`],
-      ['motum-compartir-v2-1200x630.jpg', 'motum-compartir-v3-1200x630.jpg']
-    ];
-    let html = readFileSync(resolve(__dirname, 'dist/index.html'), 'utf-8');
-    for (const [antes, despues] of cambios) {
-      if (!html.includes(antes)) throw new Error(`inicio.html: no se encontró «${antes}» en la portada`);
-      html = html.replaceAll(antes, despues);
-    }
+    const bloque = readFileSync(resolve(__dirname, 'src/partials/compartir-inicio.html'), 'utf-8');
+    const portada = readFileSync(resolve(__dirname, 'dist/index.html'), 'utf-8');
+    const sinEtiquetas = portada.replace(/[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>\r?\n?/g, '');
+    const html = sinEtiquetas.replace('</title>', () => `</title>\n${bloque.trimEnd()}`);
+    if (sinEtiquetas === portada || html === sinEtiquetas) throw new Error('inicio.html: no se pudieron colocar las etiquetas de compartir');
     writeFileSync(resolve(__dirname, 'dist/inicio.html'), html);
   }
 });
