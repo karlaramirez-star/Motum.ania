@@ -2244,11 +2244,12 @@ async def identidad_e2(b):
         for f in paginas:
             pg = await ctx.new_page(); await pg.goto(f'{BASE}/{f}', referer=f'{BASE}/index.html', wait_until='domcontentloaded')
             d = await pg.evaluate(JS); m = d['m']
-            if any(m.get(k) != [v] for k, v in esperado.items()) or not d['enHead'] or not m.get('og:title'): malas.append(f)
+            esp = {k: v.replace('-v2-', '-v3-') for k, v in esperado.items()} if f == 'inicio.html' else esperado  # ruta para compartir
+            if any(m.get(k) != [v] for k, v in esp.items()) or not d['enHead'] or not m.get('og:title'): malas.append(f)
             if d['titulos'] != 1 or any(len(v) > 1 for k, v in m.items() if k == 'description' or k.startswith(('og:', 'twitter:'))): dup.append(f)
             icon.add(json.dumps(d['iconos']))
             if f == 'index.html': ok(f'[{w}] Bloque 6 · Home: descripción exacta en description, og:description y twitter:description', [m[k] for k in ('description', 'og:description', 'twitter:description')] == [[DESCRIPCION_MOTUM]] * 3)
-            else:
+            elif f != 'inicio.html':
                 r = subprocess.run(['git', '-C', REPO, 'show', f'81d8eef:{f}'], capture_output=True).stdout.decode()
                 antes = re.findall(r'<meta name="description" content="([^"]*)"', r)
                 if m.get('description', []) != antes: desc.append(f)
@@ -2261,6 +2262,21 @@ async def identidad_e2(b):
             r = await ctx.request.get(url)
             ok(f'[{w}] Bloque 6 · Carga {url.split("/")[-1]} ({rel})', r.status == 200 and r.headers['content-type'].startswith('image/'), r.headers.get('content-type'))
         await ctx.close()
+    portada, compartir = (open(REPO + 'dist/' + f, encoding='utf-8').read().split('\n') for f in ('index.html', 'inicio.html'))
+    cambia = [b.strip() for a, b in zip(portada, compartir) if a != b]
+    ok('Ruta para compartir · inicio.html es la misma portada: solo cambian og:url y las tres referencias a la imagen',
+       len(portada) == len(compartir) and len(cambia) == 4 and all('v3-1200x630.jpg' in c or 'og:url" content="https://karlaramirez-star.github.io/Motum.ania/inicio.html"' in c for c in cambia), cambia)
+    img3 = Image.open(REPO + 'dist/imagenes/social/motum-compartir-v3-1200x630.jpg')
+    lados = img3.crop((0, 0, 285, 630)).convert('L').getextrema()[0], img3.crop((915, 0, 1200, 630)).convert('L').getextrema()[0]
+    ok('Ruta para compartir · Todo el contenido de la imagen cabe en el cuadro central (no se corta como miniatura)', img3.size == (1200, 630) and min(lados) > 245, lados)
+    ctx = await contexto(b, 1440, 900); await ctx.add_init_script(SOLO_PERFIL); vistas = []
+    for f in ('index.html', 'inicio.html'):
+        pg = await ctx.new_page(); errs = vigilar(pg)
+        await pg.goto(f'{BASE}/{f}', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(4000)
+        vistas.append([await pg.evaluate("[document.title, document.body.innerText.length, document.querySelectorAll('section').length, document.querySelectorAll('nav a.active, nav [aria-current]').length, document.documentElement.scrollHeight]"), errs])
+        await pg.close()
+    ok('Ruta para compartir · Se comporta igual que la portada y sin errores de JavaScript', vistas[0] == vistas[1] and not vistas[1][1], vistas)
+    await ctx.close()
     # Lo que lee WhatsApp: el HTML inicial, sin ejecutar JavaScript, y sus límites para la tarjeta con imagen grande
     crudo = open(REPO + 'dist/index.html', encoding='utf-8').read()
     og = dict(re.findall(r'<meta property="(og:[a-z:_]+)" content="([^"]*)"', crudo))
