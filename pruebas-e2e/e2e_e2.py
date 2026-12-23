@@ -2224,6 +2224,8 @@ async def cotizar_envio_e2(b):
 
 DESCRIPCION_MOTUM = 'MOTUM | Inteligencia para el transporte\nSimplificamos las decisiones de quienes mueven el mundo con inteligencia, telemática y videotelematica.'
 
+PARA_COMPARTIR = ('compartir-v4.html', 'inicio.html')  # generadas al compilar desde la portada
+
 
 async def identidad_e2(b):
     """6 · Favicon institucional, vista previa al compartir y metadescripción, en las páginas publicadas."""
@@ -2244,12 +2246,12 @@ async def identidad_e2(b):
         for f in paginas:
             pg = await ctx.new_page(); await pg.goto(f'{BASE}/{f}', referer=f'{BASE}/index.html', wait_until='domcontentloaded')
             d = await pg.evaluate(JS); m = d['m']
-            esp = {k: v.replace('motum-compartir-v2-', 'motum-compartir-oficial-v4-') for k, v in esperado.items()} if f == 'inicio.html' else esperado  # ruta para compartir
+            esp = {k: v.replace('motum-compartir-v2-', 'motum-compartir-oficial-v4-') for k, v in esperado.items()} if f in PARA_COMPARTIR else esperado  # ruta para compartir
             if any(m.get(k) != [v] for k, v in esp.items()) or not d['enHead'] or not m.get('og:title'): malas.append(f)
             if d['titulos'] != 1 or any(len(v) > 1 for k, v in m.items() if k == 'description' or k.startswith(('og:', 'twitter:'))): dup.append(f)
             icon.add(json.dumps(d['iconos']))
             if f == 'index.html': ok(f'[{w}] Bloque 6 · Home: descripción exacta en description, og:description y twitter:description', [m[k] for k in ('description', 'og:description', 'twitter:description')] == [[DESCRIPCION_MOTUM]] * 3)
-            elif f != 'inicio.html':
+            elif f not in PARA_COMPARTIR:
                 r = subprocess.run(['git', '-C', REPO, 'show', f'81d8eef:{f}'], capture_output=True).stdout.decode()
                 antes = re.findall(r'<meta name="description" content="([^"]*)"', r)
                 if m.get('description', []) != antes: desc.append(f)
@@ -2263,17 +2265,20 @@ async def identidad_e2(b):
             ok(f'[{w}] Bloque 6 · Carga {url.split("/")[-1]} ({rel})', r.status == 200 and r.headers['content-type'].startswith('image/'), r.headers.get('content-type'))
         await ctx.close()
     META = r'[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>\n?'
-    portada, compartir = (open(REPO + 'dist/' + f, encoding='utf-8').read() for f in ('index.html', 'inicio.html'))
-    bloque = open(REPO + 'src/partials/compartir-inicio.html', encoding='utf-8').read()
-    resto = compartir.replace('\n' + bloque.rstrip(), '', 1)
-    ok('Ruta para compartir · inicio.html lleva el bloque pedido una sola vez y el resto es idéntico a la portada', compartir.count(bloque.rstrip()) == 1 and not re.search(META, resto) and resto == re.sub(META, '', portada))
-    refs = set(re.findall(r'imagenes/social/[^"]+', compartir))
-    ok('Ruta para compartir · Una sola imagen, que existe en el sitio, sin referencias a las anteriores', refs == {'imagenes/social/motum-compartir-oficial-v4-1200x630.jpg'} and os.path.exists(REPO + 'dist/' + min(refs)), refs)
+    portada = open(REPO + 'dist/index.html', encoding='utf-8').read()
+    for f in PARA_COMPARTIR:
+        pagina = open(REPO + 'dist/' + f, encoding='utf-8').read()
+        bloque = open(REPO + 'src/partials/etiquetas-compartir.html', encoding='utf-8').read().rstrip().replace('compartir-v4.html', f)
+        resto = pagina.replace('\n' + bloque, '', 1)
+        ok(f'Ruta para compartir · {f}: bloque pedido una sola vez, og:url propia y el resto idéntico a la portada',
+           pagina.count(bloque) == 1 and f'og:url" content="https://karlaramirez-star.github.io/Motum.ania/{f}"' in pagina and not re.search(META, resto) and resto == re.sub(META, '', portada))
+        refs = set(re.findall(r'imagenes/social/[^"]+', pagina))
+        ok(f'Ruta para compartir · {f}: una sola imagen, que existe, sin referencias a las anteriores', refs == {'imagenes/social/motum-compartir-oficial-v4-1200x630.jpg'} and os.path.exists(REPO + 'dist/' + min(refs)), refs)
     img4 = Image.open(REPO + 'dist/imagenes/social/motum-compartir-oficial-v4-1200x630.jpg')
-    lados = img4.crop((0, 0, 285, 630)).convert('L').getextrema()[0], img4.crop((915, 0, 1200, 630)).convert('L').getextrema()[0]
+    lados = img4.crop((0, 0, 310, 630)).convert('L').getextrema()[0], img4.crop((890, 0, 1200, 630)).convert('L').getextrema()[0]
     ok('Ruta para compartir · Logotipo oficial completo dentro del cuadro central (no se corta como miniatura)', (img4.format, img4.size) == ('JPEG', (1200, 630)) and min(lados) > 245, lados)
     ctx = await contexto(b, 1440, 900); await ctx.add_init_script(SOLO_PERFIL); vistas = []
-    for f in ('index.html', 'inicio.html'):
+    for f in ('index.html', 'compartir-v4.html'):
         pg = await ctx.new_page(); errs = vigilar(pg)
         await pg.goto(f'{BASE}/{f}', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(4000)
         vistas.append([await pg.evaluate("[document.title, document.body.innerText.length, document.querySelectorAll('section').length, document.querySelectorAll('nav a.active, nav [aria-current]').length, document.documentElement.scrollHeight]"), errs])
