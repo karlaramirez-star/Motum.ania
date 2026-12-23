@@ -3,23 +3,21 @@ import { resolve } from 'path';
 import { readFileSync, writeFileSync } from 'fs';
 import injectHTML from 'vite-plugin-html-inject';
 
-// inicio.html: la misma portada publicada en otra dirección, para compartir con una vista previa que WhatsApp no tenga
-// guardada. Se genera desde dist/index.html al compilar; solo cambian og:url y la imagen para compartir.
-const SITIO = 'https://karlaramirez-star.github.io/Motum.ania/';
-const paginaParaCompartir = () => ({
-  name: 'motum-pagina-para-compartir',
+// Páginas para compartir: la misma portada en direcciones que WhatsApp no tenga guardadas. Se generan desde
+// dist/index.html al compilar; solo cambian las etiquetas de compartir (src/partials/etiquetas-compartir.html).
+// compartir-v4.html es la vigente; inicio.html se conserva para los enlaces ya enviados.
+const paginasParaCompartir = () => ({
+  name: 'motum-paginas-para-compartir',
   apply: 'build',
   closeBundle() {
-    const cambios = [
-      [`property="og:url" content="${SITIO}"`, `property="og:url" content="${SITIO}inicio.html"`],
-      ['motum-compartir-v2-1200x630.jpg', 'motum-compartir-v3-1200x630.jpg']
-    ];
-    let html = readFileSync(resolve(__dirname, 'dist/index.html'), 'utf-8');
-    for (const [antes, despues] of cambios) {
-      if (!html.includes(antes)) throw new Error(`inicio.html: no se encontró «${antes}» en la portada`);
-      html = html.replaceAll(antes, despues);
+    const bloque = readFileSync(resolve(__dirname, 'src/partials/etiquetas-compartir.html'), 'utf-8');
+    const portada = readFileSync(resolve(__dirname, 'dist/index.html'), 'utf-8');
+    const sinEtiquetas = portada.replace(/[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>\r?\n?/g, '');
+    if (sinEtiquetas === portada || !bloque.includes('compartir-v4.html')) throw new Error('Páginas para compartir: faltan las etiquetas');
+    for (const pagina of ['compartir-v4.html', 'inicio.html']) {
+      const etiquetas = bloque.trimEnd().replace('compartir-v4.html', pagina); // og:url propia de cada página
+      writeFileSync(resolve(__dirname, 'dist', pagina), sinEtiquetas.replace('</title>', () => `</title>\n${etiquetas}`));
     }
-    writeFileSync(resolve(__dirname, 'dist/inicio.html'), html);
   }
 });
 
@@ -27,7 +25,7 @@ export default defineConfig({
   base: './',
   plugins: [
     injectHTML(),
-    paginaParaCompartir()
+    paginasParaCompartir()
   ],
   build: {
     outDir: 'dist',
