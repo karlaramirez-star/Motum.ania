@@ -140,5 +140,24 @@ Resultados: ver `pruebas-e2e/LEEME.md` y el PR.
 ## Limitaciones
 
 - **Video de Home (2.1) pendiente**, por el acceso al archivo de Drive (ver arriba).
-- **Nota de 05.** Debajo de las cámaras sigue el texto «Ilustración del concepto: no son imágenes reales de una cámara.», que ya no corresponde porque ahora son videos reales. No estaba en la lista de cambios, así que no se tocó: falta decidir si se quita o se cambia.
 - **Formulario de Cotizar.** El envío conserva su mecanismo actual: confirmación en pantalla, con la nota «PENDIENTE: conectar al CRM». No se conectó ningún servicio.
+
+## Correcciones de la revisión del PR #13
+
+1. **Cotizar · modificación después de un envío** (`src/js/scene-cotizador.js`).
+   - Al enviar, se guarda la configuración incluida en la solicitud.
+   - Si después la configuración cambia, el formulario vuelve a mostrarse con los mismos datos (no se llama a `reset()`) y se retira la confirmación anterior, con la presencia de Ania de vuelta en reposo.
+   - El resumen y el campo oculto de la configuración reflejan el cambio.
+   - Ir a la configuración y volver sin cambiar nada conserva la confirmación.
+2. **Leyenda de 05** (`index.html`). La nota de ilustración se sustituyó por «Imágenes captadas por las cámaras de MOTUM para ejemplificar la detección de riesgos en carretera y cabina.»
+3. **Historia de MOTUM** sin cambios adicionales hasta que se valide el contenido.
+4. **Pruebas nuevas** (`cotizar_envio_e2`, escritorio 1440 y móvil 390):
+   - sin datos no se envía;
+   - el envío incluye la configuración elegida y muestra la confirmación;
+   - ir y volver sin cambios la conserva;
+   - al modificar la configuración vuelve el formulario sin confirmación y con los datos intactos;
+   - el resumen refleja el cambio;
+   - se puede reenviar con la configuración actual;
+   - sin errores de JavaScript.
+
+   `camaras_e2` comprueba la leyenda nueva.
