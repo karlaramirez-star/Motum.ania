@@ -2259,6 +2259,13 @@ async def identidad_e2(b):
             r = await ctx.request.get(url)
             ok(f'[{w}] Bloque 6 · Carga {url.split("/")[-1]} ({rel})', r.status == 200 and r.headers['content-type'].startswith('image/'), r.headers.get('content-type'))
         await ctx.close()
+    # Lo que lee WhatsApp: el HTML inicial, sin ejecutar JavaScript, y sus límites para la tarjeta con imagen grande
+    crudo = open(REPO + 'dist/index.html', encoding='utf-8').read()
+    og = dict(re.findall(r'<meta property="(og:[a-z:_]+)" content="([^"]*)"', crudo))
+    peso = os.path.getsize(REPO + 'dist/imagenes/social/motum-og-1200x630.png')
+    ok('Vista previa · og:title, og:description, og:url y og:image están una sola vez en el HTML inicial, con direcciones absolutas del mismo sitio',
+       all(crudo.count(f'property="{k}"') == 1 for k in ('og:title', 'og:description', 'og:url', 'og:image')) and og['og:image'] == og['og:url'] + 'imagenes/social/motum-og-1200x630.png' and og['og:url'].startswith('https://'), og)
+    ok('Vista previa · Etiquetas en los primeros 300 KB del HTML e imagen de menos de 300 KB', crudo.encode().index(b'og:image:height') < 300_000 and peso < 300_000, peso)
     ok('Bloque 6 · Ningún HTML publicado conserva la imagen del tractocamión azul como vista previa', not [f for f in paginas if 'tracto-portada' in open(REPO + 'dist/' + f, encoding='utf-8').read()])
 
 
