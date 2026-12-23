@@ -3,20 +3,17 @@ import { resolve } from 'path';
 import { readFileSync, writeFileSync } from 'fs';
 import injectHTML from 'vite-plugin-html-inject';
 
-// Páginas para compartir: la misma portada en direcciones que WhatsApp no tenga guardadas. Se generan desde
-// dist/index.html al compilar; solo cambian las etiquetas de compartir (src/partials/etiquetas-compartir.html).
-// compartir-v4.html es la vigente; inicio.html se conserva para los enlaces ya enviados.
+// Rutas de respaldo para compartir: la misma portada en otra dirección, generada desde dist/index.html al compilar.
+// Solo cambia og:url. La dirección oficial para compartir es la raíz del sitio; estas se conservan para enlaces ya enviados.
 const paginasParaCompartir = () => ({
   name: 'motum-paginas-para-compartir',
   apply: 'build',
   closeBundle() {
-    const bloque = readFileSync(resolve(__dirname, 'src/partials/etiquetas-compartir.html'), 'utf-8');
+    const url = 'property="og:url" content="https://karlaramirez-star.github.io/Motum.ania/';
     const portada = readFileSync(resolve(__dirname, 'dist/index.html'), 'utf-8');
-    const sinEtiquetas = portada.replace(/[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>\r?\n?/g, '');
-    if (sinEtiquetas === portada || !bloque.includes('compartir-v4.html')) throw new Error('Páginas para compartir: faltan las etiquetas');
+    if (!portada.includes(`${url}"`)) throw new Error('Rutas de respaldo: falta og:url en la portada');
     for (const pagina of ['compartir-v4.html', 'inicio.html']) {
-      const etiquetas = bloque.trimEnd().replace('compartir-v4.html', pagina); // og:url propia de cada página
-      writeFileSync(resolve(__dirname, 'dist', pagina), sinEtiquetas.replace('</title>', () => `</title>\n${etiquetas}`));
+      writeFileSync(resolve(__dirname, 'dist', pagina), portada.replace(`${url}"`, `${url}${pagina}"`));
     }
   }
 });
