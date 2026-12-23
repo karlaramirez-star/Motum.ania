@@ -1,27 +1,19 @@
 # Vista previa al compartir (WhatsApp y Open Graph)
 
-**Estado: sin comprobar en WhatsApp.** No se da por resuelto hasta ver la tarjeta real.
+Dirección pública y canónica del sitio: `https://karlaramirez-star.github.io/Motum.ania/`
 
-## Bloqueo: `https://motum.ai/` no sirve este sitio
-
-Revisado el 23 de diciembre de 2026: `https://motum.ai/` y `https://www.motum.ai/` responden 302 hacia `https://domains.atom.com/lpd/name/motum.ai`, la página de ese dominio en Atom, un mercado de dominios. El despliegue de GitHub Pages registra como dirección publicada `https://karlaramirez-star.github.io/Motum.ania/`.
-
-Mientras sea así, WhatsApp lee la página de Atom al compartir `motum.ai`, y ningún cambio en este repositorio puede corregirlo. Por eso `og:url` usa la dirección publicada y no `motum.ai`: apuntar a un dominio que lleva a otra página puede hacer que las redes tomen los datos de ella.
+**Estado:** la tarjeta real en WhatsApp está por comprobarse.
 
 ## Qué lee WhatsApp
 
-| Etiqueta (Home, en el HTML inicial) | Valor |
+Etiquetas de Home, en el HTML inicial, sin depender de JavaScript:
+
+| Etiqueta | Valor |
 |---|---|
-| `og:title` | Sin cambios: «MOTUM · Simplificamos las decisiones de quienes mueven el mundo» |
-| `og:description` | Sin cambios: texto institucional aprobado |
-| `og:url` | **Agregada**: `https://karlaramirez-star.github.io/Motum.ania/` |
-| `og:image` | Sin cambios: `motum-og-1200x630.png`, 1200 × 630, PNG, 113 KB, dirección absoluta HTTPS |
-
-## Cuando `motum.ai` sirva el sitio
-
-1. Tener el control del dominio y apuntar su DNS a GitHub Pages.
-2. Definir `motum.ai` como dominio personalizado en Settings → Pages y activar HTTPS.
-3. Cambiar `https://karlaramirez-star.github.io/Motum.ania/` por `https://motum.ai/` en `src/partials/identidad.html`, `index.html` (`og:url` y datos estructurados) y `pruebas-e2e/e2e_e2.py`.
+| `og:title` | «MOTUM · Simplificamos las decisiones de quienes mueven el mundo» |
+| `og:description` | Texto institucional aprobado |
+| `og:url` | `https://karlaramirez-star.github.io/Motum.ania/` |
+| `og:image` | `https://karlaramirez-star.github.io/Motum.ania/imagenes/social/motum-og-1200x630.png` (1200 × 630, PNG, 113 KB) |
 
 ## Límites de WhatsApp
 
