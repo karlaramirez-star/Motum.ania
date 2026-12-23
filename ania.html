@@ -89,7 +89,6 @@
             <div class="an-estados__progreso" aria-hidden="true"><span></span></div>
           </div>
         </div>
-        <p class="an-estados__nota">En la interfaz, la presencia también muestra <strong>atención</strong> cuando detecta una interacción y <strong>confirmación</strong> cuando una acción quedó hecha, con los mismos colores de la marca.</p>
       </div>
     </section>
 
@@ -128,38 +127,6 @@
       </div>
     </section>
 
-    <!-- 5 · Cómo habla -->
-    <section class="s-seccion s-seccion--suave an-voz" aria-labelledby="an-voz-t">
-      <div class="s-wrap">
-        <header class="s-encabezado">
-          <p class="s-eyebrow" data-revelar>Identidad de voz</p>
-          <h2 id="an-voz-t" class="s-h2" data-revelar style="--i:1">Habla como un buen copiloto.</h2>
-          <p class="s-lead" data-revelar style="--i:2">El operador va manejando. Por eso Ania es breve, clara, tranquila y cercana. Compara cómo responde en cada situación.</p>
-        </header>
-        <div class="an-voz__grid">
-          <ul class="an-principios" data-escalonar>
-            <li data-revelar><strong>Breve</strong><span>Frases cortas, una idea a la vez.</span></li>
-            <li data-revelar><strong>Clara</strong><span>Primero qué pasa, luego qué hacer.</span></li>
-            <li data-revelar><strong>Tranquila</strong><span>Firme en una alerta, nunca alarmista.</span></li>
-            <li data-revelar><strong>Cercana</strong><span>Habla de tú y sin tecnicismos.</span></li>
-          </ul>
-          <div class="an-comparador s-panel" data-comparador data-revelar>
-            <div class="an-comparador__tabs" role="tablist" aria-label="Situaciones">
-              <button role="tab" aria-selected="true" data-sit="0">Recomendar</button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-sit="1">Alertar</button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-sit="2">No saber algo</button>
-              <button role="tab" aria-selected="false" tabindex="-1" data-sit="3">Confirmar</button>
-            </div>
-            <div class="an-comparador__cuerpo" role="tabpanel" aria-live="polite">
-              <div class="an-comparador__si"><span>Así sí</span><p data-si>“Hay tráfico denso adelante. Te propongo una ruta alterna.”</p></div>
-              <div class="an-comparador__no"><span>Así no</span><p data-no>“Se ha identificado una condición de congestión vehicular en el trayecto programado.”</p></div>
-            </div>
-            <p class="an-comparador__activacion">Frase de activación: <strong>“Oye, Ania”</strong></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 6 · Cómo participa en la operación -->
     <section class="s-seccion an-integra" aria-labelledby="an-int-t">
       <div class="s-wrap">
@@ -177,32 +144,6 @@
             <li data-revelar><i data-lucide="users" aria-hidden="true"></i><strong>Personas</strong><span>Operador en cabina, centro de monitoreo y oficina reciben lo que necesitan.</span></li>
             <li data-revelar><i data-lucide="circle-check" aria-hidden="true"></i><strong>Acción confirmada</strong><span>“Listo, ruta actualizada.” Cada acción se confirma en una línea.</span></li>
           </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7 · Aplicaciones -->
-    <section class="s-seccion s-seccion--suave an-apps" aria-labelledby="an-apps-t">
-      <div class="s-wrap an-apps__grid">
-        <header>
-          <p class="s-eyebrow" data-revelar>Aplicaciones</p>
-          <h2 id="an-apps-t" class="s-h2" data-revelar style="--i:1">En cabina, en el chat y en cada notificación.</h2>
-          <p class="s-lead" data-revelar style="--i:2">Burbujas breves cuando conversa. Notificaciones con una línea: qué pasó y qué se hizo.</p>
-        </header>
-        <div class="an-apps__piezas" data-escalonar>
-          <div class="an-chat" data-revelar>
-            <ania-presencia tamano="96" estado="hablando"></ania-presencia>
-            <p class="an-chat__ania">Hay tráfico adelante. ¿Cambio la ruta?</p>
-            <p class="an-chat__op">Sí, cámbiala.</p>
-          </div>
-          <div class="an-noti" data-revelar>
-            <img src="./marca/ania-icono.svg" alt="" width="44" height="44" />
-            <div><strong>Ania · Riesgo detectado</strong><span>Unidad [ID]: se envió una acción preventiva al operador.</span></div>
-          </div>
-          <div class="an-noti an-noti--ok" data-revelar>
-            <img src="./marca/ania-icono.svg" alt="" width="44" height="44" />
-            <div><strong>Ania · Ruta actualizada</strong><span>Unidad [ID]: el operador aceptó la ruta alterna.</span></div>
-          </div>
         </div>
       </div>
     </section>

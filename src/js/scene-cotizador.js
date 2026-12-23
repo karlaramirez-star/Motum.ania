@@ -61,6 +61,9 @@ window.toggleProduct = function (card) {
   else if (fichaActual?.producto === card.dataset.prod) actualizarBotonFicha();
 };
 
+// Configuración incluida en la última solicitud enviada (null mientras no haya una solicitud vigente)
+let configEnviada = null;
+
 function actualizar(cambiado) {
   const ids = seleccion();
   let sec = 0, road = 0, save = 0;
@@ -88,6 +91,9 @@ function actualizar(cambiado) {
     ? `<strong>Configuración preseleccionada (${sec}% blindaje, indicador ilustrativo):</strong><ul>${nombres.map((n) => `<li>${n}</li>`).join('')}</ul>`
     : '<strong>Configuración preseleccionada:</strong> Ninguna solución seleccionada. Puedes regresar al configurador o describir tu necesidad al equipo Comercial.';
   $('#cfg-form-config').value = ids.join(',');
+  // Si la configuración cambia después de enviar una solicitud, el formulario vuelve a estar disponible con los
+  // mismos datos capturados y se retira la confirmación anterior (ya no corresponde a la configuración actual).
+  if (configEnviada !== null && ids.join(',') !== configEnviada) reabrirSolicitud();
 
   guardarSeleccion(ids);
   actualizarLeyenda();
@@ -98,19 +104,47 @@ function actualizar(cambiado) {
 /* Pestañas y envío a Comercial                                       */
 /* ------------------------------------------------------------------ */
 
+// Entrega 2: el recorrido comercial empieza con la solicitud de propuesta (etapa 1) y sigue con la configuración 3D
+// (etapa 2). Las pestañas se identifican por data-tab, no por su posición. Los datos del formulario viven en la misma
+// página, así que ir y volver entre etapas no los borra; la configuración elegida se suma al resumen de la solicitud.
+const pestana = (nombre) => document.querySelector(`.sub-tab[data-tab="${nombre}"]`);
+const subirAlInicio = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
 window.switchSolutionTab = function (tabName, btn) {
+  // Para pasar a la configuración se piden antes los datos de la empresa (mismas validaciones del formulario)
+  const form = $('#cfg-form');
+  if (tabName === 'cotizador' && form && !form.hidden && !form.checkValidity()) {
+    form.reportValidity();
+    return false;
+  }
+  btn = btn || pestana(tabName);
   document.querySelectorAll('.sub-tab').forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
   if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
   const cotEl = $('#sol-tab-cotizador');
   const comEl = $('#sol-tab-comercial');
   if (cotEl) cotEl.style.display = tabName === 'cotizador' ? '' : 'none';
   if (comEl) comEl.style.display = tabName === 'comercial' ? 'block' : 'none';
+  return true;
+};
+
+function reabrirSolicitud() {
+  configEnviada = null;
+  const form = $('#cfg-form');
+  const conf = $('#cfg-form-confirmacion');
+  if (conf) {
+    conf.hidden = true;
+    conf.querySelector('ania-presencia')?.setAttribute('estado', 'reposo');
+  }
+  if (form) form.hidden = false; // sin form.reset(): nombre, correo y unidades se conservan
+}
+
+window.continuarAConfigurar = function () {
+  if (window.switchSolutionTab('cotizador')) subirAlInicio();
 };
 
 window.sendConfigToSales = function () {
-  const tabs = document.querySelectorAll('.sub-tab');
-  window.switchSolutionTab('comercial', tabs[1] || tabs[0]);
-  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  window.switchSolutionTab('comercial');
+  subirAlInicio();
 };
 
 /* ------------------------------------------------------------------ */
@@ -375,6 +409,7 @@ function iniciar() {
     // (confirmación en pantalla), ahora con la presencia de Ania en estado de confirmación.
     const form = e.currentTarget;
     const conf = $('#cfg-form-confirmacion');
+    configEnviada = $('#cfg-form-config').value;
     if (conf) {
       form.hidden = true;
       conf.hidden = false;
@@ -386,10 +421,7 @@ function iniciar() {
   });
 
   // Acceso directo a la solicitud comercial: cotizador.html#solicitar
-  if (window.location.hash === '#solicitar') {
-    const tabs = document.querySelectorAll('.sub-tab');
-    window.switchSolutionTab('comercial', tabs[1] || tabs[0]);
-  }
+  if (window.location.hash === '#solicitar') window.switchSolutionTab('comercial');
 
   const hotspots = crearHotspots();
   $('#cfg-error-retry').addEventListener('click', () => iniciarVisor(hotspots));

@@ -13,7 +13,8 @@
  *  2. Calcula normales con aristas definidas (ángulo de pliegue 40°): superficies lisas en cabina y llantas
  *     y bordes nítidos en carrocería, parrilla y caja.
  *  3. Separa las ruedas de cada eje (llanta, rin y maza) en nodos «rueda_eje_N» con pivote en el eje, para que
- *     giren con el movimiento. Ejes medidos en las piezas de llanta del modelo original.
+ *     giren con el movimiento. Entrega 2: centro y radio medidos en la llanta real de cada eje, sin fragmentos
+ *     de piezas vecinas, y verificación final de que cada rueda gira sobre su propio eje (paso 8).
  *  4. Asigna materiales PBR según el tipo de material original, conservando su color base:
  *     pintura con barniz (clearcoat), cromo, aluminio de rines, caucho, cristal y espejo.
  *  5. Agrega anclas (nodos vacíos «ancla_*») sobre la geometría real, por trazado de rayos: motor, antena,
@@ -98,6 +99,55 @@ for (const p of piezas) {
   }
 }
 ruedas.forEach((r, k) => console.log(`Eje ${k + 1}:`, r.map((x) => `${x.material.getName()} ${x.pos.length / 9} tri`).join(', ')));
+
+/* ---------- 2b. Entrega 2 · Ejes medidos en la llanta real y ruedas sin fragmentos ajenos ----------
+ * Antes el centro y el radio de cada eje eran valores fijos aproximados (radio × 0.97) y un triángulo se asignaba
+ * a la rueda si solo su centroide caía dentro del círculo. Así entraban fragmentos de piezas vecinas: la compresión
+ * (cuantización por malla) vuelve a centrar cada malla en su caja y movía el pivote hasta 0.67 m del eje real; las
+ * ruedas del remolque giraban alrededor de un punto que no era su eje. Ahora:
+ *  - el centro (x, y) y el radio salen de la caja de los triángulos de llanta («Tire Plastic») de cada eje;
+ *  - una pieza entra a la rueda solo si sus tres vértices están dentro del radio medido (más 2 %); el resto
+ *    vuelve a la carrocería fija. La malla de cada rueda queda simétrica alrededor de su eje. */
+// Medición iterativa del círculo de la llanta: solo cuentan los vértices de «Tire Plastic» a menos de 1.1 radios
+// del centro estimado (hay vértices sueltos del mismo material en el chasis y triángulos largos cuyo centroide cae
+// dentro del círculo). Se parte del valor aproximado y se refina con la caja de esos vértices (3 pasadas).
+const MEDIDOS = ruedas.map((lista, k) => {
+  let c = { ...EJES_ORIGINAL[k] };
+  for (let it = 0; it < 3; it++) {
+    const b = new THREE.Box3();
+    lista.filter((x) => x.material.getName() === 'Tire Plastic').forEach((x) => {
+      for (let i = 0; i < x.pos.length; i += 3) {
+        if (Math.hypot(x.pos[i] - c.x, x.pos[i + 1] - c.y) <= c.r * 1.1) b.expandByPoint(new THREE.Vector3(x.pos[i], x.pos[i + 1], x.pos[i + 2]));
+      }
+    });
+    if (b.isEmpty()) break;
+    c = { x: (b.min.x + b.max.x) / 2, y: (b.min.y + b.max.y) / 2, r: (b.max.y - b.min.y) / 2 }; // radio vertical: el que toca el piso
+  }
+  return c;
+});
+MEDIDOS.forEach((m, k) => console.log(`Eje ${k + 1} medido: x ${m.x.toFixed(3)} y ${m.y.toFixed(3)} r ${m.r.toFixed(3)} (antes x ${EJES_ORIGINAL[k].x} y ${EJES_ORIGINAL[k].y} r ${EJES_ORIGINAL[k].r})`));
+let devueltos = 0;
+ruedas.forEach((lista, k) => {
+  const m = MEDIDOS[k], lim = m.r * 1.02;
+  lista.forEach((x) => {
+    const dentro = [], fuera = [];
+    for (let i = 0; i < x.pos.length; i += 9) {
+      let ok = true;
+      for (let j = 0; j < 9 && ok; j += 3) ok = Math.hypot(x.pos[i + j] - m.x, x.pos[i + j + 1] - m.y) <= lim;
+      const d = ok ? dentro : fuera;
+      for (let j = 0; j < 9; j++) d.push(x.pos[i + j]);
+    }
+    if (fuera.length) {
+      devueltos += fuera.length / 9;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(fuera), 3));
+      resto.push({ nombre: `${x.material.getName()}_junto_eje_${k + 1}`, material: x.material, geo: g });
+    }
+    x.pos = dentro;
+  });
+  ruedas[k] = lista.filter((x) => x.pos.length);
+});
+console.log(`Fragmentos ajenos devueltos a la carrocería: ${devueltos} triángulos`);
 
 /* ---------- 3. Transformación global: frente a +X, piso y = 0, centro z = 0, defensa en x = 0 ---------- */
 const escala = LARGO / (caja0.max.x - caja0.min.x);
@@ -193,7 +243,7 @@ for (const [nombre, lista] of porNombre) {
   modelo.addChild(doc.createNode(nombre).setMesh(malla));
 }
 // Ruedas: pivote en el centro del eje (coordenadas finales)
-EJES_ORIGINAL.forEach((e, k) => {
+MEDIDOS.forEach((e, k) => {
   if (!ruedas[k].length) return;
   const centro = transformar(new THREE.Vector3(e.x, e.y, zc));
   const local = T.clone().premultiply(new THREE.Matrix4().makeTranslation(-centro.x, -centro.y, -centro.z));
@@ -205,7 +255,7 @@ EJES_ORIGINAL.forEach((e, k) => {
     const gm = g.clone(); gm.translate(centro.x, centro.y, centro.z); geometrias.push(gm);
   });
   const nodo = doc.createNode(`rueda_eje_${k + 1}`).setMesh(malla).setTranslation(centro.toArray());
-  nodo.setExtras({ radio: e.r * escala * 0.97 });
+  nodo.setExtras({ radio: e.r * escala, centro: centro.toArray() }); // radio medido en la llanta (m, escala final)
   modelo.addChild(nodo);
 });
 
@@ -276,3 +326,23 @@ nodosViejos.forEach((n) => n.dispose());
 await doc.transform(prune({ keepLeaves: true }), dedup(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
 await io.write(salida, doc);
 console.log('Escrito', salida);
+
+/* ---------- 8. Entrega 2 · Verificación de las ruedas en el archivo final ----------
+ * Lee el GLB escrito (ya cuantizado) y comprueba que cada rueda gira sobre su propio eje: el pivote del nodo
+ * coincide con el centro de su geometría, el radio declarado coincide con el de la llanta y la llanta toca el piso. */
+const { MeshoptDecoder } = await import('meshoptimizer');
+await MeshoptDecoder.ready;
+const final = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }).read(salida);
+const TOL = 0.01; // m
+let fallas = 0;
+for (const n of final.getRoot().listNodes().filter((x) => /^rueda_eje_\d+$/.test(x.getName()))) {
+  const W = new THREE.Matrix4().fromArray(n.getWorldMatrix());
+  const b = new THREE.Box3(); const v = new THREE.Vector3(); const e = [0, 0, 0];
+  n.getMesh().listPrimitives().forEach((p) => { const a = p.getAttribute('POSITION'); for (let i = 0; i < a.getCount(); i++) { a.getElement(i, e); b.expandByPoint(v.fromArray(e).applyMatrix4(W)); } });
+  const [px, py] = n.getTranslation();
+  const cx = (b.min.x + b.max.x) / 2, cy = (b.min.y + b.max.y) / 2, rGeo = (b.max.y - b.min.y) / 2, r = n.getExtras().radio;
+  const ok = Math.abs(px - cx) < TOL && Math.abs(py - cy) < TOL && Math.abs(r - rGeo) < TOL && Math.abs(py - r) < TOL;
+  if (!ok) fallas++;
+  console.log(`${ok ? 'OK ' : 'MAL'} ${n.getName()}: pivote (${px.toFixed(3)}, ${py.toFixed(3)}) · centro (${cx.toFixed(3)}, ${cy.toFixed(3)}) · radio ${r.toFixed(3)} / llanta ${rGeo.toFixed(3)}`);
+}
+if (fallas) { console.error(`${fallas} rueda(s) no giran sobre su eje`); process.exit(2); }

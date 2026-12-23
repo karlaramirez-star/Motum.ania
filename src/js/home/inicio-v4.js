@@ -106,7 +106,10 @@ function initRecorrido() {
     }
     pasos.forEach((li, k) => {
       li.classList.toggle('is-hecho', k < estado.paso);
-      if (k === Math.max(0, estado.paso)) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      const actual = k === Math.max(0, estado.paso);
+      if (actual) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      const boton = li.querySelector('.h-paso');
+      if (boton) { if (actual) boton.setAttribute('aria-current', 'step'); else boton.removeAttribute('aria-current'); }
     });
     const unidad = escenario.querySelector('[data-estado-unidad]');
     if (unidad) {
@@ -125,6 +128,57 @@ function initRecorrido() {
   addEventListener('load', medir);
   new ResizeObserver(() => requestAnimationFrame(medir)).observe(recorrido);
   medir();
+
+  // Entrega 2 · 04 · Selección directa de los seis pasos (clic, teclado y toque). El desplazamiento sigue siendo la
+  // única fuente del paso activo: elegir un número lleva la página al punto del capítulo donde ese paso está activo,
+  // así que selección y scroll nunca se separan y no se bloquea el desplazamiento natural.
+  const CAP_PASOS = 3;
+  let pedido = null, quieto = 0;
+  const destinoPaso = (k) => {
+    const p = 0.04 + ((k + 0.5) / pasos.length) * 0.76; // centro del tramo de ese paso (inverso de estado.paso)
+    return Math.max(0, Math.round(offsets[CAP_PASOS] + p * (offsets[CAP_PASOS + 1] - offsets[CAP_PASOS]) - vh * 0.5));
+  };
+  const irAPaso = (k) => {
+    medir();
+    pedido = { k, intentos: 0 };
+    scrollTo({ top: destinoPaso(k), behavior: reducido() ? 'auto' : 'smooth' });
+  };
+  // Al expandirse el paso activo y compactarse el encabezado, el capítulo cambia unos píxeles de alto durante el
+  // desplazamiento. Cuando la página se detiene, si el paso alcanzado no es el elegido, se vuelve a medir y se ajusta.
+  // Si el visitante desplaza por su cuenta (rueda, toque o teclado), la selección se da por terminada.
+  const soltar = () => { pedido = null; };
+  addEventListener('wheel', soltar, { passive: true });
+  addEventListener('touchmove', soltar, { passive: true });
+  addEventListener('keydown', (e) => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key) && !e.target.closest?.('.h-paso')) soltar(); });
+  addEventListener('scroll', () => {
+    if (!pedido) return;
+    clearTimeout(quieto);
+    quieto = setTimeout(() => {
+      if (!pedido) return;
+      if (estado.paso === pedido.k || pedido.intentos >= 2) { pedido = null; return; }
+      pedido.intentos++;
+      medir();
+      scrollTo({ top: destinoPaso(pedido.k), behavior: 'auto' });
+    }, 160);
+  }, { passive: true });
+  pasos.forEach((li, k) => {
+    const titulo = li.querySelector('b');
+    if (!titulo) return;
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'h-paso';
+    boton.dataset.paso = String(k);
+    boton.setAttribute('aria-label', `Paso ${k + 1} de ${pasos.length}: ${titulo.textContent}`);
+    li.insertBefore(boton, titulo);
+    boton.appendChild(titulo);
+    li.classList.add('es-seleccionable');
+    // El número (li::before) y el título responden al clic o toque; Enter y Espacio llegan por el botón
+    li.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      irAPaso(k);
+      if (e.target !== boton && !boton.contains(e.target)) boton.focus({ preventScroll: true });
+    });
+  });
 
   // Navegación de escenas: salto con anclas nativas (suave solo si no hay movimiento reducido)
   enlaces.forEach((a) => a.addEventListener('click', (e) => {
