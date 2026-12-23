@@ -18,3 +18,8 @@ Capturas tomadas por `pruebas-e2e/e2e_e2.py` en la corrida completa (475/475) y 
 - [Configuración modificada: formulario de nuevo disponible con los datos](capturas/revision/e2_cotizar_modificado_1440.jpg)
 - [Reenvío en móvil](capturas/revision/e2_cotizar_reenvio_390.jpg)
 - [Leyenda nueva en 05 · escritorio](capturas/revision/e2_camaras_05_1440.jpg) · [móvil](capturas/revision/e2_camaras_05_390.jpg)
+
+## Bloque 6 · Identidad digital
+
+- [Imagen para compartir](capturas/bloque-6/imagen-compartir-1200x630.png)
+- [Favicon sobre pestaña clara y oscura](capturas/bloque-6/favicon-pestanas-clara-y-oscura.png)
