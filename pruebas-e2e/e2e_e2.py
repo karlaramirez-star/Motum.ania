@@ -2224,6 +2224,8 @@ async def cotizar_envio_e2(b):
 
 DESCRIPCION_MOTUM = 'MOTUM | Inteligencia para el transporte\nSimplificamos las decisiones de quienes mueven el mundo con inteligencia, telemática y videotelematica.'
 
+TITULO_COMPARTIR = 'MOTUM | Inteligencia para el transporte'
+TEXTO_COMPARTIR = 'Simplificamos las decisiones de quienes mueven el mundo.'
 PARA_COMPARTIR = ('compartir-v4.html', 'inicio.html')  # generadas al compilar desde la portada
 
 
@@ -2232,13 +2234,13 @@ async def identidad_e2(b):
     import struct, re, subprocess
     def png(f): return struct.unpack('>II', open(REPO + 'dist/' + f, 'rb').read()[16:24])
     from PIL import Image
-    img = Image.open(REPO + 'dist/imagenes/social/motum-compartir-v2-1200x630.jpg')
+    img = Image.open(REPO + 'dist/imagenes/social/motum-compartir-oficial-v4-1200x630.jpg')
     ok('Bloque 6 · Imagen para compartir: JPG de 1200 × 630, RGB y no progresivo', (img.format, img.size, img.mode, bool(img.info.get('progressive'))) == ('JPEG', (1200, 630), 'RGB', False))
     ok('Bloque 6 · Favicon en 32, 192 y 180 px (Apple)', [png(f'favicon/motum-{n}.png') for n in ('32', '192', 'apple-180')] == [(32, 32), (192, 192), (180, 180)])
     paginas = sorted(f for f in os.listdir(REPO + 'dist') if f.endswith('.html'))
     JS = """(() => { const m = {}; for (const e of document.querySelectorAll('meta[property],meta[name]')) { const k = e.getAttribute('property') || e.name; (m[k] = m[k] || []).push(e.content) }
       return { m, titulos: document.head.querySelectorAll('title').length, iconos: [...document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')].map(l => [l.rel, l.href]), enHead: [...document.querySelectorAll('meta[property^="og:"],link[rel~=icon]')].every(e => e.closest('head')) } })()"""
-    IMG = 'https://karlaramirez-star.github.io/Motum.ania/imagenes/social/motum-compartir-v2-1200x630.jpg'
+    IMG = 'https://karlaramirez-star.github.io/Motum.ania/imagenes/social/motum-compartir-oficial-v4-1200x630.jpg'
     esperado = {'og:image': IMG, 'og:image:secure_url': IMG, 'twitter:image': IMG, 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'twitter:card': 'summary_large_image'}
     for w, h in ((1440, 900), (390, 844)):
         ctx = await contexto(b, w, h); await ctx.add_init_script(SOLO_PERFIL)
@@ -2246,11 +2248,10 @@ async def identidad_e2(b):
         for f in paginas:
             pg = await ctx.new_page(); await pg.goto(f'{BASE}/{f}', referer=f'{BASE}/index.html', wait_until='domcontentloaded')
             d = await pg.evaluate(JS); m = d['m']
-            esp = {k: v.replace('motum-compartir-v2-', 'motum-compartir-oficial-v4-') for k, v in esperado.items()} if f in PARA_COMPARTIR else esperado  # ruta para compartir
-            if any(m.get(k) != [v] for k, v in esp.items()) or not d['enHead'] or not m.get('og:title'): malas.append(f)
+            if any(m.get(k) != [v] for k, v in esperado.items()) or not d['enHead'] or not m.get('og:title'): malas.append(f)
             if d['titulos'] != 1 or any(len(v) > 1 for k, v in m.items() if k == 'description' or k.startswith(('og:', 'twitter:'))): dup.append(f)
             icon.add(json.dumps(d['iconos']))
-            if f == 'index.html': ok(f'[{w}] Bloque 6 · Home: descripción exacta en description, og:description y twitter:description', [m[k] for k in ('description', 'og:description', 'twitter:description')] == [[DESCRIPCION_MOTUM]] * 3)
+            if f == 'index.html': ok(f'[{w}] Portada · Título y descripción para compartir, og:url raíz y metadescripción institucional sin cambios', [m.get(k) for k in ('description', 'og:title', 'twitter:title', 'og:description', 'twitter:description', 'og:url')] == [[DESCRIPCION_MOTUM], [TITULO_COMPARTIR], [TITULO_COMPARTIR], [TEXTO_COMPARTIR], [TEXTO_COMPARTIR], ['https://karlaramirez-star.github.io/Motum.ania/']], m)
             elif f not in PARA_COMPARTIR:
                 r = subprocess.run(['git', '-C', REPO, 'show', f'81d8eef:{f}'], capture_output=True).stdout.decode()
                 antes = re.findall(r'<meta name="description" content="([^"]*)"', r)
@@ -2264,16 +2265,19 @@ async def identidad_e2(b):
             r = await ctx.request.get(url)
             ok(f'[{w}] Bloque 6 · Carga {url.split("/")[-1]} ({rel})', r.status == 200 and r.headers['content-type'].startswith('image/'), r.headers.get('content-type'))
         await ctx.close()
-    META = r'[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>\n?'
+    RAIZ = 'og:url" content="https://karlaramirez-star.github.io/Motum.ania/'
     portada = open(REPO + 'dist/index.html', encoding='utf-8').read()
     for f in PARA_COMPARTIR:
-        pagina = open(REPO + 'dist/' + f, encoding='utf-8').read()
-        bloque = open(REPO + 'src/partials/etiquetas-compartir.html', encoding='utf-8').read().rstrip().replace('compartir-v4.html', f)
-        resto = pagina.replace('\n' + bloque, '', 1)
-        ok(f'Ruta para compartir · {f}: bloque pedido una sola vez, og:url propia y el resto idéntico a la portada',
-           pagina.count(bloque) == 1 and f'og:url" content="https://karlaramirez-star.github.io/Motum.ania/{f}"' in pagina and not re.search(META, resto) and resto == re.sub(META, '', portada))
-        refs = set(re.findall(r'imagenes/social/[^"]+', pagina))
-        ok(f'Ruta para compartir · {f}: una sola imagen, que existe, sin referencias a las anteriores', refs == {'imagenes/social/motum-compartir-oficial-v4-1200x630.jpg'} and os.path.exists(REPO + 'dist/' + min(refs)), refs)
+        ok(f'Ruta de respaldo · {f}: idéntica a la portada salvo og:url', open(REPO + 'dist/' + f, encoding='utf-8').read() == portada.replace(RAIZ + '"', RAIZ + f + '"') != portada)
+    # Lo que recibe WhatsApp de la dirección raíz, también con un parámetro temporal
+    ua = await b.new_context(user_agent='WhatsApp/2.24.1.0 N', java_script_enabled=False)
+    for ruta in ('/', '/?preview=5'):
+        r = await ua.request.get(BASE + ruta); t = await r.text(); refs = set(re.findall(r'imagenes/social/[^"]+', t))
+        ok(f'WhatsApp pide «{ruta}» · 200, título, descripción y solo la imagen oficial v4 en el HTML inicial',
+           r.status == 200 and f'og:title" content="{TITULO_COMPARTIR}"' in t and f'og:description" content="{TEXTO_COMPARTIR}"' in t and RAIZ + '"' in t and refs == {'imagenes/social/motum-compartir-oficial-v4-1200x630.jpg'}, refs)
+    r = await ua.request.get(BASE + '/imagenes/social/motum-compartir-oficial-v4-1200x630.jpg', max_redirects=0)
+    ok('WhatsApp pide la imagen · 200, image/jpeg, sin redirecciones', r.status == 200 and r.headers['content-type'] == 'image/jpeg', r.status)
+    await ua.close()
     img4 = Image.open(REPO + 'dist/imagenes/social/motum-compartir-oficial-v4-1200x630.jpg')
     lados = img4.crop((0, 0, 310, 630)).convert('L').getextrema()[0], img4.crop((890, 0, 1200, 630)).convert('L').getextrema()[0]
     ok('Ruta para compartir · Logotipo oficial completo dentro del cuadro central (no se corta como miniatura)', (img4.format, img4.size) == ('JPEG', (1200, 630)) and min(lados) > 245, lados)
@@ -2288,9 +2292,9 @@ async def identidad_e2(b):
     # Lo que lee WhatsApp: el HTML inicial, sin ejecutar JavaScript, y sus límites para la tarjeta con imagen grande
     crudo = open(REPO + 'dist/index.html', encoding='utf-8').read()
     og = dict(re.findall(r'<meta property="(og:[a-z:_]+)" content="([^"]*)"', crudo))
-    peso = os.path.getsize(REPO + 'dist/imagenes/social/motum-compartir-v2-1200x630.jpg')
+    peso = os.path.getsize(REPO + 'dist/imagenes/social/motum-compartir-oficial-v4-1200x630.jpg')
     ok('Vista previa · og:title, og:description, og:url y og:image están una sola vez en el HTML inicial, con direcciones absolutas del mismo sitio',
-       all(crudo.count(f'property="{k}"') == 1 for k in ('og:title', 'og:description', 'og:url', 'og:image')) and og['og:image'] == og['og:url'] + 'imagenes/social/motum-compartir-v2-1200x630.jpg' and og['og:url'].startswith('https://'), og)
+       all(crudo.count(f'property="{k}"') == 1 for k in ('og:title', 'og:description', 'og:url', 'og:image')) and og['og:image'] == og['og:url'] + 'imagenes/social/motum-compartir-oficial-v4-1200x630.jpg' and og['og:url'].startswith('https://'), og)
     ok('Vista previa · Etiquetas en los primeros 300 KB del HTML e imagen de menos de 300 KB', crudo.encode().index(b'og:image:height') < 300_000 and peso < 300_000, peso)
     ok('Bloque 6 · Ningún HTML publicado conserva la imagen del tractocamión azul como vista previa', not [f for f in paginas if 'tracto-portada' in open(REPO + 'dist/' + f, encoding='utf-8').read()])
 
