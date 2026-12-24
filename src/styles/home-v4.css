@@ -85,7 +85,6 @@
 
 /* Portada (capítulo 1) */
 .h-portada { min-height: calc(var(--h-alto) * 1.35); padding: 0; display: block; }
-.h-portada__contenido { padding-top: clamp(120px, 22vh, 210px); padding-bottom: 6vh; }
 .h-portada__operacion {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 1.5rem;
   font-size: 0.92rem; color: rgba(214, 226, 244, 0.78);
@@ -331,7 +330,6 @@
 @media (max-width: 760px) {
   .h-velo { background: linear-gradient(180deg, rgba(7, 24, 54, 0.82) 0%, rgba(7, 24, 54, 0.15) 38%, rgba(7, 24, 54, 0.1) 60%, rgba(7, 24, 54, 0.85) 100%); }
   .h-capitulo.h-portada { min-height: calc(var(--h-alto) * 1.15); padding: 0; }
-  .h-portada__contenido { padding-top: calc(var(--h-alto) * 0.36); }
   .h-portada .s-acciones { margin-top: 1.25rem; }
   .h-portada__operacion { margin-top: 1rem; }
   .h-display { font-size: clamp(2rem, 8.4vw, 2.6rem); }
@@ -378,7 +376,18 @@
     linear-gradient(90deg, rgba(8, 30, 67, 0.94) 0%, rgba(8, 30, 67, 0.72) 42%, rgba(8, 30, 67, 0.38) 100%),
     linear-gradient(180deg, rgba(8, 30, 67, 0.55) 0%, rgba(8, 30, 67, 0) 26%, rgba(8, 30, 67, 0) 64%, #0A2551 100%);
 }
-.h-portada__contenido { position: relative; padding-top: clamp(110px, 17vh, 170px); padding-bottom: clamp(5rem, 12vh, 8rem); width: 100%; }
+/* Centrar el bloque en el área visible bajo el menú sin acortar el recorrido del video. */
+.h-portada__contenido {
+  position: relative;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(var(--h-alto) - var(--header-row-h) - 1px);
+  padding-block: 1.5rem;
+  margin-bottom: calc(5vh + 2rem);
+}
 
 .h-identidad { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0 0 1.25rem; font: 500 0.95rem/1.3 'Poppins', sans-serif; color: rgba(226, 236, 250, 0.86); }
 .h-identidad > span:first-child { font-weight: 600; color: #FFFFFF; letter-spacing: 0.04em; }
@@ -415,7 +424,6 @@
 
 @media (max-width: 760px) {
   .h-capitulo.h-portada { min-height: var(--h-alto); }
-  .h-portada__contenido { padding-top: 96px; padding-bottom: 4.5rem; }
   .h-portada__velo { background: linear-gradient(180deg, rgba(8, 30, 67, 0.78) 0%, rgba(8, 30, 67, 0.72) 60%, #0A2551 100%); }
   .h-identidad { font-size: 0.85rem; gap: 0.5rem; }
   .h-identidad__voz { margin-left: 0; }
