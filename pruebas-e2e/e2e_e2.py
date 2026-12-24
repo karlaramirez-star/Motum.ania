@@ -2299,6 +2299,36 @@ async def identidad_e2(b):
     ok('Bloque 6 · Ningún HTML publicado conserva la imagen del tractocamión azul como vista previa', not [f for f in paginas if 'tracto-portada' in open(REPO + 'dist/' + f, encoding='utf-8').read()])
 
 
+async def gtm_e2(b):
+    """Google Tag Manager: una sola instalación, con el contenedor correcto, en todas las páginas publicadas."""
+    import re
+    GTM = 'GTM-PMCGFVK5'
+    paginas = sorted(f for f in os.listdir(REPO + 'dist') if f.endswith('.html'))
+    mal = []
+    for f in paginas:
+        t = open(REPO + 'dist/' + f, encoding='utf-8').read(); cab, cuerpo = t.split('</head>', 1)
+        if (cab.count("'https://www.googletagmanager.com/gtm.js?id='") != 1 or t.count('googletagmanager.com/gtm.js') != 1 or t.count('googletagmanager.com/ns.html?id=' + GTM) != 1
+            or set(re.findall(r'GTM-[A-Z0-9]+', t)) != {GTM} or not re.search(r'<body\b[^>]*>\s*<!-- Google Tag Manager \(noscript\) -->', cuerpo and t)
+            or 'gtag/js' in t or 'G-VX8MK2H74H' in t or cab.encode().index(b'charset') > 900): mal.append(f)
+    ok(f'GTM · Una sola instalación de {GTM} en las {len(paginas)} páginas, sin gtag.js directo', not mal, mal)
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = await contexto(b, w, h); await ctx.add_init_script(SOLO_PERFIL); pedidos = []
+        async def gtm(route):  # sin red: se comprueba la petición y se responde un contenedor vacío
+            pedidos.append(route.request.url); await route.fulfill(status=200, content_type='application/javascript', body='window.__gtm=(window.__gtm||0)+1;')
+        await ctx.route('https://www.googletagmanager.com/**', gtm)
+        mal, errores = [], []
+        for f in paginas:
+            pg = await ctx.new_page(); errs = vigilar(pg); pedidos.clear()
+            await pg.goto(f'{BASE}/{f}', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1200)
+            d = await pg.evaluate("[window.__gtm, (window.dataLayer || []).filter(e => e.event === 'gtm.js').length]")
+            if d != [1, 1] or pedidos != [f'https://www.googletagmanager.com/gtm.js?id={GTM}']: mal.append([f, d, list(pedidos)])
+            if errs: errores.append([f, errs])
+            await pg.close()
+        ok(f'[{w}] GTM · Cada página pide el contenedor {GTM} exactamente una vez', not mal, mal[:3])
+        ok(f'[{w}] GTM · Sin errores de JavaScript en las {len(paginas)} páginas', not errores, errores[:3])
+        await ctx.close()
+
+
 async def ania_e2(b):
     """5 · ANIA: solo los tres cambios editoriales autorizados; la experiencia principal sigue igual."""
     for w, h in ((1440, 900), (390, 844)):
@@ -2331,7 +2361,7 @@ async def main():
                      (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ()),
                      (persistencia_v9, ()), (video_portada_v9, ()),
                      (medios_e1, ()), (home_e1, ()), (voz_desactivada_e1, ()), (industrias_e1, ()), (soluciones_e1, ()), (soporte_e1, ()),
-                     (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (cotizar_envio_e2, ()), (ania_e2, ()), (identidad_e2, ())):
+                     (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (cotizar_envio_e2, ()), (ania_e2, ()), (identidad_e2, ()), (gtm_e2, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
             try:
