@@ -1383,8 +1383,8 @@ async def responsive_v8(b):
 
 # =================================================================== V9
 CAPS_V9 = ['inicio', 'conectividad', 'seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema']
-ID_VIDEO = '1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4'
-ID_VIDEO_ANTERIOR = '1X08LBl078jPpQeF0V6J4vDyd8rI6Tw4i'
+ID_VIDEO = '1Ks_VepUDVjo709O2pYMYha2-Ty67UX76'
+ID_VIDEO_ANTERIOR = '1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4'
 
 
 async def _asentar(pg, cap, espera_real, max_s=60):
@@ -1513,8 +1513,8 @@ async def video_portada_v9(b):
     conf = _j.load(open(REPO + 'public/videos/portada.json', encoding='utf-8'))
     origen = conf.get('origen', {})
     textos = ' '.join(open(os.path.join(REPO, d, f), encoding='utf-8', errors='ignore').read() for d in ('dist', 'dist/videos', 'src/js/home', 'public/videos') for f in os.listdir(REPO + d) if f.endswith(('.html', '.json', '.js')))
-    ok('V9 · Video: el origen configurado es el nuevo archivo de Drive (ID 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4) y el ID anterior ya no aparece', origen.get('id') == ID_VIDEO and ID_VIDEO in origen.get('url', '') and ID_VIDEO_ANTERIOR not in textos and 'remoto' not in conf, origen.get('url'))
-    ok('V9 · Video: sin la página /view ni iframes como fuente; copias web MP4 (1080p y 720p) del original', conf['src'].endswith('vpb-esp-1080.mp4') and conf['srcMovil'].endswith('vpb-esp-720.mp4') and '/view' not in conf['src'] and 'iframe' not in open(REPO + 'index.html', encoding='utf-8').read().split('h-portada__fondo')[1][:600], [conf['src'], conf['srcMovil']])
+    ok('V9 · Video: el origen configurado es el nuevo archivo de Drive (ID 1Ks_VepUDVjo709O2pYMYha2-Ty67UX76) y el ID anterior ya no aparece', origen.get('id') == ID_VIDEO and ID_VIDEO in origen.get('url', '') and ID_VIDEO_ANTERIOR not in textos and 'remoto' not in conf, origen.get('url'))
+    ok('V9 · Video: sin la página /view ni iframes como fuente; copias web MP4 (1080p y 720p) del original', conf['src'].endswith('home-1080.mp4') and conf['srcMovil'].endswith('home-720.mp4') and '/view' not in conf['src'] and 'iframe' not in open(REPO + 'index.html', encoding='utf-8').read().split('h-portada__fondo')[1][:600], [conf['src'], conf['srcMovil']])
     # Comprobación real contra Google Drive (evidencia del bloqueo entre sitios)
     req = await b.new_context()
     url = origen['url']
@@ -1524,12 +1524,12 @@ async def video_portada_v9(b):
     ok('V9 · Drive entrega el archivo nuevo (206 video/mp4 con Range) pero lo rechaza con 403 cuando lo pide otro sitio, como lo hace un <video> en GitHub Pages', d[0] == 206 and d[1] == 'video/mp4' and (d[2] or '').endswith('/95281405') and d[3] == 403 and 'text/html' in (d[4] or ''), d)
     await req.close()
     # Reproducción real en escritorio y móvil
-    for w, h, archivo, resolucion in ((1440, 900, 'vpb-esp-1080.mp4', [1920, 1080]), (390, 844, 'vpb-esp-720.mp4', [1280, 720])):
+    for w, h, archivo, resolucion in ((1440, 900, 'home-1080.mp4', [1920, 1080]), (390, 844, 'home-720.mp4', [1280, 720])):
         ctx = await contexto(b, w, h)
         await ctx.add_init_script(SOLO_PERFIL + "; window.__ev = []; ['playing','error','ended'].forEach(t => document.addEventListener(t, e => { if (e.target.tagName === 'VIDEO') window.__ev.push([t, e.target.currentSrc.split('/').pop()]) }, true))")
         pg = await ctx.new_page(); errs = vigilar(pg)
         pg_rangos = []
-        pg.on('response', lambda r: 'videos/vpb-esp' in r.url and pg_rangos.append([r.status, r.request.headers.get('range')]))
+        pg.on('response', lambda r: 'videos/home' in r.url and pg_rangos.append([r.status, r.request.headers.get('range')]))
         await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
         antes = await pg.evaluate("[getComputedStyle(document.querySelector('.h-portada__poster')).opacity, getComputedStyle(document.querySelector('.h-portada__fondo')).backgroundColor]")
         await pg.wait_for_function("(document.querySelector('.h-portada').dataset.videoEstado || '').match(/reproduciendo|error|bloqueado|sin-respuesta|respaldo/)", timeout=40000)
@@ -1582,14 +1582,14 @@ async def video_portada_v9(b):
         await ctx.add_init_script(SOLO_PERFIL)
         if guion: await ctx.add_init_script(guion)
         if ruta:
-            await ctx.route('**/videos/vpb-esp-*.mp4', lambda r: r.fulfill(status=200, content_type='text/html', body='<html><body>no disponible</body></html>'))
+            await ctx.route('**/videos/home-*.mp4', lambda r: r.fulfill(status=200, content_type='text/html', body='<html><body>no disponible</body></html>'))
         pg = await ctx.new_page(); errs = vigilar(pg)
         await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html')
         await pg.wait_for_function("(document.querySelector('.h-portada').dataset.videoEstado || '').match(/reproduciendo|error|bloqueado|sin-respuesta|respaldo/)", timeout=40000)
         await pg.wait_for_timeout(800)
         r = await pg.evaluate("[document.querySelector('.h-portada').dataset.videoEstado, document.querySelector('[data-video-portada]').hidden, getComputedStyle(document.querySelector('.h-portada__poster')).opacity, document.querySelector('.h-portada__poster').naturalWidth > 0]")
         ok(f'V9 · Respaldo estático con {nombre}: queda el fotograma del video institucional, sin video ni pantalla negra', r[0] == esperado and r[1] is True and float(r[2]) > 0.5 and r[3], r)
-        ok(f'Sin errores de JavaScript (respaldo · {nombre})', not [e for e in errs if 'vpb-esp' not in e and 'Failed to load' not in e], errs)
+        ok(f'Sin errores de JavaScript (respaldo · {nombre})', not [e for e in errs if 'home' not in e and 'Failed to load' not in e], errs)
         await ctx.close()
 
 # =================================================================== Entrega 1 · ajustes por pantallas y secciones
@@ -1636,7 +1636,7 @@ async def medios_e1(b):
     ctx = await contexto(b)
     pg = await ctx.new_page()
     await pg.goto(f'{BASE}/soluciones.html', referer=f'{BASE}/index.html')
-    rutas_ = ['imagenes/entrega-1/portada-video-1920.webp', 'imagenes/entrega-1/tracto-blanco-escenario-1600.webp', 'imagenes/entrega-1/soluciones-alertas-2400.webp',
+    rutas_ = ['imagenes/entrega-1/portada-video-home-1920.webp', 'imagenes/entrega-1/tracto-blanco-escenario-1600.webp', 'imagenes/entrega-1/soluciones-alertas-2400.webp',
               'imagenes/entrega-1/soluciones-alertas-1200.webp', 'imagenes/entrega-1/maximiza-ahorros-1671.webp', 'imagenes/entrega-1/maximiza-ahorros-640.webp',
               'imagenes/entrega-1/motum-academy-461.webp', 'imagenes/entrega-1/camaras-poster-1280.webp', 'videos/camaras-1080.mp4', 'videos/camaras-720.mp4']
     r = await pg.evaluate("""async (rs) => { const out = {}; for (const u of rs) { const x = await fetch(u, { headers: { Range: 'bytes=0-31' } }); const b = new Uint8Array(await x.arrayBuffer());

@@ -21,7 +21,7 @@ const INTERVALO = 6500;
 // V6: la fuente puede ser remota (Google Drive) sin descargar el archivo al repositorio.
 // Solo se muestra si el navegador confirma reproducción real (evento "playing"); si la fuente responde con
 // error, con una página en lugar del video o tarda demasiado, se aborta y queda la fotografía de respaldo.
-// V9: video institucional VPB-ESP.mp4 (Drive 1wOrUNmyYq7bPuPiQ_DQSku3wLF4_iKe4). Drive rechaza las peticiones de
+// V9: video institucional HOME.mp4 (Drive 1Ks_VepUDVjo709O2pYMYha2-Ty67UX76). Drive rechaza las peticiones de
 // otro sitio, así que se sirven copias web del original ("src" 1080p y "srcMovil" 720p). También en móviles
 // compatibles; con ahorro de datos, conexión lenta (2G/3G) o movimiento reducido queda la fotografía de respaldo.
 const ESPERA_MAX = 12000;
