@@ -366,7 +366,7 @@
 .h-capitulo.h-portada { position: relative; isolation: isolate; min-height: calc(var(--h-alto) * 1.12); display: flex; align-items: center; }
 .h-portada__fondo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #081E43; }
 .h-portada__poster, .h-portada__video {
-  position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; object-position: 62% 50%;
+  position: absolute; inset: -3%; width: 106%; max-width: none; height: 106%; object-fit: cover; object-position: 62% 50%;
   filter: blur(5px) saturate(108%); transform: translateZ(0);
 }
 .h-portada__poster { opacity: 0.7; }
