@@ -454,17 +454,17 @@
 /* El orden lo decide el perfil (personalizacion.js); se muestran las tres prioridades */
 .h-cierre6 .h-rieles > li:nth-child(n + 4) { display: none; }
 .h-cierre6__socios { padding-top: 0.4rem; }
-.h-logos { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--v6-linea); border-left: 1px solid var(--v6-linea); }
-.h-logos li { display: grid; place-items: center; min-height: 92px; padding: 1rem; border-right: 1px solid var(--v6-linea); border-bottom: 1px solid var(--v6-linea); }
-.h-logos img { display: block; max-width: 100%; height: 30px; width: auto; object-fit: contain; }
-.h-logos img.h-logos__daimler { height: 40px; } /* V7: marca DAIMLER (Daimler Truck) en dos líneas */
+.h-logos { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--v6-linea); border-left: 1px solid var(--v6-linea); }
+.h-logos li { display: grid; place-items: center; min-width: 0; padding: .5rem; border-right: 1px solid var(--v6-linea); border-bottom: 1px solid var(--v6-linea); }
+.h-logos img { display: block; width: min(100%, 150px); height: clamp(82px, 9vw, 122px); object-fit: contain; }
+.h-logos .h-logos__daimler { width: min(100%, 190px); }
+.h-logos .h-logos__antp { width: min(86%, 130px); }
 .h-cierre__mas { flex-basis: 100%; list-style: none; margin: 0.5rem 0 0; padding: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; border-top: 1px solid rgba(255, 255, 255, 0.14); grid-column: 1 / -1; }
 .h-cierre__mas a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(235, 242, 255, 0.82); text-decoration: none; font-size: 0.95rem; }
 .h-cierre__mas a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) {
   .h-cierre6__grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 480px) { .h-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Entrega 2 · 04 · Pasos seleccionables (clic, teclado y toque) ---------- */
 .h-pasos li.es-seleccionable { cursor: pointer; }
