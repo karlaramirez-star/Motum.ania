@@ -22,8 +22,7 @@
   <body class="v4 pg-industrias">
     <load src="/src/partials/header.html" />
     <main id="contenido" class="ind6">
-      <!-- V6: fotografía real por operación (biblioteca public/imagenes/v6, ver manifiesto.json). Los renders 3D se retiraron.
-           Construcción y Utilitarios usan composición tipográfica hasta contar con fotografías propias de esas operaciones. -->
+      <!-- La galería y las fichas comparten las ocho fotografías de imagenes/industrias. -->
       <section class="ind6-portada superficie-oscura" aria-labelledby="ind-titulo">
         <div class="v6-wrap ind6-portada__grid">
           <div class="ind6-portada__texto">
@@ -35,25 +34,38 @@
               <a class="s-btn s-btn--fantasma" href="cotizador.html">Arma tu solución</a>
             </div>
           </div>
-          <ul class="ind6-acordeon" data-v6-acordeon-img aria-label="Operaciones con fotografía"><li data-v6-item class="is-activo"><a href="#autotransporte-federal">
-            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/autotransporte-federal-1280.webp" srcset="./imagenes/v6/autotransporte-federal-640.webp 640w, ./imagenes/v6/autotransporte-federal-1280.webp 1280w, ./imagenes/v6/autotransporte-federal-1920.webp 1920w, ./imagenes/v6/autotransporte-federal-2332.webp 2332w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="549" alt="Tractocamión azul con remolque de caja seca en carretera" loading="eager" decoding="async" fetchpriority="high" style="--v6-encuadre:62% 60%" /></figure>
-            <span class="ind6-acordeon__nombre">Autotransporte federal</span></a></li><li data-v6-item><a href="#reparto">
-            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/reparto-1280.webp" srcset="./imagenes/v6/reparto-640.webp 640w, ./imagenes/v6/reparto-1280.webp 1280w, ./imagenes/v6/reparto-1920.webp 1920w, ./imagenes/v6/reparto-2332.webp 2332w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="549" alt="Camión de reparto con caja seca en carretera" loading="eager" decoding="async" style="--v6-encuadre:68% 62%" /></figure>
-            <span class="ind6-acordeon__nombre">Reparto y última milla</span></a></li><li data-v6-item><a href="#refrigerado">
-            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/refrigerado-1024.webp" srcset="./imagenes/v6/refrigerado-640.webp 640w, ./imagenes/v6/refrigerado-1024.webp 1024w, ./imagenes/v6/refrigerado-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 50vw" width="1024" height="576" alt="Interior de una caja refrigerada con tarimas y el equipo de frío marcando −18 °C" loading="lazy" decoding="async" style="--v6-encuadre:50% 45%" /></figure>
-            <span class="ind6-acordeon__nombre">Refrigerado</span></a></li><li data-v6-item><a href="#alto-valor">
-            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/alto-valor-1024.webp" srcset="./imagenes/v6/alto-valor-640.webp 640w, ./imagenes/v6/alto-valor-1024.webp 1024w, ./imagenes/v6/alto-valor-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 50vw" width="1024" height="576" alt="Tractocamión blanco con un marcador de ubicación sobre la cabina" loading="lazy" decoding="async" style="--v6-encuadre:50% 55%" /></figure>
-            <span class="ind6-acordeon__nombre">Carga de alto valor</span></a></li><li data-v6-item><a href="#flota-mixta">
-            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/flota-mixta-1280.webp" srcset="./imagenes/v6/flota-mixta-640.webp 640w, ./imagenes/v6/flota-mixta-1280.webp 1280w, ./imagenes/v6/flota-mixta-1920.webp 1920w, ./imagenes/v6/flota-mixta-2332.webp 2332w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="549" alt="Un tractocamión y un camión de reparto circulando en la misma carretera" loading="lazy" decoding="async" style="--v6-encuadre:55% 62%" /></figure>
-            <span class="ind6-acordeon__nombre">Flota mixta</span></a></li><li data-v6-item><a href="#pasajeros">
-            <figure class="v6-foto v6-foto--velo"><img src="./imagenes/v6/cabina-operador-1024.webp" srcset="./imagenes/v6/cabina-operador-640.webp 640w, ./imagenes/v6/cabina-operador-1024.webp 1024w, ./imagenes/v6/cabina-operador-1670.webp 1670w" sizes="(max-width: 760px) 100vw, 50vw" width="1024" height="577" alt="Vista de la cámara de cabina con detección del rostro del operador" loading="lazy" decoding="async" style="--v6-encuadre:72% 40%" /></figure>
-            <span class="ind6-acordeon__nombre">Transporte de pasajeros</span></a></li></ul>
+          <ul class="ind6-acordeon" data-v6-acordeon-img aria-label="Operaciones con fotografía">
+            <li data-v6-item class="is-activo"><a href="#autotransporte-federal">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/autotransporte-federal-1280.webp" srcset="./imagenes/industrias/autotransporte-federal-640.webp 640w, ./imagenes/industrias/autotransporte-federal-1280.webp 1280w, ./imagenes/industrias/autotransporte-federal-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="720" alt="" loading="eager" decoding="async" fetchpriority="high" style="--v6-encuadre:41% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Autotransporte federal</span></a></li>
+            <li data-v6-item><a href="#reparto">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/reparto-1280.webp" srcset="./imagenes/industrias/reparto-640.webp 640w, ./imagenes/industrias/reparto-1280.webp 1280w, ./imagenes/industrias/reparto-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async" style="--v6-encuadre:44% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Reparto y última milla</span></a></li>
+            <li data-v6-item><a href="#refrigerado">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/refrigerado-1280.webp" srcset="./imagenes/industrias/refrigerado-640.webp 640w, ./imagenes/industrias/refrigerado-1280.webp 1280w, ./imagenes/industrias/refrigerado-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async" style="--v6-encuadre:42% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Refrigerado</span></a></li>
+            <li data-v6-item><a href="#alto-valor">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/alto-valor-1280.webp" srcset="./imagenes/industrias/alto-valor-640.webp 640w, ./imagenes/industrias/alto-valor-1280.webp 1280w, ./imagenes/industrias/alto-valor-1734.webp 1734w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="670" alt="" loading="lazy" decoding="async" style="--v6-encuadre:68% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Carga de alto valor</span></a></li>
+            <li data-v6-item><a href="#flota-mixta">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/flota-mixta-1280.webp" srcset="./imagenes/industrias/flota-mixta-640.webp 640w, ./imagenes/industrias/flota-mixta-1280.webp 1280w, ./imagenes/industrias/flota-mixta-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async" style="--v6-encuadre:29% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Flota mixta</span></a></li>
+            <li data-v6-item><a href="#construccion">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/construccion-1280.webp" srcset="./imagenes/industrias/construccion-640.webp 640w, ./imagenes/industrias/construccion-1280.webp 1280w, ./imagenes/industrias/construccion-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async" style="--v6-encuadre:43% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Construcción</span></a></li>
+            <li data-v6-item><a href="#pasajeros">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/pasajeros-1280.webp" srcset="./imagenes/industrias/pasajeros-640.webp 640w, ./imagenes/industrias/pasajeros-1280.webp 1280w, ./imagenes/industrias/pasajeros-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async" style="--v6-encuadre:44% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Transporte de pasajeros</span></a></li>
+            <li data-v6-item><a href="#utilitarios">
+              <figure class="v6-foto v6-foto--velo"><img src="./imagenes/industrias/utilitarios-1280.webp" srcset="./imagenes/industrias/utilitarios-640.webp 640w, ./imagenes/industrias/utilitarios-1280.webp 1280w, ./imagenes/industrias/utilitarios-1672.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" width="1280" height="720" alt="" loading="lazy" decoding="async" style="--v6-encuadre:45% 50%" /></figure>
+              <span class="ind6-acordeon__nombre">Utilitarios y servicios</span></a></li>
+          </ul>
         </div>
       </section>
       <nav class="v4-indice ind6-indice" aria-label="Industrias"><ul><li><a href="#autotransporte-federal">Autotransporte federal</a></li><li><a href="#reparto">Reparto y última milla</a></li><li><a href="#refrigerado">Refrigerado</a></li><li><a href="#alto-valor">Carga de alto valor</a></li><li><a href="#flota-mixta">Flota mixta</a></li><li><a href="#construccion">Construcción</a></li><li><a href="#pasajeros">Transporte de pasajeros</a></li><li><a href="#utilitarios">Utilitarios y servicios</a></li></ul></nav>
       <div class="v6-wrap">
         <section class="ind6-op ind6-op--ancha" id="autotransporte-federal" data-industria-bloque="autotransporte-federal" aria-labelledby="t-autotransporte-federal">
-          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:2.332"><img src="./imagenes/v6/autotransporte-federal-1280.webp" srcset="./imagenes/v6/autotransporte-federal-640.webp 640w, ./imagenes/v6/autotransporte-federal-1280.webp 1280w, ./imagenes/v6/autotransporte-federal-1920.webp 1920w, ./imagenes/v6/autotransporte-federal-2332.webp 2332w" sizes="(max-width: 1023px) 100vw, 1240px" width="1280" height="549" alt="Tractocamión azul con remolque de caja seca en carretera" loading="lazy" decoding="async" style="--v6-encuadre:62% 60%" /></figure></div><div class="ind6-op__contenido">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:16 / 9"><img src="./imagenes/industrias/autotransporte-federal-1280.webp" srcset="./imagenes/industrias/autotransporte-federal-640.webp 640w, ./imagenes/industrias/autotransporte-federal-1280.webp 1280w, ./imagenes/industrias/autotransporte-federal-1672.webp 1672w" sizes="(max-width: 1240px) 100vw, 1240px" width="1280" height="720" alt="Tractocamión blanco con caja seca en una carretera de montaña" loading="lazy" decoding="async" style="--v6-encuadre:41% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Autotransporte federal</p>
               <h2 id="t-autotransporte-federal" class="v6-titulo v6-titulo--m">Protección y control para cada tractocamión, remolque y operador.</h2>
@@ -73,7 +85,7 @@
           </div>
         </section>
         <section class="ind6-op ind6-op--ancha" id="reparto" data-industria-bloque="reparto" aria-labelledby="t-reparto">
-          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:2.332"><img src="./imagenes/v6/reparto-1280.webp" srcset="./imagenes/v6/reparto-640.webp 640w, ./imagenes/v6/reparto-1280.webp 1280w, ./imagenes/v6/reparto-1920.webp 1920w, ./imagenes/v6/reparto-2332.webp 2332w" sizes="(max-width: 1023px) 100vw, 1240px" width="1280" height="549" alt="Camión de reparto con caja seca en carretera" loading="lazy" decoding="async" style="--v6-encuadre:68% 62%" /></figure></div><div class="ind6-op__contenido">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:16 / 9"><img src="./imagenes/industrias/reparto-1280.webp" srcset="./imagenes/industrias/reparto-640.webp 640w, ./imagenes/industrias/reparto-1280.webp 1280w, ./imagenes/industrias/reparto-1672.webp 1672w" sizes="(max-width: 1240px) 100vw, 1240px" width="1280" height="720" alt="Furgoneta blanca de reparto en una carretera cercana a la ciudad" loading="lazy" decoding="async" style="--v6-encuadre:44% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Reparto y última milla</p>
               <h2 id="t-reparto" class="v6-titulo v6-titulo--m">Que cada entrega llegue, y que lo sepas.</h2>
@@ -93,7 +105,7 @@
           </div>
         </section>
         <section class="ind6-op ind6-op--dividida" id="refrigerado" data-industria-bloque="refrigerado" aria-labelledby="t-refrigerado">
-          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:4 / 3"><img src="./imagenes/v6/refrigerado-1024.webp" srcset="./imagenes/v6/refrigerado-640.webp 640w, ./imagenes/v6/refrigerado-1024.webp 1024w, ./imagenes/v6/refrigerado-1400.webp 1400w" sizes="(max-width: 1023px) 100vw, 640px" width="1024" height="576" alt="Interior de una caja refrigerada con tarimas y el equipo de frío marcando −18 °C" loading="lazy" decoding="async" style="--v6-encuadre:50% 45%" /></figure></div><div class="ind6-op__contenido">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:16 / 9"><img src="./imagenes/industrias/refrigerado-1280.webp" srcset="./imagenes/industrias/refrigerado-640.webp 640w, ./imagenes/industrias/refrigerado-1280.webp 1280w, ./imagenes/industrias/refrigerado-1672.webp 1672w" sizes="(max-width: 1023px) 100vw, 600px" width="1280" height="720" alt="Camión con equipo de refrigeración sobre la cabina" loading="lazy" decoding="async" style="--v6-encuadre:42% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Refrigerado</p>
               <h2 id="t-refrigerado" class="v6-titulo v6-titulo--m">La cadena de frío visible en cada kilómetro.</h2>
@@ -113,7 +125,7 @@
           </div>
         </section>
         <section class="ind6-op ind6-op--dividida ind6-op--invertida" id="alto-valor" data-industria-bloque="alto-valor" aria-labelledby="t-alto-valor">
-          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:4 / 3"><img src="./imagenes/v6/alto-valor-1024.webp" srcset="./imagenes/v6/alto-valor-640.webp 640w, ./imagenes/v6/alto-valor-1024.webp 1024w, ./imagenes/v6/alto-valor-1400.webp 1400w" sizes="(max-width: 1023px) 100vw, 640px" width="1024" height="576" alt="Tractocamión blanco con un marcador de ubicación sobre la cabina" loading="lazy" decoding="async" style="--v6-encuadre:50% 55%" /></figure></div><div class="ind6-op__contenido">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:1734 / 907"><img src="./imagenes/industrias/alto-valor-1280.webp" srcset="./imagenes/industrias/alto-valor-640.webp 640w, ./imagenes/industrias/alto-valor-1280.webp 1280w, ./imagenes/industrias/alto-valor-1734.webp 1734w" sizes="(max-width: 1023px) 100vw, 600px" width="1280" height="670" alt="Tractocamión en una curva entre árboles con la ruta marcada en azul" loading="lazy" decoding="async" style="--v6-encuadre:68% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Carga de alto valor</p>
               <h2 id="t-alto-valor" class="v6-titulo v6-titulo--m">Redundancia y reacción para la carga que no puede perderse.</h2>
@@ -133,7 +145,7 @@
           </div>
         </section>
         <section class="ind6-op ind6-op--ancha" id="flota-mixta" data-industria-bloque="flota-mixta" aria-labelledby="t-flota-mixta">
-          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:2.332"><img src="./imagenes/v6/flota-mixta-1280.webp" srcset="./imagenes/v6/flota-mixta-640.webp 640w, ./imagenes/v6/flota-mixta-1280.webp 1280w, ./imagenes/v6/flota-mixta-1920.webp 1920w, ./imagenes/v6/flota-mixta-2332.webp 2332w" sizes="(max-width: 1023px) 100vw, 1240px" width="1280" height="549" alt="Un tractocamión y un camión de reparto circulando en la misma carretera" loading="lazy" decoding="async" style="--v6-encuadre:55% 62%" /></figure></div><div class="ind6-op__contenido">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:16 / 9"><img src="./imagenes/industrias/flota-mixta-1280.webp" srcset="./imagenes/industrias/flota-mixta-640.webp 640w, ./imagenes/industrias/flota-mixta-1280.webp 1280w, ./imagenes/industrias/flota-mixta-1672.webp 1672w" sizes="(max-width: 1240px) 100vw, 1240px" width="1280" height="720" alt="Camioneta, furgoneta y tractocamión en la misma carretera" loading="lazy" decoding="async" style="--v6-encuadre:29% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Flota mixta</p>
               <h2 id="t-flota-mixta" class="v6-titulo v6-titulo--m">Todos tus proveedores GPS en una sola visibilidad.</h2>
@@ -152,8 +164,8 @@
             </div>
           </div>
         </section>
-        <section class="ind6-op ind6-op--tipografica" id="construccion" data-industria-bloque="construccion" aria-labelledby="t-construccion">
-          <div class="ind6-op__media ind6-op__media--grafica" aria-hidden="true"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><p class="ind6-op__palabra">Construcción</p></div><div class="ind6-op__contenido">
+        <section class="ind6-op ind6-op--dividida" id="construccion" data-industria-bloque="construccion" aria-labelledby="t-construccion">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:16 / 9"><img src="./imagenes/industrias/construccion-1280.webp" srcset="./imagenes/industrias/construccion-640.webp 640w, ./imagenes/industrias/construccion-1280.webp 1280w, ./imagenes/industrias/construccion-1672.webp 1672w" sizes="(max-width: 1023px) 100vw, 600px" width="1280" height="720" alt="Camión de volteo junto a un corte de roca" loading="lazy" decoding="async" style="--v6-encuadre:43% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Construcción</p>
               <h2 id="t-construccion" class="v6-titulo v6-titulo--m">Cada activo localizado y cada unidad aprovechada.</h2>
@@ -173,7 +185,7 @@
           </div>
         </section>
         <section class="ind6-op ind6-op--dividida" id="pasajeros" data-industria-bloque="pasajeros" aria-labelledby="t-pasajeros">
-          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:4 / 3"><img src="./imagenes/v6/cabina-operador-1024.webp" srcset="./imagenes/v6/cabina-operador-640.webp 640w, ./imagenes/v6/cabina-operador-1024.webp 1024w, ./imagenes/v6/cabina-operador-1670.webp 1670w" sizes="(max-width: 1023px) 100vw, 640px" width="1024" height="577" alt="Vista de la cámara de cabina con detección del rostro del operador" loading="lazy" decoding="async" style="--v6-encuadre:72% 40%" /></figure></div><div class="ind6-op__contenido">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:16 / 9"><img src="./imagenes/industrias/pasajeros-1280.webp" srcset="./imagenes/industrias/pasajeros-640.webp 640w, ./imagenes/industrias/pasajeros-1280.webp 1280w, ./imagenes/industrias/pasajeros-1672.webp 1672w" sizes="(max-width: 1023px) 100vw, 600px" width="1280" height="720" alt="Autobús de pasajeros junto a un lago" loading="lazy" decoding="async" style="--v6-encuadre:44% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Transporte de pasajeros</p>
               <h2 id="t-pasajeros" class="v6-titulo v6-titulo--m">Viajes seguros, operadores acompañados.</h2>
@@ -192,8 +204,8 @@
             </div>
           </div>
         </section>
-        <section class="ind6-op ind6-op--tipografica" id="utilitarios" data-industria-bloque="utilitarios" aria-labelledby="t-utilitarios">
-          <div class="ind6-op__media ind6-op__media--grafica" aria-hidden="true"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><p class="ind6-op__palabra">Utilitarios y servicios</p><svg viewBox="0 0 320 220" aria-hidden="true"><g fill="none" stroke="#DCE4EE"><path d="M20 40 H300 M20 80 H300 M20 120 H300 M20 160 H300 M20 200 H300"/></g><g fill="#0056B8"><rect x="40" y="120" width="26" height="80" rx="6"/><rect x="90" y="90" width="26" height="110" rx="6"/><rect x="140" y="60" width="26" height="140" rx="6"/><rect x="190" y="100" width="26" height="100" rx="6"/><rect x="240" y="70" width="26" height="130" rx="6" fill="#A6DBFF"/></g></svg></div><div class="ind6-op__contenido">
+        <section class="ind6-op ind6-op--dividida" id="utilitarios" data-industria-bloque="utilitarios" aria-labelledby="t-utilitarios">
+          <div class="ind6-op__media"><span class="ind6-marca" data-tu-operacion hidden>Tu operación</span><figure class="v6-foto ind6-op__foto" data-v6-parallax="0.06" data-v6-revelar style="--v6-proporcion:16 / 9"><img src="./imagenes/industrias/utilitarios-1280.webp" srcset="./imagenes/industrias/utilitarios-640.webp 640w, ./imagenes/industrias/utilitarios-1280.webp 1280w, ./imagenes/industrias/utilitarios-1672.webp 1672w" sizes="(max-width: 1023px) 100vw, 600px" width="1280" height="720" alt="Camioneta blanca de caja abierta en carretera" loading="lazy" decoding="async" style="--v6-encuadre:45% 50%" /></figure></div><div class="ind6-op__contenido">
             <div class="ind6-op__texto">
               <p class="v6-etiqueta">Utilitarios y servicios</p>
               <h2 id="t-utilitarios" class="v6-titulo v6-titulo--m">Unidades productivas y servicios a tiempo.</h2>
