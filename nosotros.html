@@ -255,21 +255,16 @@
     .manifesto-quote blockquote { margin: 0 0 1.1rem; font-family: 'Poppins', sans-serif; font-size: clamp(1.5rem, 2.7vw, 2.3rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--azul-motum); }
     .manifesto-quote p { font-size: 0.92rem; font-weight: 500; color: var(--text-muted); }
 
-    .panoramic-showcase-band { padding-top: 0; padding-bottom: 5rem; background: var(--bg-soft); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+    .panoramic-showcase-band { padding-top: 0; background: var(--bg-soft); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
     .full-bleed-banner { position: relative; width: 100%; height: clamp(460px, 78vh, 860px); background: var(--deep-blue-motum); overflow: hidden; display: flex; align-items: flex-end; padding-block: 3rem; color: #FFFFFF; }
     .full-bleed-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; z-index: 1; transform: scale(1.08); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .full-bleed-banner.is-visible img { transform: scale(1); }
     .full-bleed-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 31, 64, 0.85) 0%, rgba(0, 47, 95, 0.42) 32%, transparent 62%); z-index: 2; pointer-events: none; }
     .full-bleed-content { position: relative; z-index: 3; max-width: 560px; opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; }
     .full-bleed-banner.is-visible .full-bleed-content { opacity: 1; transform: translateY(0); }
-    .full-bleed-content .eyebrow-pill { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; backdrop-filter: blur(6px); margin-bottom: 0.75rem; }
     .full-bleed-content h2 { font-size: clamp(1.55rem, 2.5vw, 2.2rem); line-height: 1.2; font-weight: 700; margin-bottom: 0.65rem; color: #FFFFFF; }
     .full-bleed-content p { font-size: 0.92rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92); font-weight: 300; }
 
-    .pillars-strip { padding-top: 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-    .pillar-item span.step-num { font-size: 0.78rem; font-weight: 700; color: var(--azul-motum); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 0.35rem; }
-    .pillar-item h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-primary); }
-    .pillar-item p { font-size: 0.92rem; color: var(--text-body); }
 
     /* Foto a media pantalla, de orilla a orilla */
     .split { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
@@ -323,7 +318,7 @@
       .hero-scroll-cue { display: none; }
       .full-bleed-banner { height: 480px; padding-block: 2rem; }
       .manifesto-band__in, .split { grid-template-columns: 1fr; }
-      .pillars-strip, .dna-micro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .dna-micro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
       .split--blanco .split__foto { order: 0; }
       .split__foto { min-height: clamp(300px, 68vw, 520px); }
       .split .split__texto { padding: 2.75rem var(--gutter-x) 3.25rem; }
@@ -574,30 +569,12 @@
 
           <div class="motum-container">
             <div class="full-bleed-content">
-              <div class="eyebrow-pill">Centro de Inteligencia Motum</div>
+
               <h2>Así transformamos datos en decisiones rentables</h2>
               <p>
                 Conoce nuestro ecosistema de ingeniería, monitoreo e inteligencia aplicada al transporte pesado.
               </p>
             </div>
-          </div>
-        </div>
-
-        <div class="motum-container pillars-strip">
-          <div class="pillar-item reveal-on-scroll">
-            <span class="step-num">01 • Mide</span>
-            <h3>Telemetría de Precisión</h3>
-            <p>Lectura directa de computadora de motor, sensores, video embarcado y ubicación en tiempo real.</p>
-          </div>
-          <div class="pillar-item reveal-on-scroll reveal-delay-1">
-            <span class="step-num">02 • Diagnostica</span>
-            <h3>Inteligencia Operativa</h3>
-            <p>Detectamos hábitos de conducción, fallas mecánicas tempranas y riesgos en ruta antes de que escalen.</p>
-          </div>
-          <div class="pillar-item reveal-on-scroll reveal-delay-2">
-            <span class="step-num">03 • Decide</span>
-            <h3>Acciones que Impactan</h3>
-            <p>Tableros claros y alertas accionables para reducir costos operativos y elevar la seguridad vial.</p>
           </div>
         </div>
       </section>

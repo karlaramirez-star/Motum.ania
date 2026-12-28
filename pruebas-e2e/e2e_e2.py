@@ -676,14 +676,16 @@ async def industrias_v6(b):
           canvas: document.querySelectorAll('main canvas').length,
           bloques: document.querySelectorAll('[data-industria-bloque]').length,
           fotos: [...document.querySelectorAll('.ind6-op__foto img')].map(i => i.getAttribute('src')),
-          tipograficas: [...document.querySelectorAll('.ind6-op--tipografica')].map(s => s.id),
+          galeria: [...document.querySelectorAll('.ind6-acordeon a')].map(a => [a.hash.slice(1), a.querySelector('img').getAttribute('src')]),
           retos: [...document.querySelectorAll('[data-industria-bloque]')].map(s => s.querySelectorAll('.ind6-retos li').length),
           alt: [...document.querySelectorAll('main img')].every(i => i.hasAttribute('alt')),
           dimensiones: [...document.querySelectorAll('main img')].every(i => i.getAttribute('width') && i.getAttribute('height')),
           h2: [...document.querySelectorAll('main h2')].map(h => h.textContent.trim()),
           marca: document.querySelector('#refrigerado [data-tu-operacion]').hidden }))()""")
         ok(f'[{w}] Industrias: sin tractocamiones 3D (ni renders ni canvas) y con 8 operaciones', d['renders3d'] == 0 and d['canvas'] == 0 and d['bloques'] == 8, [d['renders3d'], d['canvas'], d['bloques']])
-        ok(f'[{w}] Industrias: una fotografía distinta y pertinente por operación (6) y composición tipográfica donde no hay foto propia', len(d['fotos']) == 6 and len(set(d['fotos'])) == 6 and all('/imagenes/v6/' in f for f in d['fotos']) and sorted(d['tipograficas']) == ['construccion', 'utilitarios'], d['fotos'])
+        orden = ["autotransporte-federal","reparto","refrigerado","alto-valor","flota-mixta","construccion","pasajeros","utilitarios"]
+        fotos = [f'./imagenes/industrias/{id_}-1280.webp' for id_ in orden]
+        ok(f'[{w}] Industrias: ocho fotos en el mismo orden en galería y detalles', d['fotos'] == fotos and d['galeria'] == [[id_, foto] for id_, foto in zip(orden, fotos)], d['galeria'])
         ok(f'[{w}] Industrias: imágenes con texto alternativo y dimensiones (sin saltos de diseño)', d['alt'] and d['dimensiones'])
         mensajes_inicio = {'Simplificamos las decisiones de quienes mueven el mundo.', 'Cada ruta, cada parada y cada entrega bajo control.'}
         ok(f'[{w}] Industrias: retos de cada operación y titulares sin duplicados (ni repetidos del Inicio)', all(n == 4 for n in d['retos']) and len(d['h2']) == len(set(d['h2'])) and not (set(d['h2']) & mensajes_inicio), d['retos'])
@@ -2111,6 +2113,7 @@ async def nosotros_e2(b):
           imgs: [...document.querySelectorAll('main img')].map(i => i.getAttribute('src')), encabezado: !!document.querySelector('#global-header'), pie: !!document.querySelector('footer'),
           texto: document.querySelector('main').innerText, cta: document.querySelector('#contacto a')?.getAttribute('href'), desborde: document.documentElement.scrollWidth - innerWidth }))()""")
         ok(f'[{w}] Entrega 2 · Somos MOTUM con las secciones del material entregado, en su orden', d['secciones'] == SECCIONES_NOSOTROS, d['secciones'])
+        ok(f'[{w}] Somos MOTUM conserva el título sin la etiqueta ni los tres pasos', await pg.locator('#como-transformamos h2').inner_text() == 'Así transformamos datos en decisiones rentables' and not await pg.locator('#como-transformamos .eyebrow-pill, .pillars-strip, .pillar-item').count())
         claves = ['Frost & Sullivan', 'Transformational Innovation Leadership 2026', 'Certificaciones', 'Certificación ISO 9001', 'Cumplimiento de normativas federales', 'Blindaje regulatorio', 'El Lado Humano de Motum', 'Cultura y Mejora Continua']
         ok(f'[{w}] Entrega 2 · Contenidos del material (reconocimiento, certificaciones, normativas, blindaje, equipo y cultura)', all(c in d['texto'] for c in claves), [c for c in claves if c not in d['texto']])
         usadas = sorted(set(i for i in d['imgs'] if 'certificaciones' in i or 'nosotros' in i))
