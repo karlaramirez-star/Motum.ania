@@ -27,16 +27,16 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      user-select: none;
     }
 
-    .hero-story-backgrounds { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-    .story-bg-layer { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.75s ease, visibility 0.75s ease; }
-    .story-bg-layer.active { opacity: 1; visibility: visible; }
-    .story-bg-layer img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; transform: scale(1.04); transition: transform 6.5s ease-out; }
-    .story-bg-layer.active img { transform: scale(1); }
-    .story-bg-layer.bg-cloud { background: radial-gradient(circle at 78% 35%, #0066CC 0%, #00338D 52%, #001B3A 100%); }
-    .story-bg-layer.bg-ai { background: radial-gradient(circle at 75% 30%, #005BBB 0%, #002F5F 55%, #0B1A4A 100%); }
+    .partners-hero-panoramic > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
 
     .hero-panoramic-overlay {
       position: absolute;
@@ -46,30 +46,13 @@
       pointer-events: none;
     }
 
-    .hero-panoramic-body { position: relative; z-index: 10; padding-bottom: 1.5rem; }
+    .hero-panoramic-body { position: relative; z-index: 10; padding-bottom: clamp(2rem, 5vw, 5rem); }
     .hero-bottom-split { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
     .hero-main-headline { max-width: 580px; }
     .hero-main-headline h1 { font-size: clamp(1.75rem, 2.9vw, 2.55rem); line-height: 1.15; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; margin-bottom: 0.45rem; }
     .hero-main-headline h1 span { color: #38BDF8; }
     .hero-main-headline p { font-size: clamp(0.88rem, 1.05vw, 0.96rem); color: rgba(255, 255, 255, 0.86); line-height: 1.5; margin: 0; }
     .hero-actions { flex-shrink: 0; }
-
-    /* Carrusel: puntitos al centro y flechas discretas */
-    .hero-story-footer-bar { position: relative; z-index: 12; width: 100%; padding-block: 0 1.25rem; }
-    .hero-story-footer-inner { display: flex; justify-content: center; }
-    .story-thumbs-row, .story-arrows-group { display: contents; }
-    .hero-story-footer-inner { gap: 0; }
-    .story-thumbs-wrap { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.4rem; border-radius: 999px; background: rgba(0, 16, 36, 0.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-    .story-thumb-btn { order: 2; position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: width 0.3s ease, background-color 0.2s ease; }
-    .story-thumb-btn:hover { background: rgba(255, 255, 255, 0.7); }
-    .story-thumb-btn.active { width: 26px; background: #FFFFFF; }
-    .story-thumb-icon, .story-thumb-info { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    #storyPrevBtn { order: 1; margin-right: 0.1rem; }
-    #storyNextBtn { order: 3; margin-left: 0.1rem; }
-    .story-nav-btn { width: 28px; height: 28px; border-radius: 999px; border: 0; background: transparent; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
-    .story-nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
-    .story-nav-btn svg { width: 16px !important; height: 16px !important; }
-    .story-thumb-btn:focus-visible, .story-nav-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 3px; }
 
     .logo-ribbon-band { width: 100%; padding-block: 2.5rem; background: #FFFFFF; border-bottom: 1px solid var(--border-light); }
     .logo-ribbon-label { text-align: center; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.75rem; }
@@ -148,7 +131,8 @@
       .partner-impact-col .partner-detail-btn { width: auto; }
     }
     @media (max-width: 680px) {
-      .partners-hero-panoramic { height: 480px; }
+      .partners-hero-panoramic { min-height: 520px; height: auto; }
+      .hero-panoramic-overlay { background: linear-gradient(180deg, transparent 24%, rgba(0, 18, 40, .8) 52%, #001024 100%); }
       .partner-logos-strip { grid-template-columns: repeat(2, 1fr); }
       .modal-specs-grid { grid-template-columns: 1fr; }
       .partner-impact-col { flex-direction: column; align-items: stretch; }
@@ -160,20 +144,15 @@
   <load src="src/partials/header.html" />
 
   <main id="contenido">
-    <section class="partners-hero-panoramic" id="storyStageCard">
-      <div class="hero-story-backgrounds">
-        <div class="story-bg-layer active"><img src="imagenes/v6/socios-sesion-1280.webp" srcset="imagenes/v6/socios-sesion-640.webp 640w, imagenes/v6/socios-sesion-1280.webp 1280w, imagenes/v6/socios-sesion-2400.webp 2400w" sizes="100vw" alt="" width="1280" height="853"></div>
-        <div class="story-bg-layer bg-cloud"></div>
-        <div class="story-bg-layer"><img src="imagenes/nosotros-equipo.webp" alt="" onerror="this.style.display='none';"></div>
-        <div class="story-bg-layer bg-ai"></div>
-      </div>
+    <section class="partners-hero-panoramic" aria-labelledby="socios-titulo">
+      <img src="imagenes/v6/socios-sesion-1280.webp" srcset="imagenes/v6/socios-sesion-640.webp 640w, imagenes/v6/socios-sesion-1280.webp 1280w, imagenes/v6/socios-sesion-2400.webp 2400w" sizes="100vw" alt="" fetchpriority="high" width="1280" height="853">
 
       <div class="hero-panoramic-overlay"></div>
 
       <div class="hero-panoramic-body motum-container">
         <div class="hero-bottom-split">
           <div class="hero-main-headline">
-            <h1>Nos asociamos con los <span>líderes globales</span> del autotransporte</h1>
+            <h1 id="socios-titulo">Nos asociamos con los <span>líderes globales</span> del autotransporte</h1>
             <p>Conectividad OEM, telecomunicaciones, nube e inteligencia artificial integradas en un solo ecosistema.</p>
           </div>
           <div class="hero-actions">
@@ -182,34 +161,6 @@
               <i data-lucide="arrow-down" style="width:16px; height:16px;"></i>
             </a>
           </div>
-        </div>
-      </div>
-
-      <div class="hero-story-footer-bar">
-        <div class="motum-container hero-story-footer-inner"><div class="story-thumbs-wrap">
-          <div class="story-thumbs-row">
-            <button type="button" class="story-thumb-btn active" data-goto-story="0">
-              <span class="story-thumb-icon"><i data-lucide="truck" style="width:17px; height:17px;"></i></span>
-              <div class="story-thumb-info"><strong>DAIMLER</strong><span>EFL Cascadia®</span></div>
-            </button>
-            <button type="button" class="story-thumb-btn" data-goto-story="1">
-              <span class="story-thumb-icon"><i data-lucide="cloud" style="width:17px; height:17px;"></i></span>
-              <div class="story-thumb-info"><strong>Google Cloud</strong><span>99.99% Uptime</span></div>
-            </button>
-            <button type="button" class="story-thumb-btn" data-goto-story="2">
-              <span class="story-thumb-icon"><i data-lucide="shield-alert" style="width:17px; height:17px;"></i></span>
-              <div class="story-thumb-info"><strong>ANTP-SOS</strong><span>Alianza SSPC</span></div>
-            </button>
-            <button type="button" class="story-thumb-btn" data-goto-story="3">
-              <span class="story-thumb-icon"><i data-lucide="cpu" style="width:17px; height:17px;"></i></span>
-              <div class="story-thumb-info"><strong>IA &amp; Motor</strong><span>Cummins • Lytx</span></div>
-            </button>
-          </div>
-
-          <div class="story-arrows-group">
-            <button type="button" class="story-nav-btn" id="storyPrevBtn" aria-label="Anterior"><i data-lucide="chevron-left" style="width:15px; height:15px;"></i></button>
-            <button type="button" class="story-nav-btn" id="storyNextBtn" aria-label="Siguiente"><i data-lucide="chevron-right" style="width:15px; height:15px;"></i></button>
-          </div></div>
         </div>
       </div>
     </section>
@@ -600,44 +551,6 @@
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
   <script>
-    (function () {
-      const stage = document.getElementById('storyStageCard');
-      const bgLayers = Array.from(document.querySelectorAll('.story-bg-layer'));
-      const thumbs = Array.from(document.querySelectorAll('.story-thumb-btn'));
-      const prevBtn = document.getElementById('storyPrevBtn');
-      const nextBtn = document.getElementById('storyNextBtn');
-      if (!stage || bgLayers.length === 0) return;
-
-      let currentIdx = 0;
-      let autoTimer = null;
-
-      function activateStory(index) {
-        currentIdx = (index + bgLayers.length) % bgLayers.length;
-        bgLayers.forEach((layer, i) => layer.classList.toggle('active', i === currentIdx));
-        thumbs.forEach((thumb, i) => thumb.classList.toggle('active', i === currentIdx));
-      }
-
-      function startAutoCycle() {
-        stopAutoCycle();
-        autoTimer = setInterval(() => activateStory(currentIdx + 1), 5500);
-      }
-      function stopAutoCycle() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
-
-      if (prevBtn) prevBtn.addEventListener('click', () => { activateStory(currentIdx - 1); startAutoCycle(); });
-      if (nextBtn) nextBtn.addEventListener('click', () => { activateStory(currentIdx + 1); startAutoCycle(); });
-      thumbs.forEach((thumb) => {
-        thumb.addEventListener('click', () => {
-          activateStory(Number(thumb.getAttribute('data-goto-story')));
-          startAutoCycle();
-        });
-      });
-
-      stage.addEventListener('mouseenter', stopAutoCycle);
-      stage.addEventListener('mouseleave', startAutoCycle);
-      activateStory(0);
-      startAutoCycle();
-    })();
-
     (function () {
       const pills = document.querySelectorAll('.filter-pill');
       const bands = document.querySelectorAll('.panoramic-partner-band');
