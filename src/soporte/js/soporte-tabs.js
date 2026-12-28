@@ -1,5 +1,5 @@
 (() => {
-// Pestañas de las páginas de soporte (Customer Success y Centro de Inteligencia).
+// Pestañas de las páginas de soporte (Customer Experience y Centro de Inteligencia).
 // Sin JavaScript no hay pestañas y los bloques se leen uno tras otro.
 // data-cs-ir="id-de-pestaña" en un enlace abre esa pestaña y baja hasta ella.
 const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

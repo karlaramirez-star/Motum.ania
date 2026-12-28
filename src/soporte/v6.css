@@ -94,13 +94,25 @@ html.sin-js .motum-support-page .sp-nav__list { display: flex; }
 .motum-support-page--soluciones .csm-hero__tel { display: inline-flex; flex-direction: column; gap: 0.15rem; margin-top: 1.25rem; padding: 1rem 1.4rem; border-radius: 16px; background: #fff; color: var(--azul-motum); box-shadow: 0 12px 30px -14px rgba(8, 30, 67, 0.3); font-family: 'Poppins', sans-serif; font-weight: 500; }
 .motum-support-page--soluciones .csm-hero__tel::before { content: 'Línea directa, 24/7'; font: 600 0.78rem/1.2 'Inter', sans-serif; color: var(--pizarra-motum); }
 
-/* Customer Success · portada editorial: texto arriba, fotografía panorámica debajo */
-.motum-support-page--cs .csm-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3rem); min-height: 0; background: #fff; color: var(--tinta); padding-bottom: 0; }
-.motum-support-page--cs .csm-hero__text { max-width: 820px; }
-.motum-support-page--cs .csm-hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
-.motum-support-page--cs .csm-hero p { color: var(--pizarra-motum); max-width: 62ch; }
-.motum-support-page--cs .csm-hero p strong { color: var(--tinta); }
-.motum-support-page--cs .csm-hero::after { content: ''; display: block; aspect-ratio: 21 / 8; border-radius: var(--v6s-radio); background: var(--portada) 70% var(--encuadre, 40%) / cover no-repeat; }
+/* Customer Experience: el texto y la foto comparten un fondo continuo. */
+.motum-support-page--cs .csm-hero {
+  background: #071D3D;
+  padding-inline-start: min(var(--gutter-x), 12vw);
+  color: #fff;
+  align-items: center;
+  padding-block: clamp(3rem, 5vw, 6rem);
+}
+.motum-support-page--cs .csm-hero__text { max-width: min(38vw, 600px); }
+.motum-support-page--cs .csm-hero h1 { font-size: clamp(2.1rem, 3.6vw, 3.75rem); }
+.motum-support-page--cs .csm-hero p { color: #dae5f6; }
+.motum-support-page--cs .csm-hero p strong { color: #fff; }
+.motum-support-page--cs .csm-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 37%;
+  background: var(--portada) 76% 30% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 10%, rgba(0,0,0,.08) 15%, rgba(0,0,0,.5) 23%, #000 34%);
+}
 
 /* Centro de Inteligencia · entorno de monitoreo: fondo marino con retícula de mapa */
 .motum-support-page--cim .csm-hero { background:
@@ -138,7 +150,20 @@ html.sin-js .motum-support-page .sp-nav__list { display: flex; }
 @media (max-width: 860px) {
   .motum-support-page--soluciones .csm-hero { grid-template-columns: minmax(0, 1fr); padding-bottom: clamp(2.5rem, 6vw, 3.5rem); }
   .motum-support-page--soluciones .csm-hero::after { min-height: 0; aspect-ratio: 4 / 3; border-radius: 999px 999px var(--v6s-radio) var(--v6s-radio); }
-  .motum-support-page--cs .csm-hero::after { aspect-ratio: 4 / 3; }
+  .motum-support-page--cs .csm-hero {
+    display: block;
+    padding-bottom: 0;
+    min-height: 0;
+  }
+  .motum-support-page--cs .csm-hero__text { max-width: none; }
+  .motum-support-page--cs .csm-hero::after {
+    position: static;
+    display: block;
+    margin-inline: calc(-1 * var(--gutter-x));
+    aspect-ratio: 1542 / 900;
+    mask-image: linear-gradient(180deg, transparent, #000 24%), linear-gradient(90deg, transparent 9%, #000 26%);
+    mask-composite: intersect;
+  }
   .motum-support-page--cim .csm-hero, .motum-support-page--st .csm-hero { padding-bottom: calc(max(260px, 56vw) + 2rem); min-height: 0; }
   .motum-support-page--cim .csm-hero::after { inset: auto 0 0 0; width: 100%; height: max(260px, 56vw); -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%); mask-image: linear-gradient(180deg, transparent, #000 40%); opacity: 0.8; }
   .motum-support-page--st .csm-hero { background: linear-gradient(180deg, var(--marino) calc(100% - max(260px, 56vw)), rgba(8, 30, 67, 0.15) 100%), var(--portada) 60% bottom / auto max(260px, 56vw) no-repeat, var(--marino); }
@@ -147,24 +172,14 @@ html.sin-js .motum-support-page .sp-nav__list { display: flex; }
   .motum-support-page .cim6-recorrido__visor img, .motum-support-page .cim6-recorrido__pasos h3 { transition: none; }
 }
 
-/* ---------- Customer Success · fotografía grande del equipo ---------- */
+/* ---------- Customer Experience · fotografía grande del equipo ---------- */
 .motum-support-page .cs6-banda { margin: 0 auto clamp(3.5rem, 7vw, 6rem); width: min(100% - 2 * var(--gutter-x), 1320px); aspect-ratio: 21 / 8; border-radius: var(--v6s-radio); overflow: clip; background: var(--marino); }
 .motum-support-page .cs6-banda img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: scale(1.04); transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
 .motum-support-page .cs6-banda:not(.csm-oculto) img { transform: none; }
 @media (max-width: 760px) { .motum-support-page .cs6-banda { aspect-ratio: 4 / 3; } }
 @media (prefers-reduced-motion: reduce) { .motum-support-page .cs6-banda img { transform: none; transition: none; } }
 
-/* ---------- Entrega 1 · Customer Success ---------- */
-/* 4.1 La imagen bajo el titular sube con el desplazamiento junto al texto (variables calculadas en js/cs-entrega1.js).
-   El recorte deja libre la caja real de las líneas de texto, así que ninguna letra queda cubierta. */
-.motum-support-page--cs .csm-hero.cs-sube::after {
-  position: relative; z-index: 1;
-  transform: translate3d(0, calc(var(--cs-subida, 0px) * -1), 0);
-  margin-bottom: calc(var(--cs-max, 0px) * -1);
-  clip-path: polygon(var(--cs-hx, 0px) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cs-hy, 0px), var(--cs-hx, 0px) var(--cs-hy, 0px));
-  box-shadow: 0 30px 60px -30px rgba(8, 30, 67, 0.45);
-  will-change: transform;
-}
+/* ---------- Entrega 1 · Customer Experience ---------- */
 /* 4.2 Indicadores del recuadro azul: entrada escalonada, cifras de ancho fijo mientras cuentan y un brillo lento */
 .motum-support-page .cs-figures.cs-cuenta { position: relative; overflow: hidden; isolation: isolate; }
 .motum-support-page .cs-figures.cs-cuenta::before {
