@@ -39,6 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-nav-group]').forEach((group) => {
     const pages = group.getAttribute('data-nav-group').split(' ');
     group.classList.toggle('is-current', pages.includes(currentPage));
+    const link = group.querySelector('.nav-section');
+    if (link?.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
   });
 
   // Destino del enlace "Saltar al contenido"
@@ -82,9 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
     update();
   }
 
+  const timers = new WeakMap();
+  const cancelHover = (group) => clearTimeout(timers.get(group));
   const setGroup = (group, open) => {
     const trigger = group.querySelector('.nav-trigger');
     if (!trigger) return;
+    cancelHover(group);
     group.classList.toggle('open', open);
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
@@ -106,11 +111,19 @@ document.addEventListener('DOMContentLoaded', () => {
     syncScrim();
   };
 
-  // Mega menú: hover con retardo en escritorio, clic en todos los tamaños
+  // El título navega. La flecha controla el menú con ratón, teclado o toque.
   groups.forEach((group) => {
     const trigger = group.querySelector('.nav-trigger');
     if (!trigger) return;
-    let hoverTimer;
+    const link = group.querySelector('.nav-section');
+    const openFirst = (event) => {
+      if (event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      openGroup(group);
+      group.querySelector('.mega a')?.focus();
+    };
+    link?.addEventListener('keydown', openFirst);
+    trigger.addEventListener('keydown', openFirst);
 
     trigger.addEventListener('click', () => {
       const isOpen = group.classList.contains('open');
@@ -122,21 +135,32 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    group.addEventListener('mouseenter', () => {
-      if (!desktopMQ.matches) return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => openGroup(group), 90);
+    group.addEventListener('pointerenter', (event) => {
+      if (!desktopMQ.matches || event.pointerType !== 'mouse') return;
+      cancelHover(group);
+      timers.set(group, setTimeout(() => openGroup(group), 90));
     });
-    group.addEventListener('mouseleave', () => {
-      if (!desktopMQ.matches) return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => { setGroup(group, false); syncScrim(); }, 160);
+    group.addEventListener('pointerleave', (event) => {
+      if (!desktopMQ.matches || event.pointerType !== 'mouse') return;
+      cancelHover(group);
+      timers.set(group, setTimeout(() => {
+        if (group.querySelector('.mega')?.contains(document.activeElement)) return;
+        setGroup(group, false);
+        syncScrim();
+      }, 160));
+    });
+    group.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !group.contains(event.relatedTarget)) {
+        setGroup(group, false);
+        syncScrim();
+      }
     });
   });
 
   // Cerrar con Escape o clic fuera
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    groups.forEach(cancelHover);
     const openOne = groups.find((g) => g.classList.contains('open'));
     if (openOne) {
       setGroup(openOne, false);

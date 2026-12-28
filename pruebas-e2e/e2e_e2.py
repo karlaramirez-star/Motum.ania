@@ -616,7 +616,7 @@ async def institucional_v5(b):
     # Menú
     await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1200)
     m = await pg.evaluate("""(() => { const H = document.querySelector('#global-header');
-      const nivel = [...H.querySelectorAll('#main-menu .nav-list > li')].map(li => (li.querySelector(':scope > .nav-trigger, :scope > a')?.textContent || '').replace(/\\s+/g,' ').trim()).filter(Boolean);
+      const nivel = [...H.querySelectorAll('#main-menu .nav-list > li')].map(li => (li.querySelector(':scope > a')?.textContent || '').replace(/\\s+/g,' ').trim()).filter(Boolean);
       const emp = [...document.querySelectorAll('#mega-empresa a')].map(a => a.getAttribute('href'));
       const sop = [...document.querySelectorAll('#mega-soporte a')].map(a => a.getAttribute('href'));
       return { nivel, emp, sop, acciones: [...H.querySelectorAll('a, button')].filter(e => e.offsetParent).map(e => e.textContent.trim()).filter(t => /Iniciar sesión|Cotizar/.test(t)), carrito: !!H.querySelector('[data-cart-count]') } })()""")
@@ -631,6 +631,18 @@ async def institucional_v5(b):
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
     cerrado = await pg.evaluate("document.querySelector('[aria-controls=\"mega-soporte\"]').getAttribute('aria-expanded')")
     ok('Submenú Soporte operable con teclado (Enter abre, Escape cierra)', abierto == ['true', 'visible'] and cerrado == 'false', [abierto, cerrado])
+    for slug in ('soluciones', 'productos', 'industrias', 'nosotros', 'soporte'):
+        destino = f'explorar-{slug}.html'
+        grupo = pg.locator(f'#global-header [data-nav-group~="{destino}"]')
+        titulo = grupo.locator('.nav-section')
+        await titulo.hover()
+        await grupo.locator('.mega a').first.wait_for(state='visible')
+        rutas = "(links) => links.map(a => a.getAttribute('href'))"
+        menu = await grupo.locator('.mega a').evaluate_all(rutas)
+        await titulo.click()
+        await pg.wait_for_url(f'**/{destino}')
+        tarjetas = await pg.locator('.explorar__opciones a').evaluate_all(rutas)
+        ok(f'Índice de {slug} con los mismos enlaces del menú', bool(menu) and menu == tarjetas, [menu, tarjetas])
     await ctx.close()
     ctx = await contexto(b, 390, 844)
     await ctx.add_init_script("sessionStorage.setItem('motum-bienvenida-vista','1')")
@@ -1114,7 +1126,7 @@ async def industrias_menu_v8(b):
         sin_chat = await pg.evaluate("!document.querySelector('[data-ania-industria]')")
         await disparador.click(); await pg.wait_for_timeout(500)
         d = await pg.evaluate("""(() => { const m = document.querySelector('#mega-industrias'); const r = m.getBoundingClientRect();
-          return { texto: document.querySelector('[aria-controls="mega-industrias"]').textContent.trim(), abierto: document.querySelector('[aria-controls="mega-industrias"]').getAttribute('aria-expanded'),
+          return { texto: document.querySelector('.nav-section[href="explorar-industrias.html"]').textContent.trim(), abierto: document.querySelector('[aria-controls="mega-industrias"]').getAttribute('aria-expanded'),
             enlaces: [...m.querySelectorAll('a')].map(a => [a.querySelector('strong')?.textContent || a.textContent.trim(), a.getAttribute('href')]),
             iconos: m.querySelectorAll('.mega-link .mega-icon svg').length,
             caja: [...m.querySelectorAll('[data-welcome-open] > *')].map(e => e.textContent.trim()),
