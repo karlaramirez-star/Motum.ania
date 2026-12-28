@@ -755,7 +755,7 @@ async def inicio_v6(b):
       h2: document.querySelectorAll('main h2').length }))()""")
     ok('Inicio: recorrido de capítulos conservado (identidad, conectividad, patrimonial, paro de motor, seguridad vial, eficiencia, ecosistema)', d['caps'] == ['inicio', 'conectividad', 'seguridad-patrimonial', 'paro-de-motor', 'seguridad-vial', 'eficiencia', 'ecosistema'], d['caps'])
     ok('Inicio: se retiraron los bloques que repetían Industrias, Nosotros e Innovación; tres recomendaciones visibles', d['retirados'] == 0 and d['rieles'] == 3, [d['retirados'], d['rieles']])
-    ok('Inicio: aliados con logotipo oficial (archivos de imagenes.zip); el respaldo de la portada es un fotograma del video institucional (Entrega 1)', len(d['logos']) == 6 and 'entrega-1/portada-video' in d['poster'], [d['logos'], d['poster']])
+    ok('Inicio: cuatro aliados en el orden de Trabajamos con; el respaldo de la portada es un fotograma del video institucional (Entrega 1)', d['logos'] == ["Daimler Truck","ANTP","CANACAR","ANPACT"] and 'entrega-1/portada-video' in d['poster'], [d['logos'], d['poster']])
     ok('Sin errores de JavaScript (Inicio V6)', not errs, errs)
     await ctx.close()
 
@@ -1049,8 +1049,12 @@ async def daimler_v7(b):
     await ctx.add_init_script(SOLO_PERFIL)
     pg = await ctx.new_page(); errs = vigilar(pg)
     await pg.goto(f'{BASE}/index.html', referer=f'{BASE}/soluciones.html'); await pg.wait_for_timeout(1500)
-    i = await pg.evaluate("(async () => { const im = [...document.querySelectorAll('.h-logos img')].find(x => x.alt === 'DAIMLER'); if (!im) return null; im.loading = 'eager'; try { await im.decode() } catch {} return [im.getAttribute('src'), im.complete && im.naturalWidth > 0] })()")
-    ok('V7 · Inicio: DAIMLER con su logotipo oficial (logo-daimler-truck.png) en Socios y aliados', i and i[0].endswith('logo-daimler-truck.png') and i[1], i)
+    logos = await pg.evaluate("""async () => Promise.all([...document.querySelectorAll('.h-logos img')].map(async im => {
+      im.loading = 'eager';
+      await im.decode();
+      return [im.alt, im.getAttribute('src').split('/').pop(), im.naturalWidth > 0];
+    }))""")
+    ok('Inicio: los cuatro logos de Trabajamos con cargan en orden', logos == [["Daimler Truck","daimler-truck.webp",True],["ANTP","antp.webp",True],["CANACAR","canacar.webp",True],["ANPACT","anpact.webp",True]], logos)
     await pg.locator('.h-logos').scroll_into_view_if_needed(); await pg.wait_for_timeout(400)
     await pg.locator('.h-logos').screenshot(path=OUT + 'v7_daimler_inicio.jpg', type='jpeg', quality=82)
     await pg.goto(f'{BASE}/socios.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
