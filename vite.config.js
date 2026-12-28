@@ -58,6 +58,11 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
+        explorarSoluciones: resolve(__dirname, 'explorar-soluciones.html'),
+        explorarProductos: resolve(__dirname, 'explorar-productos.html'),
+        explorarIndustrias: resolve(__dirname, 'explorar-industrias.html'),
+        explorarNosotros: resolve(__dirname, 'explorar-nosotros.html'),
+        explorarSoporte: resolve(__dirname, 'explorar-soporte.html'),
         main: resolve(__dirname, 'index.html'),
         nosotros: resolve(__dirname, 'nosotros.html'),
         socios: resolve(__dirname, 'socios.html'),
