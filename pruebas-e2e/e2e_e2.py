@@ -1,7 +1,7 @@
 """Pruebas de aceptación · Entrega 1 (Playwright + Chrome; WebGL por software). Uso: python3 e2e_e1.py
 Conserva la regresión V5–V9 (ajustada solo donde la Entrega 1 retiró elementos a pedido) y suma la Entrega 1: portada solo con
 el video institucional, tractocamión blanco como único vehículo, indicador de voz oculto con la voz desactivada, formulario de
-Industrias, medios nuevos de Soluciones, Customer Success, Centro de Inteligencia y Servicio Técnico, e integridad de ANIA frente
+Industrias, medios nuevos de Soluciones, Customer Experience, Centro de Inteligencia y Servicio Técnico, e integridad de ANIA frente
 a main. Requiere `npx vite preview --port 4173` (y, opcional, main en 4174). SOLO=fn1,fn2 ejecuta solo esas funciones."""
 import asyncio, json, sys, hashlib, re, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -579,7 +579,7 @@ async def soporte_v5(b):
                 t = await pg.evaluate("[[...document.querySelectorAll('[data-cs-tabs] [role=tab]')].map(t => t.getAttribute('aria-selected')), [...document.querySelectorAll('[role=tabpanel]')].map(p => p.hidden)]")
                 await tabs.nth(1).focus(); await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(200)
                 k = await pg.evaluate("document.activeElement.getAttribute('aria-selected')")
-                ok(f'[{w}] Customer Success: pestañas con clic y flechas del teclado (soporte-tabs.js)', t == [['false', 'true'], [True, False]] and k == 'true', [t, k])
+                ok(f'[{w}] Customer Experience: pestañas con clic y flechas del teclado (soporte-tabs.js)', t == [['false', 'true'], [True, False]] and k == 'true', [t, k])
             if w == 1440: await pg.screenshot(path=OUT + f'soporte_{n}_{w}.jpg', type='jpeg', quality=80)
             await pg.close()
         await ctx.close()
@@ -802,21 +802,21 @@ async def soporte_navegacion_v6(b):
             ok(f'[{w}] Soporte: barra de áreas completa, sin cortes ni scroll horizontal', not r['selector'] and r['corte'] <= 0 and all(r['enlaces']) and r['scrollX'] <= 0, r)
         ok(f'[{w}] Sin errores de JavaScript (navegación de soporte)', not errs, errs)
         await ctx.close()
-    # Entrada de soporte y fotografía de Customer Success
+    # Entrada de soporte y fotografía de Customer Experience
     ctx = await contexto(b)
     await ctx.add_init_script(SOLO_PERFIL)
     pg = await ctx.new_page(); errs = vigilar(pg)
     await pg.goto(f'{BASE}/soporte.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(900)
     await pg.evaluate("document.querySelector('.v6-areas').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1200)
     hub = await pg.evaluate("[...document.querySelectorAll('.v6-areas li')].map(li => [li.querySelector('a').getAttribute('href'), li.querySelector('.v6-areas__nombre').textContent.trim(), li.querySelector('img').naturalWidth > 0])")
-    ok('Soporte: entrada visual a las cuatro áreas con su nombre oficial, su fotografía y enlace', [x[0] for x in hub] == ['centro-de-soluciones.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html', 'customer-success.html'] and [x[1] for x in hub] == ['Centro de Soluciones', 'Centro de Inteligencia', 'Servicio Técnico', 'Customer Success'] and all(x[2] for x in hub), hub)
+    ok('Soporte: entrada visual a las cuatro áreas con su nombre oficial, su fotografía y enlace', [x[0] for x in hub] == ['centro-de-soluciones.html', 'centro-de-inteligencia.html', 'servicio-tecnico.html', 'customer-success.html'] and [x[1] for x in hub] == ['Centro de Soluciones', 'Centro de Inteligencia', 'Servicio Técnico', 'Customer Experience'] and all(x[2] for x in hub), hub)
     await pg.focus('.v6-areas li:nth-child(3) a'); await pg.wait_for_timeout(300)
     ok('Soporte: el acordeón de áreas responde al teclado', await pg.evaluate("document.querySelectorAll('.v6-areas li')[2].classList.contains('is-activo')"))
     await pg.goto(f'{BASE}/customer-success.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(800)
     await pg.evaluate("document.querySelector('.cs6-banda').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(1200)
     cs = await pg.evaluate("(() => { const f = document.querySelector('.cs6-banda'); const i = f.querySelector('img'); return [i.complete && i.naturalWidth > 0, !f.classList.contains('csm-oculto'), i.getAttribute('alt').length > 10, !!i.getAttribute('width')] })()")
-    ok('Customer Success: fotografía grande del equipo, revelada con csm.js, con texto alternativo y dimensiones', all(cs), cs)
-    ok('Sin errores de JavaScript (entrada de soporte y Customer Success)', not errs, errs)
+    ok('Customer Experience: fotografía grande del equipo, revelada con csm.js, con texto alternativo y dimensiones', all(cs), cs)
+    ok('Sin errores de JavaScript (entrada de soporte y Customer Experience)', not errs, errs)
     await ctx.close()
 
 
@@ -1818,30 +1818,30 @@ async def soluciones_e1(b):
 
 
 async def soporte_e1(b):
-    # 4.1 · Customer Success: la imagen sube y se sobrepone sin cubrir letras
+    # 4.1 · Customer Experience: portada con fondo continuo y foto a la derecha
     for w, h in ((1440, 900), (1024, 768), (390, 844)):
         ctx = await contexto(b, w, h)
         await ctx.add_init_script(SOLO_PERFIL)
         pg = await ctx.new_page(); errs = vigilar(pg)
         await pg.goto(f'{BASE}/customer-success.html', referer=f'{BASE}/index.html'); await pg.wait_for_timeout(1500)
-        medidas, choques = [], []
-        for y in (0, 150, 300, 450, 600):
-            await pg.evaluate(f"scrollTo(0, {y})"); await pg.wait_for_timeout(500)
-            r = await pg.evaluate("""(() => { const H = document.querySelector('.csm-hero'); const T = H.querySelector('.csm-hero__text'); const s = getComputedStyle(H);
-              const num = (k) => parseFloat(s.getPropertyValue(k)) || 0; const a = getComputedStyle(H, '::after');
-              const izq = H.getBoundingClientRect().left + parseFloat(s.paddingLeft); const arriba = T.getBoundingClientRect().bottom + parseFloat(s.rowGap) - num('--cs-subida');
-              const hx = num('--cs-hx'), hy = num('--cs-hy'); const lineas = [];
-              T.querySelectorAll('h1, p').forEach(e => { const g = document.createRange(); g.selectNodeContents(e); for (const q of g.getClientRects()) lineas.push([q.left, q.top, q.right, q.bottom]) });
-              // Zona visible de la imagen = rectángulo menos el recorte superior izquierdo (hx × hy)
-              const choca = lineas.filter(([l, t, r, b]) => { const dentro = r > izq && l < izq + parseFloat(a.width) && b > arriba && t < arriba + parseFloat(a.height); const enHueco = r <= izq + hx && b <= arriba + hy; return dentro && !enHueco });
-              return [num('--cs-subida'), num('--cs-max'), choca.length] })()""")
-            medidas.append(r[0]); choques.append(r[2])
-        ok(f'[{w}] Entrega 1 · Customer Success: la imagen bajo el titular sube con el desplazamiento y nunca cubre una letra', medidas[-1] > medidas[0] - 1 and max(medidas) > 0 and not any(choques), [medidas, choques])
-        if w == 1440:
-            ok('[1440] Entrega 1 · En escritorio la imagen se sobrepone al bloque de texto (sube más que el hueco entre ambos)', max(medidas) > 100, medidas)
-            await pg.evaluate("scrollTo(0, 260)"); await pg.wait_for_timeout(600)
-            await pg.screenshot(path=OUT + 'e1_customer_success_imagen_1440.jpg', type='jpeg', quality=82)
-        ok(f'Sin errores de JavaScript (Customer Success {w})', not errs, errs)
+        portada = await pg.evaluate("""() => {
+          const hero = document.querySelector('.csm-hero--cs');
+          const foto = getComputedStyle(hero, '::after');
+          const texto = hero.querySelector('.csm-hero__text').getBoundingClientRect();
+          return getComputedStyle(hero).backgroundColor === 'rgb(7, 29, 61)' &&
+            foto.backgroundImage.includes('cs-portada.webp') && foto.maskImage.includes('linear-gradient') &&
+            (innerWidth <= 860 ? foto.position === 'static' : texto.right <= innerWidth * 0.5);
+        }""")
+        ok(f'[{w}] Customer Experience: fondo marino, fotografía y degradado', portada)
+        ok(f'Sin errores de JavaScript (Customer Experience {w})', not errs, errs)
+        await pg.goto(f'{BASE}/innovacion.html', referer=f'{BASE}/index.html')
+        video = await pg.locator('.v6-ov-video').evaluate("""async v => {
+          v.muted = true;
+          await v.play();
+          v.pause();
+          return [v.controls, v.videoWidth, v.duration > 54];
+        }""")
+        ok(f'[{w}] Orizaba Valley: video reproducible con controles', video == [True, 1280 if w < 900 else 1920, True], video)
         await ctx.close()
     # 4.2 · contadores con los valores exactos y 4.3 · Motum Academy
     ctx = await contexto(b)
