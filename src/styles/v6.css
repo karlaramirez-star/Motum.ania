@@ -89,7 +89,6 @@
   [data-v6-parallax] > img { transform: none; will-change: auto; }
   .v6-movimiento [data-v6-revelar], .v6-movimiento [data-v6-subir] { clip-path: none; opacity: 1; transform: none; transition: none; }
 }
-.v6-ov-video { display: block; width: min(100%, 1440px); height: auto; aspect-ratio: 16 / 9; margin-inline: auto; background: #071D3D; }
 
 /* ---------- Acordeón de áreas (entrada a Soporte) ---------- */
 .v6-areas { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; height: clamp(380px, 40vw, 480px); }

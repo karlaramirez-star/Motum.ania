@@ -1835,13 +1835,14 @@ async def soporte_e1(b):
         ok(f'[{w}] Customer Experience: fondo marino, fotografía y degradado', portada)
         ok(f'Sin errores de JavaScript (Customer Experience {w})', not errs, errs)
         await pg.goto(f'{BASE}/innovacion.html', referer=f'{BASE}/index.html')
-        video = await pg.locator('.v6-ov-video').evaluate("""async v => {
-          v.muted = true;
-          await v.play();
-          v.pause();
-          return [v.controls, v.videoWidth, v.duration > 54];
+        await pg.wait_for_function("document.querySelector('.v4-ov__video')?.currentTime > 0")
+        video = await pg.locator('.v4-ov__portada video').evaluate("""v => {
+          const hero = v.parentElement;
+          return [v.autoplay && v.muted && v.loop && v.playsInline && !v.controls && !v.paused,
+                  v.videoWidth, v.duration > 54, v.offsetWidth === hero.clientWidth &&
+                  v.offsetHeight === hero.clientHeight && !hero.querySelector('.v4-ov__curvas')];
         }""")
-        ok(f'[{w}] Orizaba Valley: video reproducible con controles', video == [True, 1280 if w < 900 else 1920, True], video)
+        ok(f'[{w}] Orizaba Valley: fondo automático, silenciado y en bucle', video == [True, 1280 if w < 900 else 1920, True, True], video)
         await ctx.close()
     # 4.2 · contadores con los valores exactos y 4.3 · Motum Academy
     ctx = await contexto(b)
