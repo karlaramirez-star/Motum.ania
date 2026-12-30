@@ -18,6 +18,61 @@ import * as THREE from 'three';
 
 export const URL_TRACTO_CONECTIVIDAD = `${import.meta.env.BASE_URL}modelos/tracto-conectividad.glb`;
 
+// La cuantización del GLB centra cada grupo en su caja completa, incluidas las
+// piezas metálicas. Ajustar el pivote al neumático sin desplazar ninguna pieza.
+function centrarEje(eje) {
+  const goma = eje.children.find((m) => m.material?.name === 'Tire Plastic');
+  if (!goma) return;
+  goma.geometry.computeBoundingBox();
+  const centro = goma.geometry.boundingBox.getCenter(new THREE.Vector3());
+  goma.updateMatrix();
+  centro.applyMatrix4(goma.matrix);
+  centro.z = 0;
+  eje.children.forEach((pieza) => pieza.position.sub(centro));
+  eje.position.add(centro.multiply(eje.scale).applyQuaternion(eje.quaternion));
+}
+
+// En el GLB de Home, las cuatro tapas bajo el frente de la caja forman una
+// sola malla fija. Separarlas una vez para que hereden el giro de cada eje.
+function montarTapas(raiz) {
+  const tapas = raiz.getObjectByName('Base_03')?.children.find((m) => m.material?.name === 'Base_02');
+  const ejes = [2, 3].map((n) => raiz.getObjectByName(`rueda_eje_${n}`));
+  if (!tapas?.geometry.index || ejes.some((e) => !e)) return;
+
+  raiz.updateMatrixWorld(true);
+  const { index, attributes } = tapas.geometry;
+  const partes = ejes.map((eje) => ({
+    eje, centro: eje.getWorldPosition(new THREE.Vector3()), posiciones: [], normales: [],
+  }));
+  const p = new THREE.Vector3();
+  const normal = new THREE.Vector3();
+  for (let i = 0; i < index.count; i += 3) {
+    p.fromBufferAttribute(attributes.position, index.getX(i)).applyMatrix4(tapas.matrixWorld);
+    const parte = partes.find(({ centro, eje }) =>
+      Math.hypot(p.x - centro.x, p.y - centro.y) < eje.userData.radio);
+    if (!parte) return; // Conservar la malla original si cambia el modelo.
+    for (let j = i; j < i + 3; j++) {
+      const k = index.getX(j);
+      p.fromBufferAttribute(attributes.position, k);
+      normal.fromBufferAttribute(attributes.normal, k);
+      parte.posiciones.push(p.x, p.y, p.z);
+      parte.normales.push(normal.x, normal.y, normal.z);
+    }
+  }
+  if (partes.some((parte) => !parte.posiciones.length)) return;
+  for (const { eje, posiciones, normales } of partes) {
+    const geometria = new THREE.BufferGeometry();
+    geometria.setAttribute('position', new THREE.Float32BufferAttribute(posiciones, 3));
+    geometria.setAttribute('normal', new THREE.Float32BufferAttribute(normales, 3));
+    const pieza = new THREE.Mesh(geometria, tapas.material);
+    pieza.name = `tapas_${eje.name}`;
+    pieza.applyMatrix4(tapas.matrixWorld);
+    eje.attach(pieza);
+  }
+  tapas.removeFromParent();
+  tapas.geometry.dispose();
+}
+
 export function crearTractoConectividad({ url = URL_TRACTO_CONECTIVIDAD, frente = 0 } = {}) {
   const grupo = new THREE.Group();
   grupo.name = 'tracto-conectividad';
@@ -31,11 +86,13 @@ export function crearTractoConectividad({ url = URL_TRACTO_CONECTIVIDAD, frente 
   let medidas = null; // largo, alto, ancho, escala y triángulos (extras del GLB)
 
   function preparar(raiz) {
+    montarTapas(raiz);
     raiz.traverse((o) => {
       if (o.name.startsWith('ancla_')) anclas[o.name.slice(6)] = o;
       // Un nodo por eje (sus mallas hijas pueden repetir el nombre): solo se gira el nodo del eje
       if (/^rueda_eje_\d+$/.test(o.name) && !/^rueda_eje_/.test(o.parent?.name || '')) {
         o.userData.radio = o.userData.radio || 0.57;
+        if (o.name !== 'rueda_eje_1') centrarEje(o);
         ruedas.push(o);
       }
       if (!o.isMesh) return;
