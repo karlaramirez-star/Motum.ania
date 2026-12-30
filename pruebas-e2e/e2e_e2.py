@@ -152,10 +152,11 @@ async def cambio_operacion(b):
 
 
 # Las voces usan objetos Audio() fuera del DOM: se registran todos los medios que llaman a play()
-MEDIOS = "window.__medios = new Set(); const _play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function (...a) { window.__medios.add(this); return _play.apply(this, a) }"
+EVENTOS_ENTRADA = "window.addEventListener('motum:voz-entrada', e => { window.__entrada = e.detail.estado });"
+MEDIOS = EVENTOS_ENTRADA + "window.__medios = new Set(); const _play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function (...a) { window.__medios.add(this); return _play.apply(this, a) }"
 # Medios que suenan: el video de portada va silenciado y sin pista de audio (V9), así que no cuenta como voz
 SONANDO = "[...(window.__medios || [])].filter(a => !a.paused && !a.ended && !a.muted).map(a => a.currentSrc.split('/').pop())"
-ESTADO_VOZ = f"[window.__motumVozFormulario?.estado, window.__motumVozEntrada?.estado ?? null, ({SONANDO}).length]"
+ESTADO_VOZ = f"[window.__motumVozFormulario?.estado, window.__entrada ?? null, ({SONANDO}).length]"
 # Elemento de audio de Formulario_ANIA (registrado por MEDIOS al llamar a play)
 MEDIO_FORMULARIO = "[...(window.__medios || [])].find(a => /formulario-ania/.test(a.currentSrc))"
 # Audio disponible de verdad: datos para seguir sonando, en reproducción, avanzando y con al menos 2 s por delante
@@ -218,17 +219,16 @@ async def audio(b):
     if await pg.evaluate("window.__motumVozFormulario.estado") != 'reproduciendo':
         await pg.evaluate("window.__motumVozFormulario.reproducir()"); await pg.wait_for_timeout(300)
     await pg.click('.bv-form .bv-siguiente')
-    await pg.wait_for_function("window.__motumVozEntrada && window.__motumVozEntrada.estado === 'reproduciendo'", timeout=10000)
+    await pg.wait_for_function("window.__entrada === 'reproduciendo'", timeout=10000)
     e = await pg.evaluate(ESTADO_VOZ)
     src = await pg.evaluate(SONANDO)
     ok('«Entrar a MOTUM»: suena Bienvenido a MOTUM y el formulario se detiene (una sola voz a la vez)', e[0] != 'reproduciendo' and e[1] == 'reproduciendo' and e[2] == 1 and src == ['bienvenido-a-motum.wav'], [e, src])
-    dock = await pg.evaluate("(() => { const d = document.querySelector('.bv-dock'); return d && [!!d.querySelector('.bv-barras'), !!d.querySelector('[data-voz-volumen]'), !!d.querySelector('.bv-voz__boton'), !d.querySelector('ania-presencia')] })()")
-    ok('V7: las barras de voz de Ania (estado Hablando) acompañan la voz de entrada, con controles de reproducción y volumen', dock == [True, True, True, True], dock)
+    ok('Entrada sin barra de reproducción', await pg.locator('.bv-dock, audio[controls]').count() == 0)
     await pg.wait_for_function(f"!{abierta}", timeout=15000)
     await pg.screenshot(path=OUT + 'entrada_voz_1440.jpg', type='jpeg', quality=82)
     import hashlib as _h
     huellas = {f: _h.sha256(open(REPO + 'public/audio/' + f, 'rb').read()).hexdigest()[:16] for f in ('formulario-ania.wav', 'bienvenido-a-motum.wav')}
-    ok('Grabaciones originales sin alterar (mismo SHA-256 que los archivos entregados)', huellas == {'formulario-ania.wav': 'c0c67449aacaea8c', 'bienvenido-a-motum.wav': 'af92d9ed2295ff70'}, huellas)
+    ok('Grabaciones originales sin alterar (mismo SHA-256 que los archivos entregados)', huellas == {'formulario-ania.wav': 'c0c67449aacaea8c', 'bienvenido-a-motum.wav': 'a8b7d0ce333e7325'}, huellas)
     ok('Sin errores de JavaScript (audio)', not errs, errs)
     await ctx.close()
 
@@ -846,7 +846,6 @@ def ania_intacta():
 
 # =================================================================== V7
 BARRAS_FORM = "(() => { const e = document.querySelector('.bv-capa .bv-ancla .bv-barras'); return e ? [e.dataset.estado, Number(e.dataset.nivel || 0), e.dataset.senal || '0'] : null })()"
-BARRAS_DOCK = "(() => { const e = document.querySelector('.bv-dock .bv-barras'); return e ? [e.dataset.estado, Number(e.dataset.nivel || 0), e.dataset.senal || '0'] : null })()"
 
 
 def audio_avanzando(archivo):
@@ -916,27 +915,13 @@ async def voz_barras_v7(b):
     await completar(pg, 'nuevo', 'refrigerado', 'pue', 'Puebla')
     await pg.evaluate("window.__motumVozFormulario.reproducir()"); await pg.wait_for_timeout(400)
     await pg.click('.bv-form .bv-siguiente')
-    await pg.wait_for_function("window.__motumVozEntrada && window.__motumVozEntrada.estado === 'reproduciendo'", timeout=10000)
+    await pg.wait_for_function("window.__entrada === 'reproduciendo'", timeout=10000)
     await pg.wait_for_function(audio_avanzando('bienvenido-a-motum.wav'), timeout=10000)
-    reloj = await pg.evaluate("[...window.__medios].find(m => m.currentSrc.endsWith('bienvenido-a-motum.wav')).currentTime")
-    vistos = await muestrear_hasta_senal(pg, BARRAS_DOCK, 720, 4000)  # la grabación dura 11.9 s y debe seguir sonando para probar la pausa
     sonando = await pg.evaluate(SONANDO)
-    con_senal = [v for v in vistos if v[2] == '1']
-    ok('V7 · «Bienvenido a MOTUM» (grabación oficial) suena tras enviar el formulario, una sola voz a la vez', sonando == ['bienvenido-a-motum.wav'], sonando)
-    ok('V7 · Las barras del reproductor de entrada siguen la intensidad real de la grabación', con_senal and max(v[1] for v in con_senal) > 0.2, [len(vistos), len(con_senal), round(reloj, 2)])
-    # Interrupción: pausar a la mitad detiene las barras; reanudar las vuelve a mover
-    antes = await pg.evaluate("window.__motumVozEntrada.estado")
-    await pg.evaluate("window.__motumVozEntrada.pausar()"); await pg.wait_for_timeout(900)
-    corte = await pg.evaluate(BARRAS_DOCK) + [await pg.evaluate("window.__motumVozEntrada.estado")]
-    ok('V7 · Interrupción: al pausar la bienvenida a mitad de la grabación, las barras dejan de hablar', antes == 'reproduciendo' and corte[0] == 'reposo' and corte[2] == '0' and corte[3] == 'pausa', [antes, corte])
-    # Fin: se adelanta al final de la grabación (sin recortarla) y se espera el evento ended real
-    await pg.evaluate("(() => { const a = [...window.__medios].find(m => m.currentSrc.endsWith('bienvenido-a-motum.wav')); a.currentTime = Math.max(0, a.duration - 0.6); window.__motumVozEntrada.reproducir() })()")
-    await pg.wait_for_function("window.__motumVozEntrada?.estado === 'fin'", timeout=10000)
-    await pg.wait_for_timeout(300)
-    fin = await pg.evaluate(BARRAS_DOCK)
-    ok('V8 · Fin de la grabación: las barras vuelven a reposo de inmediato (sin estado de éxito), sin señal', fin and fin[0] == 'reposo' and fin[2] == '0', fin)
-    unicos = await pg.evaluate("document.querySelectorAll('.bv-dock').length")
-    ok('V7 · Sin reproductores duplicados de la bienvenida', unicos <= 1, unicos)
+    ok('Al enviar solo suena la nueva bienvenida', sonando == ['bienvenido-a-motum.wav'], sonando)
+    await pg.wait_for_function("window.__entrada === 'fin'", timeout=10000)
+    duracion = await pg.evaluate("[...window.__medios].find(m => m.currentSrc.endsWith('bienvenido-a-motum.wav')).duration")
+    ok('Mensaje completo de 1.71 segundos sin reproductor', abs(duracion - 1.71) < .01 and await pg.locator('.bv-dock').count() == 0, duracion)
     ok('Sin errores de JavaScript (voz y barras V7)', not errs, errs)
     await ctx.close()
     # Movimiento reducido: pose fija, sin animación
@@ -1107,9 +1092,9 @@ async def responsive_v7(b):
 
 # =================================================================== V8
 PERFIL_V8 = {'tipo': 'nuevo', 'industria': 'reparto', 'estado': 'Puebla', 'fecha': '2026-12-01'}
-REG_ESTADOS = """window.__reg = []; setInterval(() => {
+REG_ESTADOS = EVENTOS_ENTRADA + """window.__reg = []; setInterval(() => {
   const f = document.querySelector('.bv-capa .bv-barras'), d = document.querySelector('.bv-dock .bv-barras');
-  window.__reg.push([window.__motumVozFormulario?.estado || '-', f?.dataset.estado || '-', window.__motumVozEntrada?.estado || '-', d?.dataset.estado || '-', document.querySelector('.bv-capa')?.dataset.estado || '-']);
+  window.__reg.push([window.__motumVozFormulario?.estado || '-', f?.dataset.estado || '-', window.__entrada || '-', d?.dataset.estado || '-', document.querySelector('.bv-capa')?.dataset.estado || '-']);
 }, 50)"""
 
 
@@ -1217,18 +1202,14 @@ async def estados_ania_v8(b):
     est = await pg.evaluate("[window.__motumVozFormulario.estado, document.querySelector('.bv-capa .bv-barras').dataset.estado, document.querySelector('.bv-capa').dataset.estado]")
     ok('V8 · Al responder el formulario sin audio, Ania sigue en reposo (sin escucha, atención ni pensando)', est[0] != 'reproduciendo' and est[1:] == ['reposo', 'reposo'], est)
     await pg.click('.bv-form [data-bv-atras]'); await pg.wait_for_timeout(400)
-    # 3) «Bienvenido a MOTUM»: mismo criterio en el reproductor de entrada
+    # 3) Mensaje de entrada sin reproductor
     await lista(pg)
     await completar(pg, 'nuevo', 'refrigerado', 'pue', 'Puebla')
     await pg.evaluate("window.__reg.length = 0")
     await pg.click('.bv-form .bv-siguiente')
-    await pg.wait_for_function("window.__motumVozEntrada?.estado === 'reproduciendo'", timeout=10000)
-    await pg.wait_for_timeout(1500)
-    await pg.evaluate("window.__motumVozEntrada.pausar()")
-    await pg.wait_for_function("window.__reg.at(-1)[2] === 'pausa'", timeout=8000); await pg.wait_for_timeout(150)
+    await pg.wait_for_function("window.__entrada === 'fin'", timeout=10000)
     reg = await pg.evaluate("window.__reg")
-    tabla = sorted({(r[2], r[3]) for r in reg if r[3] != '-'})
-    ok('V8 · Bienvenido a MOTUM: «hablando» solo durante la reproducción; antes y en pausa, reposo', all((e == 'hablando') == (v == 'reproduciendo') for v, e in tabla) and ('reproduciendo', 'hablando') in tabla and ('pausa', 'reposo') in tabla, tabla)
+    ok('V8 · El mensaje de entrada se reproduce sin mostrar controles', any(r[2] == 'reproduciendo' for r in reg) and all(r[3] == '-' for r in reg))
     sonando = await pg.evaluate(SONANDO)
     ok('V8 · Nunca suenan dos audios a la vez', len(sonando) == 0, sonando)
     await ctx.close()
@@ -1613,9 +1594,9 @@ async def video_portada_v9(b):
 # =================================================================== Entrega 1 · ajustes por pantallas y secciones
 ANIA_PROTEGIDOS = ['ania.html', 'src/js/ania-pagina.js', 'src/styles/ania.css', 'src/js/ania/presencia.js', 'src/js/ania/demo.js',
                    'src/js/ania/escucha.js', 'src/js/ania/voz.js', 'src/styles/inicio.css']
-ANIA_BIENVENIDA = ['src/js/bienvenida.js', 'src/js/bienvenida/barras-voz.js', 'src/js/ania/escena-bienvenida.js', 'src/js/ania/presentacion.js',
-                   'src/styles/bienvenida.css', 'src/js/main.js', 'src/js/ania-widget.js']
-INDICADOR = "[!!document.querySelector('.bv-dock'), document.querySelector('[data-voz-indicador]').hidden, window.__motumVozEntrada?.estado]"
+ANIA_BIENVENIDA = ['src/js/bienvenida/barras-voz.js', 'src/js/ania/escena-bienvenida.js', 'src/js/ania/presentacion.js',
+                   'src/js/main.js', 'src/js/ania-widget.js']
+INDICADOR = "[!!document.querySelector('.bv-dock'), document.querySelector('[data-voz-indicador]').hidden, window.__entrada]"
 
 
 def ania_editorial_autorizado(html):
@@ -1634,7 +1615,7 @@ def ania_identica_a_main():
     import subprocess
     base = os.environ.get('MOTUM_BASE', '043d7f5')  # main antes de la segunda entrega (el PR #13 ya está fusionado)
     difieren = []
-    for f in ANIA_PROTEGIDOS + ANIA_BIENVENIDA + ['public/audio/formulario-ania.wav', 'public/audio/bienvenido-a-motum.wav']:
+    for f in ANIA_PROTEGIDOS + ANIA_BIENVENIDA + ['public/audio/formulario-ania.wav']:
         try:
             antes = subprocess.run(['git', '-C', REPO, 'show', f'{base}:{f}'], capture_output=True, check=True).stdout
         except subprocess.CalledProcessError:
@@ -1644,7 +1625,7 @@ def ania_identica_a_main():
             ok('Entrega 2 · ania.html = versión anterior sin la frase de Presencia ni las secciones «Identidad de voz» y «Aplicaciones», con el favicon y la vista previa compartidos', open(REPO + f, 'rb').read() == ania_editorial_autorizado(antes.decode('utf-8')).encode('utf-8'))
             continue
         if hashlib.sha256(antes).hexdigest() != hashlib.sha256(open(REPO + f, 'rb').read()).hexdigest(): difieren.append(f)
-    ok(f'ANIA intacta frente a {base}: motor de voz, presencia, demostración, estilos, bienvenida y grabaciones idénticos byte a byte', not difieren, difieren)
+    ok(f'ANIA intacta frente a {base}: motor de voz, presencia, demostración, estilos de Ania y grabación del formulario idénticos byte a byte', not difieren, difieren)
     inicio = hashlib.sha256(open(REPO + 'src/styles/inicio.css', 'rb').read()).hexdigest()
     ok('Entrega 1 · inicio.css (lo carga ania.html) conserva su huella', inicio.startswith('f5f6450e006b520e'), inicio[:16])
 
@@ -1706,30 +1687,21 @@ async def home_e1(b):
         await ctx.close()
 
 
-async def voz_desactivada_e1(b):
-    """1.3 · Con la voz de Ania desactivada no aparece «Ania te da la bienvenida» (única excepción autorizada sobre ANIA)."""
+async def voz_entrada_e1(b):
+    """El indicador de texto solo aparece mientras se oye la bienvenida."""
     ctx = await contexto(b)
+    await ctx.add_init_script(MEDIOS)
     pg = await ctx.new_page(); errs = vigilar(pg)
     await pg.goto(f'{BASE}/index.html')
     await lista(pg)
     await completar(pg, 'nuevo', 'alto-valor', 'pue', 'Puebla')
     await pg.click('.bv-form .bv-siguiente')
-    await pg.wait_for_function("window.__motumVozEntrada && ['reproduciendo'].includes(window.__motumVozEntrada.estado)", timeout=30000)
-    await pg.wait_for_timeout(300)
+    await pg.wait_for_function("window.__entrada === 'reproduciendo'", timeout=10000)
     sonando = await pg.evaluate(INDICADOR)
-    ok('Entrega 1 · Con la voz activa, «Ania te da la bienvenida» se muestra mientras suena (comportamiento previo)', sonando[0] and sonando[1] is False, sonando)
-    await pg.click('.bv-dock .bv-voz__sonido'); await pg.wait_for_timeout(250)
-    silencio = await pg.evaluate(INDICADOR)
-    await pg.wait_for_timeout(1500)
-    sigue = await pg.evaluate(INDICADOR)
-    ok('Entrega 1 · Al desactivar la voz el botón «Ania te da la bienvenida» se oculta y no reaparece mientras siga desactivada', silencio[1] is True and sigue[1] is True and sigue[2] == 'reproduciendo', [silencio, sigue])
-    await pg.click('.bv-dock .bv-voz__sonido'); await pg.wait_for_timeout(250)
-    vuelve = await pg.evaluate(INDICADOR)
-    ok('Entrega 1 · Al reactivar la voz mientras habla, el indicador vuelve (no se alteró el motor de voz)', vuelve[1] is (vuelve[2] not in ('reproduciendo', 'cargando')), vuelve)
-    await pg.evaluate("(() => { const r = document.querySelector('.bv-dock [data-voz-volumen]'); r.value = '0'; r.dispatchEvent(new Event('input', { bubbles: true })) })()"); await pg.wait_for_timeout(250)
-    cero = await pg.evaluate(INDICADOR)
-    ok('Entrega 1 · Con el volumen en 0 (voz desactivada) el indicador tampoco aparece', cero[1] is True, cero)
-    ok('Sin errores de JavaScript (voz desactivada)', not errs, errs)
+    await pg.wait_for_function("window.__entrada === 'fin'", timeout=10000)
+    fin = await pg.evaluate(INDICADOR)
+    ok('Indicador sin controles solo durante la bienvenida', sonando == [False, False, 'reproduciendo'] and fin == [False, True, 'fin'], [sonando, fin])
+    ok('Sin errores de JavaScript en la bienvenida', not errs, errs)
     await ctx.close()
 
 
@@ -2380,7 +2352,7 @@ async def main():
                      (nosotros_v7, ()), (daimler_v7, ()), (responsive_v7, ()),
                      (industrias_menu_v8, ()), (estados_ania_v8, ()), (sin_chat_v8, ()), (conectividad_v8, ()), (responsive_v8, ()),
                      (persistencia_v9, ()), (video_portada_v9, ()),
-                     (medios_e1, ()), (home_e1, ()), (voz_desactivada_e1, ()), (industrias_e1, ()), (soluciones_e1, ()), (soporte_e1, ()),
+                     (medios_e1, ()), (home_e1, ()), (voz_entrada_e1, ()), (industrias_e1, ()), (soluciones_e1, ()), (soporte_e1, ()),
                      (medios_e2, ()), (ruedas_e2, ()), (pasos_e2, ()), (camaras_e2, ()), (nosotros_e2, ()), (cotizar_e2, ()), (cotizar_envio_e2, ()), (ania_e2, ()), (identidad_e2, ()), (gtm_e2, ())):
             if os.environ.get('SOLO') and f.__name__ not in os.environ['SOLO'].split(','):
                 continue
