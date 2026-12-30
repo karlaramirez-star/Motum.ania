@@ -19,7 +19,7 @@ import { crearBarrasVoz } from './bienvenida/barras-voz.js';
 // Grabaciones oficiales de la bienvenida V5 (archivos originales, sin procesar)
 const BASE_URL = import.meta.env?.BASE_URL || './';
 export const VOZ_FORMULARIO = { tipo: 'audio', src: `${BASE_URL}audio/formulario-ania.wav`, duracion: 5.7 };
-export const VOZ_ENTRADA = { tipo: 'audio', src: `${BASE_URL}audio/bienvenido-a-motum.wav`, duracion: 11.9 };
+export const VOZ_ENTRADA = { tipo: 'audio', src: `${BASE_URL}audio/bienvenido-a-motum.wav`, duracion: 1.71 };
 
 const KEY = 'motum-visitante';
 const VISTA = 'motum-bienvenida-vista'; // sessionStorage: ya se mostró en esta visita
@@ -418,53 +418,27 @@ function finalizar(perfil) {
 
 /* ------------------------------------------------------------------ */
 /* Voz de entrada: "Bienvenido a MOTUM"                                  */
-/* Las barras de voz de Ania acompañan el audio mientras se revela el sitio. */
-/* ------------------------------------------------------------------ */
+/* Se reproduce durante el gesto de envío, sin insertar controles en la página. */
 let vozEntrada = null;
 function iniciarVozEntrada() {
-  document.querySelector('.bv-dock')?.remove();
-  vozEntrada?.destruir();
-  const dock = document.createElement('div');
-  dock.className = 'bv-dock';
-  dock.setAttribute('role', 'region');
-  dock.setAttribute('aria-label', 'Ania te da la bienvenida a MOTUM');
-  dock.innerHTML = `
-    <div class="bv-dock__barras"></div>
-    <div class="bv-dock__voz"></div>
-    <button type="button" class="bv-dock__cerrar" aria-label="Ocultar el reproductor de la bienvenida">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>`;
-  document.body.appendChild(dock);
-  // V7: barras de voz oficiales en lugar de la esfera; solo «hablan» mientras el audio suena de verdad
-  const barras = crearBarrasVoz({ clase: 'bv-barras--dock' });
-  barras.estado = 'reposo';
-  dock.querySelector('.bv-dock__barras').appendChild(barras.elemento);
-  let ocultar = 0;
-  const quitar = () => {
-    clearTimeout(ocultar);
-    dock.classList.add('is-saliendo');
-    setTimeout(() => { vozEntrada?.destruir(); vozEntrada = null; barras.destruir(); dock.remove(); }, reducido() ? 0 : 420);
+  vozEntrada?.pause();
+  const audio = new Audio(VOZ_ENTRADA.src);
+  vozEntrada = audio;
+  const informar = (estado) => {
+    if (vozEntrada !== audio) return;
+    window.dispatchEvent(new CustomEvent('motum:voz-entrada', { detail: { estado } }));
+    if (estado === 'fin' || estado === 'error') vozEntrada = null;
   };
-  vozEntrada = montarVozBienvenida(dock.querySelector('.bv-dock__voz'), VOZ_ENTRADA, {
-    textos: { nombre: 'la bienvenida de Ania', listo: 'Bienvenido a MOTUM', sub: 'Mensaje de Ania', hablando: 'Bienvenido a MOTUM', fin: 'Bienvenido a MOTUM' },
-    onNivel: (n) => { barras.nivel = n; },
-    onBandas: (b) => { barras.bandas = b; },
-    onEstado: (e) => {
-      clearTimeout(ocultar);
-      dock.dataset.estado = e;
-      // V8: hablando solo mientras la grabación suena; cargando, pausa, bloqueo, fin o error → reposo
-      barras.estado = e === 'reproduciendo' ? 'hablando' : 'reposo';
-      if (e === 'fin') ocultar = setTimeout(quitar, 5000);
-      window.dispatchEvent(new CustomEvent('motum:voz-entrada', { detail: { estado: e } }));
-    },
-  });
-  dock.querySelector('.bv-dock__cerrar').addEventListener('click', quitar);
-  vozEntrada.reproducir(); // dentro del clic en "Entrar a MOTUM"
-  window.__motumVozEntrada = vozEntrada;
-  window.__motumBarrasEntrada = barras;
+  audio.addEventListener('playing', () => informar('reproduciendo'));
+  audio.addEventListener('waiting', () => informar('cargando'));
+  audio.addEventListener('pause', () => { if (!audio.ended) informar('pausa'); });
+  audio.addEventListener('ended', () => informar('fin'));
+  audio.addEventListener('error', () => informar('error'));
+  audio.play().catch(() => informar('error'));
 }
 
 export async function abrirBienvenida({ origen = 'manual' } = {}) {
+  vozEntrada?.pause();
   if (!dialog) construir();
   if (dialog.classList.contains('is-open')) return;
   const p = leerPerfil();
