@@ -32,42 +32,49 @@ function centrarEje(eje) {
   eje.position.add(centro.multiply(eje.scale).applyQuaternion(eje.quaternion));
 }
 
-// En el GLB de Home, las cuatro tapas bajo el frente de la caja forman una
-// sola malla fija. Separarlas una vez para que hereden el giro de cada eje.
-function montarTapas(raiz) {
-  const tapas = raiz.getObjectByName('Base_03')?.children.find((m) => m.material?.name === 'Base_02');
-  const ejes = [2, 3].map((n) => raiz.getObjectByName(`rueda_eje_${n}`));
-  if (!tapas?.geometry.index || ejes.some((e) => !e)) return;
-
-  raiz.updateMatrixWorld(true);
-  const { index, attributes } = tapas.geometry;
-  const partes = ejes.map((eje) => ({
-    eje, centro: eje.getWorldPosition(new THREE.Vector3()), posiciones: [], normales: [],
-  }));
-  const p = new THREE.Vector3();
-  const normal = new THREE.Vector3();
+// El GLB agrupa ambos lados de cada eje. En Base_01 se mezclan los rines
+// exteriores con el eje y los rines interiores de las llantas dobles.
+// El espacio entre las dos llantas está a 0.96 m del plano central.
+function separarBase(malla, exterior) {
+  const geometria = malla.geometry.clone();
+  const { index, attributes } = geometria;
+  const limite = 0.96 / malla.parent.scale.z;
+  const indices = [];
   for (let i = 0; i < index.count; i += 3) {
-    p.fromBufferAttribute(attributes.position, index.getX(i)).applyMatrix4(tapas.matrixWorld);
-    const parte = partes.find(({ centro, eje }) =>
-      Math.hypot(p.x - centro.x, p.y - centro.y) < eje.userData.radio);
-    if (!parte) return; // Conservar la malla original si cambia el modelo.
-    for (let j = i; j < i + 3; j++) {
-      const k = index.getX(j);
-      p.fromBufferAttribute(attributes.position, k);
-      normal.fromBufferAttribute(attributes.normal, k);
-      parte.posiciones.push(p.x, p.y, p.z);
-      parte.normales.push(normal.x, normal.y, normal.z);
-    }
+    const a = index.getX(i), b = index.getX(i + 1), c = index.getX(i + 2);
+    const fuera = Math.abs(attributes.position.getZ(a)) > limite &&
+      Math.abs(attributes.position.getZ(b)) > limite &&
+      Math.abs(attributes.position.getZ(c)) > limite;
+    if (fuera === exterior) indices.push(a, b, c);
   }
-  if (partes.some((parte) => !parte.posiciones.length)) return;
-  for (const { eje, posiciones, normales } of partes) {
-    const geometria = new THREE.BufferGeometry();
-    geometria.setAttribute('position', new THREE.Float32BufferAttribute(posiciones, 3));
-    geometria.setAttribute('normal', new THREE.Float32BufferAttribute(normales, 3));
-    const pieza = new THREE.Mesh(geometria, tapas.material);
-    pieza.name = `tapas_${eje.name}`;
-    pieza.applyMatrix4(tapas.matrixWorld);
-    eje.attach(pieza);
+  geometria.setIndex(indices);
+  return geometria;
+}
+
+// Reutilizar el rin delantero completo, incluido su acabado, en las cuatro
+// caras exteriores bajo el frente del remolque. El giro lo da el propio eje.
+function montarRines(raiz) {
+  const tapas = raiz.getObjectByName('Base_03')?.children.find((m) => m.material?.name === 'Base_02');
+  const ejes = [1, 2, 3].map((n) => raiz.getObjectByName(`rueda_eje_${n}`));
+  const bases = ejes.map((e) => e?.children.find((m) => m.material?.name === 'Base_01'));
+  const metales = ejes.map((e) => e?.children.find((m) => m.material?.name === 'Metal'));
+  if (!tapas || bases.some((m) => !m?.geometry.index) || metales.some((m) => !m)) return;
+
+  const exterior = separarBase(bases[0], true);
+  for (const i of [1, 2]) {
+    const eje = ejes[i];
+    const interior = separarBase(bases[i], false);
+    bases[i].geometry.dispose();
+    bases[i].geometry = interior;
+    metales[i].removeFromParent();
+    metales[i].geometry.dispose();
+
+    // Compensar la escala de cuantización del GLB para igualar el tamaño real.
+    const base = new THREE.Mesh(exterior, bases[0].material);
+    const metal = metales[0].clone();
+    base.scale.copy(ejes[0].scale).divide(eje.scale);
+    metal.scale.copy(base.scale);
+    eje.add(base, metal);
   }
   tapas.removeFromParent();
   tapas.geometry.dispose();
@@ -86,13 +93,15 @@ export function crearTractoConectividad({ url = URL_TRACTO_CONECTIVIDAD, frente 
   let medidas = null; // largo, alto, ancho, escala y triángulos (extras del GLB)
 
   function preparar(raiz) {
-    montarTapas(raiz);
+    raiz.traverse((o) => {
+      if (/^rueda_eje_[2-5]$/.test(o.name)) centrarEje(o);
+    });
+    montarRines(raiz);
     raiz.traverse((o) => {
       if (o.name.startsWith('ancla_')) anclas[o.name.slice(6)] = o;
       // Un nodo por eje (sus mallas hijas pueden repetir el nombre): solo se gira el nodo del eje
       if (/^rueda_eje_\d+$/.test(o.name) && !/^rueda_eje_/.test(o.parent?.name || '')) {
         o.userData.radio = o.userData.radio || 0.57;
-        if (o.name !== 'rueda_eje_1') centrarEje(o);
         ruedas.push(o);
       }
       if (!o.isMesh) return;
